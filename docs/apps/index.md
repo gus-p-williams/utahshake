@@ -9,6 +9,8 @@ waves that show one idea clearly. Apps that are still being tested are further d
 
 - **Quake Locator**
 
+    --8<-- "img/graphics/thumb-quake-locator.svg"
+
     *Real data: seismograms from Utah stations.*
 
     Pick the P and S waves of a real Utah earthquake at several stations, turn the time
@@ -21,6 +23,8 @@ waves that show one idea clearly. Apps that are still being tested are further d
     [Quake Locator guide](wave-race.md)
 
 - **Quake Explorer**
+
+    --8<-- "img/graphics/thumb-quake-explorer.svg"
 
     *Real data: seismograms from Utah stations.*
 
@@ -35,6 +39,8 @@ waves that show one idea clearly. Apps that are still being tested are further d
 
 - **Quake Waves**
 
+    --8<-- "img/graphics/thumb-quake-waves.svg"
+
     *No real data: a cartoon.*
 
     P and S waves race out from a quake to four stations. See the seismograms appear, and
@@ -46,6 +52,8 @@ waves that show one idea clearly. Apps that are still being tested are further d
     [Watch it on Locating a quake](../theory/locating.md#watch-it-happen)
 
 - **Build a Wiggle**
+
+    --8<-- "img/graphics/thumb-build-a-wiggle.svg"
 
     *No real data: you make the waves.*
 
@@ -60,6 +68,8 @@ waves that show one idea clearly. Apps that are still being tested are further d
     [Use it on Frequencies, fading and sound](../theory/frequencies.md#any-wiggle-is-a-sum-of-sine-waves)
 
 - **School Pulse** (coming soon)
+
+    --8<-- "img/graphics/thumb-school-pulse.svg"
 
     *Real data: noise records from stations near the schools.*
 
@@ -76,6 +86,8 @@ collects nothing: your results stay on your device until you send them.
 <div class="grid cards" markdown>
 
 - **Phone Bench**
+
+    --8<-- "img/graphics/thumb-phone-bench.svg"
 
     *Prototype, being tested. No station data: it reads this device's own sensors.*
 
@@ -99,7 +111,9 @@ collects nothing: your results stay on your device until you send them.
 
 - **School Shake Viewer**
 
-    *Prototype, for adult testers. Real data: University of Utah stations, a Shake's day file,
+    --8<-- "img/graphics/thumb-shake-viewer.svg"
+
+    *Prototype, being tested. Real data: University of Utah stations, a Shake's day file,
     or a test folder in the UHSN data layout.*
 
     A day of one seismometer on one page: a 24-hour helicorder, a zoom with its spectrogram,
@@ -118,6 +132,8 @@ collects nothing: your results stay on your device until you send them.
     [School Shake Viewer guide](shake-viewer.md)
 
 - **Quake Explorer E: How big was it?**
+
+    --8<-- "img/graphics/thumb-quake-explorer-e.svg"
 
     *Prototype, being tested: one investigation inside Quake Explorer. Real data: seismograms
     from Utah stations.*
@@ -150,6 +166,8 @@ own and uses no real data.
 <div class="grid cards" markdown>
 
 - **How P and S waves move rock**
+
+    --8<-- "img/graphics/thumb-wave-motion.svg"
 
     A P wave and an S wave cross a block of rock. P squeezes and stretches the rock along its
     path; the slower S shakes it up and down. The wave travels on, but the rock comes back to
