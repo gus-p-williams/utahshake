@@ -127,7 +127,7 @@ analysts) and S at 21.95 s (the computer; the analysts picked no S here), so S �
 | Speeds | \(k\) (km per second of S − P) | Distance |
 | --- | --- | --- |
 | 6.14 and 3.41 km/s (A, analyst picks near the quake) | 7.7 | 78 km |
-| 6.14 and 3.68 km/s (A, the reveal's S line out to 240 km) | 9.2 | 94 km |
+| 6.14 and 3.67 km/s (A, the reveal's S line out to 240 km) | 9.1 | 93 km |
 | Quake Locator's 5.8 and 3.3 km/s (what the app uses) | 7.66 | 78 km |
 
 So S − P puts this quake about 10 km too far even with good speeds, and the near-station S speed
@@ -141,16 +141,27 @@ bigger than T. In the S window, T is about one and a half times bigger than R.
 ### Junction quake (M3.3): more stations
 
 The quake is described in the [How fast is the rock? answer key](how-fast-is-the-rock.md#answer-key-offline-samples).
-C opens at MTPU. The menu lists the three-component stations within 200 km:
+C opens at MTPU. The menu lists the 13 three-component stations within 200 km:
 
 | Station | Distance | True direction | Computer | Error | One-station location |
 | --- | --- | --- | --- | --- | --- |
-| MTPU | 29 km | 342° | 358° | +16° | S − P 4.1 s, about 31 km; lands about 9 km away, mostly from the direction |
+| MTPU | 29 km | 342° | 358° | +16° | S − P 4.1 s, about 31 km; lands about 8 km away, mostly from the direction |
 | TCRU | 38 km | 159° | 173° | +14° | S − P 5.1 s, about 38 km; about 9 km away (trust: "rough line") |
+| NMU | 55 km | 117° | 133° | +16° | no S pick |
 | FOR1 | 71 km | 97° | 99° | +2° | no S pick |
+| PKCU | 94 km | 1° | 334° | −27° | S − P 11.2 s, about 85 km; about 43 km away (trust: "messy") |
+| SZCU, far | 104 km | 42° | 31° | −11° | about 21 km away |
 | SGU (Gunnison Valley), far | 114 km | 210° | 79° | −130° | about 210 km away (trust: "messy") |
+| CVRU, far | 120 km | 235° | 214° | −21° | about 42 km away |
+| ZNPU, far | 127 km | 35° | 38° | +3° | about 8 km away |
 | TMU (Wasatch Academy), far | 146 km | 220° | 249° | +29° | about 70 km away |
+| VRUT, far | 166 km | 56° | 45° | −11° | about 33 km away (trust: "Up goes with one end: weak") |
+| SRU, far | 178 km | 240° | 225° | −15° | about 46 km away |
 | SUU (Juab), far | 183 km | 194° | 313° | +120° | about 300 km away |
+
+All five stations within 100 km point within 30° of the truth. Beyond 100 km the answers
+scatter: four of the eight far stations are within 15° (ZNPU, 127 km away, is only 3° off), but
+SGU and SUU point the wrong way.
 
 Two more with clear P motion, if you load the 2020 Magna earthquake in C: SPU (69 km) −5°, with a
 one-station location about 9 km off; BGU (82 km) +1°.

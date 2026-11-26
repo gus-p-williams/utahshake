@@ -13,6 +13,8 @@
 //   getWaveforms(requests, startMs, endMs) -> Promise<Trace[]>
 //       requests: [{net, sta, loc, cha}]
 //   getAnalystPicks(eventId)    -> Promise<Pick[]>   ([] if none)
+//   getMagnitudes(eventId)      -> Promise<object|null>  optional: UUSS's magnitudes and
+//       Wood-Anderson amplitudes (lib/magnitude.js uussMagnitudes), null if none
 //
 // Types are documented in lib/fdsn.js (QuakeEvent, Station, Pick) and
 // lib/signal.js (Trace). See docs/developers/data-sources.md.

@@ -10,6 +10,7 @@ plain language.
 | --- | --- | --- |
 | Earthquake list and details | USGS ComCat, [FDSN event service](https://earthquake.usgs.gov/fdsnws/event/1/) (GeoJSON) | Quake list, official locations |
 | Analyst picks | ComCat `phase-data` product (QuakeML), from University of Utah Seismograph Stations | Choosing clear stations; answer key after "reveal" |
+| Magnitudes and Wood-Anderson amplitudes | The same `phase-data` file ([below](#magnitudes)) | The Check in Quake Explorer E |
 | Station list | EarthScope [FDSN station service](https://service.earthscope.org/fdsnws/station/1/) (text) | Stations near each quake |
 | Waveforms | EarthScope [FDSN dataselect](https://service.earthscope.org/fdsnws/dataselect/1/) (miniSEED, POST) | Seismograms |
 | Map tiles | [OpenStreetMap](https://www.openstreetmap.org/copyright) | Base map |
@@ -23,11 +24,35 @@ The stations are the **University of Utah Regional Seismic Network, network code
 velocity sensors (`HH?`, `EH?`, `BH?`) are used; strong-motion accelerometers (`EN?`) are
 skipped because they are too noisy for small quakes.
 
+## Magnitudes (Quake Explorer E) { #magnitudes }
+
+UUSS's magnitudes come from the same `phase-data` QuakeML as the analyst picks: the network
+magnitudes (ML, method `RichterMl2`; Md; sometimes Mw), every channel's Wood-Anderson
+amplitude (`AML`: the full peak-to-peak swing, in meters; half of it, in millimeters, is the
+number in Richter's formula) with its station magnitude and weight (0: no station correction,
+not averaged), and the coda durations (`END`).
+
+- **One file per quake.** `EarthScopeUSGSSource` fetches a quake's phase-data file once
+  (`_phaseDataXml`, kept per quake while the page is open; a failed fetch is not kept, so the
+  next call tries again) and reads both `getAnalystPicks` and `getMagnitudes` from it. Where
+  ComCat lists several phase-data products, it takes UUSS's (source `uu`), otherwise the first.
+- **`getMagnitudes(eventId)` is optional** on a DataSource. It returns what
+  `uussMagnitudes(xml)` in `lib/magnitude.js` makes:
+  `{ network: [{type, value, method, stationCount, preferred}], amplitudes: [{net, sta, loc,
+  cha, amlMeters, swingMm, stationML, weight}], durations: [{net, sta, loc, cha, endSec,
+  stationMd, weight}] }`, or `null` when ComCat has no phase-data file. Offline, `SampleSource`
+  reads the same shape from the sample's `uuss-magnitudes.json`, written by
+  `tools/quake-explorer/sample-amplitudes.mjs` with the same function.
+- **Without it**, E's Check compares with the event's own magnitude, named by its type
+  ([Quake Explorer notes](quake-explorer.md#e)). That happens when a source returns `null` or
+  lacks the method: `UHSNSource` does not pass `getMagnitudes` on to its fallback source yet.
+
 ## Credits shown in the apps
 
 Every page that shows data cites its source in a credits footer. The texts are `ATTRIBUTION`
 in `js/config.js`; `showCredits(el, keys)` in `js/ui/page.js` writes the entries a page names
-(Quake Locator: waveforms, events and map; Quake Explorer adds travel times) and adds an "About the data ↗" link to
+(Quake Locator: waveforms, events and map; Quake Explorer adds magnitudes and travel times)
+and adds an "About the data ↗" link to
 [Our stations and data](../theory/stations.md). The map also shows the OpenStreetMap credit
 in its corner (`ui/map-view.js`).
 
@@ -35,6 +60,8 @@ in its corner (`ui/map-view.js`).
   ([doi:10.7914/SN/UU](https://doi.org/10.7914/SN/UU)), via EarthScope Data Services.
 - Earthquake locations and analyst picks: U.S. Geological Survey ComCat / University of Utah
   Seismograph Stations.
+- Magnitudes and Wood-Anderson amplitudes: University of Utah Seismograph Stations, via USGS
+  ComCat (Quake Explorer).
 - Map data © OpenStreetMap contributors.
 - Travel times for distant quakes: the iasp91 Earth model (Kennett and Engdahl, 1991), via
   ObsPy TauP (Quake Explorer).
@@ -78,12 +105,20 @@ every sample.
 **Quake Explorer's samples** live beside them in `docs/app/data/samples/qe-*/` and are listed
 under `"explorer"` in `samples/index.json` (Quake Locator reads only the `"samples"` list). They
 have more stations and longer windows (a record section out to 300 or 400 km; half an hour for
-a distant quake), full channel metadata (direction, sensitivity, units, clipping), and two
-extra files: `computer-picks.json` (AIC picks, labeled as computer picks, where the analysts
-made none) and `sample.json` (`"kind": "explorer"` and the command that made it). Make one
-with `node tools/quake-explorer/make-sample.mjs`; see
+a distant quake), full channel metadata (direction, sensitivity, units, clipping), and extra
+files: `computer-picks.json` (AIC picks, labeled as computer picks, where the analysts made
+none), `sample.json` (`"kind": "explorer"` and the commands that made it) and, for the Utah
+quakes, `uuss-magnitudes.json` (UUSS's magnitudes and amplitudes, [above](#magnitudes)). Make
+one with `node tools/quake-explorer/make-sample.mjs`; see
 [Quake Explorer notes](quake-explorer.md#rebuilding-the-samples-and-the-answer-key).
-`tests/explorer-sample.test.js` checks them.
+`tests/explorer-sample.test.js` checks them. The Junction sample also has both horizontal
+sensors wherever a station has them, for investigation E (`add-horizontals.mjs` appends them
+to `waveforms.mseed`).
+
+E's **Kanosh pair**, `qe-kanosh-pair/`, sits beside them under `"pairs"` in
+`samples/index.json`: two quakes at one station (`pair.json`, `waveforms.mseed`, `ABOUT.txt`;
+made by `tools/quake-explorer/make-pair.mjs`). It is not a quake students choose, and E reads
+it directly, not through a DataSource.
 
 ## The school Shakes: UHSNSource (first version) { #uhsn }
 
@@ -146,6 +181,7 @@ export class MySource {
   async getStations({ lat, lon, maxKm, atMs }) { /* → Station[] with channels */ }
   async getWaveforms(requests, startMs, endMs) { /* → Trace[] (NaN in gaps) */ }
   async getAnalystPicks(eventId) { /* → [] if none */ }
+  async getMagnitudes(eventId) { /* optional: UUSS's magnitudes (see Magnitudes above), or null */ }
 }
 ```
 

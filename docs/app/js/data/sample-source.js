@@ -100,6 +100,22 @@ export class SampleSource {
   }
 
   /**
+   * UUSS's magnitudes and Wood-Anderson amplitudes saved with a Quake Explorer sample
+   * (uuss-magnitudes.json, tools/quake-explorer/sample-amplitudes.mjs), or null if the sample
+   * has none (the Check then falls back to the event's own magnitude).
+   */
+  async getMagnitudes(eventId) {
+    const s = await this._sampleFor(eventId);
+    if (!s) return null;
+    try {
+      const res = await this._fetch(new URL('uuss-magnitudes.json', s.root));
+      return res.ok ? await res.json() : null;
+    } catch {
+      return null;
+    }
+  }
+
+  /**
    * Computer (AIC) picks saved with Quake Explorer samples, where the analysts
    * made none: [{net, sta, cha, phase, timeMs, snr}]. [] if there are none.
    */

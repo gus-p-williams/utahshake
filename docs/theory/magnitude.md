@@ -1,6 +1,7 @@
 # How big was it? Magnitude
 
-**Used in:** Quake Explorer, investigation E (coming soon)
+**Used in:** [Quake Explorer, investigation E](../app/quake-explorer/index.html?event=uu80162166&inv=E)
+(a prototype, being tested; [its guide](../apps/quake-explorer.md#e))
 
 When the ground shakes, the first question is "where?" and the second is "how big?". This
 page explains what a magnitude is, why each step up is so much bigger than the last, how
@@ -204,30 +205,8 @@ one quake spread about 0.3 either way. The reasons:
 That is why seismologists use many stations. The University of Utah **averages** its stations
 after correcting each one. Without corrections, the **middle value** is safer: a few odd
 stations move an average more than a middle value. With 5 or more good stations, the middle
-value usually lands within about 0.3 of the official value; with 10, nearly always.
-
-??? note "How sure is \"usually\"? The numbers, for teachers and the curious"
-    <figure markdown="span">
-      ![A line chart: the share of groups whose middle value lands within 0.3 of the University of Utah's magnitude, from 0 to 100%, against the number of stations in the group: 1, 3, 5 and 10. The dark blue line, 10 quakes held out from all tuning, rises from 62% with 1 station to 79% with 3, 86% with 5 and 97% with 10. A lighter line for the 22 training quakes runs almost on top of it.](img/mag-how-many.svg){ loading=lazy }
-      <figcaption>Figure 6. How often a group of students lands within 0.3 of the official
-      value, by the number of stations it uses. Each group takes its stations at random from
-      those Quake Explorer loads and gives their middle value (400 groups per quake).</figcaption>
-    </figure>
-
-    - **Where the numbers come from:** 32 Utah-region quakes of magnitude 2.1 to 4.4 (2022–2026),
-      plus Magna 2020. Ten of them, from six areas, were chosen by a fixed rule and held out
-      from all tuning: nothing was adjusted after seeing them. The recipe is the one on this
-      page: Richter's simulated seismograph, both sideways sensors, Richter's table, the middle
-      value, no station corrections.
-    - **What they show:** with 5 stations, 86% of groups on the held-out quakes (89% on the
-      others) land within 0.3; with 10 stations, 97%. Using every station Quake Explorer loads
-      (11 to 23), all 32 quakes land within 0.3; on average the answer is 0.03 to 0.05 above
-      the official value, because the stations have no corrections.
-    - **What they don't promise:** quakes below magnitude 2, quakes above 5 whose nearby
-      stations clipped, or regions outside Utah. Groups that use up-down sensors only should
-      add 0.2 and use the middle value.
-    - The check can be rerun on new quakes: `tools/quake-explorer/magnitude-check.mjs` in the
-      site's code.
+value usually lands within about 0.3 of the official value; with 10, nearly always. (Teachers:
+the numbers behind "usually" are in the [teacher notes of investigation E](../apps/quake-explorer.md#e-teachers).)
 
 Different **methods** also give different numbers, because each measures something slightly
 different. For the 2026 Kanosh quake the University of Utah lists 3.63 from the biggest swings
@@ -237,7 +216,7 @@ to average. Together they say the quake was about 3.6 to 3.9.
 
 <figure markdown="span">
   ![Five rows, one per quake, each with its own magnitude axis one step wide. Circles are ML (from the biggest swing), squares Md (from the duration), triangles Mw (moment magnitude); the filled one with a bold label is the one the catalog reports. Magna, March 2020: ML 5.61, Md 5.67, Mw 5.70 filled. West Valley City, February 2026: Md 3.45, ML 3.52 filled, Mw 3.56 (worked out from coda waves). Torrey, March 2026: ML 3.96 filled, Md 4.20. Kanosh, April 2026: ML 3.63 filled, Mw 3.84 (from coda waves), Md 3.89. Junction, October 2026: Md 3.28, ML 3.30 filled. A note says that for the same quake the methods land up to a few tenths apart.](img/mag-several-numbers.svg){ loading=lazy }
-  <figcaption>Figure 7. One quake, several numbers. Each method gives its own value; the
+  <figcaption>Figure 6. One quake, several numbers. Each method gives its own value; the
   catalog reports one (filled), and the others are not averaged in. Magnitudes: University of
   Utah Seismograph Stations via USGS ComCat.</figcaption>
 </figure>

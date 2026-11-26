@@ -2,6 +2,8 @@
 // samples with the app's own modules (no network).
 //
 //   node tools/quake-explorer/answer-key.mjs
+//   node tools/quake-explorer/answer-key.mjs --menu   also: every station in C's Station menu
+//        for the Junction quake, as the app computes it (the card's "more stations" table)
 import fs from 'node:fs';
 import path from 'node:path';
 import { app, root, table } from './node-setup.mjs';
@@ -150,6 +152,68 @@ for (const [d, stas] of [['qe-kenilworth', ['TMU', 'MPU', 'CVRU', 'BSUT']], ['qe
 }
 console.log(table(rows, ['sample', 'sta', 'km', 'true baz', 'est 0.3s', 'est 0.5s', 'est 1s', 'lin', 'up/away']));
 console.log('  (estimate, with the error in degrees in brackets)');
+
+if (process.argv.includes('--menu')) {
+  // C's Station menu for the Junction quake, station by station, the way inv-c.js does it:
+  // loadStation + trimToData, 1–5 Hz, picks analyst else saved computer pick (any SNR), the
+  // motion view's default window (P − 0.05 s to P + 0.5 s), its trust words, and the
+  // one-station location (computer direction + S − P distance at Quake Locator's speeds).
+  const { sampleSource } = await import('./clear-s.mjs');
+  const { loadStation, trimToData } = await app('quake-explorer/data.js');
+  const { QUAKE_EXPLORER: Q } = await app('quake-explorer/config.js');
+  const { WAVE_RACE } = await app('config.js');
+  const { spToDistanceKm, hypoToEpiKm } = await app('lib/locate.js');
+  const { destination, distanceKm } = await app('lib/geo.js');
+  const { windowIndices, trustReport } = await app('lib/hodogram.js');
+  const src = sampleSource('explorer');
+  const id = 'uu80162166';
+  const ev = await src.getEvent(id);
+  const analyst = picksByStation(await src.getAnalystPicks(id));
+  const computer = await src.getComputerPicks(id);
+  const menu = (await src.getStations({ lat: ev.lat, lon: ev.lon, maxKm: Q.section.maxKm, atMs: ev.timeMs }))
+    .map((s) => ({ s, ch: chooseChannels(s), d: distanceKm(ev.lat, ev.lon, s.lat, s.lon) }))
+    .filter((x) => x.ch && x.ch.channels.length === 3 && x.d <= 200)
+    .sort((a, b) => a.d - b.d).slice(0, 30);
+  const out = [];
+  for (const { s, d: km } of menu) {
+    let st = await loadStation(src, ev, s, { preSec: 10, postSec: Math.min(150, km / 3.0 + 30) });
+    if (!st || !st.n) { out.push({ sta: s.sta, km: km.toFixed(0), note: 'no three-component data' }); continue; }
+    st = trimToData(st);
+    const key = `${s.net}.${s.sta}`;
+    const pick = (ph) => {
+      const a = analyst[key]?.[ph];
+      if (a !== undefined) return { t: (a - ev.timeMs) / 1000, who: 'analyst' };
+      const c = computer.find((x) => `${x.net}.${x.sta}` === key && x.phase === ph);
+      return c ? { t: (c.timeMs - ev.timeMs) / 1000, who: 'computer' } : null;
+    };
+    const P = pick('P');
+    const S = pick('S');
+    const f = (a) => filteredData({ data: a, sampleRate: st.sampleRate }, Q.motion.filter);
+    const [z, n, e] = [f(st.z), f(st.n), f(st.e)];
+    const row = { sta: s.sta, km: km.toFixed(0), far: km > Q.motion.goodWithinKm ? 'far' : '', 'true': st.bazDeg.toFixed(0),
+      P: P?.who ?? 'none', S: S?.who ?? 'none' };
+    if (P) {
+      const len = Math.min(z.length, n.length, e.length);
+      const { i0, i1 } = windowIndices({ startMs: st.startMs, refMs: ev.timeMs, sampleRate: st.sampleRate, length: len },
+        P.t - 0.05, P.t + 0.5);
+      const r = pWaveBackAzimuth(z, n, e, i0, i1);
+      const err = angleDiff(r.bazDeg, st.bazDeg);
+      const tr = trustReport(r.linearity, r.upAwayCorr);
+      Object.assign(row, { computer: r.bazDeg.toFixed(0), err: `${err >= 0 ? '+' : ''}${err.toFixed(0)}`,
+        line: `${tr.line.words} ${r.linearity.toFixed(2)}`, 'up/away': `${tr.upAway.words} ${r.upAwayCorr.toFixed(2)}` });
+      if (S) {
+        const sp = S.t - P.t;
+        const epiKm = hypoToEpiKm(spToDistanceKm(sp, WAVE_RACE.vp, WAVE_RACE.vs), WAVE_RACE.depthKm);
+        const at = destination(s.lat, s.lon, r.bazDeg, epiKm);
+        Object.assign(row, { 'S-P': sp.toFixed(1), 'dist km': epiKm.toFixed(0),
+          'miss km': distanceKm(at.lat, at.lon, ev.lat, ev.lon).toFixed(0) });
+      }
+    }
+    out.push(row);
+  }
+  console.log(`\n-- C's Station menu, ${ev.id} (Junction), ${out.length} stations within 200 km (window P − 0.05 to P + 0.5 s)`);
+  console.log(table(out, ['sta', 'km', 'far', 'true', 'computer', 'err', 'line', 'up/away', 'P', 'S', 'S-P', 'dist km', 'miss km', 'note']));
+}
 console.log('\n== D. A message from the far side of the world (qe-sand-point, SGU vertical)');
 {
   const { decimate } = await app('lib/signal.js');

@@ -119,6 +119,30 @@
     "sensitivityFreq": 5,
     "units": "M",
     "clipped": false
+   },
+   {
+    "loc": "01",
+    "cha": "EHN",
+    "sampleRate": 100,
+    "azimuth": 0,
+    "dip": 0,
+    "sensor": "Geotech S-13, 1.0 Hz seismometer",
+    "sensitivity": 26874000000,
+    "sensitivityFreq": 5,
+    "units": "M",
+    "clipped": false
+   },
+   {
+    "loc": "01",
+    "cha": "EHE",
+    "sampleRate": 100,
+    "azimuth": 90,
+    "dip": 0,
+    "sensor": "Geotech S-13, 1.0 Hz seismometer",
+    "sensitivity": 28231000000,
+    "sensitivityFreq": 5,
+    "units": "M",
+    "clipped": false
    }
   ]
  },
@@ -220,6 +244,30 @@
     "sensitivityFreq": 1,
     "units": "M/S",
     "clipped": false
+   },
+   {
+    "loc": "01",
+    "cha": "HHN",
+    "sampleRate": 100,
+    "azimuth": 0,
+    "dip": 0,
+    "sensor": "Trillium 120P, 120 s, 1201 V/m/s-null",
+    "sensitivity": 366238000,
+    "sensitivityFreq": 1,
+    "units": "M/S",
+    "clipped": false
+   },
+   {
+    "loc": "01",
+    "cha": "HHE",
+    "sampleRate": 100,
+    "azimuth": 90,
+    "dip": 0,
+    "sensor": "Trillium 120P, 120 s, 1201 V/m/s-null",
+    "sensitivity": 366238000,
+    "sensitivityFreq": 1,
+    "units": "M/S",
+    "clipped": false
    }
   ]
  },
@@ -242,6 +290,30 @@
     "dip": -90,
     "sensor": "CMG-3ESP,Velocity Sensor,GURALP",
     "sensitivity": 609658000,
+    "sensitivityFreq": 1,
+    "units": "M/S",
+    "clipped": false
+   },
+   {
+    "loc": "01",
+    "cha": "HHN",
+    "sampleRate": 100,
+    "azimuth": 0,
+    "dip": 0,
+    "sensor": "CMG-3ESP,Velocity Sensor,GURALP",
+    "sensitivity": 608509000,
+    "sensitivityFreq": 1,
+    "units": "M/S",
+    "clipped": false
+   },
+   {
+    "loc": "01",
+    "cha": "HHE",
+    "sampleRate": 100,
+    "azimuth": 90,
+    "dip": 0,
+    "sensor": "CMG-3ESP,Velocity Sensor,GURALP",
+    "sensitivity": 609830000,
     "sensitivityFreq": 1,
     "units": "M/S",
     "clipped": false
@@ -321,6 +393,30 @@
     "sensitivityFreq": 1,
     "units": "M/S",
     "clipped": false
+   },
+   {
+    "loc": "01",
+    "cha": "HHN",
+    "sampleRate": 100,
+    "azimuth": 0,
+    "dip": 0,
+    "sensor": "STS-2,Velocity Sensor,STRECKEISEN",
+    "sensitivity": 629871000,
+    "sensitivityFreq": 1,
+    "units": "M/S",
+    "clipped": false
+   },
+   {
+    "loc": "01",
+    "cha": "HHE",
+    "sampleRate": 100,
+    "azimuth": 90,
+    "dip": 0,
+    "sensor": "STS-2,Velocity Sensor,STRECKEISEN",
+    "sensitivity": 629871000,
+    "sensitivityFreq": 1,
+    "units": "M/S",
+    "clipped": false
    }
   ]
  },
@@ -341,6 +437,30 @@
     "sampleRate": 100,
     "azimuth": 0,
     "dip": -90,
+    "sensor": "Trillium 120P, 120 s, 1201 V/m/s-Q330SR, gain 1, 1",
+    "sensitivity": 502477000,
+    "sensitivityFreq": 1,
+    "units": "M/S",
+    "clipped": false
+   },
+   {
+    "loc": "01",
+    "cha": "HHN",
+    "sampleRate": 100,
+    "azimuth": 0,
+    "dip": 0,
+    "sensor": "Trillium 120P, 120 s, 1201 V/m/s-Q330SR, gain 1, 1",
+    "sensitivity": 502477000,
+    "sensitivityFreq": 1,
+    "units": "M/S",
+    "clipped": false
+   },
+   {
+    "loc": "01",
+    "cha": "HHE",
+    "sampleRate": 100,
+    "azimuth": 90,
+    "dip": 0,
     "sensor": "Trillium 120P, 120 s, 1201 V/m/s-Q330SR, gain 1, 1",
     "sensitivity": 502477000,
     "sensitivityFreq": 1,
@@ -447,6 +567,30 @@
     "sensitivityFreq": 1,
     "units": "M/S",
     "clipped": false
+   },
+   {
+    "loc": "01",
+    "cha": "HHN",
+    "sampleRate": 100,
+    "azimuth": 0,
+    "dip": 0,
+    "sensor": "Trillium 120P, 120 s, 1201 V/m/s-null",
+    "sensitivity": 366238000,
+    "sensitivityFreq": 1,
+    "units": "M/S",
+    "clipped": false
+   },
+   {
+    "loc": "01",
+    "cha": "HHE",
+    "sampleRate": 100,
+    "azimuth": 90,
+    "dip": 0,
+    "sensor": "Trillium 120P, 120 s, 1201 V/m/s-null",
+    "sensitivity": 366238000,
+    "sensitivityFreq": 1,
+    "units": "M/S",
+    "clipped": false
    }
   ]
  },
@@ -494,6 +638,30 @@
     "sampleRate": 100,
     "azimuth": 0,
     "dip": -90,
+    "sensor": "Trillium 120 Posthole, generation 3, 120 s, 1203 V",
+    "sensitivity": 481000000,
+    "sensitivityFreq": 1,
+    "units": "M/S",
+    "clipped": false
+   },
+   {
+    "loc": "01",
+    "cha": "HHN",
+    "sampleRate": 100,
+    "azimuth": 0,
+    "dip": 0,
+    "sensor": "Trillium 120 Posthole, generation 3, 120 s, 1203 V",
+    "sensitivity": 481000000,
+    "sensitivityFreq": 1,
+    "units": "M/S",
+    "clipped": false
+   },
+   {
+    "loc": "01",
+    "cha": "HHE",
+    "sampleRate": 100,
+    "azimuth": 90,
+    "dip": 0,
     "sensor": "Trillium 120 Posthole, generation 3, 120 s, 1203 V",
     "sensitivity": 481000000,
     "sensitivityFreq": 1,
@@ -649,6 +817,30 @@
     "sensitivityFreq": 1,
     "units": "M/S",
     "clipped": false
+   },
+   {
+    "loc": "01",
+    "cha": "HHN",
+    "sampleRate": 100,
+    "azimuth": 0,
+    "dip": 0,
+    "sensor": "TRILLIUM 240,Velocity Sensor,NANOMETRICS",
+    "sensitivity": 502595000,
+    "sensitivityFreq": 1,
+    "units": "M/S",
+    "clipped": false
+   },
+   {
+    "loc": "01",
+    "cha": "HHE",
+    "sampleRate": 100,
+    "azimuth": 90,
+    "dip": 0,
+    "sensor": "TRILLIUM 240,Velocity Sensor,NANOMETRICS",
+    "sensitivity": 502595000,
+    "sensitivityFreq": 1,
+    "units": "M/S",
+    "clipped": false
    }
   ]
  },
@@ -671,6 +863,30 @@
     "dip": -90,
     "sensor": "Geotech S-13, 1.25 Hz seismometer",
     "sensitivity": 84628100000,
+    "sensitivityFreq": 5,
+    "units": "M",
+    "clipped": false
+   },
+   {
+    "loc": "01",
+    "cha": "EHN",
+    "sampleRate": 100,
+    "azimuth": 0,
+    "dip": 0,
+    "sensor": "Geotech S-13, 1.25 Hz seismometer",
+    "sensitivity": 79161800000,
+    "sensitivityFreq": 5,
+    "units": "M",
+    "clipped": false
+   },
+   {
+    "loc": "01",
+    "cha": "EHE",
+    "sampleRate": 100,
+    "azimuth": 90,
+    "dip": 0,
+    "sensor": "Geotech S-13, 1.25 Hz seismometer",
+    "sensitivity": 81618700000,
     "sensitivityFreq": 5,
     "units": "M",
     "clipped": false
@@ -724,6 +940,30 @@
     "sensitivityFreq": 1,
     "units": "M/S",
     "clipped": false
+   },
+   {
+    "loc": "01",
+    "cha": "HHN",
+    "sampleRate": 100,
+    "azimuth": 0,
+    "dip": 0,
+    "sensor": "Trillium 120 Posthole, generation 3, 120 s, 1203 V",
+    "sensitivity": 481000000,
+    "sensitivityFreq": 1,
+    "units": "M/S",
+    "clipped": false
+   },
+   {
+    "loc": "01",
+    "cha": "HHE",
+    "sampleRate": 100,
+    "azimuth": 90,
+    "dip": 0,
+    "sensor": "Trillium 120 Posthole, generation 3, 120 s, 1203 V",
+    "sensitivity": 481000000,
+    "sensitivityFreq": 1,
+    "units": "M/S",
+    "clipped": false
    }
   ]
  },
@@ -749,6 +989,30 @@
     "sensitivityFreq": 1,
     "units": "M/S",
     "clipped": false
+   },
+   {
+    "loc": "01",
+    "cha": "HHN",
+    "sampleRate": 100,
+    "azimuth": 0,
+    "dip": 0,
+    "sensor": "Trillium 120P, 120 s, 1201 V/m/s-Q330SR, gain 1, 1",
+    "sensitivity": 502477000,
+    "sensitivityFreq": 1,
+    "units": "M/S",
+    "clipped": false
+   },
+   {
+    "loc": "01",
+    "cha": "HHE",
+    "sampleRate": 100,
+    "azimuth": 90,
+    "dip": 0,
+    "sensor": "Trillium 120P, 120 s, 1201 V/m/s-Q330SR, gain 1, 1",
+    "sensitivity": 502477000,
+    "sensitivityFreq": 1,
+    "units": "M/S",
+    "clipped": false
    }
   ]
  },
@@ -769,6 +1033,30 @@
     "sampleRate": 100,
     "azimuth": 0,
     "dip": -90,
+    "sensor": "Trillium 120 Posthole, generation 3, 120 s, 1203 V",
+    "sensitivity": 504365000,
+    "sensitivityFreq": 1,
+    "units": "M/S",
+    "clipped": false
+   },
+   {
+    "loc": "01",
+    "cha": "HHN",
+    "sampleRate": 100,
+    "azimuth": 0,
+    "dip": 0,
+    "sensor": "Trillium 120 Posthole, generation 3, 120 s, 1203 V",
+    "sensitivity": 504365000,
+    "sensitivityFreq": 1,
+    "units": "M/S",
+    "clipped": false
+   },
+   {
+    "loc": "01",
+    "cha": "HHE",
+    "sampleRate": 100,
+    "azimuth": 90,
+    "dip": 0,
     "sensor": "Trillium 120 Posthole, generation 3, 120 s, 1203 V",
     "sensitivity": 504365000,
     "sensitivityFreq": 1,

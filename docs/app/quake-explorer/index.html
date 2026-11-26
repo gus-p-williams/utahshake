@@ -67,6 +67,9 @@
         <button type="button" role="tab" id="tab-B" aria-controls="inv-B" data-inv="B"><span class="qe-letter">B</span> What notes is the ground playing?</button>
         <button type="button" role="tab" id="tab-C" aria-controls="inv-C" data-inv="C"><span class="qe-letter">C</span> Which way did the ground move?</button>
         <button type="button" role="tab" id="tab-D" aria-controls="inv-D" data-inv="D"><span class="qe-letter">D</span> A message from far away</button>
+        <!-- E is a prototype tab (docs/developers/adding-an-app.md#prototype-tabs): it keeps the
+             Prototype badge until it graduates; tests/app-list.test.js checks this. -->
+        <button type="button" role="tab" id="tab-E" aria-controls="inv-E" data-inv="E"><span class="qe-letter">E</span> How big was it? <span class="badge prototype" data-prototype-tab="E" title="In development: please test.">Prototype</span></button>
       </nav>
 
       <!-- A. Record section -->
@@ -154,6 +157,46 @@
           <p id="d-note" class="hint"></p>
         </div>
         <aside class="qe-side" id="d-steps"></aside>
+      </section>
+
+      <!-- E. Magnitude (a prototype) -->
+      <section id="inv-E" class="card qe-inv" role="tabpanel" aria-labelledby="tab-E" hidden>
+        <div class="qe-main">
+          <p class="hint qe-proto-note"><span class="badge prototype" data-prototype-tab="E">Prototype</span> Being tested before
+            classes use it. <a href="../../apps/quake-explorer/#e" target="_blank" rel="noopener">How it works ↗<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          <div class="toolbar qe-parts" role="group" aria-label="Part">
+            <button id="e-part-pair" type="button" aria-pressed="true">1 · Two quakes, one station</button>
+            <button id="e-part-many" type="button" aria-pressed="false">2 · This quake, many stations</button>
+          </div>
+          <div id="e-pair">
+            <div class="toolbar" role="toolbar" aria-label="Two quakes near Kanosh">
+              <label class="inline">Sensor <select id="e-pair-cha"></select></label>
+              <span class="spacer"></span>
+              <button id="e-pair-zoom" type="button" aria-pressed="false">Draw the small one 10 times taller</button>
+            </div>
+            <canvas id="e-pair-canvas" class="trace-canvas qe-wa" aria-label="Two quakes near Kanosh at one station, drawn as Richter's seismograph would have drawn them, with each biggest swing marked"></canvas>
+            <p id="e-pair-note" class="hint"></p>
+          </div>
+          <div id="e-many" hidden>
+            <div class="toolbar" role="toolbar" aria-label="Station">
+              <label class="inline">Station <select id="e-station"></select></label>
+              <span class="spacer"></span>
+              <button id="e-reset" type="button">Put back the app's marks</button>
+            </div>
+            <canvas id="e-record" class="trace-canvas qe-wa" aria-label="The station's sideways sensors drawn as Richter's seismograph would have drawn them, with the biggest swing marked. Click a swing to move the mark."></canvas>
+            <canvas id="e-chart" class="trace-canvas qe-mag-chart" aria-label="Biggest swing against distance, both on log scales, with Richter's distance curve. Drag the curve up or down, or use the arrow keys; left and right arrows choose a station."></canvas>
+            <p id="e-note" class="hint"></p>
+            <details class="qe-table-box" open>
+              <summary>Station by station</summary>
+              <div class="table-wrap">
+                <table id="e-table" class="events qe-mag-table"><thead></thead><tbody></tbody></table>
+              </div>
+              <p id="e-table-sum" class="hint"></p>
+              <p id="e-dropped" class="hint"></p>
+            </details>
+          </div>
+        </div>
+        <aside class="qe-side" id="e-steps"></aside>
       </section>
 
       <div class="actions qe-actions">

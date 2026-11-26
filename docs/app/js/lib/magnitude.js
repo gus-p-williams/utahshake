@@ -407,3 +407,32 @@ export function parseQuakeMLMagnitudes(xml) {
   }));
   return { network, station };
 }
+
+/**
+ * UUSS's numbers for one quake in the shape of the offline samples' uuss-magnitudes.json
+ * (tools/quake-explorer/sample-amplitudes.mjs), so the live and offline Checks of investigation
+ * E read them the same way: the network magnitudes, and each channel's Wood-Anderson swing with
+ * its station ML and weight (weight 0: no station correction, not averaged).
+ * @returns {{network: Array<{type, value, method, stationCount, preferred}>,
+ *   amplitudes: Array<{net, sta, loc, cha, amlMeters, swingMm, stationML, weight}>,
+ *   durations: Array<{net, sta, loc, cha, endSec, stationMd, weight}>}}
+ */
+export function uussMagnitudes(xml) {
+  const amps = parseQuakeMLAmplitudes(xml);
+  const mags = parseQuakeMLMagnitudes(xml);
+  const byAmp = new Map(mags.station.map((s) => [s.amplitudeId, s]));
+  const key = (a) => ({ net: a.net, sta: a.sta, loc: a.loc, cha: a.cha });
+  return {
+    network: mags.network.map(({ type, value, method, stationCount, preferred }) =>
+      ({ type, value, method, stationCount, preferred })),
+    amplitudes: amps.filter((a) => a.type === 'AML').map((a) => {
+      const s = byAmp.get(a.id);
+      return { ...key(a), amlMeters: a.value, swingMm: +uussSwingMm(a.value).toPrecision(5),
+        stationML: s?.value ?? null, weight: s?.weight ?? null };
+    }),
+    durations: amps.filter((a) => a.type === 'END').map((a) => {
+      const s = byAmp.get(a.id);
+      return { ...key(a), endSec: a.value, stationMd: s?.value ?? null, weight: s?.weight ?? null };
+    }),
+  };
+}

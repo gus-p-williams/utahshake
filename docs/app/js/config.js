@@ -90,6 +90,8 @@ export const ATTRIBUTION = {
     '(doi:10.7914/SN/UU), via EarthScope Data Services.',
   events: 'Earthquake locations and analyst picks: U.S. Geological Survey ' +
     'ComCat / University of Utah Seismograph Stations.',
+  magnitudes: 'Magnitudes and Wood-Anderson amplitudes: University of Utah Seismograph Stations, ' +
+    'via USGS ComCat.',
   map: 'Map data © OpenStreetMap contributors.',
   traveltimes: 'Travel times: iasp91 Earth model, Kennett and Engdahl 1991, via ObsPy TauP.',
 };

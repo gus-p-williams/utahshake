@@ -31,7 +31,7 @@ and build on each other, so read them in order the first time.
 8. **[How big was it?](magnitude.md):** what a magnitude measures (and how it differs from
    shaking), why each step is 10 times the swing, how seismologists measure it from the biggest
    swing and the distance or from how long it shakes, and why stations and methods disagree.<br>
-   *Used in: Quake Explorer, investigation E (coming soon).*
+   *Used in: [Quake Explorer, investigation E](../app/quake-explorer/index.html?event=uu80162166&inv=E) (a prototype, being tested).*
 9. **[Which way the ground moves](ground-motion.md):** the path the ground traces, proof that
    P pushes along its path and S shakes across it, and finding a quake's direction from one
    station.<br>

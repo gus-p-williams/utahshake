@@ -11,6 +11,10 @@
 // A prototype app shows the Prototype badge, <span class="badge prototype">, in its top bar,
 // and its hub is in mkdocs.yml under Apps › In development. Other apps have neither, so an
 // app that graduates must drop the badge and move its menu entry.
+// A prototype TAB (one investigation inside a finished app, adding-an-app.md#prototype-tabs) is
+// listed in that section by a link with an inv=<tab> query. Its tab button carries the badge,
+// marked data-prototype-tab="<tab>", and its hub has a section { #<tab in lower case> } that the
+// card links. A finished app shows the badge only for its listed prototype tabs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -52,6 +56,23 @@ function hasPrototypeBadge(html, { topbarOnly = false } = {}) {
   }
   return [...text.matchAll(/\bclass\s*=\s*(["'])(.*?)\1/g)]
     .some((m) => { const cls = m[2].split(/\s+/); return cls.includes('badge') && cls.includes('prototype'); });
+}
+
+/** The Prototype badges in `html` (comments ignored), each as { tab }: its data-prototype-tab value, or null. */
+function prototypeBadges(html) {
+  const text = html.replace(/<!--[\s\S]*?-->/g, '');
+  return [...text.matchAll(/<[a-z][a-z0-9]*\b([^>]*)>/gi)]
+    .filter((m) => {
+      const cls = /\bclass\s*=\s*(["'])(.*?)\1/.exec(m[1])?.[2].split(/\s+/) ?? [];
+      return cls.includes('badge') && cls.includes('prototype');
+    })
+    .map((m) => ({ tab: /\bdata-prototype-tab\s*=\s*["']([^"']*)["']/.exec(m[1])?.[1] ?? null }));
+}
+
+/** The inside of the tab button with id "tab-<tab>" in `html`, or null. */
+function tabButton(html, tab) {
+  const re = new RegExp(`<button\\b[^>]*\\bid\\s*=\\s*["']tab-${tab}["'][^>]*>([\\s\\S]*?)</button>`, 'i');
+  return re.exec(html.replace(/<!--[\s\S]*?-->/g, ''))?.[1] ?? null;
 }
 
 /** Hub slugs in mkdocs.yml's nav under Apps › In development (null if there is no such group). */
@@ -136,13 +157,37 @@ test('prototype check: links in the In development section are prototypes; the t
   ];
   // Windows checkouts have CRLF line endings; both must parse the same.
   for (const md2 of [md.join('\n'), md.join('\r\n')]) {
-    assert.deepEqual(prototypes(md2), { apps: ['proto-app', 'proto-two'], hubs: ['proto-app'] });
+    assert.deepEqual(prototypes(md2), { apps: ['proto-app', 'proto-two'], hubs: ['proto-app'], tabs: [], guides: [] });
     // Prototypes still count as listed for the app-list check, like every other card.
     assert.deepEqual(unlisted(['top-app', 'proto-app', 'proto-two', 'cartoon', 'hidden-proto', 'in-code'], markdownLinks(md2)),
       ['hidden-proto', 'in-code']);
   }
   // No section, no prototypes.
-  assert.deepEqual(prototypes(md.slice(0, md.indexOf('</div>')).join('\n')), { apps: [], hubs: [] });
+  assert.deepEqual(prototypes(md.slice(0, md.indexOf('</div>')).join('\n')), { apps: [], hubs: [], tabs: [], guides: [] });
+});
+
+test('prototype tab check: an app link with inv=<tab> names a tab, and <hub>.md#<anchor> its guide, not a hub', () => {
+  const md = [
+    '## In development: please test { #in-development }', '',
+    '- **Big App E: How big?**', '',
+    '    [Open E](../app/big-app/index.html?event=x1&inv=E){ .md-button }', '',
+    '    [E in the Big App guide](big-app.md#e)', '',
+    '- **Proto app**', '',
+    '    [Open Proto app](../app/proto-app/index.html)', '',
+    '    [Proto app guide](proto-app.md)', '',
+    '## Animations',
+  ].join('\n');
+  assert.deepEqual(prototypes(md), {
+    apps: ['proto-app'], hubs: ['proto-app'], tabs: [{ app: 'big-app', tab: 'E' }], guides: ['big-app#e'],
+  });
+  // Each badge says which tab it belongs to; the tab button is found by its id.
+  const html = '<nav><button id="tab-D">D</button><button type="button" id="tab-E" role="tab">E ' +
+    '<span class="badge prototype" data-prototype-tab="E">Prototype</span></button></nav>' +
+    '<p><span class="badge prototype">Prototype</span></p><!-- <span class="badge prototype"> -->';
+  assert.deepEqual(prototypeBadges(html), [{ tab: 'E' }, { tab: null }]);
+  assert.match(tabButton(html, 'E'), /data-prototype-tab="E"/);
+  assert.equal(tabButton(html, 'D'), 'D');
+  assert.equal(tabButton(html, 'F'), null);
 });
 
 test('badge check: the Prototype badge counts in the top bar, not in comments or elsewhere when topbarOnly', () => {
@@ -193,9 +238,33 @@ test('prototype apps (In development on All apps) show the Prototype badge in th
       assert.ok(hasPrototypeBadge(html, { topbarOnly: true }), `docs/app/${name}/index.html is a prototype (In development ` +
         'on docs/apps/index.md): put <span class="badge prototype">Prototype</span> in the h1 of its <header class="topbar">');
     } else {
-      assert.ok(!hasPrototypeBadge(html), `docs/app/${name}/index.html shows the Prototype badge but is not in the ` +
-        'In development section of docs/apps/index.md: drop the badge (it graduated) or move its card there');
+      // A finished app may show the badge only for its prototype tabs, each badge saying which.
+      const tabs = sitePrototypes().tabs.filter((x) => x.app === name).map((x) => x.tab);
+      for (const b of prototypeBadges(html)) {
+        assert.ok(b.tab && tabs.includes(b.tab), `docs/app/${name}/index.html shows the Prototype badge` +
+          (b.tab ? ` for tab ${b.tab}, which is not listed` : ' without data-prototype-tab="<tab>"') + ' in the In ' +
+          'development section of docs/apps/index.md: drop the badge (it graduated) or list its card there');
+      }
     }
+  }
+});
+
+test('prototype tabs: listed with their guide section, badged on their tab button, inside a finished app', (t) => {
+  const { apps, tabs, guides } = sitePrototypes();
+  t.diagnostic(`prototype tabs: ${tabs.map((x) => `${x.app}#${x.tab}`).join(', ') || 'none'}`);
+  for (const { app, tab } of tabs) {
+    const where = `the In development card for ${app}, tab ${tab}`;
+    assert.ok(appFolders(APP_DIR).includes(app), `${where}: docs/app/${app}/ is not an app page`);
+    assert.ok(!apps.includes(app), `${where}: ${app} is also listed as a whole prototype app; list it one way`);
+    const html = fs.readFileSync(path.join(APP_DIR, app, 'index.html'), 'utf8');
+    const button = tabButton(html, tab);
+    assert.ok(button !== null, `${where}: docs/app/${app}/index.html has no <button id="tab-${tab}">`);
+    assert.ok(prototypeBadges(button).some((b) => b.tab === tab), `${where}: put <span class="badge prototype" ` +
+      `data-prototype-tab="${tab}">Prototype</span> in its <button id="tab-${tab}">`);
+    const anchor = tab.toLowerCase();
+    assert.ok(guides.includes(`${app}#${anchor}`), `${where}: link its guide section, ${app}.md#${anchor}, in the card`);
+    const hub = lf(fs.readFileSync(fileURLToPath(new URL(`../docs/apps/${app}.md`, import.meta.url)), 'utf8'));
+    assert.match(hub, new RegExp(`^#+ .*\\{ #${anchor} \\}`, 'm'), `docs/apps/${app}.md: no section { #${anchor} } for tab ${tab}`);
   }
 });
 

@@ -1,0 +1,17 @@
+Quake Explorer offline pair: two quakes near Kanosh, Utah, one station (UU.MMU)
+
+- Events: uu80137106, ML 3.63, 2026-04-19T14:43:47.970Z (UTC), 8 km SSW of Kanosh, Utah, https://earthquake.usgs.gov/earthquakes/eventpage/uu80137106
+          uu80137126, ML 2.52, 2026-04-19T14:53:47.000Z (UTC), 10 km SSW of Kanosh, Utah, https://earthquake.usgs.gov/earthquakes/eventpage/uu80137126
+  (10 minutes and 1.9 km apart)
+- Station: UU.MMU, location 01, HHZ, HHN, HHE; 117.6 km and 118.0 km from the two quakes
+- Window: 10 s before to 90 s after each origin time; waveforms.mseed holds the two
+  windows one after the other (read it with one time window per quake)
+- pair.json: the station's metadata, both events (bigger first) and UUSS's own numbers from each
+  event's phase-data QuakeML in USGS ComCat: the network ML and MMU's Wood-Anderson swings (half
+  of UUSS's AML, in mm) with their station ML and weight
+- For Quake Explorer's investigation E ("How big was it?"); the science page's Figure 1 shows the
+  same pair
+- Made with `node tools/quake-explorer/make-pair.mjs` on 2026-11-25
+
+Waveforms: University of Utah Seismograph Stations, network UU (doi:10.7914/SN/UU), via EarthScope Data Services.
+Earthquake locations and analyst picks: U.S. Geological Survey ComCat / University of Utah Seismograph Stations.

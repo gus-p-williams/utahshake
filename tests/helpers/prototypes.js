@@ -6,6 +6,12 @@
 // a link containing ../app/<slug>/ names a prototype app page, and a link to <slug>.md (a page
 // next to index.md, that is, an app hub) names a prototype hub. The section runs from its
 // heading to the next "# " or "## " heading. HTML comments and code are ignored.
+//
+// A prototype TAB is one investigation inside a finished app (Quake Explorer's E;
+// docs/developers/adding-an-app.md#prototype-tabs). Its card links the app page with an inv=<tab>
+// query (../app/quake-explorer/index.html?event=…&inv=E): that names the tab, not a prototype
+// app. Its guide is a section of the app's hub (quake-explorer.md#e), not a prototype hub, so
+// it needs no menu entry of its own.
 import fs from 'node:fs';
 
 export const APP_LIST = new URL('../../docs/apps/index.md', import.meta.url);
@@ -40,14 +46,32 @@ export function inDevelopmentSection(md) {
 
 const uniqueSorted = (xs) => [...new Set(xs.filter(Boolean))].sort();
 
-/** The prototypes listed in the All apps page `md`: { apps: app folder slugs, hubs: hub slugs }. */
+/**
+ * The prototypes listed in the All apps page `md`: { apps: app folder slugs, hubs: hub slugs,
+ * tabs: [{app, tab}] prototype tabs inside finished apps, guides: ["<hub slug>#<anchor>"] the
+ * hub sections those tabs link as their guides }.
+ */
 export function prototypes(md) {
   const links = markdownLinks(inDevelopmentSection(md));
+  const appLinks = links.map((l) => ({ l, app: /\.\.\/app\/([a-z0-9-]+)\//.exec(l)?.[1] })).filter((x) => x.app);
+  const tabs = new Map();
+  for (const { l, app } of appLinks) {
+    const tab = tabOf(l);
+    if (tab) tabs.set(`${app}#${tab}`, { app, tab });
+  }
   return {
-    apps: uniqueSorted(links.map((l) => /\.\.\/app\/([a-z0-9-]+)\//.exec(l)?.[1])),
-    hubs: uniqueSorted(links.map((l) => /^(?:\.\/)?([a-z0-9-]+)\.md(?:#.*)?$/.exec(l)?.[1])
+    apps: uniqueSorted(appLinks.filter(({ l }) => !tabOf(l)).map(({ app }) => app)),
+    hubs: uniqueSorted(links.map((l) => /^(?:\.\/)?([a-z0-9-]+)\.md$/.exec(l)?.[1])
       .filter((slug) => slug !== 'index')),
+    tabs: [...tabs.values()].sort((a, b) => `${a.app}#${a.tab}`.localeCompare(`${b.app}#${b.tab}`)),
+    guides: uniqueSorted(links.map((l) => /^(?:\.\/)?([a-z0-9-]+)\.md#([a-z0-9-]+)$/.exec(l))
+      .map((m) => m && `${m[1]}#${m[2]}`)),
   };
+}
+
+/** The inv=<tab> in an app link's query (a prototype tab), or null. */
+function tabOf(link) {
+  return /[?&]inv=([A-Za-z0-9]+)/.exec(link)?.[1] ?? null;
 }
 
 /** The prototypes on the real All apps page. */

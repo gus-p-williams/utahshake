@@ -26,7 +26,8 @@ waves that show one idea clearly. Apps that are still being tested are further d
 
     Four investigations with real seismograms: measure how fast the rock is, find the notes
     in the shaking and hear them, see which way the ground moved, and read the message from
-    a big quake on the far side of the world.
+    a big quake on the far side of the world. A fifth, on magnitude, is
+    [in development](#in-development).
 
     [Open Quake Explorer](../app/quake-explorer/index.html){ .md-button .md-button--primary }
 
@@ -68,8 +69,8 @@ waves that show one idea clearly. Apps that are still being tested are further d
 
 ## In development: please test { #in-development }
 
-These apps are prototypes. They are here for Gus, Dale and Cleat to try before they are ready
-for classrooms. Each card says what to test. Send what you find to Gus by email. The site
+These apps, and one investigation inside Quake Explorer, are prototypes. They are here for Gus,
+Dale and Cleat to try before they are ready for classrooms. Each card says what to test. Send what you find to Gus by email. The site
 collects nothing: your results stay on your device until you send them.
 
 <div class="grid cards" markdown>
@@ -115,6 +116,29 @@ collects nothing: your results stay on your device until you send them.
     [Open the School Shake Viewer](../app/shake-viewer/index.html){ .md-button .md-button--primary }
 
     [School Shake Viewer guide](shake-viewer.md)
+
+- **Quake Explorer E: How big was it?**
+
+    *Prototype, being tested: one investigation inside Quake Explorer. Real data: seismograms
+    from Utah stations.*
+
+    A fifth investigation in Quake Explorer: measure a quake's magnitude the way the
+    University of Utah does. Two nearby quakes at one station show what one step of magnitude
+    means. Then the app marks the biggest swing at each station, students check a few marks,
+    slide Richter's distance curve through the stations, and compare with the University of
+    Utah's magnitude. It has no activity card yet; its teacher notes are in the guide.
+
+    **Test:** on a laptop or Chromebook (and a phone, if you like). Open E with the Junction
+    quake: do part 1, then part 2. Move one mark, drag the red curve, choose a prediction and
+    press Reveal. Then try a recent Utah quake from the list. Is each step clear? Is the curve
+    easy to drag, and with the arrow keys?
+
+    **Send:** an email to Gus: what was clear, what was confusing, how long it took, and your
+    curve's magnitude against the University of Utah's.
+
+    [Open investigation E](../app/quake-explorer/index.html?event=uu80162166&inv=E){ .md-button .md-button--primary }
+
+    [Investigation E in the Quake Explorer guide](quake-explorer.md#e)
 
 </div>
 

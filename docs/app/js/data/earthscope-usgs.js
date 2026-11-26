@@ -5,6 +5,7 @@ import {
   parseUsgsGeoJson, parseStationText, dataselectPostBody, parseQuakeMLPicks, fdsnTime,
 } from '../lib/fdsn.js';
 import { parseMiniseed } from './mseed.js';
+import { uussMagnitudes } from '../lib/magnitude.js';
 
 const USGS_EVENT = 'https://earthquake.usgs.gov/fdsnws/event/1/query';
 const ES_STATION = 'https://service.earthscope.org/fdsnws/station/1/query';
@@ -36,6 +37,7 @@ export class EarthScopeUSGSSource {
     this.live = true;
     this.network = network;
     this._details = new Map();
+    this._phaseData = new Map();
   }
 
   async getEvents({ startMs, endMs, minMag, region }) {
@@ -94,12 +96,35 @@ export class EarthScopeUSGSSource {
     return parseMiniseed(await res.arrayBuffer(), { fromMs: startMs, toMs: endMs });
   }
 
+  /** UUSS's phase-data QuakeML for the quake (picks, amplitudes, magnitudes), fetched once; null if ComCat has none. */
+  async _phaseDataXml(eventId) {
+    if (!this._phaseData.has(eventId)) {
+      const p = this._detail(eventId).then(async (json) => {
+        const products = json?.properties?.products?.['phase-data'] || [];
+        const product = products.find((x) => x.source === 'uu') || products[0];
+        const url = product?.contents?.['quakeml.xml']?.url;
+        if (!url) return null;
+        const res = await get(url, {}, 'Analyst picks');
+        return res ? res.text() : null;
+      });
+      this._phaseData.set(eventId, p);
+      p.catch(() => this._phaseData.delete(eventId));
+    }
+    return this._phaseData.get(eventId);
+  }
+
   async getAnalystPicks(eventId) {
-    const json = await this._detail(eventId);
-    const product = json?.properties?.products?.['phase-data']?.[0];
-    const url = product?.contents?.['quakeml.xml']?.url;
-    if (!url) return [];
-    const res = await get(url, {}, 'Analyst picks');
-    return res ? parseQuakeMLPicks(await res.text()) : [];
+    const xml = await this._phaseDataXml(eventId);
+    return xml ? parseQuakeMLPicks(xml) : [];
+  }
+
+  /**
+   * UUSS's magnitudes and Wood-Anderson amplitudes for the quake (lib/magnitude.js
+   * uussMagnitudes), or null when ComCat has no phase-data file for it (then investigation E's
+   * Check falls back to the event's own magnitude).
+   */
+  async getMagnitudes(eventId) {
+    const xml = await this._phaseDataXml(eventId);
+    return xml ? uussMagnitudes(xml) : null;
   }
 }

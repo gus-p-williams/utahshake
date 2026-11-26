@@ -9,12 +9,13 @@ way it shakes the ground, and what a quake on the far side of the world can tell
     - **You will:** measure the speed of P and S waves from many stations at once, find the
       notes in the shaking and listen to them, work out which way the ground moved and where
       the quake was from a single station, and read the waves of a big quake thousands of
-      kilometers away.
+      kilometers away. A fifth investigation, [E. How big was it?](#e), measures a quake's
+      magnitude; it is a prototype, still being tested.
     - **Time:** each of the four investigations takes about 15 minutes as a class demo, or a
-      full class period (45–55 minutes) in pairs.
+      full class period (45–55 minutes) in pairs. E: a 15-minute opener, or a 45–55-minute core.
     - **Works on:** any browser, including Chromebooks. No install, no accounts.
-    - **The science:** [Travel times and Earth's layers](../theory/travel-times.md) · [Frequencies, fading and sound](../theory/frequencies.md) · [Which way the ground moves](../theory/ground-motion.md) · [Distance from S minus P](../theory/s-minus-p.md) · [Reading a seismogram](../theory/seismograms.md) · [Seismic waves](../theory/waves.md)
-    - **For teachers:** [How fast is the rock?](../teachers/how-fast-is-the-rock.md) · [What notes is the ground playing?](../teachers/notes-of-a-quake.md) · [Which way did the ground move?](../teachers/which-way-did-it-move.md) · [A message from far away](../teachers/far-side-of-the-world.md) · [Standards](../teachers/standards.md#quake-explorer)
+    - **The science:** [Travel times and Earth's layers](../theory/travel-times.md) · [Frequencies, fading and sound](../theory/frequencies.md) · [Which way the ground moves](../theory/ground-motion.md) · [Distance from S minus P](../theory/s-minus-p.md) · [Reading a seismogram](../theory/seismograms.md) · [Seismic waves](../theory/waves.md) · [How big was it?](../theory/magnitude.md) (E)
+    - **For teachers:** [How fast is the rock?](../teachers/how-fast-is-the-rock.md) · [What notes is the ground playing?](../teachers/notes-of-a-quake.md) · [Which way did the ground move?](../teachers/which-way-did-it-move.md) · [A message from far away](../teachers/far-side-of-the-world.md) · [Standards](../teachers/standards.md#quake-explorer) · E: none yet, a prototype; [its teacher notes](#e-teachers)
     - **Data:** [Our stations and data](../theory/stations.md)
     - **For developers:** [Quake Explorer notes](../developers/quake-explorer.md)
 
@@ -51,23 +52,23 @@ Your predictions stay in the browser on your own device; nothing is sent anywher
 Start with one of the quakes under **Start here**, or choose from the two lists:
 
 - **Utah quakes and blasts** (magnitude 2.5 and up, last 12 months) work in investigations
-  A, B and C. Quarry and mine blasts are marked in orange.
+  A, B, C and E. Quarry and mine blasts are marked in orange.
 - **Big quakes far away** (magnitude 6.5 and up, last 2 years) work in B, C and D.
 
 <figure markdown="span">
-  ![The Quake Explorer chooser. Under Start here, six buttons: 2026 Junction quake (M3.3), the worked example, clear S at 16 of 23 stations, best for S minus P; 2020 Magna earthquake (M5.7), look for the bend at 150 km (S is hard to see); a 2026 quarry blast near Leamington and a 2025 earthquake near Leamington, each to compare with the other; a 2026 quake recorded at Wasatch Academy, which way did it come from (S is faint); and the 2025 Sand Point, Alaska earthquake (M7.3). Below, two tables: Utah quakes and blasts, with date, time, magnitude and what it was, and Big quakes far away, with date, magnitude, where and distance in degrees.](img/qe-choose.png){ loading=lazy }
+  ![The Quake Explorer chooser. Under Start here, six buttons: 2026 Junction quake (M3.3), the worked example, clear S at 17 of 24 stations, best for S minus P; 2020 Magna earthquake (M5.7), look for the bend at 150 km (S is hard to see); a 2026 quarry blast near Leamington and a 2025 earthquake near Leamington, each to compare with the other; a 2026 quake recorded at Wasatch Academy, which way did it come from (S is faint); and the 2025 Sand Point, Alaska earthquake (M7.3). Below, two tables: Utah quakes and blasts, with date, time, magnitude and what it was, and Big quakes far away, with date, magnitude, where and distance in degrees.](img/qe-choose.png){ loading=lazy }
   <figcaption>Figure 1. Choosing a quake (here with the offline samples). The Start here
   quakes each suit one investigation best; their notes say which.</figcaption>
 </figure>
 
 **For a clear S** (the S ruler in A, and S − P in C), start with the Junction quake: S stands
-out at 16 of the 23 stations in its record section, and at 5 of the 6 stations with three
+out at 17 of the 24 stations in its record section, and at 12 of the 13 stations with three
 sensors that C offers. "Stands out" means the S wave is at least 3 times bigger than the
 shaking just before it. On the Magna quake S is hard to see, because many of its records
 are clipped (the sensor maxed out); on the quake recorded at Wasatch Academy it is faint.
 When another quake is loaded, A and C offer a **Load it** link to the Junction quake.
 
-After you load a quake, the four investigation tabs appear. A tab is grayed out when the
+After you load a quake, the investigation tabs appear: A to D, and E, marked **Prototype**. A tab is grayed out when the
 quake doesn't suit it: a record section (A) needs a quake near Utah, and D needs one far away.
 
 ## A. How fast is the rock? { #a }
@@ -192,16 +193,143 @@ three sensors, the spectrogram, and a **travel-time chart** from a model of the 
 4. Press **Reveal the real distance and the model times**.
 5. Find the biggest, slowest waves (choose **Notes: surface waves**). Then press **▶ Listen**.
 
+## E. How big was it? (prototype) { #e }
+
+!!! warning "A prototype"
+    Investigation E is being tested before classes use it, so its tab is marked **Prototype**
+    and it has no activity card yet; its [teacher notes](#e-teachers) are below. Testers: send
+    what you find to Gus (see [In development](index.md#in-development)).
+
+A quake's **magnitude** is one number for the whole quake. Investigation E measures it the way
+the University of Utah does, with Richter's recipe: redraw each station's record as Richter's
+Wood-Anderson seismograph would have drawn it, read the biggest swing, correct it for distance
+with Richter's table, and take the middle value of many stations.
+[How big was it? Magnitude](../theory/magnitude.md) explains each step.
+
+**Part 1: two quakes, one station.** Two quakes near Kanosh on April 19, 2026, ten minutes and
+about 2 km apart (magnitude 3.63, then 2.52), at station MMU, 118 km away. They come with the
+site, whichever quake is loaded.
+
+<figure markdown="span">
+  ![Investigation E, part 1. Two records from station MMU, east–west sensor, 10 to 75 seconds after each quake, drawn in millimeters as Richter's seismograph would have drawn them. Top: magnitude 3.63, a burst of wiggles with its biggest swing marked in purple: half of this = 2.24 mm. Bottom: magnitude 2.52, drawn 10 times taller after pressing the button, with its swing marked: half of this = 0.166 mm. Under the plot: measured, 2.24 mm divided by 0.166 mm is 13.5 times taller; predicted from the magnitudes, 1.11 steps, about 13.](img/qe-e-pair.png){ loading=lazy }
+  <figcaption>Figure 6. Part 1: the smaller Kanosh quake drawn 10 times taller. On the same
+  scale it hardly shows.</figcaption>
+</figure>
+
+1. On the same scale, the small quake is almost a flat line. Compare the two purple marks.
+2. Press **Draw the small one 10 times taller**. Now the two look alike.
+3. The note under the plot divides one swing by the other and compares the answer with what
+   the two magnitudes predict. Try the other **Sensor** too: why isn't it exactly 13?
+
+**Part 2: this quake, many stations.** Press **2 · This quake, many stations**.
+
+<figure markdown="span">
+  ![Investigation E, part 2, for the Junction quake after the reveal. Top: station SGU's two sideways sensors drawn as Richter's seismograph would have drawn them, with a shaded window and the biggest swing marked in purple on each. Middle: a chart of the biggest swing at each station, in millimeters on a log scale, against distance from 10 to 300 km on a log scale; blue dots fall from upper left to lower right, school stand-ins in orange. A red curve, Richter's distance table, runs through the middle of the dots, with a label at 100 km: M = 3 + log of the swing there. A dashed green curve shows the University of Utah's magnitude, 3.30. Bottom: the station table with distance, swing, magnitude and the University of Utah's value. The panel on the right shows the steps and the result: the University of Utah's ML 3.30, the student's curve, the middle value of 19 stations, 3.40, and their mean.](img/qe-e-magnitude.png){ loading=lazy }
+  <figcaption>Figure 7. Part 2 for the Junction quake after <b>Reveal the University of
+  Utah's magnitude</b>. The red curve is the student's; the green one is the University of
+  Utah's.</figcaption>
+</figure>
+
+1. **Check the marks.** Each station's two sideways sensors are redrawn as Richter's
+   seismograph would have drawn them, and the app marks the biggest swing (purple) inside the
+   shaded window, where the quake's waves are. Choose a station in the menu, or click its dot
+   or its row in the table. If a mark sits on the wrong wiggle, click a bigger swing to move it;
+   **Put back the app's marks** undoes your changes.
+2. **Fit the curve.** Drag the red curve up or down. Its shape is Richter's distance table and
+   never changes; only its height does. The label at 100 km reads it as a magnitude,
+   M = 3 + log(swing at 100 km): Richter's own definition.
+3. **Find the middle.** Stop where as many stations sit above the curve as below it (the panel
+   counts them). That height is the middle value of the stations.
+4. **Check.** Press **Reveal the University of Utah's magnitude**. The panel compares your
+   curve and the stations' middle value with the University of Utah's local magnitude (ML),
+   and the table adds their value for each station they measured.
+
+| To do this | Do this |
+| --- | --- |
+| See a station's record | Choose it in **Station**, or click its dot or its table row |
+| Move a mark | Click a bigger swing on the record |
+| Move the curve | Drag up or down on the chart; or click the chart, then ↑ ↓ (Shift for bigger steps) |
+| Step through the stations | Click the chart, then ← → |
+
+**Which stations count.** Each station needs both sideways sensors, 10 to 300 km from the
+quake: the University of Utah measures the sideways sensors too. Stations are left out, with
+the reason under the table, when a record clipped (the real peak is hidden), barely rises
+above the noise, has pieces missing, or has only an up-down sensor. When fewer than 5 stations
+have both sideways sensors, stations with only an up-down sensor count too, raised by 0.21 and
+drawn as squares: up-down sensors read about 0.2 low. For quakes of magnitude 4.5 and up only
+broadband sensors count, since older ones saturate.
+
+**Which quake?** The Junction quake has 19 stations with both sideways sensors (offline too).
+The Magna quake shows the trap: most nearby records clipped. The other offline quakes have only
+a few stations, and E says so. Live, most Utah quakes of magnitude 2.5 and up work. If the
+catalog has no station values for a quake (some blasts, or a quake reviewed only minutes ago),
+the check compares with the quake's own magnitude and names its type.
+
+### Teacher notes (until E has an activity card) { #e-teachers }
+
+- **Paths.** A 15-minute opener: part 1 alone, on a projector. The 45–55-minute core: part 2
+  with the Junction quake, in pairs. A second period: the science page's
+  [Make it](../theory/magnitude.md#make-it-fit-your-own-fading-curve) (students plot and fit
+  the fading themselves; the CS standards rest on it), then duration magnitude and why the
+  methods differ.
+- **Before this:** [Quake Locator](wave-race.md) (distance from S − P) and the science page's
+  first two sections. E uses logarithms, which Utah students usually meet in Secondary Math III
+  (grade 11). For younger classes, the science page's table method on three stations works
+  without them.
+- **Standards (proposed until E graduates):** PHYS.2.1 · ESS.4.1, and CS 9/10.DA.3 ·
+  CS 11/12.DA.1 with the Make it step; see the
+  [crosswalk for the science page](../teachers/standards.md#magnitude).
+- **Answer key, Junction quake (offline sample).** 19 stations count (WCU, DBD, ELU, BCE and HEB
+  have only an up-down sensor). Their middle value is **3.40** (CVRU, 120 km), their mean 3.45;
+  the University of Utah's ML is **3.30**. A curve at 3.40 has 9 stations above it and 10
+  below (CVRU sits right on it). High: LIUT 4.25, SGU 3.99 (the University of Utah gives SGU no
+  correction and leaves it out of its average), SZCU 3.92, TMU 3.81. Low: WTU 2.53, whose
+  east–west sensor reads about 11 times less than its north–south one: a sensor problem worth
+  discussing. Kanosh pair at MMU: 13.5 times on the east–west sensor, 10.9 on the north–south
+  one; the magnitudes predict 12.9.
+- **Prediction.** Most students choose 1.4 or 2 times. One step up is 10 times the swing: that
+  is what makes magnitude a logarithm.
+- **Common difficulties.** Reading 0.3 off as failure: the University of Utah's own corrected
+  stations spread about ±0.25, and its methods differ by a few tenths. Moving marks onto noise
+  before P: the shaded window shows where the quake is. The curve's small steps: Richter's table
+  is rounded to 0.1.
+
+??? note "How sure is \"usually\"? The numbers behind the science page"
+    The science page says a group's middle value "usually lands within about 0.3" of the
+    official value. These are the numbers behind it.
+
+    <figure markdown="span">
+      ![A line chart: the share of groups whose middle value lands within 0.3 of the University of Utah's magnitude, from 0 to 100%, against the number of stations in the group: 1, 3, 5 and 10. The dark blue line, 10 quakes held out from all tuning, rises from 62% with 1 station to 79% with 3, 86% with 5 and 97% with 10. A lighter line for the 22 training quakes runs almost on top of it.](../theory/img/mag-how-many.svg){ loading=lazy }
+      <figcaption>Figure 8. How often a group of students lands within 0.3 of the official
+      value, by the number of stations it uses. Each group takes its stations at random from
+      those Quake Explorer loads and gives their middle value (400 groups per quake).</figcaption>
+    </figure>
+
+    - **Where the numbers come from:** 32 Utah-region quakes of magnitude 2.1 to 4.4 (2022–2026),
+      plus Magna 2020. Ten of them, from six areas, were chosen by a fixed rule and held out
+      from all tuning: nothing was adjusted after seeing them. The recipe is E's: Richter's
+      simulated seismograph, both sideways sensors, Richter's table, the middle value, no
+      station corrections.
+    - **What they show:** with 5 stations, 86% of groups on the held-out quakes (89% on the
+      others) land within 0.3; with 10 stations, 97%. Using every station Quake Explorer loads
+      (11 to 23), all 32 quakes land within 0.3; on average the answer is 0.03 to 0.05 above
+      the official value, because the stations have no corrections.
+    - **What they don't promise:** quakes below magnitude 2, quakes above 5 whose nearby
+      stations clipped, or regions outside Utah. Groups that use up-down sensors only should
+      add 0.2 and use the middle value.
+    - The check can be rerun on new quakes: `tools/quake-explorer/magnitude-check.mjs` in the
+      site's code.
+
 ## Your answers
 
 **Download my answers (CSV)**, under the investigations, saves your predictions, rulers, bands,
-directions and picks for the loaded quake as a spreadsheet file on your device. Nothing is
+directions, picks and magnitudes for the loaded quake as a spreadsheet file on your device. Nothing is
 sent anywhere.
 
 ## If the school network blocks the data
 
 If the quake lists don't load, press **Use the offline samples** (top right). Six quakes are
-stored with the site, enough for all four investigations. Tell your teacher, too.
+stored with the site, enough for all five investigations. Tell your teacher, too.
 
 Teachers: see [Before class](../teachers/index.md#before-class).
 
@@ -213,10 +341,13 @@ Teachers: see [Before class](../teachers/index.md#before-class).
 - In C, try every station in the menu. Which ones point closest to the quake, and why?
 - In D, ask each group to pick a different big quake, then put everyone's S − P on one chart
   against the real distance.
+- In E, give each group five different stations. Whose middle value lands closest, and why
+  does the whole class's middle value do better than most groups?
 
 ---
 
 *Data: waveforms from University of Utah Seismograph Stations (network UU,
 [doi:10.7914/SN/UU](https://doi.org/10.7914/SN/UU)) via EarthScope; quake locations and
-analyst picks from USGS ComCat / UUSS; travel times from the iasp91 Earth model. See
+analyst picks from USGS ComCat / UUSS; magnitudes and Wood-Anderson amplitudes from UUSS via
+USGS ComCat; travel times from the iasp91 Earth model. See
 [Our stations and data](../theory/stations.md).*

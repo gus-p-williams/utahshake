@@ -437,8 +437,10 @@ the details are here (D28, constraint 5).
 - **Figure 5 and Figure 6:** `tools/figures/data/magnitude-check.json`, written by
   `tools/quake-explorer/magnitude-check.mjs` from the event list
   `tools/quake-explorer/data/magnitude-events.json` (22 training quakes plus Magna, and the
-  10-quake holdout chosen by rule before any holdout waveform was read; review 3.4).
-- **Figure 7 (several numbers):** `tools/figures/data/magnitude-several-numbers.json`: UUSS's
+  10-quake holdout chosen by rule before any holdout waveform was read; review 3.4). Since
+  phase 2, Figure 6 (`mag-how-many.svg`, "how sure is usually") is Figure 8 of the Quake
+  Explorer guide, in E's teacher notes; the science page links to it.
+- **Figure 7 (several numbers; Figure 6 since phase 2):** `tools/figures/data/magnitude-several-numbers.json`: UUSS's
   network magnitudes from each event's phase-data QuakeML (URLs and product update times in the
   file).
 - **"Did You Feel It?" counts** on the page (West Valley City 4,122; Junction 5; Magna 26,376):
@@ -452,3 +454,78 @@ the details are here (D28, constraint 5).
   Frequencies' −1.7 is that page's own fit to peak ground speed for the same quake.
 - **Times:** the Junction quake is October 31, 2026, 04:44 UTC (October 30, 10:44 pm in Utah);
   the page gives the UTC date, as Locating a quake and Our stations and data do.
+
+## Built for investigation E (session D13-magnitude, phase 2, D41)
+
+Sources behind Quake Explorer's prototype tab "E. How big was it?"
+(`docs/app/js/quake-explorer/inv-e.js`, `magnitude-data.js`), its bundled data and the numbers
+in its guide section and teacher notes (`docs/apps/quake-explorer.md#e`). Accessed 2026-11-25.
+The app carries only the short credit lines (waveforms; "Magnitudes and Wood-Anderson
+amplitudes: University of Utah Seismograph Stations, via USGS ComCat"); the details are here.
+
+- **The Kanosh pair** (`docs/app/data/samples/qe-kanosh-pair/`, made by
+  `tools/quake-explorer/make-pair.mjs`; part 1 of E, the same pair as the science page's
+  Figure 1). Read: full (machine). Supports E's part 1 and its numbers (13.5 times on the
+  east–west sensor, 10.9 on the north–south one, 12.9 predicted from 3.63 − 2.52).
+    - *Events:* USGS ComCat event service,
+      <https://earthquake.usgs.gov/fdsnws/event/1/query>: uu80137106, ML 3.63, 2026-04-19
+      14:43:47.97 UTC, 38.724 N, 112.466 W, depth 4.07 km, "8 km SSW of Kanosh, Utah"; and
+      uu80137126, ML 2.52, 14:53:47.00 UTC, 38.711 N, 112.481 W, depth 8.12 km, "10 km SSW
+      of Kanosh, Utah" (10 minutes and 1.9 km apart; 117.6 and 118.0 km from MMU).
+    - *Waveforms:* UU.MMU, location 01, HHZ, HHN, HHE (100 samples/s), 10 s before to 90 s
+      after each origin, University of Utah Regional Seismic Network (doi:10.7914/SN/UU) via
+      EarthScope FDSN `dataselect`, <https://service.earthscope.org/fdsnws/dataselect/1/>.
+    - *Station metadata:* EarthScope FDSN `station`
+      (<https://service.earthscope.org/fdsnws/station/1/>): MMU at 38.1985 N, 111.2943 W,
+      2,391 m; Trillium Horizon 120 with a Centaur digitizer; sensitivity 4.81 × 10⁸ counts per
+      m/s at 1 Hz on all three channels.
+    - *UUSS's numbers:* each event's phase-data QuakeML in ComCat,
+      <https://earthquake.usgs.gov/product/phase-data/uu80137106/uu/1776894363480/quakeml.xml>
+      (product updated 2026-04-22) and
+      <https://earthquake.usgs.gov/product/phase-data/uu80137126/uu/1778000526590/quakeml.xml>
+      (updated 2026-05-05): network ML 3.63 (station count 24) and 2.52 (20); MMU's
+      Wood-Anderson swings (`AML` ÷ 2) and station MLs, HHE 2.243 mm / 3.45 and HHN 1.916 mm /
+      3.38 for the bigger quake, HHE 0.1655 mm / 2.32 and HHN 0.1490 mm / 2.27 for the smaller,
+      all with weight 0 (UUSS gives MMU no station correction and leaves it out of its
+      average). Kept in `pair.json`.
+- **Junction's horizontals** (`docs/app/data/samples/qe-junction/`, added by
+  `tools/quake-explorer/add-horizontals.mjs`, appended to `waveforms.mseed`; `sample.json` and
+  `ABOUT.txt` record it). Read: full (machine). The N and E channels (location 01) of UU.NMU
+  and UU.WTU (EH, Geotech S-13) and UU.PKCU, SZCU, CVRU, ZNPU, VRUT, SRU, PNSU, HLJ, BSUT and
+  BGU (HH, broadband), for the sample's window (10 s before to 110 s after the origin), via
+  EarthScope FDSN `dataselect`, with their metadata from the FDSN `station` service. Supports
+  E's part 2 offline: 19 of the sample's 24 stations have both sideways sensors (WCU, DBD,
+  ELU, BCE and HEB have only an up-down sensor); their middle value is 3.40 against UUSS's ML
+  3.30. With them, `tests/magnitude.test.js` compares 42 horizontal channels within 250 km with
+  UUSS's stored amplitudes: median ratio 1.00, 40 within 8%; off by more than 10%, Kenilworth's
+  CVRU HHE (0.53) and Junction's ZNPU HHN (0.87).
+
+### Findings while building E (not adopted; for Gus and M1 to decide)
+
+- **(a) UUSS may skip small reversals inside one swing.** Our `halfPeakToPeak`
+  (`lib/magnitude.js`) takes the biggest difference between *neighboring* turning points of the
+  Wood-Anderson record. A helper tried a "zig-zag" swing instead: a turning point counts only
+  when the record reverses by at least 10% of the biggest swing; the biggest difference between
+  counted turning points, halved. Tested against UUSS's `AML` on every horizontal channel UUSS
+  measured within 250 km in the Junction and Kenilworth samples, and MMU in the Kanosh pair (38
+  channels, whole records), it lands within about 2% of UUSS on 37 of them, including the five
+  that the present rule reads 2–15% low: Junction's ZNPU HHN (0.872 now, 1.000 zig-zag), FOR1
+  HHN (0.932, 1.002), TCRU HHE (0.963, 1.004), SRU HHE (0.977, 1.002) and MMU HHN for the
+  bigger Kanosh quake (0.849, 0.992). The exception, for every rule, is Kenilworth's CVRU HHE
+  (0.53). A 5% threshold gives the same; 20% overshoots (CVRU HHN at Junction 1.079, TCRU HHN
+  1.041). This suggests UUSS skips small reversals when it reads the swing. **Not adopted in
+  phase 2:** it would change numbers already computed with our rule (the magnitude check
+  behind "usually within about 0.3", the science page's Figure 5, E's answer key; the Kanosh
+  pair's north–south ratio would be about 12.8 instead of 10.9). Script: `zigzag.mjs` in
+  session D13's scratchpad
+  (`C:\Users\williagp\AppData\Local\Temp\claude\2675fa027ba5fdfb\d5b585a3-6dc3-4331-b9b2-a21ccf8905f0\scratchpad\scripts\`;
+  it may have been cleared). Its rule is the one described here, run on the bundled samples
+  with the app's own `woodAnderson` and `toVelocity`.
+- **(b) WTU's east–west sensor reads about 11 times low for Junction.** In the samples' added
+  horizontals (above), UU.WTU's EHE gives a Wood-Anderson swing of 0.019 mm against 0.216 mm
+  on its EHN, 242 km from the quake: about 11 times less, where the two sideways sensors of the
+  other stations differ by at most about 2.2 times. UUSS did not use WTU for this quake. E keeps
+  WTU, so its station value, 2.53, is the lowest of the
+  19; the teacher notes present it as a sensor problem to discuss. Either the sensor or its
+  sensitivity in the station metadata is off; not checked further. UUSS's phase-data has no
+  amplitude or duration for WTU at all for this quake.

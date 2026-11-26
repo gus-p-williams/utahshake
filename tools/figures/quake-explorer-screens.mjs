@@ -11,6 +11,8 @@
 //   b       qe-b-spectrogram.png     Junction M3.3 at MTPU: record above its spectrogram
 //   c       qe-c-motion.png          Kenilworth M2.7 at TMU after both reveals
 //   d       qe-d-distant.png         Sand Point M7.3 at SGU with P and S picked, after the reveal
+//   e       qe-e-pair.png            E part 1: the two Kanosh quakes, the small one drawn 10 times taller
+//           qe-e-magnitude.png       E part 2: Junction M3.3, the curve at 3.40, after the reveal
 // Chrome runs headless with its own temporary profile. The map in C needs OpenStreetMap tiles.
 import puppeteer from 'puppeteer-core';
 import fs from 'node:fs';
@@ -21,7 +23,7 @@ import { surfaceWaveWindow, distanceDeg } from '../../docs/app/js/lib/teleseism.
 
 const BASE = process.env.BASE || 'http://127.0.0.1:8001';
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const SHOTS = ['choose', 'a', 'b', 'c', 'd'];
+const SHOTS = ['choose', 'a', 'b', 'c', 'd', 'e'];
 const wanted = process.argv.length > 2 ? process.argv.slice(2) : SHOTS;
 for (const w of wanted) if (!SHOTS.includes(w)) throw new Error(`Unknown shot "${w}"; choose from ${SHOTS.join(', ')}`);
 const out = (name) => fileURLToPath(new URL(`../../docs/apps/img/${name}`, import.meta.url));
@@ -98,6 +100,23 @@ try {
     await wait(600);
     await page.mouse.move(5, 5);
     await shotOf('#inv-D', 'qe-d-distant.png');
+  }
+
+  if (wanted.includes('e')) {
+    await open('event=uu80162166&inv=E');
+    await page.click('#e-pair-zoom');
+    await wait(300);
+    await shotOf('#e-pair', 'qe-e-pair.png');
+    await page.click('#e-part-many');
+    await wait(1500);
+    // The curve starts a step low (2.00); 28 presses of the up arrow put it at 3.40, the middle value.
+    await page.focus('#e-chart');
+    for (let k = 0; k < 28; k++) await page.keyboard.press('ArrowUp');
+    await page.click('#e-steps input[value="10"]');
+    await page.click('#e-steps [data-part=check]');
+    await wait(800);
+    await page.mouse.move(5, 5);
+    await shotOf('#inv-E', 'qe-e-magnitude.png');
   }
 } finally {
   await browser.close();

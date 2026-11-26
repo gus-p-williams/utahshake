@@ -1,0 +1,121 @@
+{
+ "station": {
+  "net": "UU",
+  "sta": "MMU",
+  "loc": "01",
+  "lat": 38.1985,
+  "lon": -111.29433,
+  "elevM": 2391.4,
+  "channels": [
+   {
+    "loc": "01",
+    "cha": "HHZ",
+    "sampleRate": 100,
+    "azimuth": 0,
+    "dip": -90,
+    "sensor": "Trillium Horizon 120, 120 s, 1203 V/m/s-Centaur, 4",
+    "sensitivity": 481000000,
+    "sensitivityFreq": 1,
+    "units": "M/S",
+    "clipped": false
+   },
+   {
+    "loc": "01",
+    "cha": "HHN",
+    "sampleRate": 100,
+    "azimuth": 0,
+    "dip": 0,
+    "sensor": "Trillium Horizon 120, 120 s, 1203 V/m/s-Centaur, 4",
+    "sensitivity": 481000000,
+    "sensitivityFreq": 1,
+    "units": "M/S",
+    "clipped": false
+   },
+   {
+    "loc": "01",
+    "cha": "HHE",
+    "sampleRate": 100,
+    "azimuth": 90,
+    "dip": 0,
+    "sensor": "Trillium Horizon 120, 120 s, 1203 V/m/s-Centaur, 4",
+    "sensitivity": 481000000,
+    "sensitivityFreq": 1,
+    "units": "M/S",
+    "clipped": false
+   }
+  ]
+ },
+ "events": [
+  {
+   "id": "uu80137106",
+   "timeMs": 1776609827970,
+   "lat": 38.724,
+   "lon": -112.466166666667,
+   "depthKm": 4.07,
+   "mag": 3.63,
+   "magType": "ml",
+   "place": "8 km SSW of Kanosh, Utah",
+   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/uu80137106",
+   "distKm": 117.58,
+   "uuss": {
+    "ML": 3.63,
+    "stationCount": 24,
+    "mmu": [
+     {
+      "cha": "HHE",
+      "swingMm": 2.243,
+      "stationML": 3.45,
+      "weight": 0
+     },
+     {
+      "cha": "HHN",
+      "swingMm": 1.9156,
+      "stationML": 3.38,
+      "weight": 0
+     }
+    ],
+    "quakeml": "https://earthquake.usgs.gov/product/phase-data/uu80137106/uu/1776894363480/quakeml.xml",
+    "productUpdated": "2026-04-22T21:46:03.480Z"
+   }
+  },
+  {
+   "id": "uu80137126",
+   "timeMs": 1776610427000,
+   "lat": 38.7108333333333,
+   "lon": -112.4805,
+   "depthKm": 8.12,
+   "mag": 2.52,
+   "magType": "ml",
+   "place": "10 km SSW of Kanosh, Utah",
+   "url": "https://earthquake.usgs.gov/earthquakes/eventpage/uu80137126",
+   "distKm": 117.96,
+   "uuss": {
+    "ML": 2.52,
+    "stationCount": 20,
+    "mmu": [
+     {
+      "cha": "HHE",
+      "swingMm": 0.16546,
+      "stationML": 2.32,
+      "weight": 0
+     },
+     {
+      "cha": "HHN",
+      "swingMm": 0.14897,
+      "stationML": 2.27,
+      "weight": 0
+     }
+    ],
+    "quakeml": "https://earthquake.usgs.gov/product/phase-data/uu80137126/uu/1778000526590/quakeml.xml",
+    "productUpdated": "2026-05-05T17:02:06.590Z"
+   }
+  }
+ ],
+ "window": {
+  "preSec": 10,
+  "postSec": 90
+ },
+ "source": "Waveforms and station metadata: University of Utah Seismograph Stations, network UU (doi:10.7914/SN/UU), via EarthScope Data Services. Events: USGS ComCat. uuss: UUSS's network ML and this station's Wood-Anderson amplitudes (swingMm: half of UUSS's AML, the full peak-to-peak swing, in mm; weight 0: not averaged) from each event's phase-data QuakeML in ComCat (University of Utah Seismograph Stations).",
+ "made": "2026-11-25",
+ "command": "node tools/quake-explorer/make-pair.mjs"
+}

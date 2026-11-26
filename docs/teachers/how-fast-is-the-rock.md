@@ -94,14 +94,14 @@ up for the longer path.
 Magnitude 3.3 quake, 8 km NW of Junction, Utah, October 31, 2026 04:44:15.58 UTC (October 30,
 10:44 pm MDT), depth 4.0 km (USGS event `uu80162166`; the same quake as the
 [Quake Locator answer key](wave-race-card.md#answer-key-offline-sample-quake)). The record section
-has 23 stations, from MTPU (29 km) to BGU (299 km). The school stand-ins, in orange, are WCU
+has 24 stations, from MTPU (29 km) to BGU (299 km). The school stand-ins, in orange, are WCU
 (Millard, 77 km), SGU (Gunnison Valley, 114 km), TMU (Wasatch Academy, 146 km), ELU (North
 Sanpete, 177 km) and SUU (Juab, 183 km).
 
 | Measurement | Good student answers | What the reveal shows |
 | --- | --- | --- |
 | P speed | 5.8–6.5 km/s | **6.14 km/s**, from 6 analyst picks within 100 km |
-| S speed | 3.3–3.8 km/s | **3.68 km/s**, from 16 picks out to 240 km (3 by analysts, 13 by the computer). The 3 analyst picks alone, all within 77 km, give 3.41 km/s |
+| S speed | 3.3–3.8 km/s | **3.67 km/s**, from 17 picks out to 240 km (3 by analysts, 14 by the computer). The 3 analyst picks alone, all within 77 km, give 3.41 km/s |
 | P ÷ S | 1.65–1.85 | 1.67 from the two lines; 1.80 with the analysts' S speed |
 | Prediction | "About 50 s after the quake" | P would reach 300 km about **49 s** after the quake |
 | The bend | Only a hint | No bend line. The panel asks students to look at the farthest stations: the computer's P picks at HLJ (269 km, 41.1 s) and BSUT (282 km, 43.8 s) arrive about 3 s before the P line |
@@ -166,7 +166,7 @@ weaker than its neighbors'; no clear quake (Figure 3 on
   one reads 6.5 km/s or more. That is not a mistake: the farthest first arrivals belong to the
   faster mantle wave. Use it as the way into the Magna bend.
 - **Two "professional" S speeds.** Junction's analysts picked S at only 3 stations (3.41 km/s);
-  with the computer's picks out to 240 km the line says 3.68 km/s. Discussion prompt: *Why is
+  with the computer's picks out to 240 km the line says 3.67 km/s. Discussion prompt: *Why is
   S harder to pick than P?* (S arrives while the ground is still shaking from P, so its start
   hides in the P wave's tail; the computer's S picks scatter by about ±0.75 s around the
   analysts' line.) *Why might a line through far stations come out a little faster?* (Waves
@@ -187,7 +187,7 @@ weaker than its neighbors'; no clear quake (Figure 3 on
 
 - **Your speeds in Quake Locator.** Turn the measured speeds into kilometers of distance per second
   of S − P: \(k = V_P V_S/(V_P - V_S)\). With 6.14 and 3.41 km/s, \(k\) is 7.7 km per second,
-  the same as Quake Locator's default 5.8 and 3.3 km/s (7.66). With 3.68 km/s for S it is 9.2.
+  the same as Quake Locator's default 5.8 and 3.3 km/s (7.66). With 3.67 km/s for S it is 9.1.
   Enter both pairs in Quake Locator's speed settings for the Junction quake: which locates it
   better? Why can two different pairs of speeds give the same \(k\)?
 - **Reduced time (advanced).** Tick it: each wiggle moves left by its distance ÷ 8 km/s. An

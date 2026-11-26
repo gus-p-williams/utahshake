@@ -8,10 +8,12 @@ data services and their licenses are in [Data sources and licensing](data-source
 
 | File | What it does |
 | --- | --- |
-| `docs/app/quake-explorer/index.html` | The page: top bar, quake chooser, the four investigation tabs |
+| `docs/app/quake-explorer/index.html` | The page: top bar, quake chooser, the four investigation tabs and E, a [prototype tab](#e) |
 | `docs/app/css/quake-explorer.css` | Its layout, on top of `app.css` |
 | `docs/app/js/quake-explorer/app.js` | Page controller: choosing a quake, tabs, page address, CSV; the shared context the investigations use |
-| `docs/app/js/quake-explorer/inv-a.js` … `inv-d.js` | One controller per investigation |
+| `docs/app/js/quake-explorer/inv-a.js` … `inv-e.js` | One controller per investigation |
+| `docs/app/js/quake-explorer/magnitude-data.js` | E's data, with no drawing so `node --test` runs it: stations, swings, station magnitudes, the Kanosh pair, what the Check compares with (see [E](#e)) |
+| `docs/app/js/quake-explorer/magnitude-views.js` | E's canvases: `SwingRecordView` (records as Richter's seismograph would have drawn them, swings marked) and `MagnitudeChart` (swing against distance with Richter's curve) |
 | `docs/app/js/quake-explorer/steps.js` | The Predict · Explore · Why? · Check panel every investigation uses |
 | `docs/app/js/quake-explorer/station-select.js` | The station menu shared by B, C and D |
 | `docs/app/js/quake-explorer/data.js` | Loading a record section (`loadRecordSection`) or one station's three components (`loadStation`) from any DataSource |
@@ -21,10 +23,10 @@ data services and their licenses are in [Data sources and licensing](data-source
 | `docs/app/js/quake-explorer/motion-view.js` | Particle motion: three-component strip, paths from above and from the side, guess / computer / true arrows, trust meter |
 | `docs/app/js/quake-explorer/audio.js` | Sped-up playback with Web Audio |
 | `docs/app/js/quake-explorer/travel-time-chart.js` | Travel-time chart for distant quakes |
-| `docs/app/js/lib/` | Pure, tested logic: `spectral.js` (FFT, spectrogram), `traveltime.js` (Pg, Pn, crossover, crust from the intercept), `linefit.js` (speeds, two-line fit), `motion.js` (rotations, direction from P), `units.js` (counts to m/s), `picker.js` (AIC computer picks), `teleseism.js` (Earth-model travel times), `audify.js`, `record-section.js`, `hodogram.js`, and additions to `signal.js` (decimate, clipping) |
-| `docs/app/data/samples/qe-*/` | Six offline samples (the `explorer` list in `samples/index.json`) |
+| `docs/app/js/lib/` | Pure, tested logic: `spectral.js` (FFT, spectrogram), `traveltime.js` (Pg, Pn, crossover, crust from the intercept), `linefit.js` (speeds, two-line fit), `motion.js` (rotations, direction from P), `units.js` (counts to m/s), `picker.js` (AIC computer picks), `teleseism.js` (Earth-model travel times), `audify.js`, `record-section.js`, `hodogram.js`, `magnitude.js` (Wood-Anderson, Richter's table, the station rule, UUSS's QuakeML numbers; shared with the science page How big was it?), and additions to `signal.js` (decimate, clipping) |
+| `docs/app/data/samples/qe-*/` | Six offline quakes (the `explorer` list in `samples/index.json`; Junction's has both horizontals wherever a station has them, for E), and E's Kanosh pair, `qe-kanosh-pair/` (the `pairs` list: not a quake students choose) |
 | `docs/app/data/traveltimes-iasp91.json` | First P and S times through the iasp91 Earth model, by depth and distance |
-| `tools/quake-explorer/` | Science checks (`pn-check.mjs`, `motion-check.mjs`, `blast-check.mjs`, `clear-s-check.mjs`, `magnitude-check.mjs`), UUSS's magnitudes beside each sample (`sample-amplitudes.mjs`, writing `uuss-magnitudes.json`), the answer key (`answer-key.mjs`), the sample builder (`make-sample.mjs`) and the travel-time table (`traveltime_table.py`, needs ObsPy) |
+| `tools/quake-explorer/` | Science checks (`pn-check.mjs`, `motion-check.mjs`, `blast-check.mjs`, `clear-s-check.mjs`, `magnitude-check.mjs`), UUSS's magnitudes beside each sample (`sample-amplitudes.mjs`, writing `uuss-magnitudes.json`), the answer key (`answer-key.mjs`), the sample builders (`make-sample.mjs`; `add-horizontals.mjs` adds a sample's missing horizontals; `make-pair.mjs` bundles E's Kanosh pair) and the travel-time table (`traveltime_table.py`, needs ObsPy) |
 
 ## Data flow
 
@@ -39,8 +41,12 @@ flowchart TD
   D --> W
   E --> L[B, C: loadStation, three components, rotated to up / north / east]
   L --> W
-  W --> V[views: record section, spectrogram, particle motion, travel-time chart]
+  K -- near --> M[E: loadMagnitudeSection, the stations of A, all three components, -10 to +150 s]
+  M --> W
+  W --> V[views: record section, spectrogram, particle motion, travel-time chart, swing records and magnitude chart]
   P --> V
+  E --> G[getMagnitudes, at the Check in E]
+  G --> V
 ```
 
 Every call goes through the DataSource object (see [Data access](architecture.md#data-access)).
@@ -50,7 +56,7 @@ requested quake's own sample.
 ## Page address options
 
 - `?source=sample` uses the offline samples.
-- `?event=<ComCat id>` opens a quake; `&inv=A` (or B, C, D) opens an investigation.
+- `?event=<ComCat id>` opens a quake; `&inv=A` (or B, C, D, E) opens an investigation.
 
 The app writes both into the address, so a teacher can share it to send a class to the same
 quake and investigation.
@@ -73,7 +79,7 @@ quake and investigation.
   clipped in the Magna quake (`lib/signal.js` `flatTopInfo` finds them).
 - **Per-quake station notes** (`stationNotes` on a preset in `quake-explorer/config.js`) are
   listed in A beside the clipped stations, for example SGU in the 2020 Magna quake.
-- **How clear S is.** The presets' notes ("clear S at 16 of 23 stations: best for S − P",
+- **How clear S is.** The presets' notes ("clear S at 17 of 24 stations: best for S − P",
   "S is hard to see", "S is faint") and the tip under Explore in A and C (`CLEAR_S_QUAKE`:
   "For a clear S, try the 2026 Junction quake", with a **Load it** button; `renderSteps`'s
   `tip`, shown with `showTip`) come from `node tools/quake-explorer/clear-s-check.mjs`. S is
@@ -92,6 +98,183 @@ The checks behind these numbers are in section 9 of
 [planning/quake-explorer.md](https://github.com/gus-p-williams/utahshake/blob/main/planning/quake-explorer.md)
 on GitHub, and `tests/explorer-sample.test.js` recomputes them from the bundled samples.
 
+## E. How big was it? (prototype) { #e }
+
+Investigation E estimates a quake's local magnitude with the University of Utah's (UUSS's)
+own recipe (decision D41): a simulated Wood-Anderson record, the biggest swing on the two
+horizontal sensors, Richter's 1958 distance table, the middle value of the stations. The
+science is on [How big was it?](../theory/magnitude.md), the student steps and teacher notes in
+the [guide](../apps/quake-explorer.md#e). E is a
+[prototype tab](adding-an-app.md#prototype-tabs): its tab button carries the Prototype badge,
+its card is under In development on All apps, and it has no activity card yet.
+
+### Files
+
+- `js/quake-explorer/inv-e.js`: the investigation. Part 1 (the Kanosh pair), part 2 (many
+  stations), the steps panel, the Check and its fallback, the CSV rows.
+- `js/quake-explorer/magnitude-data.js`: everything without drawing, so `node --test` runs it.
+  `loadMagnitudeSection` (stations, records, gates, station values), `measureRecord`,
+  `trimEnds`, `stationResult`, `moveMark`, `summarize`, `curveSwingMm`, `aboveBelow`,
+  `checkTarget`, `uussStationML`, `spread`, `preparePair`, `pairRatio`, and the settings
+  `MAGNITUDE` (out to 300 km, records −10 to +150 s, `minHorizontal: 5`).
+- `js/quake-explorer/magnitude-views.js`: `SwingRecordView` (records in millimeters as
+  Richter's seismograph would have drawn them, one row per sensor, the biggest swing marked
+  "half of this = 2.39 mm"; a row can be drawn 10 times taller) and `MagnitudeChart` (swing
+  against distance, both on log scales, with Richter's curve).
+- `js/lib/magnitude.js`, shared with the science page: the Wood-Anderson filter, Richter's
+  table, `halfPeakToPeak`, `swingWindow`, `STATION_RULE`, `measureChannel`, `stationValue`,
+  `VERTICAL_CORRECTION`, `eventML`, and `uussMagnitudes(xml)`, which reads UUSS's numbers
+  from the phase-data QuakeML.
+- `data/samples/qe-kanosh-pair/`: the pair for part 1 (below).
+
+### Data flow
+
+1. `loadMagnitudeSection(source, eventId)` asks for the quake, its analyst picks and the
+   stations out to 300 km, and chooses them with A's `selectRecordSection` (one per 12.5 km
+   band, plus the school stand-ins), so A and E show the same stations. It then fetches every
+   channel of those stations, not only the vertical, from 10 s before to 150 s after the
+   origin, in one `getWaveforms` call.
+2. Each channel goes through `measureRecord`: the distance gate (10–300 km), broadband (HH)
+   only for quakes of 4.5 and up, `trimEnds` (empty samples at the start or end make a record
+   shorter, not gappy), then no record, flat, clipped, more than 0.5% missing, no sensitivity,
+   and `measureChannel` from `lib/magnitude.js`: the Wood-Anderson record, the biggest half
+   peak-to-peak swing inside `swingWindow` (2 s before the predicted P to 30 s, or 0.3 s per
+   km, after the predicted S), and the noise gate (that swing's peak at least twice the
+   biggest wiggle before P).
+3. `stationResult` gives each station one value: both horizontals must pass, and the station
+   magnitude is the mean of their two magnitudes (UUSS's rule). The chart plots
+   `swingMm = 10^(ML − log A0(distance))`, the two swings' geometric mean, so that
+   log(swing) + Richter's table = the station's magnitude for every dot.
+4. `summarize` gives the middle value and the mean of the stations that count.
+5. At the Check, `source.getMagnitudes(eventId)` (optional on a DataSource; see
+   [Data sources](data-sources.md#magnitudes)) and `checkTarget` give what to compare with.
+
+### The station rule and the up-down fallback
+
+A station counts only with both sideways sensors, because UUSS measures those. Stations with
+only an up-down sensor (`s.channels.length < 3`) are listed as left out ("only an up-down
+sensor"), unless fewer than `MAGNITUDE.minHorizontal` (5) stations have two usable sideways
+sensors. Then up-down stations count too, raised by `VERTICAL_CORRECTION` (+0.21: up-down
+sensors read about 0.2 low; fitted on the review's training quakes, review 3.4), drawn as
+hollow squares, with a note under the plot and in the Check. The offline Leamington quake (two
+three-component stations) shows the fallback; Junction (19 stations with both) doesn't need
+it. Every left-out station is listed under the table with its reason (`REASONS`, from
+`DROP_REASONS` in `lib/magnitude.js` plus E's own `updown`); the Station menu marks it
+"(left out)".
+
+### The Check and its fallback
+
+`checkTarget(uuss, event)` decides what the Check compares with:
+
+- **UUSS's ML**, when the phase-data file has one (`kind: 'ML'`). The table then adds UUSS's
+  value for each station it measured: the mean of its horizontal channels' station
+  magnitudes, with `*` where UUSS gave every channel weight 0 (no station correction, left
+  out of its average; SGU for Junction). The panel compares the student's curve and the
+  stations' middle value with it, and the station-to-station spread with UUSS's corrected
+  stations'. If the catalog prefers another magnitude type, the panel says so.
+- **The event's own magnitude**, when there is no phase-data file or it has no ML (some
+  blasts have only Md; a quake reviewed minutes ago may have none yet): `kind: 'fallback'`,
+  named by its type and marked rough unless it is an ML.
+- **Nothing** (`kind: 'none'`) if the event has no magnitude either.
+
+The reveal draws the target as a dashed green curve on the chart. Moving a mark after the
+reveal runs the Check again. The middle value appears under the table only after the student
+has moved the curve or pressed the Check, because finding it is the task; the curve starts at a
+whole magnitude about one step below the middle value (`Math.round(median − 1)`).
+
+### The Kanosh pair (part 1)
+
+Two quakes near Kanosh on April 19, 2026, ten minutes and about 2 km apart (ML 3.63 and 2.52,
+uu80137106 and uu80137126), at UU.MMU (location 01, a Trillium Horizon 120 broadband), 118 km
+away: the science page's Figure 1. `tools/quake-explorer/make-pair.mjs` writes
+`data/samples/qe-kanosh-pair/`: `waveforms.mseed` (the station's three components, 10 s before
+to 90 s after each quake, EarthScope's two answers one after the other), `pair.json` (the station's
+metadata, both events with the bigger first, and UUSS's ML and MMU's own swings, station
+magnitudes and weights from each phase-data file) and `ABOUT.txt`. It is listed under
+`"pairs"` in `samples/index.json`, so it is not a quake students choose.
+
+`inv-e.js` fetches the folder directly (`PAIR_DIR`, relative to the module), not through the
+DataSource, so part 1 works with any quake, live or offline. `preparePair` reads each quake's
+window from the one file, makes the Wood-Anderson records and marks the biggest swing 10–75 s
+after each origin (`PAIR_WINDOW`). The east–west sensor is shown first: 13.5 times, against
+about 13 (12.9) from the magnitudes; north–south gives 10.9.
+
+### On the plots and by keyboard
+
+As in B (decision D35), each plot says on itself how to use it:
+
+- **The pair:** "Same scale for both: where is the small quake?" until **Draw the small one 10
+  times taller** is pressed.
+- **A station's record:** the shaded window is where the app looked for the biggest swing;
+  "Click a bigger swing to move the mark" is bold in the accent color until the first mark is
+  moved. A click moves that row's mark to the biggest swing within ±0.5 s of it
+  (`moveMark`, `MAGNITUDE.moveSec`), anywhere on the record; **Put back the app's marks**
+  restores them all. A moved mark reads "your mark: half of this = … mm" and the table row
+  "(your mark)".
+- **The chart:** "↕ Drag the red curve up or down until it runs through the middle of the
+  dots" until the curve first moves; then the line shows the curve's magnitude and how many
+  stations sit above and below it. The curve's label at 100 km reads it as
+  M = 3 + log(swing at 100 km). Hints shorten to fit narrow screens.
+
+Pointer: a press within 10 px of a dot selects that station; anywhere else it starts dragging
+the curve (pointer capture, `touch-action: none`). Keyboard: the chart is a tab stop; ↑ ↓
+move the curve by 0.05 (Shift: 0.2), between −1 and 8; ← → step through the stations by
+distance. Choosing a station (menu, dot, table row or arrows) is shared with B–D through the
+app's `selectStation`.
+
+E is offered for local quakes only (not for a distant one, D). For any quake but Junction, a
+tip under Explore offers "For many stations with both sideways sensors, try the 2026 Junction
+quake" with **Load it**.
+
+**CSV** (Download my answers): the prediction, the pair's ratio, the student's curve with the
+counts above and below, the middle value and mean, every station that counts (distance,
+swing, up-down, "your mark"), every station left out with its reason, and UUSS's ML or the
+catalog magnitude after the Check.
+
+### Known limits
+
+- **Windows cut by the record's end.** The swing window ends 30 s, or 0.3 s per km, after the
+  predicted S, whichever is later. The offline Junction sample ends at +110 s (it was made for A–C), so windows are cut for
+  stations beyond about 187 km; live records end at +150 s, cut beyond about 256 km. For
+  Junction the far stations (LIUT, PNSU, HLJ, BSUT, BGU) still match UUSS within 1%, because
+  the biggest swing comes early in the window.
+- **WTU, Junction.** Its east–west sensor (EHE) reads about 11 times less than its north–south
+  one (0.019 mm against 0.216 mm), so WTU's value, 2.53, is the lowest. UUSS did not use WTU.
+  E keeps it: the teacher notes use it as a sensor problem to discuss.
+- **Channels that don't reproduce UUSS's amplitude within 10%:** Junction's ZNPU HHN (0.87 of
+  UUSS's value) and Kenilworth's CVRU HHE (0.53, while its HHN matches). In the pair, MMU's
+  north–south sensor for the bigger quake reads 0.85 of UUSS's value, which is why its ratio
+  is 10.9 rather than near 13. `tests/magnitude.test.js` allows at most two such channels
+  among the samples' horizontals.
+- **A "skip small reversals" rule** (ignore wiggles smaller than 10% of the biggest swing when
+  measuring it) reproduced UUSS better on a helper's test, ZNPU HHN and MMU HHN included. It
+  is **not** adopted: it would mean recomputing numbers already published from our rule (the
+  magnitude check behind "usually within about 0.3", the science page's Figure 5, E's answer
+  key), which is for Gus and the master session to decide. See "Findings while building E" in
+  [planning/magnitude-sources.md](https://github.com/gus-p-williams/utahshake/blob/main/planning/magnitude-sources.md)
+  (on GitHub).
+- **No station corrections.** SGU and TMU read high for most quakes (the science page explains
+  it), so the mean runs a little above UUSS's ML; the middle value is safer.
+- **Moving a mark needs a mouse or touch**; there is no keyboard way yet (the Station menu and
+  the chart's arrow keys work). Dots are hit within 10 px for touch as for a mouse.
+
+### Tests
+
+- `tests/qe-magnitude.test.js` runs `magnitude-data.js` on the offline samples: Junction (19
+  stations with both sideways sensors, middle value 3.40, the five up-down stations left out,
+  the chart's identity for every dot), FOR1's east–west swing (2.39 mm, the science page's
+  Figure 2), moving and putting back a mark, the curve, the up-down fallback (Leamington),
+  broadband only for Magna, `trimEnds`, `checkTarget` and its fallbacks, `uussMagnitudes`
+  against the samples' `uuss-magnitudes.json`, and the pair (13.5 and 10.9).
+- `tests/magnitude.test.js` checks our Wood-Anderson against UUSS's stored amplitudes on every
+  horizontal channel of the samples within 250 km (median ratio 1.00).
+- `tests/app-list.test.js` checks the prototype tab (see
+  [What the tests check](adding-an-app.md#what-the-tests-check)).
+
+The other numbers in E's teacher notes (each station's value, the mean, above and below) come
+from `loadMagnitudeSection` on the offline Junction sample; `answer-key.mjs` does not print
+them yet.
+
 ## Figures in the Quake Explorer guide
 
 The screenshots in `docs/apps/img/qe-*.png` come from the app in headless Chrome, using the
@@ -100,8 +283,13 @@ offline samples:
 ```bash
 cd tools/figures && npm install           # once: puppeteer-core, uses your installed Chrome
 node ../serve.mjs                         # in another terminal
-node quake-explorer-screens.mjs           # all five; or name some: choose, a, b, c, d
+node quake-explorer-screens.mjs           # all of them; or name some: choose, a, b, c, d, e
 ```
+
+Shot `e` makes two images, `qe-e-pair.png` (part 1, the small quake drawn 10 times taller) and
+`qe-e-magnitude.png` (part 2 for Junction, the curve moved to 3.40 with the arrow keys, after
+the Check). E's teacher notes also show `docs/theory/img/mag-how-many.svg`, made by
+`tools/figures/magnitude-check-figures.mjs` for the science page.
 
 The figures on the science pages it uses come from `tools/figures/science-travel-times.mjs`,
 `science-frequencies.mjs` and `science-ground-motion.mjs`.
@@ -116,6 +304,8 @@ node tools/quake-explorer/magnitude-check.mjs       # local magnitude against UU
 node tools/quake-explorer/sample-amplitudes.mjs     # uuss-magnitudes.json beside each sample
 node tools/quake-explorer/make-sample.mjs uu80162166 --dir qe-junction --section 300 \
   --threeC MTPU,TCRU,FOR1,TMU,SGU,SUU,PSUT,LIUT --pre 10 --post 110
+node tools/quake-explorer/add-horizontals.mjs qe-junction  # then both horizontals wherever a station has them
+node tools/quake-explorer/make-pair.mjs             # E's Kanosh pair, qe-kanosh-pair (live)
 ```
 
-Each sample's `sample.json` records the exact command that made it.
+Each sample's `sample.json` records the exact command that made it (and any added later).

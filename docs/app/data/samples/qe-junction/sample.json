@@ -13,5 +13,12 @@
  },
  "sectionKm": 300,
  "made": "2026-11-24",
- "command": "node tools/quake-explorer/make-sample.mjs uu80162166 --dir qe-junction --section 300 --threeC MTPU,TCRU,FOR1,TMU,SGU,SUU,PSUT,LIUT --pre 10 --post 110"
+ "command": "node tools/quake-explorer/make-sample.mjs uu80162166 --dir qe-junction --section 300 --threeC MTPU,TCRU,FOR1,TMU,SGU,SUU,PSUT,LIUT --pre 10 --post 110",
+ "added": [
+  {
+   "made": "2026-11-25",
+   "command": "node tools/quake-explorer/add-horizontals.mjs qe-junction",
+   "what": "horizontal channels (N, E) at NMU, PKCU, SZCU, CVRU, ZNPU, VRUT, SRU, PNSU, WTU, HLJ, BSUT, BGU, appended to waveforms.mseed"
+  }
+ ]
 }

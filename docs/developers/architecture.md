@@ -12,7 +12,7 @@ for example [Quake Locator notes](wave-race.md).
 docs/app/
   index.html               redirect stub: the old /app/ launcher, forwards to All apps (../apps/)
   wave-race/index.html     Quake Locator page
-  quake-explorer/index.html  Quake Explorer page (four investigations)
+  quake-explorer/index.html  Quake Explorer page (four investigations, and E, a prototype tab)
   quake-waves/index.html   Quake Waves (cartoon; ?embed=1 inside Locating a quake)
   wave-animation/index.html  redirect stub: Quake Waves' old address, forwards to ../quake-waves/
   wave-motion/index.html   How P and S waves move rock (cartoon embedded in Seismic waves)
@@ -53,9 +53,10 @@ docs/app/
       mseed-index.js       miniSEED headers only: record times, gaps, coverage, seek tables, byte ranges
       magnitude.js         local magnitude as UUSS computes it: Wood-Anderson (2,800, damping 0.8),
                            Richter's 1958 table, half peak-to-peak, the station rule, UUSS's QuakeML numbers
+                           (uussMagnitudes); used by How big was it? and Quake Explorer E
     data/
       datasource.js        the DataSource interface; picks a source from the URL
-      earthscope-usgs.js   live source: USGS events + EarthScope stations/waveforms
+      earthscope-usgs.js   live source: USGS events (with UUSS's phase data: picks, magnitudes) + EarthScope stations/waveforms
       sample-source.js     offline source: files in data/samples/
       uhsn.js              UHSNSource: files in the UHSN data layout (DRI's future server; a test folder now)
       mseed.js             miniSEED -> traces (vendored seisplotjs)
@@ -65,7 +66,8 @@ docs/app/
       trace-view.js        canvas seismogram with zoom, pan, picks
       map-view.js          Leaflet map: stations, circles, epicenters, the student's pin
     wave-race/app.js       the Quake Locator page controller
-    quake-explorer/        Quake Explorer: controller, one module per investigation, its views
+    quake-explorer/        Quake Explorer: controller, one module per investigation (inv-a.js … inv-e.js), its views;
+                           E's data and canvases in magnitude-data.js and magnitude-views.js
     quake-waves/           Quake Waves: app.js (the animation, canvas), map-hint.js (its "Click the map" label),
                            map-keys.js (moving the quake with the arrow keys)
     wave-motion/app.js     the P/S rock-motion animation (canvas)
@@ -75,15 +77,18 @@ docs/app/
     shake-viewer/          School Shake Viewer: app.js (controller), helicorder-view.js, noise-view.js, config.js
   vendor/                  seisplotjs + Leaflet bundles (generated; see below)
   data/samples/<event>/    offline sample: event, stations, picks, waveforms.mseed
-  data/samples/qe-*/       Quake Explorer's offline samples (the "explorer" list in index.json)
+  data/samples/qe-*/       Quake Explorer's offline samples (the "explorer" list in index.json, each with UUSS's
+                           magnitudes in uuss-magnitudes.json where it has them), and E's Kanosh pair
+                           (qe-kanosh-pair, the "pairs" list)
   data/traveltimes-iasp91.json  Earth-model travel times for distant quakes
   data/notes/heb-example.json   the School Shake Viewer's example notes (bell times in Heber City)
   data/uhsn-demo/v1/       a test folder in the UHSN data layout (tools/uhsn-test/make-tree.mjs --demo)
 tests/                     node --test, including real-data checks on the sample
   doc-links.test.js        links in the app pages and raw HTML reach real pages of the site
   app-list.test.js         every app folder is listed on the All apps page (docs/apps/index.md); prototypes
-                           (In development) show the Prototype badge and have their own menu group
-  helpers/prototypes.js    reads the In development section of All apps (shared by two tests)
+                           (In development) show the Prototype badge and have their own menu group;
+                           prototype tabs (inv=<tab>) carry the badge on their tab and have a hub section
+  helpers/prototypes.js    reads the In development section of All apps: prototype apps and tabs (shared by two tests)
   bench.test.js            Phone Bench arithmetic on made-up takes
   day-view.test.js         School Shake Viewer logic; the example notes against their times
   mseed-index.test.js, uhsn-source.test.js, uhsn-demo-tree.test.js   the UHSN data layout and its reader
@@ -92,10 +97,13 @@ tests/                     node --test, including real-data checks on the sample
                            and standards tables match each card's "At a glance" box
   clear-s.test.js          the "clear S at N of M stations" notes match the offline samples
   qe-notes-credits.test.js Quake Explorer's per-quake station notes and the iasp91 credit
+  magnitude.test.js        the Wood-Anderson module, Richter's table, our swings against UUSS's stored amplitudes
+  qe-magnitude.test.js     Quake Explorer E on the offline samples: stations, marks, the curve, the Check, the Kanosh pair
 tools/
   vendor/                  esbuild script that regenerates docs/app/vendor/
   samples/fetch-sample.mjs bundles a quake for offline use
-  quake-explorer/          Quake Explorer's science checks, answer key, samples, travel-time table
+  quake-explorer/          Quake Explorer's science checks, answer key, samples (make-sample.mjs, add-horizontals.mjs,
+                           make-pair.mjs for E's Kanosh pair), travel-time table
   figures/                 figures for the guides and The Science (see below)
   uhsn-test/make-tree.mjs  a test folder in the UHSN data layout from University of Utah data
   uhsn-test/check-tree.mjs the checker DRI runs on its server (data spec 1.1); pure checks in check-lib.mjs
@@ -199,7 +207,7 @@ the same bytes every time it runs.
 | `science-frequencies.mjs` | `theory/img/freq-*.svg` (Frequencies, fading and sound) | Node only |
 | `science-ground-motion.mjs` | `theory/img/gm-*.svg` (Which way the ground moves) | Node only |
 | `magnitude-figures.mjs` | `theory/img/mag-two-sizes.svg`, `mag-wood-anderson.svg`, `mag-junction-stations.svg`, `mag-duration.svg`, `mag-several-numbers.svg`, and `theory/data/junction-swings.csv` (How big was it?) | Node only; downloads data the first time |
-| `magnitude-check-figures.mjs` | `theory/img/mag-how-many.svg`, `mag-stations-high.svg` (How big was it?) | Node only; reads `tools/figures/data/magnitude-check.json`, written by `tools/quake-explorer/magnitude-check.mjs` |
+| `magnitude-check-figures.mjs` | `theory/img/mag-stations-high.svg` (How big was it?) and `theory/img/mag-how-many.svg`, now used in the Quake Explorer guide's E teacher notes (the file stays in `theory/img/`) | Node only; reads `tools/figures/data/magnitude-check.json`, written by `tools/quake-explorer/magnitude-check.mjs` |
 | `plots-time.mjs` | `theory/img/plots-helicorder.svg`, `plots-carpet.svg` (Beyond one seismogram) | Node only; downloads data the first time; the carpet's levels are kept in `tools/figures/data/carpet-heb-2026.json` |
 | `plots-noise.mjs` | `theory/img/plots-ppsd.svg`, `plots-ppsd-compare.svg` | Node only; downloads four station-months the first time; the PPSD histograms are kept in `tools/figures/data/ppsd-*.json` |
 | `plots-hv.mjs` | `theory/img/plots-hv.svg` | Node only; curves kept in `tools/figures/data/hv-curves.json` |

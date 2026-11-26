@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { app, root, parseArgs } from './node-setup.mjs';
 
-const { parseQuakeMLAmplitudes, parseQuakeMLMagnitudes, uussSwingMm } = await app('lib/magnitude.js');
+const { uussMagnitudes } = await app('lib/magnitude.js');
 
 const args = parseArgs();
 const dir = path.join(root, 'docs/app/data/samples');
@@ -31,10 +31,7 @@ for (const d of which) {
   const url = pd?.contents?.['quakeml.xml']?.url;
   if (!url) { console.log(`${d}: no phase-data product; skipped`); continue; }
   const xml = await (await fetch(url)).text();
-  const amps = parseQuakeMLAmplitudes(xml);
-  const mags = parseQuakeMLMagnitudes(xml);
-  const byAmp = new Map(mags.station.map((s) => [s.amplitudeId, s]));
-  const key = (a) => ({ net: a.net, sta: a.sta, loc: a.loc, cha: a.cha });
+  const uuss = uussMagnitudes(xml);
   const out = {
     event: id,
     source: 'USGS ComCat, UUSS phase-data QuakeML (University of Utah Seismograph Stations)',
@@ -45,19 +42,5 @@ for (const d of which) {
     notes: 'amlMeters: UUSS stores the FULL peak-to-peak swing on its simulated Wood-Anderson ' +
       '(magnification 2,800, damping 0.8), in meters; swingMm is half of it, in millimeters, the ' +
       'number in the magnitude formula. weight 0: no station correction, not averaged.',
-    network: mags.network.map(({ type, value, method, stationCount, preferred }) =>
-      ({ type, value, method, stationCount, preferred })),
-    amplitudes: amps.filter((a) => a.type === 'AML').map((a) => {
-      const s = byAmp.get(a.id);
-      return { ...key(a), amlMeters: a.value, swingMm: +uussSwingMm(a.value).toPrecision(5),
-        stationML: s?.value ?? null, weight: s?.weight ?? null };
-    }),
-    durations: amps.filter((a) => a.type === 'END').map((a) => {
-      const s = byAmp.get(a.id);
-      return { ...key(a), endSec: a.value, stationMd: s?.value ?? null, weight: s?.weight ?? null };
-    }),
-  };
-  fs.writeFileSync(path.join(dir, d, 'uuss-magnitudes.json'), JSON.stringify(out, null, 1) + '\n');
-  const ml = out.network.find((m) => /^ml$/i.test(m.type));
-  console.log(`${d}: ${id} ML ${ml?.value ?? '–'}; ${out.amplitudes.length} amplitudes, ${out.durations.length} durations`);
-}
+    ...uuss,
+

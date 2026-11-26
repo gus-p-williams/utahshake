@@ -1,7 +1,7 @@
-// Quake Explorer page controller: choosing a quake, the four investigation tabs, the page
-// address (?event=…&inv=A, plus &source=sample offline) and the CSV of the student's
-// answers. Each investigation lives in its own module (inv-a.js … inv-d.js); this file
-// only shares one "context" object between them.
+// Quake Explorer page controller: choosing a quake, the investigation tabs (A–D, and E, a
+// prototype), the page address (?event=…&inv=A, plus &source=sample offline) and the CSV of
+// the student's answers. Each investigation lives in its own module (inv-a.js … inv-e.js); this
+// file only shares one "context" object between them.
 import { QUAKE_EXPLORER as Q, EXPLORER_PRESETS, REGION, SCHOOLS } from './config.js';
 import { EarthScopeUSGSSource, SampleSource } from '../data/datasource.js';
 import { esc, showCredits, showSourceBadge, csvRow, downloadCsv } from '../ui/page.js';
@@ -12,14 +12,15 @@ import { createA } from './inv-a.js';
 import { createB } from './inv-b.js';
 import { createC } from './inv-c.js';
 import { createD } from './inv-d.js';
+import { createE } from './inv-e.js';
 
 const $ = (id) => document.getElementById(id);
 const DAY_MS = 86400000;
 const DISTANT_KM = 1500;          // farther than this from the schools: a "distant" quake (D)
 const DISTANT_MIN_MAG = 6.5;
 const WORLD = { minLat: -90, maxLat: 90, minLon: -180, maxLon: 180 };
-const INVS = ['A', 'B', 'C', 'D'];
-const VIEW_INV = { 'record-section': 'A', frequencies: 'B', motion: 'C', distant: 'D' };
+const INVS = ['A', 'B', 'C', 'D', 'E'];
+const VIEW_INV = { 'record-section': 'A', frequencies: 'B', motion: 'C', distant: 'D', magnitude: 'E' };
 const fmtDate = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver', year: 'numeric', month: 'short', day: 'numeric' });
 const fmtTime = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver', hour: 'numeric', minute: '2-digit' });
 const fmtUtc = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', year: 'numeric', month: 'short', day: 'numeric' });
@@ -100,7 +101,7 @@ const ctx = {
   },
 };
 
-const invs = { A: createA(ctx), B: createB(ctx), C: createC(ctx), D: createD(ctx) };
+const invs = { A: createA(ctx), B: createB(ctx), C: createC(ctx), D: createD(ctx), E: createE(ctx) };
 let current = null;
 let busy = false;
 
@@ -284,7 +285,7 @@ function downloadAnswers() {
 // Start
 
 function init() {
-  showCredits($('credits'), ['waveforms', 'events', 'map', 'traveltimes']);
+  showCredits($('credits'), ['waveforms', 'events', 'magnitudes', 'map', 'traveltimes']);
   showSourceBadge($('source-badge'), source);
   const sw = $('source-switch');
   sw.href = switchUrl(source.live);

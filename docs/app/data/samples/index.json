@@ -9,5 +9,8 @@
   "qe-leamington-quake",
   "qe-kenilworth",
   "qe-sand-point"
+ ],
+ "pairs": [
+  "qe-kanosh-pair"
  ]
 }

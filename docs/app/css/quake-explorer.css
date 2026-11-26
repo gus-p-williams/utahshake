@@ -61,3 +61,21 @@ table.events td.blast { color: var(--warn); }
 .qe-result .big { font-size: 1.05rem; font-weight: 600; }
 .qe-side .actions { margin-top: .3rem; }
 .qe-side a { color: var(--accent); }
+
+/* E (a prototype tab): its badge, the two parts, the swing records and the magnitude chart. */
+.qe-tabs .badge.prototype { margin-left: .1rem; }
+.qe-tabs button[aria-selected=true] .badge.prototype { color: var(--accent-text); }
+.qe-proto-note { margin: 0 0 .4rem; }
+.qe-parts { margin-bottom: .4rem; }
+.qe-parts button[aria-pressed=true] { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.trace-canvas.qe-wa { height: 250px; cursor: pointer; }
+#e-pair-canvas.qe-wa { cursor: default; }
+.trace-canvas.qe-mag-chart { height: 380px; margin-top: 8px; cursor: ns-resize; touch-action: none; }
+@media (max-width: 560px) { .trace-canvas.qe-mag-chart { height: 320px; } .trace-canvas.qe-wa { height: 220px; } }
+.qe-table-box { margin-top: .5rem; }
+.qe-table-box summary { cursor: pointer; color: var(--accent); }
+.qe-table-box .table-wrap { max-height: 300px; }
+table.qe-mag-table td:not(:first-child), table.qe-mag-table th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+table.qe-mag-table tbody tr { cursor: pointer; }
+table.qe-mag-table tr.school td:first-child { color: var(--school, var(--warn)); }
+table.qe-mag-table tr.selected td { background: color-mix(in srgb, var(--accent) 14%, transparent); }

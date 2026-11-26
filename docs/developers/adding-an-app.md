@@ -174,8 +174,10 @@ does.
 
 Some apps need testing by adults before they are ready for classrooms. They are listed under
 [In development: please test](../apps/index.md#in-development) on the All apps page, for Gus,
-Dale and Cleat to try. The first is the Phone Bench (trial T1 of the phone activities). Gus
-decides when an app enters, graduates or is dropped.
+Dale and Cleat to try. The first is the Phone Bench (trial T1 of the phone activities). One
+finished app has a prototype part instead: Quake Explorer's investigation E (see
+[Prototype tabs](#prototype-tabs)). Gus decides when an app or a tab enters, graduates or is
+dropped.
 
 ### Entering "In development"
 
@@ -194,7 +196,7 @@ An app enters when it runs end to end on the deployed site and Gus wants it trie
   a **Test:** line (what to try, on which devices) and a **Send:** line (how to send results
   to Gus; the site collects nothing). Then the **Open** button, and the guide link on its own
   line under it. Link only this app and its own guide in that section: the tests read every
-  `<slug>.md` link there as a prototype's hub.
+  `<slug>.md` link there (with no `#section`) as a prototype's hub.
 - **A menu entry** under **Apps › In development** in `mkdocs.yml`.
 
 It does not need yet: an activity card, a section in the standards crosswalk, rows on the
@@ -219,15 +221,80 @@ The tests then hold it to the full rules.
 Delete the app folder, its code, its hub, its `nav:` entry and its card. Add a redirect stub
 ([Renaming an app](#renaming-an-app)) only if its address was shared widely.
 
+### Prototype tabs { #prototype-tabs }
+
+Sometimes the new part is not an app but one more investigation inside a finished one. Quake
+Explorer's **E. How big was it?** (magnitude, D41) shares the app's quake chooser, data and
+steps panel, so it is built as a **prototype tab** of Quake Explorer, not as a separate
+prototype app. Use a tab when the new part only makes sense inside the app; anything with a
+page of its own is a prototype app (above).
+
+A prototype tab needs:
+
+- **The badge on its tab button.** The button has the id `tab-<tab>` (the tab's letter), and
+  the badge inside it names the tab:
+
+    ```html
+    <button type="button" role="tab" id="tab-E" aria-controls="inv-E" data-inv="E"><span class="qe-letter">E</span> How big was it?
+      <span class="badge prototype" data-prototype-tab="E" title="In development: please test.">Prototype</span></button>
+    ```
+
+    Any other Prototype badge in the app (E repeats it in a note above its plots) also carries
+    `data-prototype-tab="<tab>"`. The app's top bar has no badge: the app itself is finished.
+- **A section of the app's hub** with the anchor `{ #<tab in lower case> }`, for example
+  `## E. How big was it? (prototype) { #e }`: a warning box that says it is a prototype, the
+  steps, and its teacher notes in a subsection (`{ #e-teachers }`) until it has an activity
+  card. The hub's "At a glance" box mentions it, and its "For teachers" line says there is no
+  card yet ("E: none yet, a prototype; its teacher notes").
+- **A card** in the In development section of All apps, like a prototype app's (the prototype
+  line in italics, a description, **Test:** and **Send:**). Its **Open** button goes to the app
+  page with the tab in the query, and its guide link to the hub section:
+
+    ```markdown
+    [Open investigation E](../app/quake-explorer/index.html?event=uu80162166&inv=E){ .md-button .md-button--primary }
+
+    [Investigation E in the Quake Explorer guide](quake-explorer.md#e)
+    ```
+
+    `inv=<tab>` makes the first link a tab, not a prototype app; `<hub>.md#<anchor>` makes the
+    second a hub section, not a prototype hub. The app keeps its own card in the top grid, which
+    may say that one more investigation is in development.
+- **No menu entry** of its own: the hub is already in the Apps menu.
+
+Like a prototype app, it needs no activity card, crosswalk section or Teachers rows yet. A
+science page written for it may already point to it ("Used in: Quake Explorer, investigation
+E", marked as a prototype).
+
+**Graduating a tab:**
+
+1. Remove its badges (every one marked `data-prototype-tab="<tab>"`).
+2. Remove its card from In development; the app's card in the top grid covers it (update its
+   description).
+3. Add its activity card (step 5 and [Adding an activity card](adding-a-card.md)), its
+   standards in the app's crosswalk section and its Teachers rows. In the hub, drop
+   "(prototype)" and the warning box, move the teacher notes into the card and update the
+   "For teachers" line; update the science page's "Used in" line.
+
+**Dropping a tab:** remove its tab button and panel, its code, its hub section and its card.
+
 ### What the tests check
 
 The tests read the prototypes from the In development section of All apps (from its heading to
-the next `## ` heading; the parser is `tests/helpers/prototypes.js`).
+the next `## ` heading; the parser is `tests/helpers/prototypes.js`). There, a link to an app
+page names a prototype app, unless it has `inv=<tab>` in its query: then it names a prototype
+tab of that app. A link to `<slug>.md` names a prototype hub, and a link to
+`<slug>.md#<anchor>` a tab's guide section.
 
 - `tests/app-list.test.js`: every prototype app shows the Prototype badge in its top bar, and
-  no other app shows it; every prototype hub is in `mkdocs.yml` under **Apps › In
-  development**, and no other hub is there. Like every app, a prototype must be on the All
-  apps page.
+  no other app shows it, except for its listed prototype tabs; every prototype hub is in
+  `mkdocs.yml` under **Apps › In development**, and no other hub is there. Like every app, a
+  prototype must be on the All apps page.
+- `tests/app-list.test.js`, for each prototype tab: the app page exists and is not also listed
+  as a whole prototype app; it has a `<button id="tab-<tab>">` with a badge marked
+  `data-prototype-tab="<tab>"` inside; the card links the hub section `<app>.md#<tab in lower
+  case>`, and the hub has a heading with that anchor. In a finished app, a Prototype badge
+  without `data-prototype-tab`, or naming a tab that is not listed, fails (after graduating,
+  drop the badge).
 - `tests/teacher-cards.test.js`: prototypes need no activity card. Their hubs still need the
   "At a glance" box with a "For teachers" line, and any card that line lists must name the
   app.
