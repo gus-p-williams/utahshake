@@ -143,7 +143,7 @@ test('prototype check: links in the In development section are prototypes; the t
     'Send what you find to Gus.', '',
     '<div class="grid cards" markdown>', '',
     '- **Proto app**', '',
-    '    *Prototype, for adult testers.*', '',
+    '    *Prototype, being tested.*', '',
     '    [Open Proto app](../app/proto-app/index.html){ .md-button .md-button--primary }', '',
     '    [Proto app guide](proto-app.md) · [Its science](../theory/waves.md#two-body-waves)', '',
     '<!-- [Hidden](../app/hidden-proto/index.html) [Hidden guide](hidden-proto.md) -->',

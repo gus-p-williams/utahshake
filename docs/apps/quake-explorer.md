@@ -79,7 +79,7 @@ the quake. Every station is a stopwatch at a known distance, so a wave that trav
 steady speed makes its arrivals line up. The steeper the line, the faster the wave.
 
 <figure markdown="span">
-  ![The record section for the 2020 Magna earthquake after Reveal: about 30 seismograms stacked from 12 km at the top to 397 km at the bottom, time from minus 10 to 90 seconds across. Blue circles (analyst P picks) and blue squares (computer picks) line up along a blue line labeled Pg that slopes down to the right, then, beyond about 150 km, along a steeper green line labeled Pn. Red circles and squares follow a less steep red S line. School stand-in stations are drawn in orange; clipped stations are marked clipped. The panel on the right shows the four steps (with a line suggesting the Junction quake for a clear S) and the answer: P 6.07 km/s, S 3.64 km/s, and, past 143 km, a faster 7.67 km/s line giving a crust about 36 km thick.](img/qe-a-record-section.png){ loading=lazy }
+  ![The record section for the 2020 Magna earthquake after Reveal: about 30 seismograms stacked from 12 km at the top to 397 km at the bottom, time from minus 10 to 90 seconds across. Blue circles (analyst P picks) and blue squares (computer picks) line up along a blue line labeled Pg that slopes down to the right, then, beyond about 150 km, along a steeper green line labeled Pn. Red circles and squares follow a less steep red S line. School stand-in stations are drawn in orange; clipped stations are marked clipped. The panel on the right shows the four steps (with a line suggesting the Junction quake for a clear S) and the answer: P 6.07 km/s, S 3.60 km/s, and, past 149 km, a faster 7.78 km/s line giving a crust about 37 km thick.](img/qe-a-record-section.png){ loading=lazy }
   <figcaption>Figure 2. The record section for the 2020 Magna earthquake after <b>Reveal the
   professionals' picks</b>. Past about 150 km the first arrivals follow a faster line (Pn):
   waves that raced along the top of the mantle.</figcaption>
@@ -103,9 +103,9 @@ steady speed makes its arrivals line up. The steeper the line, the faster the wa
 | Make an 8 km/s wave run straight down | Tick **Reduced time (advanced)** |
 
 **The bend.** For the Magna quake, look past about 150 km. The first arrivals leave the P line
-and follow a faster one, about 7.7 km/s. Those waves went down to the top of the mantle (the
+and follow a faster one, about 7.8 km/s. Those waves went down to the top of the mantle (the
 **Moho**), raced along it in faster rock and came back up. Where the two lines cross tells you
-how thick the crust is: about 36 km here. [Travel times and Earth's layers](../theory/travel-times.md)
+how thick the crust is: about 37 km here. [Travel times and Earth's layers](../theory/travel-times.md)
 explains how.
 
 **Each trace stretched to fit, or true ground speed?** Normally every trace is stretched to the
@@ -200,10 +200,11 @@ three sensors, the spectrogram, and a **travel-time chart** from a model of the 
     and it has no activity card yet; its [teacher notes](#e-teachers) are below. Testers: send
     what you find to Gus (see [In development](index.md#in-development)).
 
-A quake's **magnitude** is one number for the whole quake. Investigation E measures it the way
-the University of Utah does, with Richter's recipe: redraw each station's record as Richter's
-Wood-Anderson seismograph would have drawn it, read the biggest swing, correct it for distance
-with Richter's table, and take the middle value of many stations.
+A quake's **magnitude** is one number for the whole quake. Investigation E measures it with
+Richter's recipe, the one the University of Utah uses: redraw each station's record as
+Richter's Wood-Anderson seismograph would have drawn it, read the biggest swing, correct it for
+distance with Richter's table, and combine many stations (the University of Utah averages its
+stations after correcting each one; E takes their middle value).
 [How big was it? Magnitude](../theory/magnitude.md) explains each step.
 
 **Part 1: two quakes, one station.** Two quakes near Kanosh on April 19, 2026, ten minutes and
@@ -260,8 +261,10 @@ drawn as squares: up-down sensors read about 0.2 low. For quakes of magnitude 4.
 broadband sensors count, since older ones saturate.
 
 **Which quake?** The Junction quake has 19 stations with both sideways sensors (offline too).
-The Magna quake shows the trap: most nearby records clipped. The other offline quakes have only
-a few stations, and E says so. Live, most Utah quakes of magnitude 2.5 and up work. If the
+The 2020 Magna quake shows the trap of a big quake: only broadband sensors count, the nearest
+one (NOQ, 12 km) clipped, and the older sensors close by saturate, so the nearest usable station
+is 69 km away. Its 14 stations give a middle value of 5.70 against the University of Utah's
+5.61. The other offline quakes have only a few stations, and E says so. Live, most Utah quakes of magnitude 2.5 and up work. If the
 catalog has no station values for a quake (some blasts, or a quake reviewed only minutes ago),
 the check compares with the quake's own magnitude and names its type.
 

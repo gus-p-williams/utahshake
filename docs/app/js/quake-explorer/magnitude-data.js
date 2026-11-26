@@ -142,6 +142,32 @@ export async function loadMagnitudeSection(source, eventId, opt = {}) {
 }
 
 /**
+ * Loading for a page whose quake can change while a download runs (the student loads another
+ * quake from the chooser). `get(id)` shares one download per quake id, and resolves to null,
+ * never to the data, when `current()` no longer names that quake: an old quake's stations are
+ * never stored as the new one's. An error for an old quake is dropped the same way.
+ * @param {(id:string) => Promise<any>} load
+ * @param {() => string|null} current the quake loaded now
+ * @returns {(id:string) => Promise<any|null>}
+ */
+export function latestLoader(load, current) {
+  let pending = null;
+  return async (id) => {
+    if (pending?.id !== id) pending = { id, promise: load(id) };
+    const p = pending;
+    try {
+      const d = await p.promise;
+      return current() === id ? d : null;
+    } catch (err) {
+      if (current() !== id) return null;
+      throw err;
+    } finally {
+      if (pending === p) pending = null;
+    }
+  };
+}
+
+/**
  * The student moves a mark: the biggest swing within ±MAGNITUDE.moveSec of tSec on one channel
  * becomes that channel's swing (and the station's value follows). Returns false if there is no
  * swing there. `reset` puts the app's own mark back.

@@ -35,7 +35,10 @@ not averaged), and the coda durations (`END`).
 - **One file per quake.** `EarthScopeUSGSSource` fetches a quake's phase-data file once
   (`_phaseDataXml`, kept per quake while the page is open; a failed fetch is not kept, so the
   next call tries again) and reads both `getAnalystPicks` and `getMagnitudes` from it. Where
-  ComCat lists several phase-data products, it takes UUSS's (source `uu`), otherwise the first.
+  ComCat lists several phase-data products, it takes UUSS's (source `uu`), otherwise the first
+  (for the picks). `getMagnitudes` reads magnitudes only from UUSS's own product: with another
+  network's it returns `null`, so E's Check falls back instead of calling that network's ML
+  the University of Utah's.
 - **`getMagnitudes(eventId)` is optional** on a DataSource. It returns what
   `uussMagnitudes(xml)` in `lib/magnitude.js` makes:
   `{ network: [{type, value, method, stationCount, preferred}], amplitudes: [{net, sta, loc,

@@ -4,6 +4,8 @@
 //   node tools/quake-explorer/answer-key.mjs
 //   node tools/quake-explorer/answer-key.mjs --menu   also: every station in C's Station menu
 //        for the Junction quake, as the app computes it (the card's "more stations" table)
+//   node tools/quake-explorer/answer-key.mjs --menu uu60363602   the same for another
+//        offline quake (here Magna)
 import fs from 'node:fs';
 import path from 'node:path';
 import { app, root, table } from './node-setup.mjs';
@@ -154,7 +156,8 @@ console.log(table(rows, ['sample', 'sta', 'km', 'true baz', 'est 0.3s', 'est 0.5
 console.log('  (estimate, with the error in degrees in brackets)');
 
 if (process.argv.includes('--menu')) {
-  // C's Station menu for the Junction quake, station by station, the way inv-c.js does it:
+  // C's Station menu for one quake (Junction unless an event id follows --menu), station by
+  // station, the way inv-c.js does it:
   // loadStation + trimToData, 1–5 Hz, picks analyst else saved computer pick (any SNR), the
   // motion view's default window (P − 0.05 s to P + 0.5 s), its trust words, and the
   // one-station location (computer direction + S − P distance at Quake Locator's speeds).
@@ -166,7 +169,9 @@ if (process.argv.includes('--menu')) {
   const { destination, distanceKm } = await app('lib/geo.js');
   const { windowIndices, trustReport } = await app('lib/hodogram.js');
   const src = sampleSource('explorer');
-  const id = 'uu80162166';
+  const arg = process.argv[process.argv.indexOf('--menu') + 1];
+  const id = arg && !arg.startsWith('--') ? arg : 'uu80162166';
+  const name = { uu80162166: 'Junction', uu60363602: 'Magna' }[id] ?? id;
   const ev = await src.getEvent(id);
   const analyst = picksByStation(await src.getAnalystPicks(id));
   const computer = await src.getComputerPicks(id);
@@ -211,7 +216,7 @@ if (process.argv.includes('--menu')) {
     }
     out.push(row);
   }
-  console.log(`\n-- C's Station menu, ${ev.id} (Junction), ${out.length} stations within 200 km (window P − 0.05 to P + 0.5 s)`);
+  console.log(`\n-- C's Station menu, ${ev.id} (${name}), ${out.length} stations within 200 km (window P − 0.05 to P + 0.5 s)`);
   console.log(table(out, ['sta', 'km', 'far', 'true', 'computer', 'err', 'line', 'up/away', 'P', 'S', 'S-P', 'dist km', 'miss km', 'note']));
 }
 console.log('\n== D. A message from the far side of the world (qe-sand-point, SGU vertical)');

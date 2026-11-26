@@ -96,7 +96,11 @@ export class EarthScopeUSGSSource {
     return parseMiniseed(await res.arrayBuffer(), { fromMs: startMs, toMs: endMs });
   }
 
-  /** UUSS's phase-data QuakeML for the quake (picks, amplitudes, magnitudes), fetched once; null if ComCat has none. */
+  /**
+   * The quake's phase-data QuakeML (picks, amplitudes, magnitudes), fetched once and shared by
+   * getAnalystPicks and getMagnitudes: UUSS's product ("uu") when ComCat has one, else the first.
+   * Resolves to {xml, uu} (uu: it is UUSS's), or null if ComCat has none. A failed fetch is not kept.
+   */
   async _phaseDataXml(eventId) {
     if (!this._phaseData.has(eventId)) {
       const p = this._detail(eventId).then(async (json) => {
@@ -105,7 +109,7 @@ export class EarthScopeUSGSSource {
         const url = product?.contents?.['quakeml.xml']?.url;
         if (!url) return null;
         const res = await get(url, {}, 'Analyst picks');
-        return res ? res.text() : null;
+        return res ? { xml: await res.text(), uu: product.source === 'uu' } : null;
       });
       this._phaseData.set(eventId, p);
       p.catch(() => this._phaseData.delete(eventId));
@@ -114,17 +118,18 @@ export class EarthScopeUSGSSource {
   }
 
   async getAnalystPicks(eventId) {
-    const xml = await this._phaseDataXml(eventId);
-    return xml ? parseQuakeMLPicks(xml) : [];
+    const pd = await this._phaseDataXml(eventId);
+    return pd ? parseQuakeMLPicks(pd.xml) : [];
   }
 
   /**
    * UUSS's magnitudes and Wood-Anderson amplitudes for the quake (lib/magnitude.js
-   * uussMagnitudes), or null when ComCat has no phase-data file for it (then investigation E's
-   * Check falls back to the event's own magnitude).
+   * uussMagnitudes), or null when ComCat has no phase-data file from UUSS for it (then
+   * investigation E's Check falls back to the event's own magnitude, rather than calling another
+   * network's ML the University of Utah's).
    */
   async getMagnitudes(eventId) {
-    const xml = await this._phaseDataXml(eventId);
-    return xml ? uussMagnitudes(xml) : null;
+    const pd = await this._phaseDataXml(eventId);
+    return pd?.uu ? uussMagnitudes(pd.xml) : null;
   }
 }

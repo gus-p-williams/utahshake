@@ -499,6 +499,16 @@ amplitudes: University of Utah Seismograph Stations, via USGS ComCat"); the deta
   3.30. With them, `tests/magnitude.test.js` compares 42 horizontal channels within 250 km with
   UUSS's stored amplitudes: median ratio 1.00, 40 within 8%; off by more than 10%, Kenilworth's
   CVRU HHE (0.53) and Junction's ZNPU HHN (0.87).
+- **Magna's horizontals** (`docs/app/data/samples/qe-magna/`, added 2026-11-25 by
+  `tools/quake-explorer/add-horizontals.mjs qe-magna --bands HH --maxKm 300`, appended to
+  `waveforms.mseed`, +556 KB). Read: full (machine). The HHN and HHE channels (location 01) of
+  UU.NOQ, MPU, BSUT, HVU, BRPU, PNSU, FMC, CVRU, BRWY, TCRU, FORU, FOR1 and PSUT, for the
+  sample's window (10 s before to 140 s after the origin), via EarthScope FDSN `dataselect`,
+  metadata from the FDSN `station` service. Supports E offline for a big quake (broadband only
+  from ML 4.5): 14 stations count (NOQ clipped), middle value 5.70 against UUSS's ML 5.61, as
+  live; and offline A now shows all 31 stations as live does (PNSU was left out before). In
+  `tests/magnitude.test.js`, now read inside the swing window as E reads it, the Magna channels
+  match UUSS within 6% except CVRU HHE (0.79) and PNSU HHN (1.43); see finding (c).
 
 ### Findings while building E (not adopted; for Gus and M1 to decide)
 
@@ -529,3 +539,11 @@ amplitudes: University of Utah Seismograph Stations, via USGS ComCat"); the deta
   19; the teacher notes present it as a sensor problem to discuss. Either the sensor or its
   sensitivity in the station metadata is off; not checked further. UUSS's phase-data has no
   amplitude or duration for WTU at all for this quake.
+- **(c) Two more channels that don't reproduce UUSS (Magna).** CVRU's east–west sensor (HHE)
+  reads low against UUSS for two quakes, Kenilworth (0.53) and Magna (0.79), while its
+  north–south one matches (1.05 for Magna): probably a gain difference on that channel, on
+  UUSS's side or in the station metadata we read; not checked further. PNSU HHN for Magna
+  reads 1.43 of UUSS's value: our biggest swing comes at 74 s, 17 s after the predicted S and
+  inside our window, while the swing before S + 15 s (1.28) is closer; UUSS's reading may use a
+  shorter window for a big quake. Both are left as they are; `tests/magnitude.test.js` names
+  CVRU HHE and allows at most two other channels off by more than 10%.

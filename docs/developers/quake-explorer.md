@@ -158,7 +158,9 @@ sensors. Then up-down stations count too, raised by `VERTICAL_CORRECTION` (+0.21
 sensors read about 0.2 low; fitted on the review's training quakes, review 3.4), drawn as
 hollow squares, with a note under the plot and in the Check. The offline Leamington quake (two
 three-component stations) shows the fallback; Junction (19 stations with both) doesn't need
-it. Every left-out station is listed under the table with its reason (`REASONS`, from
+it. The offline Magna quake has both sideways sensors at its broadband stations within 300 km
+(added for E with `add-horizontals.mjs --bands HH --maxKm 300`): 14 count, middle value 5.70
+against UUSS's 5.61. Every left-out station is listed under the table with its reason (`REASONS`, from
 `DROP_REASONS` in `lib/magnitude.js` plus E's own `updown`); the Station menu marks it
 "(left out)".
 
@@ -177,8 +179,8 @@ it. Every left-out station is listed under the table with its reason (`REASONS`,
   named by its type and marked rough unless it is an ML.
 - **Nothing** (`kind: 'none'`) if the event has no magnitude either.
 
-The reveal draws the target as a dashed green curve on the chart. Moving a mark after the
-reveal runs the Check again. The middle value appears under the table only after the student
+The reveal draws the target as a dashed green curve on the chart. After the reveal, moving a
+mark or the curve updates the comparison (`renderResult`); only the first Check fetches. The middle value appears under the table only after the student
 has moved the curve or pressed the Check, because finding it is the task; the curve starts at a
 whole magnitude about one step below the middle value (`Math.round(median − 1)`).
 
@@ -244,8 +246,10 @@ catalog magnitude after the Check.
 - **Channels that don't reproduce UUSS's amplitude within 10%:** Junction's ZNPU HHN (0.87 of
   UUSS's value) and Kenilworth's CVRU HHE (0.53, while its HHN matches). In the pair, MMU's
   north–south sensor for the bigger quake reads 0.85 of UUSS's value, which is why its ratio
-  is 10.9 rather than near 13. `tests/magnitude.test.js` allows at most two such channels
-  among the samples' horizontals.
+  is 10.9 rather than near 13. With Magna's horizontals added: CVRU HHE again (0.79; CVRU's
+  east–west channel reads low for both quakes, a gain difference on that channel) and PNSU HHN
+  (1.43: our biggest swing comes 17 s after S, later than UUSS's). `tests/magnitude.test.js`
+  names CVRU HHE and allows at most two others, reading inside the swing window as E does.
 - **A "skip small reversals" rule** (ignore wiggles smaller than 10% of the biggest swing when
   measuring it) reproduced UUSS better on a helper's test, ZNPU HHN and MMU HHN included. It
   is **not** adopted: it would mean recomputing numbers already published from our rule (the
@@ -256,7 +260,11 @@ catalog magnitude after the Check.
 - **No station corrections.** SGU and TMU read high for most quakes (the science page explains
   it), so the mean runs a little above UUSS's ML; the middle value is safer.
 - **Moving a mark needs a mouse or touch**; there is no keyboard way yet (the Station menu and
-  the chart's arrow keys work). Dots are hit within 10 px for touch as for a mouse.
+  the chart's arrow keys work). Dots are hit within 10 px for a mouse, 16 px for a finger.
+- **Switching quakes while E downloads.** `latestLoader` (in `magnitude-data.js`) shares one
+  download per quake and drops a result whose quake is no longer loaded, so an old quake's
+  stations are never shown as the new one's; the Check's own fetch is guarded the same way,
+  and `reset()` clears part 2 (table, menu, chart, record) when another quake loads.
 
 ### Tests
 
@@ -264,7 +272,9 @@ catalog magnitude after the Check.
   stations with both sideways sensors, middle value 3.40, the five up-down stations left out,
   the chart's identity for every dot), FOR1's east–west swing (2.39 mm, the science page's
   Figure 2), moving and putting back a mark, the curve, the up-down fallback (Leamington),
-  broadband only for Magna, `trimEnds`, `checkTarget` and its fallbacks, `uussMagnitudes`
+  broadband only for Magna (14 stations, middle value 5.70), `latestLoader` when the quake
+  changes mid-download, one phase-data download for picks and magnitudes (and none kept after
+  a failure, and no magnitudes from another network's file), `trimEnds`, `checkTarget` and its fallbacks, `uussMagnitudes`
   against the samples' `uuss-magnitudes.json`, and the pair (13.5 and 10.9).
 - `tests/magnitude.test.js` checks our Wood-Anderson against UUSS's stored amplitudes on every
   horizontal channel of the samples within 250 km (median ratio 1.00).

@@ -163,8 +163,11 @@ All five stations within 100 km point within 30° of the truth. Beyond 100 km th
 scatter: four of the eight far stations are within 15° (ZNPU, 127 km away, is only 3° off), but
 SGU and SUU point the wrong way.
 
-Two more with clear P motion, if you load the 2020 Magna earthquake in C: SPU (69 km) −5°, with a
-one-station location about 9 km off; BGU (82 km) +1°.
+Load the 2020 Magna earthquake in C and the menu lists 8 three-component stations within 200 km.
+Six point within 15° of the truth: NOQ (12 km) −4° (but "Up goes with one end" is weak), SPU
+(69 km) −5° with a one-station location about 9 km off, BGU (82 km) +1°, and, though far, BSUT
+(114 km) +14°, HVU (128 km) −3° and BRPU (182 km) +3°. MPU (90 km) is 40° off, and PNSU
+(200 km) points the wrong way (−92°).
 
 **What to expect in general.** In a check of 271 station–quake pairs from 13 Utah quakes, the
 computer's direction was typically 12–14° off, within 30° about 70% of the time, and pointed the

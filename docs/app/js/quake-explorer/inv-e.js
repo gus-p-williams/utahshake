@@ -14,7 +14,7 @@
 import { renderSteps } from './steps.js';
 import {
   loadMagnitudeSection, moveMark, summarize, checkTarget, uussStationML, spread, preparePair,
-  pairRatio, PAIR_WINDOW, REASONS,
+  pairRatio, PAIR_WINDOW, REASONS, latestLoader,
 } from './magnitude-data.js';
 import { SwingRecordView, MagnitudeChart, fmtMm } from './magnitude-views.js';
 import { swingWindow, VERTICAL_CORRECTION } from '../lib/magnitude.js';
@@ -46,18 +46,27 @@ export function createE(ctx) {
   let selected = null;       // station key
   let target = null;         // checkTarget result, after the Check
   let marksLearned = false;
+  let recordChannels = [];   // the record view's rows, as indexes into the station's channels
+  // One download per quake; a quake replaced while its download runs is dropped, never stored as the new one's.
+  const loadFor = latestLoader((id) => loadMagnitudeSection(ctx.source, id), () => ctx.event?.id ?? null);
 
   const pairView = new SwingRecordView($('e-pair-canvas'));
   const recordView = new SwingRecordView($('e-record'), {
     onPick(row, tSec) {
       const st = stationByKey(selected);
-      if (!st || st.gate === 'updown' || !moveMark(st, row, tSec)) return;
+      const k = recordChannels[row];
+      if (!st || st.gate === 'updown' || k === undefined || !moveMark(st, k, tSec)) return;
       marksLearned = true;
       afterMarksChanged();
     },
   });
   const chart = new MagnitudeChart($('e-chart'), {
-    onCurve(m, { first }) { M = m; renderReadout(); if (first) renderTable(); },
+    onCurve(m, { first }) {
+      M = m;
+      renderReadout();
+      if (first) renderTable();
+      if (target) renderResult(); // after the Check, the comparison follows the curve
+    },
     onSelect(key) { select(key); },
   });
 
@@ -97,7 +106,7 @@ export function createE(ctx) {
       names one as preferred.</p>
       <p><a href="../../theory/magnitude/" target="_blank" rel="noopener">How big was it? Magnitude ↗</a></p>`,
     checkLabel: "Reveal the University of Utah's magnitude",
-    onCheck: reveal,
+    onCheck: () => reveal().catch((err) => { steps.result.innerHTML = `<p class="hint">${esc(err.message)}.</p>`; }),
     tip: { text: MANY_STATIONS.text, onLoad: () => ctx.openEvent(MANY_STATIONS.id, 'E') },
   });
 
@@ -177,9 +186,10 @@ export function createE(ctx) {
 
   function drawRecord() {
     const st = stationByKey(selected);
-    if (!st) { recordView.setData({ rows: [], tMin: 0, tMax: 1 }); return; }
+    if (!st) { recordChannels = []; recordView.setData({ rows: [], tMin: 0, tMax: 1 }); return; }
     const win = swingWindow(st.distKm);
-    const rows = st.channels.filter((c) => c.wa).map((c) => ({
+    recordChannels = st.channels.map((c, k) => k).filter((k) => st.channels[k].wa);
+    const rows = recordChannels.map((k) => st.channels[k]).map((c) => ({
       label: `${ctx.label(st.sta)} · ${sensorName(c.cha)} · ${Math.round(st.distKm)} km`,
       data: c.wa, startSec: c.startSec, sampleRate: c.sampleRate,
       mark: c.gate === 'ok' && st.gate !== 'updown' ? { i: c.i, j: c.j, amp: c.ampMm } : null, moved: c.moved,
@@ -207,7 +217,7 @@ export function createE(ctx) {
     chart.setSelected(selected);
     renderTable();
     renderReadout();
-    if (target) reveal();
+    if (target) renderResult();
   }
 
   function chartStations() {
@@ -286,10 +296,23 @@ export function createE(ctx) {
   async function reveal() {
     if (!data) { steps.result.innerHTML = '<p class="hint">Open part 2 first, so the stations load.</p>'; return; }
     if (!target) {
+      const d = data;
+      const id = ctx.event.id;
       steps.result.innerHTML = '<p class="hint">Looking up the University of Utah\'s numbers…</p>';
-      const uuss = ctx.source.getMagnitudes ? await ctx.source.getMagnitudes(ctx.event.id).catch(() => null) : null;
+      const uuss = ctx.source.getMagnitudes ? await ctx.source.getMagnitudes(id).catch(() => null) : null;
+      if (data !== d || ctx.event?.id !== id) return; // another quake was loaded meanwhile
       target = checkTarget(uuss, ctx.event);
     }
+    renderResult();
+    if (target.kind === 'ML' || target.kind === 'fallback') {
+      chart.setReveal({ ml: target.value, label: target.kind === 'ML' ? `University of Utah: ML ${f2(target.value)}` : `catalog: ${f2(target.value)}` });
+    }
+    renderTable();
+  }
+
+  /** The Check's comparison, from the current curve, marks and stations (once reveal() has run). */
+  function renderResult() {
+    if (!data || !target) return;
     const s = used();
     const pred = steps.prediction();
     const predNote = pred === '10' ? 'You predicted 10 times: right.'
@@ -322,10 +345,6 @@ export function createE(ctx) {
       ${data.verticalFallback ? `<p>Too few stations have both sideways sensors here, so stations with only an up-down sensor count too, raised by ${VERTICAL_CORRECTION} (they read about 0.2 low on average).</p>` : ''}
       <p>${predNote}</p>
     </div>`;
-    if (target.kind === 'ML' || target.kind === 'fallback') {
-      chart.setReveal({ ml: target.value, label: target.kind === 'ML' ? `University of Utah: ML ${f2(target.value)}` : `catalog: ${f2(target.value)}` });
-    }
-    renderTable();
   }
 
   // --- Investigation interface ----------------------------------------------------------------
@@ -335,8 +354,18 @@ export function createE(ctx) {
     },
     reset() {
       data = null; loadedFor = null; target = null; selected = null; M = null;
+      // Nothing of the last quake's part 2 stays on screen.
       chart.setReveal(null);
       chart.setLearned(false);
+      chart.setData([]);
+      recordChannels = [];
+      recordView.setData({ rows: [], tMin: 0, tMax: 1 });
+      recordView.setHint(null);
+      $('e-station').innerHTML = '';
+      $('e-table').querySelector('thead').innerHTML = '';
+      $('e-table').querySelector('tbody').innerHTML = '';
+      $('e-table-sum').innerHTML = '';
+      $('e-dropped').innerHTML = '';
       steps.setEvent(ctx.event.id);
       steps.showTip(ctx.event.id !== MANY_STATIONS.id);
       $('e-note').textContent = '';
@@ -344,12 +373,17 @@ export function createE(ctx) {
     },
     async show() {
       showPart(part);
-      if (loadedFor === ctx.event.id) { drawMany(); return; }
+      const id = ctx.event.id;
+      if (loadedFor === id) { drawMany(); return; }
       $('e-note').textContent = 'Downloading all three sensors at stations out to 300 km…';
-      data = await loadMagnitudeSection(ctx.source, ctx.event.id);
-      loadedFor = ctx.event.id;
+      const d = await loadFor(id);
+      // null: another quake was loaded while this one downloaded. Already shown: a second
+      // show() for this quake (the student switched tabs and back) finished first.
+      if (!d || loadedFor === id) return;
+      if (!summarize(d.stations).n) throw new Error('No station gives a usable swing for this quake');
+      data = d;
+      loadedFor = id;
       const s = used();
-      if (!s.n) throw new Error('No station gives a usable swing for this quake');
       M = Math.round(s.median - 1);
       selected = (ctx.selectedKey && stationByKey(ctx.selectedKey)?.gate === 'ok' ? ctx.selectedKey : null)
         ?? s.used.find((x) => x.role === 'school')?.key ?? s.used[0].key;
@@ -382,7 +416,7 @@ export function createE(ctx) {
         const { above, below } = chart.counts();
         rows.push(["your Richter's curve: magnitude", f2(M), '', `${above} stations above, ${below} below`]);
       }
-      if (s.n) {
+      if (s.n && (chart.learned || target)) { // as in the table: once the curve has moved
         rows.push(['middle value of the stations', f2(s.median), '', `${s.n} stations`]);
         rows.push(['mean of the stations', f2(s.mean), '', '']);
       }

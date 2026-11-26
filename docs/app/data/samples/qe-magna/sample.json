@@ -12,5 +12,12 @@
  },
  "sectionKm": 400,
  "made": "2026-11-24",
- "command": "node tools/quake-explorer/make-sample.mjs uu60363602 --dir qe-magna --section 400 --threeC SPU,BGU --pre 10 --post 90 --views record-section,motion"
+ "command": "node tools/quake-explorer/make-sample.mjs uu60363602 --dir qe-magna --section 400 --threeC SPU,BGU --pre 10 --post 90 --views record-section,motion",
+ "added": [
+  {
+   "made": "2026-11-26",
+   "command": "node tools/quake-explorer/add-horizontals.mjs qe-magna --bands HH --maxKm 300",
+   "what": "horizontal channels (N, E) at NOQ, MPU, BSUT, HVU, BRPU, PNSU, FMC, CVRU, BRWY, TCRU, FORU, FOR1, PSUT, appended to waveforms.mseed"
+  }
+ ]
 }

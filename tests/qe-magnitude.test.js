@@ -98,7 +98,14 @@ test('a big quake (Magna 2020, ML 5.6) uses broadband sensors only', async () =>
     for (const c of st.channels) if (c.gate === 'ok') assert.ok(c.cha.startsWith('HH'), `${st.sta} ${c.cha}`);
   }
   assert.ok(r.stations.some((st) => st.gate === 'band'));
-  assert.ok(r.stations.some((st) => st.gate === 'clipped'));
+  // The guide's numbers: the nearest broadband station (NOQ, 12 km) clipped; the nearest usable one is
+  // 69 km away (SPU); 14 stations with both sideways sensors, middle value 5.70 (UUSS's ML: 5.61).
+  assert.equal(r.stations.find((st) => st.sta === 'NOQ').gate, 'clipped');
+  const s = E.summarize(r.stations);
+  assert.equal(r.verticalFallback, false);
+  assert.equal(s.n, 14);
+  assert.equal(s.used[0].sta, 'SPU');
+  close(s.median, 5.70, 0.01, 'Magna middle value');
 });
 
 test('trimEnds: an early end is a shorter record, not a gap', () => {
@@ -170,4 +177,74 @@ test('the Kanosh pair (the opener): 13.5 times on the east-west sensor, as the s
   close(ratio(pair.channels.find((c) => c.endsWith('N'))).measured, 10.9, 0.1, 'HHN ratio');
   // UUSS's own MMU values come with the pair
   assert.ok(big.uuss.mmu.some((a) => a.cha.endsWith('E') && Math.abs(a.swingMm - 2.243) < 0.01));
+});
+
+test('latestLoader: a quake replaced while it downloads is dropped, never stored as the new one', async () => {
+  const deferred = () => { let resolve; let reject; const promise = new Promise((a, b) => { resolve = a; reject = b; }); return { promise, resolve, reject }; };
+  const jobs = {};
+  let calls = 0;
+  let current = 'X';
+  const get = E.latestLoader((id) => { calls++; jobs[id] = deferred(); return jobs[id].promise; }, () => current);
+  // The student opens E on X, then loads Y while X still downloads.
+  const x = get('X');
+  current = 'Y';
+  const y = get('Y');
+  jobs.X.resolve({ quake: 'X' });
+  jobs.Y.resolve({ quake: 'Y' });
+  assert.equal(await x, null, "X's stations are dropped");
+  assert.deepEqual(await y, { quake: 'Y' });
+  // Two requests for the same quake (tabs switched while it loads) share one download.
+  current = 'Z';
+  const z1 = get('Z');
+  const z2 = get('Z');
+  jobs.Z.resolve({ quake: 'Z' });
+  assert.deepEqual([await z1, await z2], [{ quake: 'Z' }, { quake: 'Z' }]);
+  assert.equal(calls, 3);
+  // An error for the quake still loaded is reported; one for a replaced quake is not.
+  current = 'W';
+  const w = get('W');
+  jobs.W.reject(new Error('network'));
+  await assert.rejects(w, /network/);
+  const w2 = get('W');
+  current = 'V';
+  jobs.W.reject(new Error('late'));
+  assert.equal(await w2, null);
+});
+
+test('live source: one phase-data download serves picks and magnitudes; a failure is not cached; only UUSS counts', async (t) => {
+  const { EarthScopeUSGSSource } = await import('../docs/app/js/data/earthscope-usgs.js');
+  const quakeml = `<q><eventParameters><event publicID="e"><preferredMagnitudeID>m1</preferredMagnitudeID>
+    <pick publicID="p1"><time><value>2026-10-31T04:44:20.65Z</value></time>
+      <waveformID networkCode="UU" stationCode="MTPU" channelCode="HHZ" locationCode="01" /><phaseHint>P</phaseHint></pick>
+    <magnitude publicID="m1"><mag><value>3.3</value></mag><type>Ml</type><stationCount>30</stationCount></magnitude>
+  </event></eventParameters></q>`;
+  const detail = (source) => ({ type: 'Feature', id: 'uu1', properties: { mag: 3.3, magType: 'ml', time: 0, place: 'x',
+    types: ',phase-data,', products: { 'phase-data': [{ source, contents: { 'quakeml.xml': { url: `https://example.test/${source}.xml` } } }] } },
+  geometry: { coordinates: [-112, 38, 4] } });
+  const seen = [];
+  let failNext = false;
+  const realFetch = globalThis.fetch;
+  t.after(() => { globalThis.fetch = realFetch; });
+  globalThis.fetch = async (url) => {
+    const u = String(url);
+    seen.push(u);
+    if (u.includes('eventid=')) return new Response(JSON.stringify(detail(u.includes('eventid=us') ? 'us' : 'uu')));
+    if (failNext) { failNext = false; return new Response('busy', { status: 503, statusText: 'Busy' }); }
+    return new Response(quakeml);
+  };
+  const xmlCalls = () => seen.filter((u) => u.endsWith('.xml')).length;
+  const src = new EarthScopeUSGSSource();
+  const picks = await src.getAnalystPicks('uu1');
+  const mags = await src.getMagnitudes('uu1');
+  assert.equal(picks.length, 1);
+  assert.equal(mags.network[0].value, 3.3);
+  assert.equal(xmlCalls(), 1, 'one phase-data download for both');
+  // A failed download is dropped from the cache, so the next call tries again.
+  failNext = true;
+  await assert.rejects(src.getAnalystPicks('uu2'), /503/);
+  assert.equal((await src.getMagnitudes('uu2')).network[0].type, 'Ml');
+  assert.equal(xmlCalls(), 3);
+  // Another network's phase data gives picks, but no "University of Utah" magnitudes.
+  assert.equal((await src.getAnalystPicks('us3')).length, 1);
+  assert.equal(await src.getMagnitudes('us3'), null);
 });

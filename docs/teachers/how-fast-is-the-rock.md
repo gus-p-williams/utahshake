@@ -66,7 +66,7 @@ No accounts or logins. Student names are never entered or stored.
 | Engage | 5 min | Hook as above. "In Quake Locator the app gave us 5.8 and 3.3 km/s. How could we measure speeds like that ourselves?" Pairs choose their prediction in the panel and write one sentence saying why. |
 | Explore | 15 min | Pairs lay both rulers on the Junction record section and record P, S and P ÷ S. Then they lay the P ruler on stations within 100 km only, and on stations beyond 200 km only, and record both speeds. Last, they switch **Wiggles** to **true ground speed** and describe what happens to the far stations. |
 | Explain | 10 min | Press **Reveal the professionals' picks** and discuss with [Travel times and Earth's layers](../theory/travel-times.md). Why the slope is the speed: distance runs down the page and time across, like a distance–time graph. Why P is faster than S: P squeezes the rock and S shears it, and rock resists squeezing more than shearing. Why far stations looked as big as near ones: each trace was stretched to fit; on one true scale, a station 300 km away moves about 50 times less than one 30 km away. |
-| Elaborate | 10–15 min | Load the 2020 Magna earthquake (stations out to 400 km). Pairs lay the P ruler on the first arrivals within about 120 km and write down its speed, then move it onto the first arrivals beyond about 180 km. Faster? Reveal: beyond about 143 km the first arrivals follow a 7.7 km/s line. That wave dived to the top of the mantle (the Moho), raced along it in faster rock and came back up: Pn. Far enough away, the longer path in faster rock wins, like a detour on the freeway beating the side streets. Where the two lines cross tells how thick the crust is: about 36 km here. Strong students can tick **Reduced time (advanced)**. |
+| Elaborate | 10–15 min | Load the 2020 Magna earthquake (stations out to 400 km). Pairs lay the P ruler on the first arrivals within about 120 km and write down its speed, then move it onto the first arrivals beyond about 180 km. Faster? Reveal: beyond about 149 km the first arrivals follow a 7.8 km/s line. That wave dived to the top of the mantle (the Moho), raced along it in faster rock and came back up: Pn. Far enough away, the longer path in faster rock wins, like a detour on the freeway beating the side streets. Where the two lines cross tells how thick the crust is: about 37 km here. Strong students can tick **Reduced time (advanced)**. |
 | Evaluate | 5–10 min | Exit ticket (below). Optional: everyone presses **Download my answers (CSV)**, and the class compares its ruler speeds. |
 
 ## Exit ticket
@@ -84,7 +84,7 @@ is at a known distance, and a wave traveling at a steady speed needs time in pro
 distance, so time against distance is a straight line whose slope is the speed. (3) For example:
 the ruler reaches the farthest stations, where the first wave is the faster one along the top of
 the mantle; an end placed on noise or on the wrong wiggle. (4) It dips down into the mantle,
-where P travels at about 7.7 km/s instead of about 6.1 km/s, so the higher speed more than makes
+where P travels at about 7.8 km/s instead of about 6.1 km/s, so the higher speed more than makes
 up for the longer path.
 
 ## Answer key: offline samples
@@ -124,26 +124,27 @@ the power −1.7, so the station at 300 km moves about 50 times less than the on
 ### Magna earthquake (M5.7, 2020): the bend
 
 Magnitude 5.7 earthquake, 5 km NNE of Magna, Utah, March 18, 2020 13:09:31.53 UTC (7:09 am
-MDT), depth 11.9 km (USGS event `uu60363602`). The record section has 30 stations, from NOQ
+MDT), depth 11.9 km (USGS event `uu60363602`). The record section has 31 stations, from NOQ
 (12 km) to VRUT (397 km).
 
 | Measurement | What the reveal shows |
 | --- | --- |
 | P near the quake | **6.07 km/s**, from 8 analyst picks within 100 km |
-| S | **3.64 km/s**, from 8 picks (1 by an analyst, 7 by the computer; they scatter a lot) |
+| S | **3.60 km/s**, from 9 picks (1 by an analyst, 8 by the computer; they scatter a lot) |
 | P at 300 km, from the near line | about 50 s |
-| The bend | "Look past 143 km": the first arrivals leave the 6.22 km/s line (Pg) and follow a **7.67 km/s** line (Pn) |
-| Crust thickness | about **36 km** |
+| The bend | "Look past 149 km": the first arrivals leave the 6.17 km/s line (Pg) and follow a **7.78 km/s** line (Pn) |
+| Crust thickness | about **37 km** |
 
 Students' rulers: on the first arrivals within about 120 km, 6.0–6.3 km/s; beyond about 180 km,
 usually 7.5–8 km/s (anything from about 7.2 to 8.4 km/s, depending on the two stations chosen,
 because the computer's picks out there scatter by a second or so). For example, a ruler from
-NMU (257 km, P at 38.8 s) to VRUT (397 km, P at 57.0 s) reads 7.7 km/s. The reveal's two
-numbers for P near the quake (6.07 and 6.22 km/s) differ because the second comes from the
+NMU (257 km, P at 38.8 s) to VRUT (397 km, P at 57.0 s) reads 7.7 km/s. PNSU (200 km) is the
+exception: its first wiggle comes at 33.0 s, about 1 s behind the Pn line and almost 2 s after
+WCU's at the same distance, so a ruler from PNSU to NMU reads about 10 km/s. The reveal's two
+numbers for P near the quake (6.07 and 6.17 km/s) differ because the second comes from the
 two-line fit, which also uses stations out to the bend. Both say "about 6.1–6.2 km/s". The
-science page [Travel times and Earth's layers](../theory/travel-times.md) fits all 31 stations
-of this quake and gets 7.78 km/s and 37 km: say "Pn about 7.7–7.8 km/s, crust about 36–37 km"
-if students compare.
+science page [Travel times and Earth's layers](../theory/travel-times.md) fits the same 31
+stations and gets the same numbers.
 
 Ten records are **clipped** (the sensor reached its limit, so the trace has flat tops): NOQ,
 HRU, GMU, MTUT, ELU, FSU, ARGU, WCU, NMU and ARUT. That is why **Wiggles** offers "true ground
@@ -175,7 +176,7 @@ weaker than its neighbors'; no clear quake (Figure 3 on
   bend rests on the computer's picks (squares), shown only where the arrival stands out
   clearly. Discussion prompt: *The bend appears only where the analysts stopped picking. Should
   we believe it? What would convince you?* (Many stations fall on one straight line rather than
-  a scatter; the line's speed, about 7.7 km/s, is close to the roughly 8 km/s usually measured
+  a scatter; the line's speed, about 7.8 km/s, is close to the roughly 8 km/s usually measured
   just below the crust; other big quakes should show the same bend.)
 - **Clipped records** (Magna). The flat tops mean the sensor maxed out: the ground moved more
   than it could record. P can still be picked, but the true size is unknown, which is why true
@@ -196,10 +197,10 @@ weaker than its neighbors'; no clear quake (Figure 3 on
   bend easier to see?
 - **Crust thickness by hand** (physics and math). Extend the Pn line back to distance 0. The
   time it reaches there is the intercept time, \(t_i = t - d/V_2\) for any station on the line
-  (for VRUT, 57.0 − 397/7.7 ≈ 5.4 s). For a
+  (for VRUT, 57.0 − 397/7.8 ≈ 6.1 s). For a
   quake at depth \(h\) under a crust of thickness \(H\):
   \(H = \tfrac{1}{2}\left(t_i V_1 / \sqrt{1 - (V_1/V_2)^2} + h\right)\). With \(V_1 = 6.2\) km/s,
-  \(V_2 = 7.7\) km/s and \(h = 12\) km, that gives about 34–36 km. Andrija Mohorovičić found the
+  \(V_2 = 7.8\) km/s and \(h = 12\) km, that gives about 37 km. Andrija Mohorovičić found the
   base of the crust this way in 1909, from a Croatian earthquake.
 - **A class model** (CS 11/12.DA.1). Collect everyone's CSV files and plot all the P ruler
   speeds. How does the class's spread compare with the professionals' line? Which is the

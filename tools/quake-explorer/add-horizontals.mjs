@@ -3,6 +3,11 @@
 // Richter's recipe on the two horizontal sensors, so it needs them wherever a station has them.
 //
 //   node tools/quake-explorer/add-horizontals.mjs qe-junction
+//   node tools/quake-explorer/add-horizontals.mjs qe-magna --bands HH --maxKm 300
+//
+// --bands HH,BH   only stations whose vertical is in these bands (a quake of magnitude 4.5 or
+//                 more uses broadband sensors only, so Magna needs no EH horizontals)
+// --maxKm 300     only stations this close to the quake (investigation E stops at 300 km)
 //
 // For every station in stations.json without horizontals:
 // - asks EarthScope for the station's channels at the quake's time (the app's
@@ -32,7 +37,10 @@ if (!dirName) { console.error('usage: node tools/quake-explorer/add-horizontals.
 const dir = path.join(root, 'docs/app/data/samples', dirName);
 const file = (f) => path.join(dir, f);
 const readJson = (f) => JSON.parse(fs.readFileSync(file(f), 'utf8'));
-const command = `node tools/quake-explorer/add-horizontals.mjs ${dirName}`;
+const bands = typeof args.bands === 'string' ? args.bands.split(',').map((b) => b.trim().toUpperCase()) : null;
+const onlyKm = args.maxKm ? Number(args.maxKm) : null;
+const command = `node tools/quake-explorer/add-horizontals.mjs ${dirName}` +
+  `${bands ? ` --bands ${bands.join(',')}` : ''}${onlyKm ? ` --maxKm ${onlyKm}` : ''}`;
 const today = new Date().toISOString().slice(0, 10);
 
 const sample = readJson('sample.json');
@@ -44,7 +52,8 @@ const endMs = t0 + sample.window.postSec * 1000;
 const isHorizontal = (cha) => !cha.endsWith('Z');
 const toBuffer = (b) => b.buffer.slice(b.byteOffset, b.byteOffset + b.length);
 
-const need = stations.filter((st) => !st.channels.some((c) => isHorizontal(c.cha)));
+const need = stations.filter((st) => !st.channels.some((c) => isHorizontal(c.cha)) &&
+  (!bands || bands.includes(st.channels[0].cha.slice(0, 2))) && (!onlyKm || st.distKm <= onlyKm));
 console.log(`${dirName}: ${event.id} M${event.mag} ${event.place}; ${stations.length} stations, ${need.length} without horizontals`);
 if (!need.length) { console.log('nothing to add'); process.exit(0); }
 

@@ -13,7 +13,7 @@
 //
 // Both say how to use them on the plot itself, in an accent "pill" until the student first
 // does it (decision D35), as the spectrogram in B does.
-import { richterLogA0 } from '../lib/magnitude.js';
+import { curveSwingMm, aboveBelow } from './magnitude-data.js';
 
 const FONT = (px, w = '') => `${w ? `${w} ` : ''}${px}px system-ui, sans-serif`;
 
@@ -317,14 +317,9 @@ export class MagnitudeChart {
   setReveal(r) { this.reveal = r; this.draw(); }
   setLearned(on) { this.learned = on; this.draw(); }
 
-  /** Stations above and below the curve (the middle value balances them). */
+  /** Stations above and below the curve (the middle value balances them): magnitude-data.js aboveBelow. */
   counts() {
-    let above = 0;
-    let below = 0;
-    for (const s of this.stations) {
-      if (s.ml > this.M + 1e-9) above++; else if (s.ml < this.M - 1e-9) below++;
-    }
-    return { above, below };
+    return aboveBelow(this.stations.map((s) => ({ gate: 'ok', ml: s.ml })), this.M);
   }
 
   _scales(w, h) {
@@ -336,7 +331,7 @@ export class MagnitudeChart {
     const sw = this.stations.map((s) => s.swingMm);
     // y range: the stations and the curve over the plotted distances, a little padded
     const cv = [this.M, this.reveal?.ml].filter(Number.isFinite)
-      .flatMap((M) => [10 ** (M - richterLogA0(dLo)), 10 ** (M - richterLogA0(dHi))]);
+      .flatMap((M) => [curveSwingMm(M, dLo), curveSwingMm(M, dHi)]);
     const all = [...sw, ...cv].filter((v) => v > 0);
     let yLo = Math.log10(Math.min(...all)) - 0.25;
     let yHi = Math.log10(Math.max(...all)) + 0.25;
@@ -395,7 +390,7 @@ export class MagnitudeChart {
     g.restore();
 
     // 100 km: Richter's definition
-    const at100 = 10 ** (this.M - richterLogA0(100));
+    const at100 = curveSwingMm(this.M, 100);
     g.strokeStyle = C.muted;
     g.setLineDash([4, 4]);
     g.beginPath(); g.moveTo(X(100), S.t); g.lineTo(X(100), h - S.b); g.stroke();
@@ -411,7 +406,7 @@ export class MagnitudeChart {
       g.beginPath();
       let first = true;
       for (let d = S.dLo; d <= S.dHi + 0.01; d += Math.max(0.5, d / 60)) {
-        const y = Y(10 ** (M - richterLogA0(d)));
+        const y = Y(curveSwingMm(M, d));
         if (first) { g.moveTo(X(d), y); first = false; } else g.lineTo(X(d), y);
       }
       g.stroke();
@@ -424,7 +419,7 @@ export class MagnitudeChart {
       g.fillStyle = C.ok;
       g.textAlign = 'left';
       const dL = S.dLo * 1.15;
-      const yR = Y(10 ** (this.reveal.ml - richterLogA0(dL)));
+      const yR = Y(curveSwingMm(this.reveal.ml, dL));
       g.fillText(this.reveal.label, X(dL), yR > S.t + 40 ? yR - 8 : yR + 18);
     }
 
