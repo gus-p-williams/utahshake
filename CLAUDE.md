@@ -183,7 +183,7 @@ sequences the work and integrates it.
   | D13-magnitude | (The P5 session, new job; D41) Phase 1: Wood-Anderson module and science page "How big was it?"; phase 2: investigation E as a prototype tab in Quake Explorer | `-magpage` on `magnitude-page`, then `-qemag` on `qe-magnitude`, then `-qemag` on `mag-followups` | phase 1 merged 2026-11-25; phase 2 merged 2026-11-30 (D43); follow-ups (10% swing rule, investigation C page error) merged 2026-11-30 |
   | D14-spec-sync | Bring the demo-tree generator and comments in line with data spec 1.1; a conformance checker for DRI's server (`tools/uhsn-test/check-tree.mjs`) | `-specsync`, branch `spec-sync` | merged 2026-11-25 |
   | D15-web-design | A little visual interest without losing the minimal design: options first (app-card thumbnails, a home graphic, index icons), then build what Gus picks | `-design`, branch `web-design` | merged 2026-11-25 (D42) |
-  | D16-viewer-fixes | School Shake Viewer: Gus's four usability problems (the pale red selection, the band filter not shown on the spectrogram, what notes are, the two zoom-length controls) | `-viewerfix`, branch `viewer-fixes` | prompt ready (Gus starts it) |
+  | D16-viewer-fixes | School Shake Viewer: Gus's four usability problems (the pale red selection, the band filter not shown on the spectrogram, what notes are, the two zoom-length controls) | `-viewerfix`, branch `viewer-fixes` | merged 2026-11-30 (D44); optional follow-up: a log/linear frequency-axis toggle |
 
   Review process for planning studies (Gus, 2026-11-25): authors (P) write; two independent
   critics (R, one in Claude and one in Codex) review without seeing each other's critique;
@@ -470,6 +470,26 @@ out of the menus:
   - Investigation C no longer throws a canvas error when hidden right after opening
     (`hodogram.js` `plotRadius`, `motion-view.js`).
   - A note on `review-magnitude.md` that its numbers predate the rule. `npm test` = 411.
+- 2026-11-30: **School Shake Viewer fixes merged** (D44, session D16-viewer-fixes; Gus's four
+  points from testing the HEB example).
+  - Legends list only the marks drawn, and pointing at a flag or span shows its note (the
+    "pale red" band was the example's lunch note).
+  - The spectrogram shows every frequency, with the trace's band as dashed edges
+    (`bandStyle: 'edges'`; Quake Explorer B keeps `'dim'`).
+  - Notes are readable lines, linked both ways with their marks.
+  - "Minutes per line" and "Zoom length" (the yellow box).
+  - Stretches with no data are labeled.
+  - New: `lib/day-view.js` helpers, `shake-viewer/mark-tip.js` and `zoom-filter.js`; tests
+    `shake-viewer-marks` and `shake-viewer-zoom-filter`.
+  - M1's review (an independent code read) found and D16 fixed:
+    - quake flags that couldn't be pointed at on the noise chart;
+    - quakes doubled after a reload (fractional ms);
+    - ids in notes files overwriting notes;
+    - the noise chart's keyboard;
+    - add-note mode surviving a new day;
+    - the menu showing a note's own length;
+    - three races.
+  - `npm test` = 433; site check 43.
 
 ## Next steps
 
@@ -505,7 +525,9 @@ out of the menus:
    i. Magnitude (D41, D43): the science page and investigation E (a prototype tab) are live,
       with the 10% swing rule. Next: testers try E (Gus, Dale, Cleat), then a class trial; E
       graduates with an activity card, and D22, D23 and E11 change.
-   k. School Shake Viewer usability (Gus, 2026-11-30, testing with HEB): session D16-viewer-fixes.
+   k. School Shake Viewer usability (Gus, 2026-11-30, testing with HEB): merged (D44). Open:
+      tapping marks on a real phone or tablet; an optional log/linear frequency-axis toggle
+      (viewer only).
    j. Data spec 1.2, when next revised: say whether a filling day's sidecar is rewritten
       when no new data arrive (its coverage depends on publicUntil, which moves every run),
       and that the publish step switches a day to "closed" once publicUntil passes its end

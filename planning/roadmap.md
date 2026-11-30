@@ -137,7 +137,8 @@ motion, audification, amplitude against distance, spectra.
       requests; Quake Locator and Quake Explorer don't offer school data yet.
 - [x] School Shake viewer prototype under "In development" (D39): day files, UU stand-in
       days, the spec-layout test folder; helicorder, spectrogram, hourly noise, notes,
-      quakes marked. School data when DRI's server exists; experiment mode later.
+      quakes marked. School data when DRI's server exists; experiment mode later. Usability
+      fixes from Gus's first test (D44); optional: a log/linear frequency-axis toggle.
 - [ ] Live views: optional, later (D37: delayed data serve every planned activity).
 - [ ] Campus apps: School Pulse (real campus), Game Night Quake, Bus Detective, Campus
       Wave Speed, Signal Detective labeling.

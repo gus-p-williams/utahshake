@@ -4,6 +4,31 @@ Newest first. Each entry: date, decision, why, consequences.
 
 ## 2026-11-30
 
+**D44. School Shake Viewer: every mark explains itself; the spectrogram shows every
+frequency.** Gus, 2026-11-30 (session D16-viewer-fixes, from Gus's test of the HEB example).
+
+- **Marks explain themselves.** Each plot's legend lists only the marks drawn: a flag is a note
+  at one time; a shaded span is a note with a start and end; P and S; the yellow box is what
+  Zoom in shows; "Not published yet". Pointing at a mark, tapping it, or the keyboard cursor
+  shows its note, and clicking a mark selects the note in the list. Stretches of 10 minutes or
+  more with no data are labeled.
+- **The band rule (Gus).** The zoom panel's spectrogram always shows every frequency and dims
+  nothing, even when the trace above it is filtered. The trace's band is marked by two dashed
+  edges and a label ("Trace above: 1–10 Hz · the spectrogram shows every frequency"). The
+  Filter menu and a drag on the spectrogram both set it and stay in step; Raw shows no edges.
+  It is the shared spectrogram view's `bandStyle: 'edges'`. Quake Explorer B keeps the default
+  `'dim'`, where the band is the point of the step.
+- **Notes.** Notes are readable lines (time, kind, words) with Zoom in, Edit and Delete, under a
+  short intro. Notes merge by content (a catalog quake by its event), so loading a file or
+  marking quakes again never doubles them. Ids in a notes file are ignored.
+- **The two lengths.** "Minutes per line" lays out the 24-hour page; "Zoom length" is what Zoom
+  in shows, drawn as the yellow box. A note's own length shows in the menu when Zoom in opens
+  a note.
+- **D16's small choices, kept.** The legends sit above the plots. Clicking a mark zooms and
+  selects. Double-click or Escape on the spectrogram means Raw.
+- **The frequency axis stays linear** (Gus: "probably leave as is, or perhaps a toggle"). An
+  optional log/linear toggle for the viewer only is a follow-up.
+
 **D43. Quake Explorer E, a prototype tab; horizontals in the offline samples.** Gus,
 2026-11-30 (session D13-magnitude, phase 2; builds on D41). Investigation E, "How big was
 it?", is a tab inside Quake Explorer marked Prototype. It has an All apps card under "In
