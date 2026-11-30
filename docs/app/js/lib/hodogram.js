@@ -76,6 +76,16 @@ export function clampWindow(t0, t1, full, minLen = 0.1, maxLen = Infinity) {
 }
 
 /**
+ * Radius of a motion plot's circle in a w × h canvas, leaving `margin` around it for labels.
+ * 0 when the canvas has no room, e.g. while its tab is hidden (0 × 0): a canvas arc with a
+ * negative radius throws.
+ */
+export function plotRadius(w, h, margin = 0) {
+  const r = Math.min(w, h) / 2 - margin;
+  return Number.isFinite(r) && r > 0 ? r : 0;
+}
+
+/**
  * Size of the motion in samples [i0, i1): the largest of |up| and the
  * horizontal distance sqrt(n² + e²). A plot scaled by it fits the whole
  * path, with the same scale across and up (a circle stays a circle).

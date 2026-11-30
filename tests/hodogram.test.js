@@ -2,10 +2,18 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   norm360, compassPoint, azimuthOf, alongAzimuth, windowIndices, clampWindow, motionScale,
-  TRUST, trustReport, parseColour, mixColour,
+  TRUST, trustReport, parseColour, mixColour, plotRadius,
 } from '../docs/app/js/lib/hodogram.js';
 
 const near = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg ?? ''} ${a} vs ${b}`);
+
+test('plotRadius: never negative, so a hidden (0 × 0) motion plot draws nothing instead of throwing', () => {
+  assert.equal(plotRadius(298, 298, 18), 131);
+  assert.equal(plotRadius(400, 298, 18), 131, 'the smaller side sets it');
+  assert.equal(plotRadius(0, 0, 18), 0, 'C hidden right after it opened (canvas arc threw with -18)');
+  assert.equal(plotRadius(30, 30, 18), 0, 'too small for the margin');
+  assert.equal(plotRadius(NaN, 100, 18), 0);
+});
 
 test('norm360 and compass points', () => {
   assert.equal(norm360(-10), 350);

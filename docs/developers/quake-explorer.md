@@ -89,7 +89,10 @@ quake and investigation.
   S time is the saved computer pick or a fresh AIC pick, kept only if its S − P fits the crust
   model. `tests/clear-s.test.js` fails if a note's count no longer matches the samples.
 - **Particle motion** uses 1–5 Hz and a window from 0.05 s before to 0.5 s after the P pick;
-  stations beyond 100 km get a "far" warning.
+  stations beyond 100 km get a "far" warning. While C's tab is hidden its canvases are 0 × 0,
+  so `MotionView` skips drawing (a circle's radius, `plotRadius` in `lib/hodogram.js`, is never
+  negative); its ResizeObserver redraws when C is shown again. Before this, opening C by a
+  quake load and switching tabs at once threw a canvas error.
 - **Distant quakes** are recorded at stations near the schools, shown downsampled to 20
   samples per second; travel times come from the precomputed iasp91 table, because the
   EarthScope travel-time web service has been retired.
