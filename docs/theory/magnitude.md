@@ -111,8 +111,8 @@ distance. To get a magnitude from any station:
 3. add the number from Richter's table for that distance.
 
 The rule about little wiggles is our reading of how the University of Utah measures: they don't
-publish it, but read this way our swings match the ones they store within about 2% on 37 of the
-38 sideways sensors we checked.
+publish it, but read this way our swings match the ones they store within 10% on 96 of every
+100 sideways sensors we checked (33 Utah quakes), most of them within 2%.
 
 | Distance | Add | Distance | Add |
 | -------- | --- | -------- | --- |

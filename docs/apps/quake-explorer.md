@@ -236,7 +236,8 @@ site, whichever quake is loaded.
    shaded window, where the quake's waves are. A swing runs from one big turn of the pen to the
    next: little wiggles smaller than a tenth of the biggest swing don't end it. That rule is our
    reading of how the University of Utah measures; they don't publish it, but read this way our
-   swings match theirs within about 2% on 37 of the 38 sideways sensors we checked. Choose a
+   swings match theirs within 10% on 96 of every 100 sideways sensors we checked (33 Utah
+   quakes), most of them within 2%. Choose a
    station in the menu, or click its dot or its row in the table. If a mark sits on the wrong
    wiggle, click a bigger swing to move it;
    **Put back the app's marks** undoes your changes.

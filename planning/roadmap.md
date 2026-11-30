@@ -121,8 +121,9 @@ motion, audification, amplitude against distance, spectra.
       Wood-Anderson module (`lib/magnitude.js`), checked against UUSS's stored amplitudes.
 - [x] Quake Explorer investigation E, "How big was it?", as a prototype tab under
       "In development" (D43, 2026-11-30).
-- [ ] Measure the swing as UUSS probably does: skip reversals smaller than 10% of the biggest
-      swing, explained plainly on the page (Gus, 2026-11-30; D43).
+- [x] Measure the swing as UUSS probably does: skip reversals smaller than 10% of the biggest
+      swing, explained plainly on the page (Gus, 2026-11-30; D43). Checked on held-out quakes:
+      5% and 10% tie, both better than every reversal, 20% reads high.
 - [ ] A trial; then D22, D23 and E11 change when E graduates.
 
 ## Stage 4 — Switch to UHSN data
