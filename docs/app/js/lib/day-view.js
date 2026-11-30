@@ -265,12 +265,14 @@ export const newNoteId = () => `n${Date.now().toString(36)}${(nextId++).toString
  * ms (end, p, s null if not given). Returns null if start is not a time or end is before it.
  */
 export function makeNote({ id, start, end = null, kind = 'other', label = '', source = '', p = null, s = null }) {
-  const startMs = typeof start === 'number' ? start : msOf(start);
-  const endMs = end == null ? null : (typeof end === 'number' ? end : msOf(end));
+  // whole milliseconds, as a notes file keeps them (ISO 8601), so a note read back is the same note
+  const ms = (v) => (v == null ? null : Math.round(typeof v === 'number' ? v : msOf(v)));
+  const startMs = ms(start);
+  const endMs = ms(end);
   if (!Number.isFinite(startMs)) return null;
   if (endMs != null && !(Number.isFinite(endMs) && endMs >= startMs)) return null;
-  const pMs = p == null ? null : (typeof p === 'number' ? p : msOf(p));
-  const sMs = s == null ? null : (typeof s === 'number' ? s : msOf(s));
+  const pMs = ms(p);
+  const sMs = ms(s);
   return {
     id: id ? cleanText(id, 40) : newNoteId(),
     start: startMs,
@@ -289,7 +291,8 @@ export function makeNote({ id, start, end = null, kind = 'other', label = '', so
  *     "notes": [ { "start": ISO, "end": ISO or null, "kind": "school", "label": "…",
  *                  "source": "…", "p": ISO, "s": ISO } ] }
  * Times are UTC (ISO 8601). Unknown kinds become "other"; unknown fields are ignored; notes
- * that can't be read are skipped and counted.
+ * that can't be read are skipped and counted. Every note read gets a new id, even if the file
+ * has "id" fields: ids made by hand (1, 2, …) would otherwise collide with other notes.
  * @returns {{station: string, title: string, notes: object[], skipped: number}}
  * @throws {Error} with a plain message if this is not a notes file
  */
@@ -306,7 +309,7 @@ export function parseNotesFile(input) {
   const notes = [];
   let skipped = 0;
   for (const raw of obj.notes) {
-    const n = raw && typeof raw === 'object' ? makeNote(raw) : null;
+    const n = raw && typeof raw === 'object' ? makeNote({ ...raw, id: undefined }) : null;
     if (n) notes.push(n); else skipped++;
   }
   notes.sort((a, b) => a.start - b.start);
@@ -333,23 +336,38 @@ export function notesFile({ station = '', title = '', notes = [], generatedMs = 
 }
 
 /** A note's identity when merging: the same times, kind and words make the same note. */
-const noteKey = (n) => [n.start, n.end, n.kind, n.label, n.p, n.s].join('|');
+/**
+ * A note's identity when merging. A quake marked from the catalog is the same quake whatever
+ * its words say (the catalog may have revised its magnitude): its source names the event. Any
+ * other note is the same note when its times, kind and words are the same.
+ */
+export function noteKey(n) {
+  if (n.kind === 'quake' && /^USGS ComCat, event \S/.test(n.source)) return `quake|${n.source}`;
+  return [n.start, n.end, n.kind, n.label, n.p, n.s].join('|');
+}
 
 /**
- * Notes merged with more notes, sorted by start: an incoming note replaces the one with its
- * id (a quake marked again), and is left out if a note with the same times, kind and words is
- * already there. Files don't keep ids, so this is what stops the example's notes, or a notes
- * file opened twice, from being added twice.
+ * Notes merged with more notes, sorted by start. An incoming note that is the same note as one
+ * already there (same id, or the same noteKey) replaces it and keeps its id; any other is added.
+ * Files keep no ids, so this is what stops the example's notes, a notes file opened twice, or
+ * the day's quakes marked again after a reload, from being added twice.
  */
 export function mergeNotes(existing, incoming) {
-  const byId = new Map(existing.map((n) => [n.id, n]));
-  const keys = new Set(existing.map(noteKey));
+  const out = [...existing];
+  const byId = new Map(out.map((n, i) => [n.id, i]));
+  const byKey = new Map(out.map((n, i) => [noteKey(n), i]));
   for (const n of incoming) {
-    if (!byId.has(n.id) && keys.has(noteKey(n))) continue;
-    byId.set(n.id, n);
-    keys.add(noteKey(n));
+    const i = byId.get(n.id) ?? byKey.get(noteKey(n));
+    if (i == null) {
+      byId.set(n.id, out.length);
+      byKey.set(noteKey(n), out.length);
+      out.push(n);
+    } else {
+      out[i] = { ...n, id: out[i].id };
+      byKey.set(noteKey(n), i);
+    }
   }
-  return [...byId.values()].sort((a, b) => a.start - b.start);
+  return out.sort((a, b) => a.start - b.start);
 }
 
 /** The notes that touch [startMs, endMs) (a point note at its start; a quake also at its S). */
@@ -392,15 +410,17 @@ export function kindLabel(kind) {
  * The notes under a moment on a plot, nearest first: a flag (a note's start) or a quake's P or
  * S mark within tolMs of ms, then the notes whose span covers ms. Marks outside [lo, hi) are
  * not counted (on the helicorder, the line under the pointer: a flag at the end of one line is
- * drawn at the start of the next).
+ * drawn at the start of the next). `marks` names the marks the plot draws: the hourly noise
+ * draws flags but no P or S, so there a quake's flag must not lose to its P a few seconds on.
+ * @param {('flag'|'p'|'s')[]} [marks]
  * @returns {{note: object, part: 'flag'|'p'|'s'|'span', d: number}[]}
  */
-export function noteHits(notes, ms, tolMs, lo = -Infinity, hi = Infinity) {
+export function noteHits(notes, ms, tolMs, lo = -Infinity, hi = Infinity, marks = ['flag', 'p', 's']) {
   const out = [];
   for (const n of notes) {
     let best = null;
     for (const [part, t] of [['flag', n.start], ['p', n.p], ['s', n.s]]) {
-      if (t == null || t < lo || t >= hi) continue;
+      if (t == null || t < lo || t >= hi || !marks.includes(part)) continue;
       const d = Math.abs(ms - t);
       if (d <= tolMs && (!best || d < best.d)) best = { note: n, part, d };
     }
@@ -420,9 +440,12 @@ export function noteHits(notes, ms, tolMs, lo = -Infinity, hi = Infinity) {
  * @param {{startMs:number, endMs:number}|null} [a.zoom] the yellow box (helicorder only)
  * @param {number|null} [a.publicUntilMs] shaded from here to endMs
  * @param {boolean} [a.arrivals=true] this plot draws quakes' P and S marks
+ * @param {number} [a.shadeStepMs=0] the plot shades whole steps only (the hourly noise: an hour
+ *   is shaded when it starts at or after publicUntilMs), so "Not published yet" is listed only
+ *   if a whole step is shaded
  * @returns {{id: string, icon: 'flag'|'span'|'ps'|'zoom'|'unpublished', kind?: string, text: string}[]}
  */
-export function legendEntries({ notes = [], startMs, endMs, zoom = null, publicUntilMs = null, arrivals = true }) {
+export function legendEntries({ notes = [], startMs, endMs, zoom = null, publicUntilMs = null, arrivals = true, shadeStepMs = 0 }) {
   const flags = new Set();
   const spans = new Set();
   let ps = false;
@@ -442,7 +465,9 @@ export function legendEntries({ notes = [], startMs, endMs, zoom = null, publicU
   }
   if (ps) out.push({ id: 'ps', icon: 'ps', text: 'when a quake’s P and S waves should arrive' });
   if (zoom && zoom.endMs > startMs && zoom.startMs < endMs) out.push({ id: 'zoom', icon: 'zoom', text: 'What Zoom in shows' });
-  if (publicUntilMs != null && publicUntilMs < endMs) out.push({ id: 'unpublished', icon: 'unpublished', text: 'Not published yet' });
+  const shadedFrom = publicUntilMs == null ? null
+    : shadeStepMs > 0 ? startMs + Math.ceil((publicUntilMs - startMs) / shadeStepMs) * shadeStepMs : publicUntilMs;
+  if (shadedFrom != null && shadedFrom < endMs) out.push({ id: 'unpublished', icon: 'unpublished', text: 'Not published yet' });
   return out;
 }
 

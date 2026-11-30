@@ -6,9 +6,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
   ZOOM_FILTERS, zoomFilterOptions, zoomFilter, spectrogramBand, afterSpectrogramBand, draggedFilter, traceFilterName,
+  zoomLengthMenu, fmtZoomLength,
 } from '../docs/app/js/shake-viewer/zoom-filter.js';
-import { traceBandLabel, bandLabel, fmtHzPlain } from '../docs/app/js/quake-explorer/spectrogram-view.js';
-import { HELI_FILTERS } from '../docs/app/js/shake-viewer/config.js';
+import { traceBandLabel, bandLabel, fmtHzPlain, SpectrogramView } from '../docs/app/js/quake-explorer/spectrogram-view.js';
+import { HELI_FILTERS, ZOOM_SPANS } from '../docs/app/js/shake-viewer/config.js';
 
 test('each preset marks its own edges on the spectrogram; raw marks none', () => {
   for (const f of ZOOM_FILTERS) {
@@ -77,6 +78,54 @@ test('fmtHzPlain drops only a needless ".0"; Quake Explorer B keeps its own labe
   assert.equal(fmtHzPlain(10), '10');
   assert.equal(fmtHzPlain(0.5), '0.50');
   assert.match(bandLabel({ lo: 1, hi: 10 }, true).choices[0], /^1\.0–10 Hz/);
+});
+
+test('Zoom length menu: the usual lengths; a note opened at its own length is listed, in order, and selected', () => {
+  assert.deepEqual(ZOOM_SPANS.map(fmtZoomLength), ['1 min', '2 min', '5 min', '10 min', '30 min', '1 hour']);
+  const usual = zoomLengthMenu(ZOOM_SPANS, 300);
+  assert.equal(usual.value, '300');
+  assert.equal(usual.options.length, ZOOM_SPANS.length);
+  const note = zoomLengthMenu(ZOOM_SPANS, 41 * 60, 'note length');
+  assert.equal(note.value, 'shown');
+  assert.deepEqual(note.options.map((o) => o.label), ['1 min', '2 min', '5 min', '10 min', '30 min', '41 min (note length)', '1 hour']);
+  assert.equal(zoomLengthMenu(ZOOM_SPANS, 90).options[1].label, '1.5 min (note length)');
+  assert.equal(zoomLengthMenu(ZOOM_SPANS, null).value, String(ZOOM_SPANS[0]));
+  assert.equal(fmtZoomLength(45), '45 s');
+});
+
+/** What SpectrogramView._drawBand draws for a band style, on a stub that records every call. */
+function drawBand(style) {
+  const calls = [];
+  const state = {};
+  const ctx = new Proxy(state, {
+    get(t, k) {
+      if (k in t) return t[k];
+      if (k === 'measureText') return () => ({ width: 20 });
+      return (...args) => calls.push({ fn: k, args, alpha: t.globalAlpha ?? 1 });
+    },
+    set(t, k, v) { t[k] = v; return true; },
+  });
+  const view = Object.create(SpectrogramView.prototype); // no canvas needed: only the drawing is tested
+  Object.defineProperty(view, '_plotH', { value: 200 });
+  Object.assign(view, {
+    ctx, bandStyle: style, band: { lo: 10, hi: 30 }, selectable: true, _hotEdge: null,
+    _col: { bg: '#fff', text: '#555', accent: '#00f', accentText: '#fff' },
+    _yOfF: (f) => 200 * (1 - f / 50), // 30 Hz at y 80, 10 Hz at y 160
+  });
+  view._drawBand(400);
+  return calls;
+}
+
+test('band styles, drawn: "dim" covers the plot outside the band; "edges" leaves the picture whole and dashes the edges', () => {
+  const wide = (calls) => calls.filter((c) => c.fn === 'fillRect' && c.args[0] === 0 && c.args[2] === 400);
+  const dim = drawBand('dim');
+  assert.deepEqual(wide(dim).map((c) => c.args), [[0, 0, 400, 80], [0, 160, 400, 40]], 'above 30 Hz and below 10 Hz');
+  assert.ok(wide(dim).every((c) => c.alpha === 0.6));
+  assert.ok(!dim.some((c) => c.fn === 'setLineDash'), 'solid edges');
+  const edges = drawBand('edges');
+  assert.deepEqual(wide(edges), [], 'nothing dimmed');
+  assert.equal(edges.filter((c) => c.fn === 'setLineDash' && c.args[0].length).length, 2, 'two dashed edges');
+  assert.equal(edges.filter((c) => c.fn === 'fillText').map((c) => c.args[0]).join(' '), '30 Hz 10 Hz', 'edge labels without ".0"');
 });
 
 test('the viewer marks only the band edges; Quake Explorer B still dims outside its band', () => {

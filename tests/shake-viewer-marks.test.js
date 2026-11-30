@@ -61,6 +61,20 @@ test('noteHits: a flag within reach, then spans; P and S marks; only on the line
   assert.equal(DV.noteHits(example, rowEnd + 2000, tol, rowEnd, rowEnd + 1800000)[0].note, eight);
 });
 
+test('noteHits on the hourly noise: a quake\'s flag stays readable beside its P and S (the chart draws no P or S)', () => {
+  // a real quake note: P and S a few seconds after the origin, as quakeNote makes them
+  const ev = { id: 'uu123', timeMs: utc('2026-11-17T18:00:00Z'), mag: 2.1, place: 'near Heber', lat: 40.6, lon: -111.3, depthKm: 7 };
+  const q = DV.quakeNote(ev, { lat: 40.5, lon: -111.4 }, { vp: 5.8, vs: 3.3, table: null });
+  assert.ok(q.p - q.start > 1000 && q.s - q.p > 1000);
+  const tol = (6 * 24 * 3600000) / 900; // 6 px on a 900 px day: about 96 s
+  for (const off of [-60000, -5000, 0, 5000, 30000, 60000]) {
+    const hits = DV.noteHits([q], q.start + off, tol, DAY.startMs, DAY.endMs, ['flag']);
+    assert.deepEqual(hits.map((h) => h.part), ['flag'], `${off / 1000} s from the flag`);
+  }
+  // the helicorder draws P and S, so there the nearest of the three wins
+  assert.equal(DV.noteHits([q], q.p + 200, 2000)[0].part, 'p');
+});
+
 test('noteWhenText: Mountain time, one AM/PM for a span within a half day, seconds only when there are some', () => {
   const at = (s, e) => DV.noteWhenText({ start: utc(s), end: e ? utc(e) : null });
   assert.equal(at('2026-11-17T14:40:00Z'), '7:40 AM');
@@ -83,6 +97,55 @@ test('mergeNotes: the same note twice is kept once (files keep no ids); a quake 
   assert.equal(m.length, example.length + 1);
   assert.equal(m.find((n) => n.id === 'usgs-x').label, 'M2.5 near Heber (revised)');
   assert.deepEqual(m.map((n) => n.start), [...m.map((n) => n.start)].sort((a, b) => a - b), 'sorted by start');
+});
+
+test('Mark quakes again after a reload or a notes file: each quake once, even with fractional P and S', () => {
+  const ev = { id: 'uu123', timeMs: utc('2026-11-17T18:00:00Z'), mag: 2.1, place: 'near Heber', lat: 40.6, lon: -111.3, depthKm: 7 };
+  const st = { lat: 40.5, lon: -111.4 };
+  const opt = { vp: 5.8, vs: 3.3, table: null };
+  const q = DV.quakeNote(ev, st, opt);
+  assert.ok(Number.isInteger(q.p) && Number.isInteger(q.s), 'whole milliseconds, as the file keeps them');
+  // through localStorage or a downloaded file: ISO times, no ids
+  const back = DV.parseNotesFile(JSON.stringify(DV.notesFile({ station: 'UU.HEB', notes: [q] }))).notes;
+  assert.notEqual(back[0].id, q.id, 'a fresh id after the round trip');
+  assert.equal(back[0].p, q.p);
+  const merged = DV.mergeNotes(back, [DV.quakeNote(ev, st, opt)]);
+  assert.equal(merged.length, 1);
+  assert.equal(merged[0].id, back[0].id, 'the note already in the list keeps its id');
+  // the catalog revised the magnitude: still the same quake (its source names the event), replaced
+  const revised = DV.quakeNote({ ...ev, mag: 2.3 }, st, opt);
+  const m2 = DV.mergeNotes(back, [revised]);
+  assert.equal(m2.length, 1);
+  assert.match(m2[0].label, /^M2\.3 /);
+  // a different event is a different quake
+  assert.equal(DV.mergeNotes(back, [DV.quakeNote({ ...ev, id: 'uu124' }, st, opt)]).length, 2);
+  assert.equal(DV.noteKey(q), 'quake|USGS ComCat, event uu123');
+});
+
+test('notes files: ids in a file are not kept, so hand-numbered notes never overwrite others', () => {
+  const a = DV.parseNotesFile({ version: 1, notes: [{ id: '1', start: '2026-11-17T15:00:00Z', label: 'A' }] }).notes;
+  const b = DV.parseNotesFile({ version: 1, notes: [{ id: '1', start: '2026-11-17T16:00:00Z', label: 'B' }] }).notes;
+  assert.notEqual(a[0].id, '1');
+  assert.deepEqual(DV.mergeNotes(a, b).map((n) => n.label), ['A', 'B']);
+  const same = DV.parseNotesFile({ version: 1, notes: [
+    { id: 'x', start: '2026-11-17T15:00:00Z', label: 'first' }, { id: 'x', start: '2026-11-17T15:05:00Z', label: 'second' },
+  ] }).notes;
+  assert.equal(same.length, 2);
+  assert.notEqual(same[0].id, same[1].id, 'two notes with one id in a file stay two notes');
+  assert.equal(DV.mergeNotes([], same).length, 2);
+  // times are kept to whole milliseconds
+  const n = DV.makeNote({ start: 1000.4, end: 2000.6, p: 1500.5 });
+  assert.deepEqual([n.start, n.end, n.p], [1000, 2001, 1501]);
+});
+
+test('legend on the hourly noise: "Not published yet" only when a whole hour is shaded', () => {
+  const at = (h, m = 0) => DAY.startMs + h * 3600000 + m * 60000;
+  const noise = (pu) => DV.legendEntries({ notes: [], ...DAY, publicUntilMs: pu, arrivals: false, shadeStepMs: DV.HOUR_MS }).map((e) => e.id);
+  assert.deepEqual(noise(at(21)), ['unpublished'], 'up to 9 pm: the hours from 9 pm are shaded');
+  assert.deepEqual(noise(at(23, 30)), [], 'up to 11:30 pm: no hour starts after it, nothing shaded');
+  assert.deepEqual(noise(at(22, 10)), ['unpublished'], 'the 11 pm hour is shaded');
+  // the helicorder shades from the moment itself
+  assert.deepEqual(DV.legendEntries({ notes: [], ...DAY, publicUntilMs: at(23, 30) }).map((e) => e.id), ['unpublished']);
 });
 
 test('noDataSpans: missing samples, and the parts of the day before and after the record', () => {

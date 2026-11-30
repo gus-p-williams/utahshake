@@ -88,6 +88,10 @@ pictures in the legend and the notes list are small SVGs (`markIcon` in `app.js`
 CSS color. Pointing at a mark (`noteHits`: a flag or P/S mark within 7 px on the line under the
 pointer, then the spans covering it), tapping it, or the keyboard cursor within half a minute,
 shows `mark-tip.js`'s box; clicking also calls `onSelectNote`. Clicking a mark still zooms in.
+The noise chart draws flags but no P or S, so it asks `noteHits` for flags only (otherwise a
+quake's P, a few seconds after its flag, would win and hide the flag); its keyboard cursor reads
+the hour's notes and Enter selects the first. Its legend lists "Not published yet" only when a
+whole hour is shaded (`shadeStepMs`).
 
 **No data.** `noDataSpans` finds stretches of at least 10 minutes with no samples (before the
 record, NaN runs, after it), up to `publicUntil`; `app.js` labels them "no data from … to …",
@@ -100,6 +104,9 @@ The noise chart labels the same stretches.
 the trace can be zoomed and slid inside it. The yellow box on the helicorder is `zoomView()`,
 the part on screen: `app.js` wraps `traceView.draw` (as `followTraceView` does) to move the box
 and the panel's title after every zoom and slide. CSV and "Note this window" use the same view.
+**Zoom in** on a note with a start and end opens it at its own length (plus half a minute each
+side); the Zoom length menu then lists and selects that length, "41 min (note length)"
+(`zoomLengthMenu`), so the menu always says how long a window is open.
 
 Filter and band (`zoom-filter.js`): the menu holds the presets (the helicorder's bands, then
 raw) and, once a band has been dragged on the spectrogram, that band ("2–8 Hz (from the
@@ -121,9 +128,13 @@ order: school, traffic, event, experiment, quake, weather, station, other (the r
 ```
 
 Notes are kept per station in `localStorage` (`uhsn.shakeViewer.notes.<NET.STA>`) and in the
-file the teacher downloads. Files keep no ids, so `mergeNotes` drops an incoming note whose
-times, kind and words match one already there (the example loaded twice, a file opened twice)
-and replaces one with the same id (a quake marked again). Labels are cut to 120 characters
+file the teacher downloads. Files keep no ids, and `parseNotesFile` gives every note read a new
+id even if a file has "id" fields (hand-numbered ids would collide). Times are whole
+milliseconds (`makeNote` rounds them, as the file's ISO times do), so a note read back is the
+same note. `mergeNotes` treats an incoming note as one already there when `noteKey` matches:
+for a quake marked from the catalog, its source (the event id), so marking the quakes again,
+even after a reload, updates them; for any other note, its times, kind and words. A match
+replaces the note and keeps its id. Labels are cut to 120 characters
 with control characters removed and are always escaped. No student data: the page says so where
 notes are written. The example's bell times are sourced in each note and in
 `planning/shake-viewer-sources.md`.
@@ -133,6 +144,11 @@ The list shows each note as a readable line (`noteWhenText`, `kindLabel`, the wo
 and edits update the line and the plots in place (the list is re-sorted on Done). Clicking a
 line selects the note (`state.selectedId`); the plots emphasize it, and a click on a mark
 selects its note and scrolls only the list (not the page) to it.
+
+**A new day starts clean.** `showDay` counts days (`state.dayId`), cancels placing a note, and
+clears the zoom, the dragged band and the selection. Anything that awaits a reply (the example
+notes, Mark quakes, `showDay`'s own repaint) checks the count afterwards and drops a reply that
+belongs to the day before, so it can't be saved under the new station.
 
 ## The test folder
 
@@ -149,9 +165,11 @@ its `ABOUT.txt`. Without `--demo` it writes any stations and span to
 
 `npm test` runs `day-view.test.js` (time zones, geometry, levels, notes files including the
 example's labels against their times, arrivals, CSV), `shake-viewer-marks.test.js` (legend
-entries from what is drawn, the note under a point, note times, merging, no-data stretches and
-the test folder's 5 am start), `shake-viewer-zoom-filter.test.js` (each filter's band edges on
-the spectrogram, the menu and a drag in step, the label on the plot), `mseed-index.test.js` (against
+entries from what is drawn, the note under a point on each plot, note times, merging, quakes
+through a notes file and marked again, ids in files, no-data stretches and the test folder's
+5 am start), `shake-viewer-zoom-filter.test.js` (each filter's band edges on the spectrogram,
+the menu and a drag in step, the label on the plot, the Zoom length menu, and the two band
+styles as drawn on a recording stub), `mseed-index.test.js` (against
 seisplotjs on a real sample), `uhsn-source.test.js` (a made-up folder across midnight, with
 and without `Range`), `uhsn-demo-tree.test.js` (the test folder against the spec) and
 `uhsn-check-tree.test.js` (the checker for DRI's server on the test folder). After

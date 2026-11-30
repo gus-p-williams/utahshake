@@ -104,8 +104,9 @@ catalog: something near the station. Its spectrogram shows mostly low notes, 2�
 lines at 1 and 10 Hz mark the band the trace above uses.*
 
 - **Zoom length:** 1 minute to 1 hour, how much of the day Zoom in opens. It is the yellow box
-  on the helicorder, and the box changes size with it. **◀ Earlier** and **Later ▶** step along
-  the day.
+  on the helicorder, and the box changes size with it. A note with a start and an end opens at
+  its own length, and the menu says so (for example "41 min (note length)"). **◀ Earlier** and
+  **Later ▶** step along the day.
 - **Drag** the trace to slide it, and zoom further with the mouse wheel or **＋ −**: the yellow
   box follows, so it always shows what is on screen here.
 - **The spectrogram** (as in [Quake Explorer](quake-explorer.md#b)): time across, pitch up, color
@@ -134,7 +135,7 @@ in Heber City for that Tuesday. Does the town get busier when school starts?
 
 - Each note is one line: when (Mountain time), its kind and its words. **Click a note** to light
   up its mark on the plots; **click a mark** on a plot to find its note here.
-- **Zoom in** opens the note's time in the zoom panel. **Edit** opens its time, an optional end
+- **Zoom in** opens the note in the zoom panel (a span at its own length). **Edit** opens its time, an optional end
   time (for a span), kind and words; **Done** closes them. **Delete** removes it.
 - **Add a note on the helicorder:** the label on the plot then says "Click the line where your
   note goes", and the box by the pointer gives the time. Click, then type what happened.
@@ -144,8 +145,8 @@ in Heber City for that Tuesday. Does the town get busier when school starts?
   iasp91 Earth model farther away).
 - Notes stay in this browser, one set per station, unless you download them. **Download notes**
   saves them as a small file (JSON); **Open a notes file** adds them on any computer, which is
-  how a class shares them. A note that is already in the list isn't added twice. Nothing is
-  uploaded.
+  how a class shares them. A note that is already in the list isn't added twice, and marking
+  the quakes again updates them rather than adding them again. Nothing is uploaded.
 - **No student names.** Write what happened, not who did it.
 
 ## 5. Noise in each hour
@@ -158,7 +159,8 @@ values, in counts), with the example's notes: flags at the bell times, the lunch
 Each bar is one hour; the [seismic carpet](../theory/plots.md#months-at-a-glance-the-seismic-carpet)
 stacks many days of these. **Click a bar** to open that hour in the zoom panel. Choose the band
 at the top right. Notes show here as on the helicorder (with their own legend); point at one to
-read it.
+read it. With the keyboard, Tab to the chart: the arrow keys choose an hour and read its notes,
+and Enter opens it.
 
 ## The test folder { #the-test-folder }
 

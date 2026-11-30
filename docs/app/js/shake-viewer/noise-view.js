@@ -10,7 +10,8 @@
 // short gray dash, and a run of them is labeled (e.g. "no data from 12:00 AM to 5:00 AM").
 // How to use it is on the plot (D35): "Click a bar to look at that hour" ("Tap" on touch
 // screens) in a pill above the bars, bold until used, then faint. Keyboard: Tab to the chart,
-// left/right choose an hour, Enter opens it in the zoom panel.
+// left/right choose an hour (its notes are emphasized and read in the box), Enter opens it in
+// the zoom panel and selects the hour's first note.
 import { niceStep } from '../lib/signal.js';
 import { spanSegments, noteHits, TIME_ZONE, HOUR_MS } from '../lib/day-view.js';
 import { tipLines, sayLine, showTip } from './mark-tip.js';
@@ -287,7 +288,7 @@ export class NoiseView {
     this.cue.hidden = !this.levels;
     this.cue.textContent = `${this.touch ? 'Tap' : 'Click'} a bar to look at that hour`;
     this.cue.classList.toggle('learned', this.learned);
-    this.canvas.setAttribute('aria-label', 'Noise in each hour of the day. Left and right arrows choose an hour; Enter opens it.');
+    this.canvas.setAttribute('aria-label', 'Noise in each hour of the day. Left and right arrows choose an hour and read its notes; Enter opens it (and selects its first note).');
   }
 
   /** The bar (hour index) and the moment under the pointer, or {i: -1}. */
@@ -300,24 +301,37 @@ export class NoiseView {
     return { i: Math.min(G.n - 1, Math.floor((x - LEFT) / G.barW)), ms: this.startMs + ((x - LEFT) / G.plotW) * G.n * HOUR_MS };
   }
 
-  /** The notes under moment ms: a note's line within HIT_PX, then the spans covering it. */
+  /**
+   * The notes under moment ms: a note's flag line within HIT_PX, then the spans covering it.
+   * Only flags count as marks here: this chart draws no P or S (they are on the helicorder).
+   */
   _hitsAt(ms) {
     if (!this.levels || ms == null) return [];
     const G = this._geom;
-    return noteHits(this.notes, ms, (HIT_PX * G.n * HOUR_MS) / G.plotW, this.startMs, this.startMs + G.n * HOUR_MS)
-      .filter((h) => h.part === 'flag' || h.part === 'span'); // P and S are drawn on the helicorder only
+    return noteHits(this.notes, ms, (HIT_PX * G.n * HOUR_MS) / G.plotW, this.startMs, this.startMs + G.n * HOUR_MS, ['flag']);
+  }
+
+  /** The notes in hour i (for the keyboard cursor): flags in it, then spans begun earlier that reach into it. */
+  _hitsInHour(i) {
+    const t = this.startMs + i * HOUR_MS;
+    const flags = this.notes.filter((n) => n.start >= t && n.start < t + HOUR_MS).map((note) => ({ note, part: 'flag' }));
+    const spans = this.notes.filter((n) => n.end != null && n.start < t && n.end > t).map((note) => ({ note, part: 'span' }));
+    return [...flags, ...spans];
+  }
+
+  /** Emphasize these notes and read them in the box at x (inside the chart, under the flags). */
+  _showHits(hits, x) {
+    const before = this.hits;
+    this.hits = hits;
+    if (hits.length) showTip(this.tip, tipLines(hits), { x, top: -1e9, bottom: TOP + 6, width: this._geom.w });
+    else this._hideTip();
+    if (before.length !== hits.length || before.some((h, i) => h.note !== hits[i]?.note)) this.draw();
   }
 
   _explain(ms) {
-    const before = this.hits;
-    this.hits = this._hitsAt(ms);
-    if (this.hits.length) {
-      const G = this._geom;
-      const h = this.hits[0];
-      const x = this._xOfMs(G, h.part === 'flag' ? h.note.start : ms);
-      showTip(this.tip, tipLines(this.hits), { x, top: -1e9, bottom: TOP + 6, width: G.w }); // inside, under the flags
-    } else this._hideTip();
-    if (before.length !== this.hits.length || before.some((h, i) => h.note !== this.hits[i]?.note)) this.draw();
+    const hits = this._hitsAt(ms);
+    const h = hits[0];
+    this._showHits(hits, h ? this._xOfMs(this._geom, h.part === 'flag' ? h.note.start : ms) : 0);
   }
 
   _hideTip() {
@@ -325,13 +339,13 @@ export class NoiseView {
     if (this.tip) this.tip.hidden = true;
   }
 
-  _open(i, ms) {
+  /** Open hour i in the zoom panel; the first of these notes (a mark clicked, or the hour's notes) is selected too. */
+  _open(i, hits = []) {
     if (!this.levels || i < 0) return;
     this.learned = true;
     this._updateCue();
     this.onPick(this.startMs + i * HOUR_MS);
-    const hit = ms == null ? null : this._hitsAt(ms)[0];
-    if (hit) this.onSelectNote(hit.note.id);
+    if (hits[0]) this.onSelectNote(hits[0].note.id);
   }
 
   _wire() {
@@ -344,7 +358,7 @@ export class NoiseView {
       down = null;
       if (moved) return;
       const at = this._at(e);
-      this._open(at.i, at.ms);
+      this._open(at.i, at.i >= 0 ? this._hitsAt(at.ms) : []);
       if (e.pointerType === 'touch' && at.i >= 0) {
         this._explain(at.ms);
         clearTimeout(this._tipTimer);
@@ -366,19 +380,19 @@ export class NoiseView {
       else if (e.key === 'ArrowRight') i = Math.min(n - 1, this.cursor < 0 ? 0 : i + 1);
       else if (e.key === 'Home') i = 0;
       else if (e.key === 'End') i = n - 1;
-      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this._open(i); return; }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this._open(i, this._hitsInHour(i)); return; }
       else return;
       e.preventDefault();
       this.cursor = i;
       const v = this.levels[i];
       const t = this.startMs + i * HOUR_MS;
-      // the notes in this hour, for screen readers
-      const inHour = this.notes.filter((x) => x.start < t + HOUR_MS && (x.end ?? x.start) >= t)
-        .map((note) => ({ note, part: note.end != null && note.start < t ? 'span' : 'flag' }));
+      // the hour's notes: emphasized, read in the box, and told to screen readers (as on the helicorder)
+      const inHour = this._hitsInHour(i);
+      this._showHits(inHour, LEFT + (i + 0.5) * this._geom.barW);
       const notes = inHour.length ? `. Notes: ${tipLines(inHour).map(sayLine).join('. ')}` : '';
       this.live.textContent = `${fmtSay.format(new Date(t))}: ${Number.isFinite(v) ? `${v.toFixed(1)} ${this.unit}` : 'no data'}${notes}`;
       this.draw();
     });
-    c.addEventListener('blur', () => { this.cursor = -1; this.draw(); });
+    c.addEventListener('blur', () => { this.cursor = -1; this.hits = []; this._hideTip(); this.draw(); });
   }
 }

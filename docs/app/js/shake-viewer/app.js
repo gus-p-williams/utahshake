@@ -34,7 +34,9 @@ import { SpectrogramView, followTraceView } from '../quake-explorer/spectrogram-
 import { esc, showCredits, downloadCsv } from '../ui/page.js';
 import { HelicorderView } from './helicorder-view.js';
 import { NoiseView } from './noise-view.js';
-import { zoomFilterOptions, zoomFilter, spectrogramBand, afterSpectrogramBand, traceFilterName } from './zoom-filter.js';
+import {
+  zoomFilterOptions, zoomFilter, spectrogramBand, afterSpectrogramBand, traceFilterName, zoomLengthMenu,
+} from './zoom-filter.js';
 import {
   STAND_INS, EXAMPLE, UHSN_DEMO_BASE, HELI_FILTERS, NOISE_BANDS, ZOOM_SPANS, DEFAULT_ZOOM_SEC, QUAKES,
 } from './config.js';
@@ -71,7 +73,8 @@ const state = {
   rowSec: 1800,
   noiseBand: NOISE_BANDS[0].id,
   zoom: null, // {startMs, endMs, slice, filt}: the window loaded in the zoom panel
-  zoomSpan: DEFAULT_ZOOM_SEC,
+  zoomSpan: DEFAULT_ZOOM_SEC, // the Zoom length chosen (one of ZOOM_SPANS)
+  zoomWhy: null, // why the window open has another length (a note's own), for the menu
   zoomFilter: 'bp1-10', // an id in zoomFilterOptions
   dragged: null, // {lo, hi}: the band last dragged on the spectrogram
   notes: [],
@@ -81,6 +84,7 @@ const state = {
   quakesMarked: false,
   files: null, // {name, channels: Map(id -> Trace)}
   loadId: 0,
+  dayId: 0, // counts the days shown: a reply that comes back after another day opened is dropped
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -94,7 +98,7 @@ const heli = new HelicorderView({ canvas: $('heli'), cue: $('heli-cue'), live: $
   onSelectNote: (id) => selectNote(id, { fromPlot: true }),
 });
 const noise = new NoiseView({ canvas: $('noise'), cue: $('noise-cue'), live: $('noise-live'), tip: $('noise-tip') }, {
-  onPick: (startMs) => { state.zoomSpan = 3600; $('zoom-span').value = '3600'; openZoom(startMs + 1800000); $('zoom-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); },
+  onPick: (startMs) => { state.zoomSpan = 3600; openZoom(startMs + 1800000); $('zoom-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); },
   onSelectNote: (id) => selectNote(id, { fromPlot: true }),
 });
 const traceView = new TraceView($('zoom-trace'), { interactive: true, axisUnit: 's' });
@@ -388,6 +392,8 @@ function gapsFor(trace, win, publicUntilMs) {
 }
 
 async function showDay({ trace, win, station, publicUntilMs }) {
+  const day = ++state.dayId;
+  setAddMode(false); // a note being placed belonged to the day before
   state.trace = trace;
   state.win = win;
   state.station = station;
@@ -399,6 +405,7 @@ async function showDay({ trace, win, station, publicUntilMs }) {
   state.quakesMarked = false;
   status('Filtering the day…');
   await tick();
+  if (day !== state.dayId) return; // another day opened meanwhile
   state.gaps = gapsFor(trace, win, publicUntilMs);
   const good = trace.data.reduce((n, v) => n + (Number.isNaN(v) ? 0 : 1), 0);
   const hours = good / trace.sampleRate / 3600;
@@ -477,7 +484,8 @@ function renderLegend() {
   const heliEntries = DV.legendEntries({ notes: state.notes, startMs, endMs, zoom: state.zoom ? zoomView() : null, publicUntilMs: state.publicUntilMs });
   const noted = heliEntries.some((e) => e.icon === 'flag' || e.icon === 'span');
   $('legend').innerHTML = legendHtml(heliEntries, noted ? 'Point at a flag or span (or tap it) to read its note.' : '');
-  const noiseEntries = DV.legendEntries({ notes: state.notes, startMs, endMs, publicUntilMs: state.publicUntilMs, arrivals: false });
+  // the noise chart shades whole hours (those starting at or after publicUntil) and draws no P or S
+  const noiseEntries = DV.legendEntries({ notes: state.notes, startMs, endMs, publicUntilMs: state.publicUntilMs, arrivals: false, shadeStepMs: DV.HOUR_MS });
   $('noise-legend').innerHTML = legendHtml(noiseEntries);
   $('noise-legend').hidden = !noiseEntries.length;
 }
@@ -494,6 +502,16 @@ function syncZoomFilterSelect() {
   sel.value = zoomPreset().id;
 }
 
+/** The Zoom length menu: the length chosen, or the length of the window open if it differs (zoom-filter.js). */
+function syncZoomSpanSelect() {
+  const z = state.zoom;
+  const shown = z ? Math.round((z.endMs - z.startMs) / 1000) : state.zoomSpan;
+  const menu = zoomLengthMenu(ZOOM_SPANS, shown, state.zoomWhy ?? undefined);
+  const sel = $('zoom-span');
+  sel.innerHTML = menu.options.map((o) => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join('');
+  sel.value = menu.value;
+}
+
 /** The spectrogram marks the edges of the band the trace uses (none for raw). */
 function showBandOnSpectrogram() {
   const b = spectrogramBand(zoomPreset());
@@ -502,6 +520,8 @@ function showBandOnSpectrogram() {
 
 function clearZoom() {
   state.zoom = null;
+  state.zoomWhy = null;
+  syncZoomSpanSelect();
   $('zoom-empty').hidden = false;
   $('zoom-body').hidden = true;
   $('zoom-title').textContent = '';
@@ -509,7 +529,11 @@ function clearZoom() {
   renderLegend();
 }
 
-function openZoom(centerOrWin) {
+/**
+ * Open a window in the zoom panel: the Zoom length centered on a moment, or a given window
+ * ({startMs, endMs}: Earlier/Later, or a note at its own length, `why` saying so in the menu).
+ */
+function openZoom(centerOrWin, { why } = {}) {
   if (!state.trace) return;
   const tr = state.trace;
   const sr = tr.sampleRate;
@@ -517,6 +541,9 @@ function openZoom(centerOrWin) {
     ? DV.zoomWindow(centerOrWin, state.zoomSpan, state.win.startMs, state.win.endMs)
     : centerOrWin;
   const span = win.endMs - win.startMs;
+  const sec = Math.round(span / 1000);
+  if (ZOOM_SPANS.includes(sec)) state.zoomSpan = sec;
+  state.zoomWhy = typeof centerOrWin === 'number' || ZOOM_SPANS.includes(sec) ? null : (why ?? state.zoomWhy);
   const pad = Math.min(60000, span * 0.2); // filter warm-up, outside the window shown
   const trEnd = tr.startMs + (tr.data.length / sr) * 1000;
   const a = Math.max(tr.startMs, win.startMs - pad);
@@ -527,6 +554,7 @@ function openZoom(centerOrWin) {
     startMs: tr.startMs + (i0 / sr) * 1000, data: Float32Array.from(tr.data.subarray(i0, i1)) };
   const wasOpen = !!state.zoom;
   state.zoom = { startMs: win.startMs, endMs: win.endMs, slice, filt: null };
+  syncZoomSpanSelect();
   $('zoom-empty').hidden = true;
   $('zoom-body').hidden = false;
   const unit = `s after ${fmtClock.format(new Date(win.startMs))}`;
@@ -624,10 +652,14 @@ async function loadNotesFor(key) {
 }
 
 async function loadExampleNotes(save = true) {
+  const day = state.dayId; // if another day opens while the file is read, these notes are not for it
   try {
     const res = await fetch(new URL(EXAMPLE.notesUrl, import.meta.url));
+    if (day !== state.dayId) return;
     if (!res.ok) throw new Error(`server said ${res.status}`);
-    const f = DV.parseNotesFile(await res.text());
+    const text = await res.text();
+    if (day !== state.dayId) return;
+    const f = DV.parseNotesFile(text);
     const before = state.notes.length;
     mergeNotes(f.notes);
     const title = f.title.replace(/^Example:\s*/i, '');
@@ -635,6 +667,7 @@ async function loadExampleNotes(save = true) {
       ? `These came with the example: ${title}.`
       : 'The example notes are already in the list.';
   } catch (err) {
+    if (day !== state.dayId) return;
     state.notesInfo = `The example notes could not be loaded (${err.message}).`;
   }
   notesChanged(save);
@@ -819,6 +852,7 @@ async function markQuakes() {
   const btn = $('note-quakes');
   btn.disabled = true;
   status('Asking the USGS catalog for quakes on this day…');
+  const day = state.dayId; // if another day opens meanwhile, these quakes are not for it
   try {
     const { startMs, endMs } = state.win;
     const world = { minLat: -90, maxLat: 90, minLon: -180, maxLon: 180 };
@@ -827,6 +861,7 @@ async function markQuakes() {
       es.getEvents({ startMs: startMs - 30 * 60000, endMs, minMag: QUAKES.worldMinMag, region: world }),
       fetch(new URL('../../data/traveltimes-iasp91.json', import.meta.url)).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     ]);
+    if (day !== state.dayId) return;
     const evs = new Map([...local, ...big].map((e) => [e.id, e]));
     const st = Number.isFinite(state.station.lat) ? state.station : null;
     const notes = [...evs.values()].map((e) => DV.quakeNote(e, st, { vp: WAVE_RACE.vp, vs: WAVE_RACE.vs, table }))
@@ -840,7 +875,7 @@ async function markQuakes() {
     status(msg);
     $('notes-live').textContent = msg;
   } catch (err) {
-    status(`Quakes: ${err.message}`, true);
+    if (day === state.dayId) status(`Quakes: ${err.message}`, true);
   } finally {
     btn.disabled = false;
   }
@@ -920,11 +955,12 @@ function wire() {
   $('gain-up').addEventListener('click', () => { state.gain *= 1.5; heli.setCountsPerLine(DV.countsPerLine(state.background, state.gain)); });
   $('gain-down').addEventListener('click', () => { state.gain /= 1.5; heli.setCountsPerLine(DV.countsPerLine(state.background, state.gain)); });
 
-  $('zoom-span').innerHTML = ZOOM_SPANS.map((s) => `<option value="${s}">${s < 60 ? `${s} s` : s < 3600 ? `${s / 60} min` : `${s / 3600} hour`}</option>`).join('');
-  $('zoom-span').value = String(state.zoomSpan);
+  syncZoomSpanSelect();
   $('zoom-span').addEventListener('change', (e) => {
+    if (e.target.value === 'shown') return; // the window open already
     state.zoomSpan = Number(e.target.value);
-    if (state.zoom) { const v = zoomView(); openZoom((v.startMs + v.endMs) / 2); }
+    state.zoomWhy = null;
+    if (state.zoom) { const v = zoomView(); openZoom((v.startMs + v.endMs) / 2); } else syncZoomSpanSelect();
   });
   syncZoomFilterSelect();
   $('zoom-filter').addEventListener('change', (e) => { state.zoomFilter = e.target.value; showBandOnSpectrogram(); refilterZoom(); });
@@ -977,7 +1013,9 @@ function wire() {
       notesChanged();
     } else if (btn.classList.contains('n-go')) {
       selectNote(n.id);
-      if (n.end != null && n.end - n.start <= 3600000) openZoom({ startMs: Math.max(state.win.startMs, n.start - 30000), endMs: Math.min(state.win.endMs, n.end + 30000) });
+      if (n.end != null && n.end - n.start <= 3600000) {
+        openZoom({ startMs: Math.max(state.win.startMs, n.start - 30000), endMs: Math.min(state.win.endMs, n.end + 30000) }, { why: 'note length' });
+      }
       else openZoom(n.p != null ? (n.p + (n.s ?? n.p)) / 2 : n.start);
       $('zoom-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
