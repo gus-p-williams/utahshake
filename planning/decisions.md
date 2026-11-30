@@ -2,6 +2,35 @@
 
 Newest first. Each entry: date, decision, why, consequences.
 
+## 2026-11-30
+
+**D43. Quake Explorer E, a prototype tab; horizontals in the offline samples.** Gus,
+2026-11-30 (session D13-magnitude, phase 2; builds on D41). Investigation E, "How big was
+it?", is a tab inside Quake Explorer marked Prototype. It has an All apps card under "In
+development" (opening `?event=…&inv=E`), a guide section `apps/quake-explorer.md#e` with
+teacher notes (`#e-teachers`), and no activity card yet. This narrows D36 to one tab inside a
+finished app (rule in `adding-an-app.md#prototype-tabs`; tests in `app-list.test.js`).
+
+- **Stations:** both sideways sensors, 10 to 300 km away. Stations with only an up-down sensor
+  count only when fewer than 5 stations have both; they are raised by 0.21 and drawn as
+  squares. Only broadband sensors count for magnitude 4.5 and up. Records that clipped, barely
+  rise above the noise, or have pieces missing are left out, with the reason shown.
+- **The student's answer:** students drag Richter's curve, whose shape is fixed. The middle
+  value shows only after the curve has moved (or at the Check).
+- **The Check:** UUSS's ML with its station values, read only from UUSS's ("uu") phase-data
+  product. Without it, the check uses the catalog magnitude, names its type, and calls the
+  comparison rough unless the type is ML.
+- **Offline samples:** the offline Junction and Magna samples gained horizontal channels
+  (`tools/quake-explorer/add-horizontals.mjs`; the explorer samples now total 3.5 MB), so
+  offline matches live. As a result:
+  - offline A shows all 31 Magna stations (Pn 7.78 km/s, the lines crossing at 149 km, a crust
+    of 37 km, the same as Travel times);
+  - C lists 13 Junction and 8 Magna stations;
+  - cards A and C, the guide, Travel times and the overview's Figure 2 were updated.
+- **History:** D33's counts ("A 16 of 23, C 5 of 6") stand as of that date.
+- **Next (Gus, 2026-11-30):** measure the biggest swing as UUSS probably does, skipping
+  reversals smaller than 10% of it, and say so plainly on the page and in the guide.
+
 ## 2026-11-25 (apps and on-plot hints)
 
 **D42. A little visual interest, drawn from the apps.** Gus, 2026-11-25 (session

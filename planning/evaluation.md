@@ -369,7 +369,7 @@ students choose an answer), **Explore**, **Why?** (the science in a few sentence
 
 | Investigation | What students do | Card |
 | ------------------- | ------------------------------------------------------------ | ---------- |
-| **A. How fast is the rock?** | Lay rulers along the P and S arrivals on a record section of many stations (30 for the Magna quake), and read the speeds. For the 2020 Magna quake, find the bend past about 150 km that shows the crust is about 36 km thick. | [Card](https://gus-p-williams.github.io/utahshake/teachers/how-fast-is-the-rock/) |
+| **A. How fast is the rock?** | Lay rulers along the P and S arrivals on a record section of many stations (31 for the Magna quake), and read the speeds. For the 2020 Magna quake, find the bend past about 150 km that shows the crust is about 37 km thick. | [Card](https://gus-p-williams.github.io/utahshake/teachers/how-fast-is-the-rock/) |
 | **B. What notes is the ground playing?** | Drag a band on the spectrogram to filter the record; listen to it sped up; compare near and far stations, and a quarry blast with a quake of the same size. | [Card](https://gus-p-williams.github.io/utahshake/teachers/notes-of-a-quake/) |
 | **C. Which way did the ground move?** | Watch the path the ground traced, aim a guess at the quake, then compare with the computer's and the true direction. Locate the quake from one station. | [Card](https://gus-p-williams.github.io/utahshake/teachers/which-way-did-it-move/) |
 | **D. A message from far away** | Pick P and S from a big quake thousands of kilometers away, turn S − P into a distance with an Earth model, and build a class travel-time chart. | [Card](https://gus-p-williams.github.io/utahshake/teachers/far-side-of-the-world/) |
@@ -381,7 +381,7 @@ four. Where analysts made no picks, the computer's picks fill in and are labeled
 **Time:** each investigation about 15 minutes as a class demo, or a full period in pairs. Do
 Quake Locator first.
 
-![Figure 2. Quake Explorer A, the 2020 Magna earthquake after "Reveal": 30 stations from 12 to 397 km. Past about 143 km the first arrivals follow a faster line (7.67 km/s): waves that traveled along the top of the mantle.](img/overview-quake-explorer.png)
+![Figure 2. Quake Explorer A, the 2020 Magna earthquake after "Reveal": 31 stations from 12 to 397 km. Past about 149 km the first arrivals follow a faster line (7.78 km/s): waves that traveled along the top of the mantle.](img/overview-quake-explorer.png)
 
 ### Quake Waves, Build a Wiggle and an animation (E2; Build a Wiggle is the warm-up in E7)
 

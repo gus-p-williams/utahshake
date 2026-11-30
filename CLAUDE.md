@@ -180,9 +180,10 @@ sequences the work and integrates it.
   | D11-viewer-proto | A file-first School Shake viewer prototype under "In development" (day files, UU stand-in days, spec-layout test files; helicorder, spectrogram, noise, annotations) | `-viewer`, branch `viewer-proto` | merged 2026-11-25 (D39) |
   | D12-phyphox | Teacher page on phyphox for clubs, research and old classroom phones (why it is better, how to install, why not the default; an Open-in-phyphox link if it works) | `-phyphox`, branch `phyphox` | merged 2026-11-25 (D38); page mothballed (D40) |
   | P5-magnitude-review | Feasibility review for magnitude (Cleat's request): what students learn, Utah's magnitude methods, a check on real data, where it belongs (Quake Locator, Quake Explorer, or its own app) (`planning/review-magnitude.md`) | main folder, `planning/` | v2 done, committed; critiques R3 (Claude, `critique-r3-claude.md`) and R4 (Codex, `critique-r4-codex.md`) committed |
-  | D13-magnitude | (The P5 session, new job; D41) Phase 1: Wood-Anderson module and science page "How big was it?"; phase 2: investigation E as a prototype tab in Quake Explorer | `-magpage` on `magnitude-page`, then `-qemag` on `qe-magnitude` | phase 1 merged 2026-11-25; phase 2 active |
+  | D13-magnitude | (The P5 session, new job; D41) Phase 1: Wood-Anderson module and science page "How big was it?"; phase 2: investigation E as a prototype tab in Quake Explorer | `-magpage` on `magnitude-page`, then `-qemag` on `qe-magnitude`, then `-qemag` on `mag-followups` | phase 1 merged 2026-11-25; phase 2 merged 2026-11-30 (D43); follow-ups active (10% swing rule, investigation C page error) |
   | D14-spec-sync | Bring the demo-tree generator and comments in line with data spec 1.1; a conformance checker for DRI's server (`tools/uhsn-test/check-tree.mjs`) | `-specsync`, branch `spec-sync` | merged 2026-11-25 |
   | D15-web-design | A little visual interest without losing the minimal design: options first (app-card thumbnails, a home graphic, index icons), then build what Gus picks | `-design`, branch `web-design` | merged 2026-11-25 (D42) |
+  | D16-viewer-fixes | School Shake Viewer: Gus's four usability problems (the pale red selection, the band filter not shown on the spectrogram, what notes are, the two zoom-length controls) | `-viewerfix`, branch `viewer-fixes` | prompt ready (Gus starts it) |
 
   Review process for planning studies (Gus, 2026-11-25): authors (P) write; two independent
   critics (R, one in Claude and one in Codex) review without seeing each other's critique;
@@ -441,6 +442,21 @@ out of the menus:
   `tests/site-graphics.test.js` requires a picture for every All apps card (adding-an-app.md
   step 3); sources in `planning/site-graphics-sources.md`. At the merge M1 changed the School
   Shake Viewer's "for adult testers" to "being tested" (D38). `npm test` = 395; site check 43.
+- 2026-11-30: **Quake Explorer E merged as a prototype tab** (D43, session D13-magnitude,
+  phase 2).
+  - Part 1: the Kanosh pair at MMU (13.5 times measured, 12.9 predicted).
+  - Part 2: each station's biggest swing on a simulated Wood-Anderson record, and Richter's
+    curve dragged on a log-log chart.
+  - The Check uses UUSS's ML and station values. Junction: the middle value of 19 stations is
+    3.40, against ML 3.30.
+  - Code: `quake-explorer/inv-e.js`, `magnitude-data.js` and `magnitude-views.js`;
+    `getMagnitudes()` in both data sources; a new sample, `qe-kanosh-pair`.
+  - Samples: the Junction and Magna samples gained horizontals, so offline A and C match live
+    (Magna crust now 37 km; cards A and C updated).
+  - Review: M1 and an independent code read; fixed a quake-switch race, stale screens and a
+    mislabeled fallback.
+  - The overview's Figure 2 was retaken and both planning Word copies rebuilt.
+  - `npm test` = 409; site check 43.
 
 ## Next steps
 
@@ -452,7 +468,8 @@ out of the menus:
    c. Merged, no sessions at work: D1-cards (D29), D3-rename (D30), D5-band-hint, D2-plots
       (D31), D4-spelling (D32), D6-clear-s (D33), D7-wiggle-app (D34), D8-waves-hint (D35).
       Their worktrees and local branches were removed on 2026-11-25 (Gus), figure caches
-      included; only `main` is left. The empty folder `G:\GIT_Repo\2026_11_Shake-qexp`
+      included; only `main` is left. D15's `-design` worktree and `web-design` branch were
+      removed on 2026-11-30 (Gus). The empty folder `G:\GIT_Repo\2026_11_Shake-qexp`
       stays until the process holding it closes. GitHub has only `main` (the merged
       `quake-explorer` branch was deleted on 2026-11-25, Gus).
    d. Planning set committed (D37): the two feasibility reviews, both critiques, the source
@@ -472,11 +489,12 @@ out of the menus:
       Appendix C including 53G-7-228, trials T1a/T1b in Appendix D), and add to question 9
       that SGU's vertical channel also read 2–3 units low from December 2023 to May 2024
       (P5); Quake Explorer's SGU note mentions only 2020.
-   i. Magnitude (P5 v2, critiques R3 and R4, all committed): recommended as a fifth Quake
-      Explorer investigation, "E. How big was it?", plus a science page "How big was it?"
-      after Frequencies. Students using UUSS's own recipe land within about 0.3 of the
-      official ML (out-of-sample, 5 stations: about 88%). Decided as D41; session
-      D13-magnitude builds it in two phases.
+   i. Magnitude (D41, D43): the science page and investigation E (a prototype tab) are live.
+      D13 follow-ups on `mag-followups`: the 10% swing rule, said plainly on the page (Gus,
+      2026-11-30), and a page error in investigation C (`motion-view.js` `_grid`, negative arc
+      radius when C is hidden right after opening). Then a trial of E; it graduates with an
+      activity card, and D22, D23 and E11 change.
+   k. School Shake Viewer usability (Gus, 2026-11-30, testing with HEB): session D16-viewer-fixes.
    j. Data spec 1.2, when next revised: say whether a filling day's sidecar is rewritten
       when no new data arrive (its coverage depends on publicUntil, which moves every run),
       and that the publish step switches a day to "closed" once publicUntil passes its end

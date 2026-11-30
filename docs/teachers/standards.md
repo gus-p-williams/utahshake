@@ -82,8 +82,9 @@ the PPSD, H/V, stacking and cross-correlation, all from real records. No activit
 
 Page: [How big was it? Magnitude](../theory/magnitude.md): magnitude against intensity, why
 magnitude is a logarithm, Richter's recipe on real Utah records, why stations and methods
-disagree, and Utah's official magnitudes. No activity card yet (Quake Explorer's
-investigation E is coming as a prototype).
+disagree, and Utah's official magnitudes. No activity card yet. Quake Explorer's
+investigation E uses it as a prototype, being tested; its
+[teacher notes](../apps/quake-explorer.md#e-teachers) propose these standards until it graduates.
 
 | Standard | Where it shows up |
 | --- | --- |

@@ -281,7 +281,7 @@ planned for when they reach a DRI server.
   [How fast is the rock?](https://gus-p-williams.github.io/utahshake/teachers/how-fast-is-the-rock/)
 - **Driving question:** Where do Quake Locator's wave speeds come from, and how thick is Utah's
   crust?
-- **Students:** stack 20 to 30 stations (23 for Junction, 30 for Magna) by distance from a
+- **Students:** stack 20 to 31 stations (24 for Junction, 31 for Magna) by distance from a
   quake; drag rulers along the P and S arrivals to read their speeds; find the bend beyond
   about 150 km where the first waves start running along the top of the mantle.
 - **Time** 15 min (whole class) or 1 period (pairs) · **Setup** E · **Apps and tools** Quake
