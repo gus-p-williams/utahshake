@@ -180,7 +180,7 @@ sequences the work and integrates it.
   | D11-viewer-proto | A file-first School Shake viewer prototype under "In development" (day files, UU stand-in days, spec-layout test files; helicorder, spectrogram, noise, annotations) | `-viewer`, branch `viewer-proto` | merged 2026-11-25 (D39) |
   | D12-phyphox | Teacher page on phyphox for clubs, research and old classroom phones (why it is better, how to install, why not the default; an Open-in-phyphox link if it works) | `-phyphox`, branch `phyphox` | merged 2026-11-25 (D38); page mothballed (D40) |
   | P5-magnitude-review | Feasibility review for magnitude (Cleat's request): what students learn, Utah's magnitude methods, a check on real data, where it belongs (Quake Locator, Quake Explorer, or its own app) (`planning/review-magnitude.md`) | main folder, `planning/` | v2 done, committed; critiques R3 (Claude, `critique-r3-claude.md`) and R4 (Codex, `critique-r4-codex.md`) committed |
-  | D13-magnitude | (The P5 session, new job; D41) Phase 1: Wood-Anderson module and science page "How big was it?"; phase 2: investigation E as a prototype tab in Quake Explorer | `-magpage` on `magnitude-page`, then `-qemag` on `qe-magnitude`, then `-qemag` on `mag-followups` | phase 1 merged 2026-11-25; phase 2 merged 2026-11-30 (D43); follow-ups active (10% swing rule, investigation C page error) |
+  | D13-magnitude | (The P5 session, new job; D41) Phase 1: Wood-Anderson module and science page "How big was it?"; phase 2: investigation E as a prototype tab in Quake Explorer | `-magpage` on `magnitude-page`, then `-qemag` on `qe-magnitude`, then `-qemag` on `mag-followups` | phase 1 merged 2026-11-25; phase 2 merged 2026-11-30 (D43); follow-ups (10% swing rule, investigation C page error) merged 2026-11-30 |
   | D14-spec-sync | Bring the demo-tree generator and comments in line with data spec 1.1; a conformance checker for DRI's server (`tools/uhsn-test/check-tree.mjs`) | `-specsync`, branch `spec-sync` | merged 2026-11-25 |
   | D15-web-design | A little visual interest without losing the minimal design: options first (app-card thumbnails, a home graphic, index icons), then build what Gus picks | `-design`, branch `web-design` | merged 2026-11-25 (D42) |
   | D16-viewer-fixes | School Shake Viewer: Gus's four usability problems (the pale red selection, the band filter not shown on the spectrogram, what notes are, the two zoom-length controls) | `-viewerfix`, branch `viewer-fixes` | prompt ready (Gus starts it) |
@@ -457,6 +457,19 @@ out of the menus:
     mislabeled fallback.
   - The overview's Figure 2 was retaken and both planning Word copies rebuilt.
   - `npm test` = 409; site check 43.
+- 2026-11-30: **Magnitude follow-ups merged** (session D13-magnitude).
+  - The 10% swing rule (`MIN_REVERSAL` in `lib/magnitude.js`; Gus): a swing runs from one big
+    turn of the pen to the next, and wiggles smaller than a tenth of the biggest don't end it.
+    Held-out check: 5% and 10% tie and both beat the old rule, so 10% was not tuned to the
+    samples.
+  - The page, E's Why? and the guide call it our reading of UUSS's method. They say it matches
+    within 10% on 96 of every 100 sideways sensors (M1 widened the claim from the 38 bundled
+    channels).
+  - Numbers that moved: the Kanosh north–south ratio 10.9 → 12.8; Figure 8 by a point; the
+    TMU figure by hundredths. Junction's answer key is unchanged.
+  - Investigation C no longer throws a canvas error when hidden right after opening
+    (`hodogram.js` `plotRadius`, `motion-view.js`).
+  - A note on `review-magnitude.md` that its numbers predate the rule. `npm test` = 411.
 
 ## Next steps
 
@@ -489,11 +502,9 @@ out of the menus:
       Appendix C including 53G-7-228, trials T1a/T1b in Appendix D), and add to question 9
       that SGU's vertical channel also read 2–3 units low from December 2023 to May 2024
       (P5); Quake Explorer's SGU note mentions only 2020.
-   i. Magnitude (D41, D43): the science page and investigation E (a prototype tab) are live.
-      D13 follow-ups on `mag-followups`: the 10% swing rule, said plainly on the page (Gus,
-      2026-11-30), and a page error in investigation C (`motion-view.js` `_grid`, negative arc
-      radius when C is hidden right after opening). Then a trial of E; it graduates with an
-      activity card, and D22, D23 and E11 change.
+   i. Magnitude (D41, D43): the science page and investigation E (a prototype tab) are live,
+      with the 10% swing rule. Next: testers try E (Gus, Dale, Cleat), then a class trial; E
+      graduates with an activity card, and D22, D23 and E11 change.
    k. School Shake Viewer usability (Gus, 2026-11-30, testing with HEB): session D16-viewer-fixes.
    j. Data spec 1.2, when next revised: say whether a filling day's sidecar is rewritten
       when no new data arrive (its coverage depends on publicUntil, which moves every run),

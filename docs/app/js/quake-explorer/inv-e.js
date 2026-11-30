@@ -94,6 +94,9 @@ export function createE(ctx) {
       (<a href="../../theory/frequencies/#why-waves-get-weaker-with-distance" target="_blank" rel="noopener">Frequencies, fading and sound ↗</a>).
       Richter's curve says by how much, so every station can tell the size: log(swing) plus the
       table's number for its distance. A 1 mm swing at 100 km is magnitude 3.</p>
+      <p>A swing runs from one big turn of the pen to the next: little wiggles smaller than a
+      tenth of the biggest swing don't end it. That rule is our reading of how the University of
+      Utah measures; they don't publish it.</p>
       <p>Magnitude counts powers of ten: one step up is a swing 10 times taller at the same
       distance, two steps 100 times.</p>
       <p>Stations never quite agree: the ground under them, the path and the direction all

@@ -10,6 +10,12 @@ every finding. Section 7, a plan for a science page on magnitude, was added at G
 (through M1). Nothing here is a decision unless it says it is Gus's. Companion: the source log
 `planning/magnitude-sources.md`. US spelling.*
 
+*Note, 2026-11-30 (M1): the numbers below predate the 10% swing rule (D43; the swing now
+skips reversals smaller than a tenth of the biggest). They move by about a point at most
+(for example, 1 station within 0.3: 62% → 61%; MMU's north–south ratio for the Kanosh pair:
+12.1 → 13.1, 1.90 mm). Current numbers: `tools/figures/data/magnitude-check.json` and
+`planning/magnitude-sources.md`, finding (a).*
+
 Cleat asked, through Gus: **is a magnitude app, or magnitude added to an existing app, worth
 building, and what would it take?**
 

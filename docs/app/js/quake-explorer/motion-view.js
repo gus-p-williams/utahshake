@@ -40,7 +40,7 @@ import { minMaxColumns, peakAbs, niceStep } from '../lib/signal.js';
 import { toRadialTransverse, pWaveBackAzimuth, angleDiff } from '../lib/motion.js';
 import {
   norm360, compassPoint, azimuthOf, alongAzimuth, windowIndices, clampWindow, motionScale,
-  trustReport, TRUST, parseColour, mixColour,
+  trustReport, TRUST, parseColour, mixColour, plotRadius,
 } from '../lib/hodogram.js';
 
 const RAD = Math.PI / 180;
@@ -742,6 +742,9 @@ export class MotionView {
   // --- drawing -------------------------------------------------------------------
 
   _drawNow() {
+    // Hidden (another investigation's tab is showing, so the canvases are 0 × 0): nothing to
+    // draw. The ResizeObserver on the canvases redraws when they get their size back.
+    if (!this.strip.clientWidth || !this.above.clientWidth || !this.side.clientWidth) return;
     const col = this._theme();
     this._drawStrip(col);
     this._drawAbove(col);
@@ -949,7 +952,7 @@ export class MotionView {
     const { ctx, w, h } = this._prep(canvas);
     ctx.fillStyle = col.bg;
     ctx.fillRect(0, 0, w, h);
-    const R = Math.min(w, h) / 2 - COMPASS_M;
+    const R = plotRadius(w, h, COMPASS_M);
     return { ctx, w, h, cx: w / 2, cy: h / 2, R };
   }
 
@@ -1029,6 +1032,7 @@ export class MotionView {
 
   _drawAbove(col) {
     const { ctx, w, h, cx, cy, R } = this._plotFrame(this.above, col);
+    if (!R) return; // no room for the circle
     this._grid(ctx, cx, cy, R, col);
     // compass letters
     ctx.font = 'bold 12px system-ui, sans-serif';
@@ -1181,6 +1185,7 @@ export class MotionView {
 
   _drawSide(col) {
     const { ctx, w, h, cx, cy, R } = this._plotFrame(this.side, col);
+    if (!R) return; // no room for the circle
     this._grid(ctx, cx, cy, R, col);
     const { az } = this._sideAz();
     // labels: "up" at the top; the two horizontal directions in the bottom

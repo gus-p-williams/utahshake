@@ -466,7 +466,8 @@ amplitudes: University of Utah Seismograph Stations, via USGS ComCat"); the deta
 - **The Kanosh pair** (`docs/app/data/samples/qe-kanosh-pair/`, made by
   `tools/quake-explorer/make-pair.mjs`; part 1 of E, the same pair as the science page's
   Figure 1). Read: full (machine). Supports E's part 1 and its numbers (13.5 times on the
-  east–west sensor, 10.9 on the north–south one, 12.9 predicted from 3.63 − 2.52).
+  east–west sensor, 12.8 on the north–south one, 12.9 predicted from 3.63 − 2.52; the
+  north–south ratio was 10.9 before small reversals were skipped, finding (a)).
     - *Events:* USGS ComCat event service,
       <https://earthquake.usgs.gov/fdsnws/event/1/query>: uu80137106, ML 3.63, 2026-04-19
       14:43:47.97 UTC, 38.724 N, 112.466 W, depth 4.07 km, "8 km SSW of Kanosh, Utah"; and
@@ -498,7 +499,8 @@ amplitudes: University of Utah Seismograph Stations, via USGS ComCat"); the deta
   ELU, BCE and HEB have only an up-down sensor); their middle value is 3.40 against UUSS's ML
   3.30. With them, `tests/magnitude.test.js` compares 42 horizontal channels within 250 km with
   UUSS's stored amplitudes: median ratio 1.00, 40 within 8%; off by more than 10%, Kenilworth's
-  CVRU HHE (0.53) and Junction's ZNPU HHN (0.87).
+  CVRU HHE (0.53) and Junction's ZNPU HHN (0.87; 1.00 since small reversals are skipped,
+  finding (a)).
 - **Magna's horizontals** (`docs/app/data/samples/qe-magna/`, added 2026-11-25 by
   `tools/quake-explorer/add-horizontals.mjs qe-magna --bands HH --maxKm 300`, appended to
   `waveforms.mseed`, +556 KB). Read: full (machine). The HHN and HHE channels (location 01) of
@@ -508,29 +510,71 @@ amplitudes: University of Utah Seismograph Stations, via USGS ComCat"); the deta
   from ML 4.5): 14 stations count (NOQ clipped), middle value 5.70 against UUSS's ML 5.61, as
   live; and offline A now shows all 31 stations as live does (PNSU was left out before). In
   `tests/magnitude.test.js`, now read inside the swing window as E reads it, the Magna channels
-  match UUSS within 6% except CVRU HHE (0.79) and PNSU HHN (1.43); see finding (c).
+  match UUSS within 6% except CVRU HHE (0.79) and PNSU HHN (1.43); see finding (c). (Since small
+  reversals are skipped, finding (a): CVRU HHE 0.81, CVRU HHN 1.22, PNSU HHN 1.43.)
 
-### Findings while building E (not adopted; for Gus and M1 to decide)
+### Findings while building E
 
-- **(a) UUSS may skip small reversals inside one swing.** Our `halfPeakToPeak`
-  (`lib/magnitude.js`) takes the biggest difference between *neighboring* turning points of the
-  Wood-Anderson record. A helper tried a "zig-zag" swing instead: a turning point counts only
-  when the record reverses by at least 10% of the biggest swing; the biggest difference between
-  counted turning points, halved. Tested against UUSS's `AML` on every horizontal channel UUSS
-  measured within 250 km in the Junction and Kenilworth samples, and MMU in the Kanosh pair (38
-  channels, whole records), it lands within about 2% of UUSS on 37 of them, including the five
-  that the present rule reads 2–15% low: Junction's ZNPU HHN (0.872 now, 1.000 zig-zag), FOR1
-  HHN (0.932, 1.002), TCRU HHE (0.963, 1.004), SRU HHE (0.977, 1.002) and MMU HHN for the
-  bigger Kanosh quake (0.849, 0.992). The exception, for every rule, is Kenilworth's CVRU HHE
-  (0.53). A 5% threshold gives the same; 20% overshoots (CVRU HHN at Junction 1.079, TCRU HHN
-  1.041). This suggests UUSS skips small reversals when it reads the swing. **Not adopted in
-  phase 2:** it would change numbers already computed with our rule (the magnitude check
-  behind "usually within about 0.3", the science page's Figure 5, E's answer key; the Kanosh
-  pair's north–south ratio would be about 12.8 instead of 10.9). Script: `zigzag.mjs` in
-  session D13's scratchpad
-  (`C:\Users\williagp\AppData\Local\Temp\claude\2675fa027ba5fdfb\d5b585a3-6dc3-4331-b9b2-a21ccf8905f0\scratchpad\scripts\`;
-  it may have been cleared). Its rule is the one described here, run on the bundled samples
-  with the app's own `woodAnderson` and `toVelocity`.
+(a) was adopted on 2026-11-30 (Gus: "ok to have 10%, just be clear in text"); (b) and (c) are
+left as they are.
+
+- **(a) UUSS skips small reversals inside one swing (our reading; adopted 2026-11-30).** Until
+  then our `halfPeakToPeak` (`lib/magnitude.js`) took the biggest difference between
+  *neighboring* turning points of the Wood-Anderson record. A helper tried a "zig-zag" swing
+  instead: a turning point counts only when the record reverses by at least 10% of the biggest
+  swing; the biggest difference between counted turning points, halved. Tested against UUSS's
+  `AML` on every horizontal channel UUSS measured within 250 km in the Junction and Kenilworth
+  samples, and MMU in the Kanosh pair (38 channels, whole records), it lands within about 2% of
+  UUSS on 37 of them (32 with every reversal counted), including the five that the old rule
+  read 2–15% low: Junction's ZNPU HHN (0.872 old, 1.000 zig-zag), FOR1 HHN (0.932, 1.002), TCRU
+  HHE (0.963, 1.004), SRU HHE (0.977, 1.002) and MMU HHN for the bigger Kanosh quake (0.849,
+  0.992). The exception, for every rule, is Kenilworth's CVRU HHE (0.53). On these 38: 5% gives
+  36 within 2%, 10% gives 37, 20% gives 35 (it overshoots: CVRU HHN at Junction 1.079, TCRU HHN
+  1.041). UUSS does not publish how it reads the swing, so the rule is our reading of its
+  practice, and the pages say so.
+    - *Held-out check (2026-11-30, M1's condition for adopting it: was 10% tuned on those 38?).*
+      The 10 held-out quakes of the magnitude check (`tools/quake-explorer/data/magnitude-events.json`,
+      chosen by rule before any waveform was read; none of the 38 channels is theirs), loaded as
+      `magnitude-check.mjs` loads them (its cache): every horizontal channel 10–300 km with a
+      UUSS `AML`, not clipped, no gap, read inside `swingWindow` as E reads it (the whole
+      record gives the same counts). Our swing ÷ UUSS's:
+
+      | Reversals skipped below | Within 2% | Within 5% | Within 10% | Off by over 10% | Mean \|log ratio\| |
+      | --- | --- | --- | --- | --- | --- |
+      | none (old rule) | 146 of 198 (74%) | 167 (84%) | 186 (94%) | 12 | 0.0140 |
+      | 5% | 153 (77%) | 173 (87%) | 190 (96%) | 8 | 0.0116 |
+      | **10% (adopted)** | 151 (76%) | 171 (86%) | 191 (96%) | 7 | 0.0118 |
+      | 20% | 144 (73%) | 167 (84%) | 188 (95%) | 10 | 0.0132 |
+
+      The 23 training quakes (674 channels, which include the 38) give the same order: within
+      2%, 81% / 89% / 91% / 87%; within 10%, 92% / 96% / 97% / 95%. So 5% and 10% fit about
+      equally on quakes never used to choose the value, both better than every reversal, and
+      20% starts to read high: the result does not hinge on the exact value, and 10% was not
+      tuned to the samples. On the held-out quakes the rule fixes six channels the old rule read
+      10–28% low (CCUT HHE 0.72 → 1.00 and HHN 0.88 → 0.99, LIUT HHE 0.73 → 0.99, ZNPU HHE 0.83
+      → 0.99, HDUT HHE 0.90 → 1.00, SRU HHN 0.85 → 0.93) and raises a few others 4–8% above
+      UUSS (HLJ HHN 1.08, BSUT HHE 1.07, ECUT HHE 1.09 → 1.17). The channels still off by over
+      10% don't change with any threshold (TCU 1.12–1.15, VRUT HHN 1.16, BSUT HHN 1.10, and TMU
+      2.6 on both sideways channels for the Thompson Springs quake, uu60500212): another cause,
+      such as a gain or metadata difference.
+    - *Quake magnitudes hardly move:* each quake's middle value changes by at most 0.01 and
+      its mean by at most 0.02; the held-out offset stays +0.05 on average (+0.045 → +0.046),
+      all 10 within 0.3. The station subsets behind "usually within about 0.3" (E's teacher
+      notes, Figure 8 there): held out, 1 station 61.9% → 61.2%, 3 stations 78.6% → 77.9%, 5
+      stations 86.0% → 85.8%, 10 stations 96.7% (same); training 5 stations 88.9% → 89.0%.
+      The vertical correction stays 0.21 (fit 0.217 → 0.213).
+    - *A side effect:* on noisy far records (signal near the noise gate, about 250 km) the rule
+      can join noise wiggles into a slightly longer swing: in the magnitude check, 3 of 1,881
+      usable channels now have their biggest swing after +110 s (HDUT, HVU, BSUT; 0.01–0.05
+      higher in magnitude).
+    - *What changed on the pages:* the Kanosh pair's north–south ratio at MMU, 10.9 → 12.8
+      (MMU HHN for the bigger quake 1.627 → 1.901 mm, UUSS 1.916); Junction's FOR1 HHN 1.144 →
+      1.231 mm (UUSS 1.228). Everything else on the science page and in E's answer key stays
+      (Junction 19 stations, middle value 3.40, mean 3.45; Magna 14, 5.70).
+    - *Scripts* (session D13's scratchpad, may have been cleared): `zigzag.mjs` (the 38
+      channels), `reversal-check.mjs` (held-out and training, 0/5/10/20%), `e-numbers.mjs`
+      (every number E shows, run before and after). They use the app's own `woodAnderson`,
+      `toVelocity` and now `halfPeakToPeak(data, i0, i1, minReversal)`.
 - **(b) WTU's east–west sensor reads about 11 times low for Junction.** In the samples' added
   horizontals (above), UU.WTU's EHE gives a Wood-Anderson swing of 0.019 mm against 0.216 mm
   on its EHN, 242 km from the quake: about 11 times less, where the two sideways sensors of the
@@ -546,4 +590,7 @@ amplitudes: University of Utah Seismograph Stations, via USGS ComCat"); the deta
   reads 1.43 of UUSS's value: our biggest swing comes at 74 s, 17 s after the predicted S and
   inside our window, while the swing before S + 15 s (1.28) is closer; UUSS's reading may use a
   shorter window for a big quake. Both are left as they are; `tests/magnitude.test.js` names
-  CVRU HHE and allows at most two other channels off by more than 10%.
+  CVRU HHE and allows at most two other channels off by more than 10%. Since small reversals
+  are skipped (finding (a)), Magna's CVRU HHE reads 0.81 and its HHN 1.22 (the rule joins a
+  small reversal there that UUSS's reading evidently doesn't); PNSU HHN stays 1.43. These two,
+  CVRU HHN and PNSU HHN, are the "two others" the test allows.

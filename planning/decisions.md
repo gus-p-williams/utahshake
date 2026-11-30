@@ -28,8 +28,12 @@ finished app (rule in `adding-an-app.md#prototype-tabs`; tests in `app-list.test
   - C lists 13 Junction and 8 Magna stations;
   - cards A and C, the guide, Travel times and the overview's Figure 2 were updated.
 - **History:** D33's counts ("A 16 of 23, C 5 of 6") stand as of that date.
-- **Next (Gus, 2026-11-30):** measure the biggest swing as UUSS probably does, skipping
-  reversals smaller than 10% of it, and say so plainly on the page and in the guide.
+- **The swing (Gus, 2026-11-30):** measure the biggest swing as UUSS probably does,
+  skipping reversals smaller than 10% of it, and say so plainly on the page and in the guide.
+  Done the same day. On the 10 held-out quakes (198 sideways channels), 5% and 10% tie, both
+  beat counting every reversal (within 2%: 74% → 76%; within 10%: 94% → 96%), and 20% reads
+  high, so 10% was not tuned to the bundled samples. The page calls it our reading of UUSS's
+  method; the evidence is in `magnitude-sources.md`, finding (a).
 
 ## 2026-11-25 (apps and on-plot hints)
 

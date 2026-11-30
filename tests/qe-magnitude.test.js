@@ -174,7 +174,9 @@ test('the Kanosh pair (the opener): 13.5 times on the east-west sensor, as the s
   close(big.records[pair.channels.find((c) => c.endsWith('E'))].ampMm, 2.24, 0.01, 'big HHE, mm (Figure 1)');
   close(e.measured, 13.5, 0.1, 'HHE ratio');
   close(e.predicted, 10 ** 1.11, 0.01, 'predicted from 3.63 - 2.52');
-  close(ratio(pair.channels.find((c) => c.endsWith('N'))).measured, 10.9, 0.1, 'HHN ratio');
+  // north-south: 12.8 with small reversals skipped (10.9 when every reversal counts)
+  close(ratio(pair.channels.find((c) => c.endsWith('N'))).measured, 12.8, 0.1, 'HHN ratio');
+  close(big.records[pair.channels.find((c) => c.endsWith('N'))].ampMm, 1.90, 0.01, 'big HHN, mm (UUSS 1.92)');
   // UUSS's own MMU values come with the pair
   assert.ok(big.uuss.mmu.some((a) => a.cha.endsWith('E') && Math.abs(a.swingMm - 2.243) < 0.01));
 });

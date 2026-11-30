@@ -5,7 +5,9 @@
 // The recipe (Richter 1935; UUSS, planning/review-magnitude.md sections 2-3):
 //   1. turn each horizontal record into what Richter's Wood-Anderson seismograph would have
 //      drawn: a pendulum with a 0.8 s period, damping 0.8, magnifying the ground 2,800 times;
-//   2. read half the largest peak-to-peak swing, in millimeters;
+//   2. read half the largest peak-to-peak swing, in millimeters; a swing runs from one big turn
+//      to the next, and reversals smaller than a tenth of the biggest swing don't end it
+//      (MIN_REVERSAL: our reading of UUSS's practice, adopted 2026-11-30);
 //   3. station ML = log10(swing in mm) + Richter's 1958 distance correction (-log A0);
 //   4. the event's value from many stations (UUSS averages its corrected stations; with no
 //      station corrections, students take the middle value).
@@ -164,12 +166,32 @@ export function woodAnderson(velocity, sampleRate, opt = {}) {
 }
 
 /**
- * Half the largest peak-to-peak swing between neighboring turning points in data[i0..i1),
- * the amplitude Richter's magnitude uses (NaN samples are skipped).
+ * How a swing is read (our reading of UUSS's practice, which it does not publish): a swing runs
+ * from one big turn of the pen to the next, and a reversal smaller than this fraction of the
+ * biggest swing does not end it. With it our swings match UUSS's stored amplitudes within about
+ * 2% on 37 of 38 channels (planning/magnitude-sources.md, finding (a) and its held-out check).
+ */
+export const MIN_REVERSAL = 0.1;
+
+/** The biggest step between consecutive points of `pts` (indexes into data). */
+function biggestStep(data, pts) {
+  let best = null;
+  for (let k = 1; k < pts.length; k++) {
+    const sw = Math.abs(data[pts[k]] - data[pts[k - 1]]);
+    if (!best || sw > best.swing) best = { swing: sw, i: pts[k - 1], j: pts[k] };
+  }
+  return best;
+}
+
+/**
+ * Half the largest peak-to-peak swing in data[i0..i1), the amplitude Richter's magnitude uses
+ * (NaN samples are skipped). A swing runs between two turning points of the record; a reversal
+ * smaller than `minReversal` times the biggest swing between neighboring turning points does not
+ * end it (MIN_REVERSAL; 0 reads every reversal, the swing between neighboring turning points).
  * @returns {{amp:number, i:number, j:number}|null} amp = half the swing; i, j = the two
  *   turning points (i < j), for marking the swing on a plot
  */
-export function halfPeakToPeak(data, i0 = 0, i1 = data.length) {
+export function halfPeakToPeak(data, i0 = 0, i1 = data.length, minReversal = MIN_REVERSAL) {
   i0 = Math.max(0, Math.floor(i0));
   i1 = Math.min(data.length, Math.ceil(i1));
   const turns = [];
@@ -185,10 +207,36 @@ export function halfPeakToPeak(data, i0 = 0, i1 = data.length) {
     prev = i;
   }
   if (prev !== null && turns.at(-1) !== prev) turns.push(prev);
-  let best = null;
-  for (let k = 1; k < turns.length; k++) {
-    const sw = Math.abs(data[turns[k]] - data[turns[k - 1]]);
-    if (!best || sw > best.swing) best = { swing: sw, i: turns[k - 1], j: turns[k] };
+  let best = biggestStep(data, turns);
+  if (best && best.swing > 0 && minReversal > 0) {
+    // Keep only the big turns: a turn counts once the record has come back from it by at
+    // least `need` (a "zig-zag" through the turning points).
+    const need = minReversal * best.swing;
+    const big = [];
+    let hi = turns[0];
+    let lo = turns[0];
+    let cand = null;
+    dir = 0;
+    for (let k = 1; k < turns.length; k++) {
+      const t = turns[k];
+      const v = data[t];
+      if (dir === 0) {
+        // the first leg: wait until the record has moved by `need` either way
+        if (v > data[hi]) hi = t;
+        if (v < data[lo]) lo = t;
+        if (data[hi] - data[lo] >= need) {
+          big.push(Math.min(hi, lo));
+          cand = Math.max(hi, lo);
+          dir = cand === hi ? 1 : -1;
+        }
+      } else if (dir > 0) {
+        if (v > data[cand]) cand = t;
+        else if (data[cand] - v >= need) { big.push(cand); cand = t; dir = -1; }
+      } else if (v < data[cand]) cand = t;
+      else if (v - data[cand] >= need) { big.push(cand); cand = t; dir = 1; }
+    }
+    if (cand !== null) big.push(cand);
+    if (big.length >= 2) best = biggestStep(data, big);
   }
   return best && best.swing > 0 ? { amp: best.swing / 2, i: best.i, j: best.j } : null;
 }
@@ -245,10 +293,12 @@ export const DROP_REASONS = Object.freeze({
  * @param {number} a.distKm epicentral distance
  * @param {boolean} [a.clipped] the app's isClipped() on the raw counts
  * @param {object} [a.rule] STATION_RULE overrides
+ * @param {number} [a.minReversal] see halfPeakToPeak (default MIN_REVERSAL)
  * @returns {{gate:string, ampMm?:number, ml?:number, snr?:number, wa?:Float64Array,
  *   i?:number, j?:number}} gate 'ok' or a DROP_REASONS key
  */
-export function measureChannel({ velocity, sampleRate, startSec, distKm, clipped = false, rule = {} }) {
+export function measureChannel({ velocity, sampleRate, startSec, distKm, clipped = false, rule = {},
+  minReversal = MIN_REVERSAL }) {
   const R = { ...STATION_RULE, ...rule };
   if (!(distKm >= R.minKm && distKm <= R.maxKm)) return { gate: 'distance' };
   if (!velocity || !velocity.length) return { gate: 'nodata' };
@@ -263,7 +313,7 @@ export function measureChannel({ velocity, sampleRate, startSec, distKm, clipped
   const n1 = Math.min(i0, idx(win.pSec - 2));
   if (i1 - i0 < sampleRate * 2) return { gate: 'short' };
   const wa = woodAnderson(velocity, sampleRate);
-  const swing = halfPeakToPeak(wa, i0, i1);
+  const swing = halfPeakToPeak(wa, i0, i1, minReversal);
   if (!swing) return { gate: 'flat' };
   let zp = 0;
   for (let i = i0; i < i1; i++) if (Number.isFinite(wa[i])) zp = Math.max(zp, Math.abs(wa[i]));

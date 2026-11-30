@@ -89,7 +89,10 @@ quake and investigation.
   S time is the saved computer pick or a fresh AIC pick, kept only if its S − P fits the crust
   model. `tests/clear-s.test.js` fails if a note's count no longer matches the samples.
 - **Particle motion** uses 1–5 Hz and a window from 0.05 s before to 0.5 s after the P pick;
-  stations beyond 100 km get a "far" warning.
+  stations beyond 100 km get a "far" warning. While C's tab is hidden its canvases are 0 × 0,
+  so `MotionView` skips drawing (a circle's radius, `plotRadius` in `lib/hodogram.js`, is never
+  negative); its ResizeObserver redraws when C is shown again. Before this, opening C by a
+  quake load and switching tabs at once threw a canvas error.
 - **Distant quakes** are recorded at stations near the schools, shown downsampled to 20
   samples per second; travel times come from the precomputed iasp91 table, because the
   EarthScope travel-time web service has been retired.
@@ -122,7 +125,7 @@ its card is under In development on All apps, and it has no activity card yet.
   "half of this = 2.39 mm"; a row can be drawn 10 times taller) and `MagnitudeChart` (swing
   against distance, both on log scales, with Richter's curve).
 - `js/lib/magnitude.js`, shared with the science page: the Wood-Anderson filter, Richter's
-  table, `halfPeakToPeak`, `swingWindow`, `STATION_RULE`, `measureChannel`, `stationValue`,
+  table, `halfPeakToPeak` (with `MIN_REVERSAL`, below), `swingWindow`, `STATION_RULE`, `measureChannel`, `stationValue`,
   `VERTICAL_CORRECTION`, `eventML`, and `uussMagnitudes(xml)`, which reads UUSS's numbers
   from the phase-data QuakeML.
 - `data/samples/qe-kanosh-pair/`: the pair for part 1 (below).
@@ -138,7 +141,7 @@ its card is under In development on All apps, and it has no activity card yet.
    only for quakes of 4.5 and up, `trimEnds` (empty samples at the start or end make a record
    shorter, not gappy), then no record, flat, clipped, more than 0.5% missing, no sensitivity,
    and `measureChannel` from `lib/magnitude.js`: the Wood-Anderson record, the biggest half
-   peak-to-peak swing inside `swingWindow` (2 s before the predicted P to 30 s, or 0.3 s per
+   peak-to-peak swing (small reversals skipped, `MIN_REVERSAL`) inside `swingWindow` (2 s before the predicted P to 30 s, or 0.3 s per
    km, after the predicted S), and the noise gate (that swing's peak at least twice the
    biggest wiggle before P).
 3. `stationResult` gives each station one value: both horizontals must pass, and the station
@@ -199,7 +202,8 @@ magnitudes and weights from each phase-data file) and `ABOUT.txt`. It is listed 
 DataSource, so part 1 works with any quake, live or offline. `preparePair` reads each quake's
 window from the one file, makes the Wood-Anderson records and marks the biggest swing 10–75 s
 after each origin (`PAIR_WINDOW`). The east–west sensor is shown first: 13.5 times, against
-about 13 (12.9) from the magnitudes; north–south gives 10.9.
+about 13 (12.9) from the magnitudes; north–south gives 12.8 (10.9 before small reversals were
+skipped).
 
 ### On the plots and by keyboard
 
@@ -243,20 +247,26 @@ catalog magnitude after the Check.
 - **WTU, Junction.** Its east–west sensor (EHE) reads about 11 times less than its north–south
   one (0.019 mm against 0.216 mm), so WTU's value, 2.53, is the lowest. UUSS did not use WTU.
   E keeps it: the teacher notes use it as a sensor problem to discuss.
-- **Channels that don't reproduce UUSS's amplitude within 10%:** Junction's ZNPU HHN (0.87 of
-  UUSS's value) and Kenilworth's CVRU HHE (0.53, while its HHN matches). In the pair, MMU's
-  north–south sensor for the bigger quake reads 0.85 of UUSS's value, which is why its ratio
-  is 10.9 rather than near 13. With Magna's horizontals added: CVRU HHE again (0.79; CVRU's
-  east–west channel reads low for both quakes, a gain difference on that channel) and PNSU HHN
-  (1.43: our biggest swing comes 17 s after S, later than UUSS's). `tests/magnitude.test.js`
-  names CVRU HHE and allows at most two others, reading inside the swing window as E does.
-- **A "skip small reversals" rule** (ignore wiggles smaller than 10% of the biggest swing when
-  measuring it) reproduced UUSS better on a helper's test, ZNPU HHN and MMU HHN included. It
-  is **not** adopted: it would mean recomputing numbers already published from our rule (the
-  magnitude check behind "usually within about 0.3", the science page's Figure 5, E's answer
-  key), which is for Gus and the master session to decide. See "Findings while building E" in
+- **How a swing is read (`MIN_REVERSAL`, adopted 2026-11-30, Gus).** A swing runs from one big
+  turn to the next: `halfPeakToPeak` first finds every turning point, then keeps only those
+  the record comes back from by at least `MIN_REVERSAL` (0.1) times the biggest swing between
+  neighboring turning points, and reads the biggest step between the kept ones. UUSS doesn't
+  publish how it reads the swing; this is our reading of it. On the samples' 38 horizontal
+  channels within 250 km (Junction, Kenilworth, the Kanosh pair) it matches UUSS's stored
+  amplitudes within 2% on 37 (32 when every reversal counts); on the 10 held-out quakes of the
+  magnitude check, 5% and 10% fit about equally and 20% starts to read high, so the value was
+  not tuned to the samples. Quake magnitudes move by at most 0.02. Evidence: finding (a) in
   [planning/magnitude-sources.md](https://github.com/gus-p-williams/utahshake/blob/main/planning/magnitude-sources.md)
-  (on GitHub).
+  (on GitHub). On noisy far records (signal near the noise gate) it can join noise wiggles
+  into a slightly longer swing (0.01–0.05 in magnitude on 3 of 1,881 channels in the check).
+  The science page and E's Why? say it in plain words.
+- **Channels that don't reproduce UUSS's amplitude within 10%:** Kenilworth's CVRU HHE (0.53,
+  while its HHN matches) and, for Magna, CVRU HHE again (0.81; CVRU's east–west channel reads
+  low for both quakes, a gain difference on that channel), CVRU HHN (1.22; 1.05 when every
+  reversal counts) and PNSU HHN (1.43: our biggest swing comes 17 s after S, later than
+  UUSS's). `tests/magnitude.test.js` names CVRU HHE, allows at most two others, and checks that
+  the Junction channels the rule fixed (ZNPU HHN, FOR1 HHN, TCRU HHE, SRU HHE) match within 2%,
+  reading inside the swing window as E does.
 - **No station corrections.** SGU and TMU read high for most quakes (the science page explains
   it), so the mean runs a little above UUSS's ML; the middle value is safer.
 - **Moving a mark needs a mouse or touch**; there is no keyboard way yet (the Station menu and
@@ -275,9 +285,10 @@ catalog magnitude after the Check.
   broadband only for Magna (14 stations, middle value 5.70), `latestLoader` when the quake
   changes mid-download, one phase-data download for picks and magnitudes (and none kept after
   a failure, and no magnitudes from another network's file), `trimEnds`, `checkTarget` and its fallbacks, `uussMagnitudes`
-  against the samples' `uuss-magnitudes.json`, and the pair (13.5 and 10.9).
+  against the samples' `uuss-magnitudes.json`, and the pair (13.5 and 12.8).
 - `tests/magnitude.test.js` checks our Wood-Anderson against UUSS's stored amplitudes on every
-  horizontal channel of the samples within 250 km (median ratio 1.00).
+  horizontal channel of the samples within 250 km (median ratio 1.00), and the small-reversal
+  rule on made-up records.
 - `tests/app-list.test.js` checks the prototype tab (see
   [What the tests check](adding-an-app.md#what-the-tests-check)).
 
