@@ -26,8 +26,10 @@ frequency.** Gus, 2026-11-30 (session D16-viewer-fixes, from Gus's test of the H
   a note.
 - **D16's small choices, kept.** The legends sit above the plots. Clicking a mark zooms and
   selects. Double-click or Escape on the spectrogram means Raw.
-- **The frequency axis stays linear** (Gus: "probably leave as is, or perhaps a toggle"). An
-  optional log/linear toggle for the viewer only is a follow-up.
+- **The frequency axis** (Gus: "probably leave as is, or perhaps a toggle"). It opens linear,
+  with a "Frequency axis: linear | log" toggle under the viewer's spectrogram. On log, 1–10 Hz
+  fills about half the plot. Added the same day, with the shared view's existing log axis;
+  Quake Explorer B and D keep their own axis rules and have no toggle.
 
 **D43. Quake Explorer E, a prototype tab; horizontals in the offline samples.** Gus,
 2026-11-30 (session D13-magnitude, phase 2; builds on D41). Investigation E, "How big was
