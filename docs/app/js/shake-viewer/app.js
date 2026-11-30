@@ -980,6 +980,15 @@ function wire() {
   $('zoom-prev').addEventListener('click', () => shiftZoom(-1));
   $('zoom-next').addEventListener('click', () => shiftZoom(1));
   $('csv').addEventListener('click', downloadWindowCsv);
+  // The spectrogram's frequency axis (Gus, 2026-11-30): linear by default; log gives the low notes
+  // more room (1–10 Hz about half the plot). The band, its edges and the drag work on both.
+  const setAxis = (log) => {
+    spectro.setLogFreq(log);
+    $('axis-linear').setAttribute('aria-pressed', String(!log));
+    $('axis-log').setAttribute('aria-pressed', String(log));
+  };
+  $('axis-linear').addEventListener('click', () => setAxis(false));
+  $('axis-log').addEventListener('click', () => setAxis(true));
   $('note-window').addEventListener('click', () => {
     if (!state.zoom) return;
     const v = zoomView();

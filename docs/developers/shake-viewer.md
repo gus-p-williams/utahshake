@@ -114,6 +114,15 @@ spectrogram)"). Choosing in the menu calls `spectro.setBand` with the preset's e
 raw); a drag calls `onBand`, which selects the dragged band in the menu
 (`afterSpectrogramBand`); a double-click or Escape clears it, which means raw.
 
+Frequency axis (Gus, 2026-11-30): **linear | log** under the spectrogram, linear by default,
+calls `spectro.setLogFreq` (the shared view's log axis, which Quake Explorer D and B's distant
+quakes already use: each pixel row is drawn at its own frequency, blending the two nearest
+bins, so nothing is resampled). On log, 1–10 Hz takes about half the plot (the axis starts at
+the first bin above 0.4 Hz). The band is kept in Hz, so its edges, the drag and the labels follow
+either axis; `freqToFrac` and `fracToFreq` are the mapping, tested in
+`tests/spectrogram-axis.test.js`, which also checks that Quake Explorer keeps its own axes with
+no toggle.
+
 ## Notes
 
 A note is `{id, start, end, kind, label, source, p, s}`, times in ms (UTC). Kinds, in legend

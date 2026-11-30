@@ -104,6 +104,23 @@ export function firstThatFits(choices, maxW, measure) {
   return choices.find((t) => measure(t) <= maxW) ?? choices[choices.length - 1];
 }
 
+/**
+ * Where frequency f sits on an axis that runs from range.lo (the bottom, 0) to range.hi (the
+ * top, 1): evenly in Hz (linear) or evenly in octaves and decades (log, so 1–10 Hz takes as much
+ * room as 10–100 Hz). y on a plot plotH px tall is plotH × (1 − this).
+ * @param {number} f Hz
+ * @param {{lo:number, hi:number}} range Hz; lo > 0 for a log axis
+ * @param {boolean} log
+ */
+export function freqToFrac(f, { lo, hi }, log) {
+  return log ? Math.log(f / lo) / Math.log(hi / lo) : (f - lo) / (hi - lo);
+}
+
+/** The frequency (Hz) at height fraction u (0 bottom, 1 top): the inverse of freqToFrac. */
+export function fracToFreq(u, { lo, hi }, log) {
+  return log ? lo * (hi / lo) ** u : lo + u * (hi - lo);
+}
+
 /** 3 significant figures: 0.0512, 1.25, 12.5, 125. */
 const round3 = (f) => +f.toPrecision(3);
 
@@ -349,16 +366,9 @@ export class SpectrogramView {
   }
 
   /** Height fraction 0 (bottom) .. 1 (top) of frequency f. */
-  _fracOfF(f) {
-    const { lo, hi } = this._fRange();
-    if (this.logFreq) return Math.log(f / lo) / Math.log(hi / lo);
-    return (f - lo) / (hi - lo);
-  }
+  _fracOfF(f) { return freqToFrac(f, this._fRange(), this.logFreq); }
 
-  _fOfFrac(u) {
-    const { lo, hi } = this._fRange();
-    return this.logFreq ? lo * (hi / lo) ** u : lo + u * (hi - lo);
-  }
+  _fOfFrac(u) { return fracToFreq(u, this._fRange(), this.logFreq); }
 
   _yOfF(f) { return this._plotH * (1 - this._fracOfF(f)); }
   _fOfY(y) { return this._fOfFrac(1 - y / this._plotH); }

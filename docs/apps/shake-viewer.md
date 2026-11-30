@@ -113,6 +113,9 @@ lines at 1 and 10 Hz mark the band the trace above uses.*
   for strength. It always shows **every frequency**, even when the trace above it is filtered.
   The band the trace uses is marked by two dashed lines, and the label on the plot says which
   ("Trace above: 1–10 Hz"; with **Raw**, no lines and "unfiltered").
+- **Frequency axis: linear | log**, under the spectrogram. Linear (the default) spaces the notes
+  evenly in Hz; log gives the low notes more room (1–10 Hz then takes about half the plot). The
+  band, its edges and dragging work the same on both.
 - **Choose the band either way:** pick one in the **Filter** menu and its edges appear on the
   spectrogram; or **drag up or down on the spectrogram** and the menu shows your band ("2–8 Hz
   (from the spectrogram)"). Drag an edge to move it; a double-click goes back to raw.

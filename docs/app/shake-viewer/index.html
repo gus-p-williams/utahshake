@@ -98,6 +98,14 @@
     #zoom-spec { height: 230px; border: 1px solid var(--border); border-radius: 6px; margin-top: 6px; display: block; width: 100%; touch-action: none; }
     .trace-canvas.big { height: 200px; }
     #zoom-empty { margin: 1.2rem 0; text-align: center; }
+    /* the spectrogram's frequency axis: linear (default) or log */
+    .axis-row { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; margin-top: .35rem; font-size: .88rem; }
+    .axis-row .hint { margin: 0; font-size: .82rem; }
+    .seg { display: inline-flex; }
+    .seg button { padding: .15rem .6rem; font-size: .85rem; }
+    .seg button:first-child { border-radius: 6px 0 0 6px; }
+    .seg button:last-child { border-radius: 0 6px 6px 0; margin-left: -1px; }
+    .seg button[aria-pressed=true] { background: var(--accent); color: var(--accent-text); border-color: var(--accent); position: relative; }
     #zoom-status { min-height: 1.2em; }
     .notes-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .5rem; }
     .notes-actions label.filebtn { display: inline-flex; align-items: center; padding: .3rem .6rem; border: 1px solid var(--border);
@@ -249,6 +257,13 @@
             <div class="cue-strip"><span class="cue static" id="zoom-cue" aria-hidden="true">↔ Drag to slide · wheel or ＋ − to zoom</span></div>
             <canvas id="zoom-trace" class="trace-canvas big" aria-label="The zoom window's record. Drag to slide it, the mouse wheel or the plus and minus keys to zoom, double-click to reset."></canvas>
             <canvas id="zoom-spec" aria-label="Spectrogram of the zoom window"></canvas>
+            <div class="axis-row">
+              <span id="axis-label">Frequency axis</span>
+              <span class="seg" role="group" aria-labelledby="axis-label">
+                <button type="button" id="axis-linear" aria-pressed="true">linear</button><button type="button" id="axis-log" aria-pressed="false">log</button>
+              </span>
+              <span class="hint">log gives the low notes more room</span>
+            </div>
             <p class="hint" id="zoom-status" aria-live="polite"></p>
           </div>
         </section>
