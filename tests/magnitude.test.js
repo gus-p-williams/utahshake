@@ -85,6 +85,26 @@ test('halfPeakToPeak reads half the biggest swing between neighboring turning po
   assert.equal(M.halfPeakToPeak(d, 0, 3).amp, 0.5);
 });
 
+test('a reversal smaller than a tenth of the biggest swing does not end the swing (MIN_REVERSAL)', () => {
+  assert.equal(M.MIN_REVERSAL, 0.1);
+  // -5 up to 6, with a dip of 0.4 on the way (the biggest swing between neighbors is 7, so
+  // reversals under 0.7 don't count): one swing of 11
+  const small = [-5, 2, 1.6, 6, 0];
+  const r = M.halfPeakToPeak(small);
+  assert.equal(r.amp, 5.5);
+  assert.deepEqual([r.i, r.j], [0, 3]);
+  // the old reading, every reversal: -5 to 2
+  assert.equal(M.halfPeakToPeak(small, 0, small.length, 0).amp, 3.5);
+  // a dip of 0.8 (over a tenth) ends the swing
+  assert.equal(M.halfPeakToPeak([-5, 2, 1.2, 6, 0]).amp, 3.5);
+  // a first leg that starts inside a small wiggle, NaN skipped
+  const s = M.halfPeakToPeak([0, 0.2, NaN, 0.1, 4, 3.9, 8, -2]);
+  assert.equal(s.amp, 5);
+  assert.deepEqual([s.i, s.j], [6, 7]);
+  // with a window
+  assert.equal(M.halfPeakToPeak(small, 0, 4).amp, 5.5);
+});
+
 test('swing window, station rule and values', () => {
   const w = M.swingWindow(100);
   close(w.startSec, 100 / 6.1 - 2, 1e-9);
@@ -213,14 +233,22 @@ test("our Wood-Anderson reproduces UUSS's stored amplitudes on the samples' own 
   // Known exception: CVRU's east-west sensor (HHE) reads low against UUSS for two quakes
   // (Kenilworth 0.53, Magna 0.79) while its north-south one matches: a gain difference on that
   // channel, on UUSS's side or ours (planning/magnitude-sources.md).
-  // Others on 2026-11-25, after the horizontals for investigation E were added
-  // (tools/quake-explorer/add-horizontals.mjs): Junction's ZNPU HHN reads 0.87 of UUSS's value (UUSS
-  // may skip small reversals inside one swing), and Magna's PNSU HHN 1.43 (our biggest swing comes
-  // 17 s after S, later than UUSS's). The other channels are within 10%, most within 6%.
+  // Others, with small reversals skipped (MIN_REVERSAL, 2026-11-30): Magna's PNSU HHN 1.43 (our
+  // biggest swing comes 17 s after S, later than UUSS's) and Magna's CVRU HHN 1.22 (1.05 when
+  // every reversal counts). The other channels are within 10%, most within 2%.
   const off = ratios.map((r, k) => [r, rows[k]]).filter(([r]) => Math.abs(r - 1) > 0.1);
   const others = off.filter((o) => !/ CVRU\.HHE /.test(o[1]));
   assert.ok(others.length <= 2, `more than two channels (besides CVRU HHE) off by over 10%:\n${others.map((o) => o[1]).join('\n')}`);
   assert.ok(others.length <= ratios.length * 0.05, `over 5% of ${ratios.length} channels off by over 10%`);
+  // Junction channels that every-reversal reading put 2-13% low now match within 2%
+  // (planning/magnitude-sources.md, finding (a))
+  for (const ch of ['ZNPU.HHN', 'FOR1.HHN', 'TCRU.HHE', 'SRU.HHE']) {
+    const k = rows.findIndex((row) => row.startsWith(`qe-junction ${ch} `));
+    assert.ok(k >= 0, `qe-junction ${ch} measured`);
+    close(ratios[k], 1, 0.02, `qe-junction ${ch} against UUSS`);
+  }
+  const within2 = ratios.filter((r) => Math.abs(r - 1) <= 0.02).length;
+  assert.ok(within2 >= ratios.length * 0.7, `${within2} of ${ratios.length} channels within 2%`);
 });
 
 test("Junction worked example: UUSS's swings give the page's station magnitudes", () => {

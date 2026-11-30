@@ -38,12 +38,12 @@
 <rect x="6" y="120" width="748" height="30" fill="#f6f7f9"/>
 <text x="12" y="140" font-size="14.5" font-weight="600" fill="#111827">Kanosh</text>
 <text x="184" y="140" font-size="13" text-anchor="end" fill="#5b6472">8 quakes</text>
-<line x1="292.3" y1="135" x2="403.1" y2="135" stroke="#d9dde3" stroke-width="3"/>
-<rect x="286.8" y="129.5" width="11" height="11" rx="1.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
+<line x1="292.7" y1="135" x2="403.1" y2="135" stroke="#d9dde3" stroke-width="3"/>
+<rect x="287.2" y="129.5" width="11" height="11" rx="1.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
 <circle cx="403.1" cy="135" r="6" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
-<line x1="602.8" y1="135" x2="679.9" y2="135" stroke="#d9dde3" stroke-width="3"/>
+<line x1="602.8" y1="135" x2="680.2" y2="135" stroke="#d9dde3" stroke-width="3"/>
 <rect x="597.3" y="129.5" width="11" height="11" rx="1.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
-<circle cx="679.9" cy="135" r="6" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<circle cx="680.2" cy="135" r="6" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
 <text x="12" y="170" font-size="14.5" font-weight="600" fill="#111827">Junction</text>
 <text x="184" y="170" font-size="13" text-anchor="end" fill="#5b6472">2 quakes</text>
 <line x1="299.2" y1="165" x2="410.3" y2="165" stroke="#d9dde3" stroke-width="3"/>
@@ -58,9 +58,9 @@
 <line x1="240.8" y1="195" x2="339.8" y2="195" stroke="#d9dde3" stroke-width="3"/>
 <rect x="235.3" y="189.5" width="11" height="11" rx="1.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
 <circle cx="339.8" cy="195" r="6" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
-<line x1="517.2" y1="195" x2="567.6" y2="195" stroke="#d9dde3" stroke-width="3"/>
+<line x1="517.2" y1="195" x2="567.9" y2="195" stroke="#d9dde3" stroke-width="3"/>
 <rect x="511.7" y="189.5" width="11" height="11" rx="1.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
-<circle cx="567.6" cy="195" r="6" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<circle cx="567.9" cy="195" r="6" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
 <text x="12" y="230" font-size="14.5" font-weight="600" fill="#111827">Kenilworth</text>
 <text x="184" y="230" font-size="13" text-anchor="end" fill="#5b6472">1 quake</text>
 <line x1="226.2" y1="225" x2="292.6" y2="225" stroke="#d9dde3" stroke-width="3"/>
@@ -83,8 +83,8 @@
 <line x1="301.1" y1="285" x2="367.1" y2="285" stroke="#d9dde3" stroke-width="3"/>
 <rect x="295.6" y="279.5" width="11" height="11" rx="1.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
 <circle cx="367.1" cy="285" r="6" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
-<line x1="587" y1="285" x2="655.6" y2="285" stroke="#d9dde3" stroke-width="3"/>
-<rect x="581.5" y="279.5" width="11" height="11" rx="1.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
+<line x1="588.8" y1="285" x2="655.6" y2="285" stroke="#d9dde3" stroke-width="3"/>
+<rect x="583.3" y="279.5" width="11" height="11" rx="1.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
 <circle cx="655.6" cy="285" r="6" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
 <rect x="6" y="300" width="748" height="30" fill="#f6f7f9"/>
 <text x="12" y="320" font-size="14.5" font-weight="600" fill="#111827">Panguitch</text>
@@ -92,9 +92,9 @@
 <line x1="243.6" y1="315" x2="361.4" y2="315" stroke="#d9dde3" stroke-width="3"/>
 <rect x="238.1" y="309.5" width="11" height="11" rx="1.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
 <circle cx="361.4" cy="315" r="6" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
-<line x1="532.7" y1="315" x2="565" y2="315" stroke="#d9dde3" stroke-width="3"/>
+<line x1="532.7" y1="315" x2="570.7" y2="315" stroke="#d9dde3" stroke-width="3"/>
 <rect x="527.2" y="309.5" width="11" height="11" rx="1.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
-<circle cx="565" cy="315" r="6" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<circle cx="570.7" cy="315" r="6" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
 <text x="12" y="350" font-size="14.5" font-weight="600" fill="#111827">Torrey</text>
 <text x="184" y="350" font-size="13" text-anchor="end" fill="#5b6472">1 quake</text>
 <text x="289.9" y="350" font-size="13" fill="#5b6472" stroke="#ffffff" stroke-width="4" paint-order="stroke">no usable record</text>
@@ -111,19 +111,19 @@
 <text x="12" y="410" font-size="14.5" font-weight="600" fill="#111827">Fayette</text>
 <text x="184" y="410" font-size="13" text-anchor="end" fill="#5b6472">1 quake</text>
 <text x="289.9" y="410" font-size="13" fill="#5b6472" stroke="#ffffff" stroke-width="4" paint-order="stroke">no usable record</text>
-<line x1="567.6" y1="405" x2="642.8" y2="405" stroke="#d9dde3" stroke-width="3"/>
-<rect x="562.1" y="399.5" width="11" height="11" rx="1.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
-<circle cx="642.8" cy="405" r="6" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<line x1="568.1" y1="405" x2="648.9" y2="405" stroke="#d9dde3" stroke-width="3"/>
+<rect x="562.6" y="399.5" width="11" height="11" rx="1.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
+<circle cx="648.9" cy="405" r="6" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
 <line x1="277.7" y1="112" x2="277.7" y2="458" stroke="#1f2937" stroke-width="2"/>
 <line x1="568.7" y1="112" x2="568.7" y2="458" stroke="#1f2937" stroke-width="2"/>
 <line x1="6" y1="427" x2="754" y2="427" stroke="#d9dde3" stroke-width="1"/>
 <text x="12" y="448" font-size="14.5" font-weight="600" fill="#111827">All these quakes</text>
-<line x1="279.6" y1="443" x2="379.2" y2="443" stroke="#d9dde3" stroke-width="3"/>
-<rect x="274.1" y="437.5" width="11" height="11" rx="1.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
+<line x1="279.8" y1="443" x2="379.2" y2="443" stroke="#d9dde3" stroke-width="3"/>
+<rect x="274.3" y="437.5" width="11" height="11" rx="1.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
 <circle cx="379.2" cy="443" r="6" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
-<line x1="570.3" y1="443" x2="638.2" y2="443" stroke="#d9dde3" stroke-width="3"/>
-<rect x="564.8" y="437.5" width="11" height="11" rx="1.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
-<circle cx="638.2" cy="443" r="6" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
+<line x1="570.5" y1="443" x2="639" y2="443" stroke="#d9dde3" stroke-width="3"/>
+<rect x="565" y="437.5" width="11" height="11" rx="1.5" fill="#2a78d6" stroke="#ffffff" stroke-width="2"/>
+<circle cx="639" cy="443" r="6" fill="#eb6834" stroke="#ffffff" stroke-width="2"/>
 <text x="267.5" y="448" font-size="13" text-anchor="end" fill="#5b6472" stroke="#ffffff" stroke-width="4" paint-order="stroke">19 quakes</text>
 <text x="558.5" y="448" font-size="13" text-anchor="end" fill="#5b6472" stroke="#ffffff" stroke-width="4" paint-order="stroke">22 quakes</text>
 <text x="12" y="510" font-size="13" fill="#5b6472">Each mark: the station's magnitude minus the University of Utah's, averaged over the</text>

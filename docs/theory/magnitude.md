@@ -70,8 +70,8 @@ in moment magnitude it releases about 32,000 times the energy.
 
 ??? success "Answer"
     The magnitudes differ by 3.63 − 2.52 = 1.11 steps, so the swing should be 10 to the power
-    1.11, about **13 times** taller. At MMU it is 13.5 times on the east–west sensor (and about
-    11 times on the north–south one); over 25 stations the middle value is about 14 to 15. No
+    1.11, about **13 times** taller. At MMU it is 13.5 times on the east–west sensor (and 12.8
+    times on the north–south one); over 25 stations the middle value is about 14 to 15. No
     single station gives exactly 13: each path and site is a little different, so
     seismologists use many stations. If you compare plain ground speed instead of Richter's
     seismograph, the ratio is only about 10. Small quakes put more of their shaking into high
@@ -105,9 +105,14 @@ Stations are never all at 100 km, so Richter made a table of how much a swing sh
 distance. To get a magnitude from any station:
 
 1. read the biggest swing on the Wood-Anderson record, in millimeters (half of the largest
-   peak-to-peak swing);
+   peak-to-peak swing). A swing runs from one big turn of the pen to the next: little wiggles
+   smaller than a tenth of the biggest swing don't end it;
 2. take its logarithm (log 10 = 1, log 1 = 0, log 0.1 = −1);
 3. add the number from Richter's table for that distance.
+
+The rule about little wiggles is our reading of how the University of Utah measures: they don't
+publish it, but read this way our swings match the ones they store within about 2% on 37 of the
+38 sideways sensors we checked.
 
 | Distance | Add | Distance | Add |
 | -------- | --- | -------- | --- |

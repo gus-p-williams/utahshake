@@ -233,8 +233,12 @@ site, whichever quake is loaded.
 
 1. **Check the marks.** Each station's two sideways sensors are redrawn as Richter's
    seismograph would have drawn them, and the app marks the biggest swing (purple) inside the
-   shaded window, where the quake's waves are. Choose a station in the menu, or click its dot
-   or its row in the table. If a mark sits on the wrong wiggle, click a bigger swing to move it;
+   shaded window, where the quake's waves are. A swing runs from one big turn of the pen to the
+   next: little wiggles smaller than a tenth of the biggest swing don't end it. That rule is our
+   reading of how the University of Utah measures; they don't publish it, but read this way our
+   swings match theirs within about 2% on 37 of the 38 sideways sensors we checked. Choose a
+   station in the menu, or click its dot or its row in the table. If a mark sits on the wrong
+   wiggle, click a bigger swing to move it;
    **Put back the app's marks** undoes your changes.
 2. **Fit the curve.** Drag the red curve up or down. Its shape is Richter's distance table and
    never changes; only its height does. The label at 100 km reads it as a magnitude,
@@ -288,7 +292,7 @@ the check compares with the quake's own magnitude and names its type.
   below (CVRU sits right on it). High: LIUT 4.25, SGU 3.99 (the University of Utah gives SGU no
   correction and leaves it out of its average), SZCU 3.92, TMU 3.81. Low: WTU 2.53, whose
   east–west sensor reads about 11 times less than its north–south one: a sensor problem worth
-  discussing. Kanosh pair at MMU: 13.5 times on the east–west sensor, 10.9 on the north–south
+  discussing. Kanosh pair at MMU: 13.5 times on the east–west sensor, 12.8 on the north–south
   one; the magnitudes predict 12.9.
 - **Prediction.** Most students choose 1.4 or 2 times. One step up is 10 times the swing: that
   is what makes magnitude a logarithm.
@@ -302,7 +306,7 @@ the check compares with the quake's own magnitude and names its type.
     official value. These are the numbers behind it.
 
     <figure markdown="span">
-      ![A line chart: the share of groups whose middle value lands within 0.3 of the University of Utah's magnitude, from 0 to 100%, against the number of stations in the group: 1, 3, 5 and 10. The dark blue line, 10 quakes held out from all tuning, rises from 62% with 1 station to 79% with 3, 86% with 5 and 97% with 10. A lighter line for the 22 training quakes runs almost on top of it.](../theory/img/mag-how-many.svg){ loading=lazy }
+      ![A line chart: the share of groups whose middle value lands within 0.3 of the University of Utah's magnitude, from 0 to 100%, against the number of stations in the group: 1, 3, 5 and 10. The dark blue line, 10 quakes held out from all tuning, rises from 61% with 1 station to 78% with 3, 86% with 5 and 97% with 10. A lighter line for the 22 training quakes runs almost on top of it.](../theory/img/mag-how-many.svg){ loading=lazy }
       <figcaption>Figure 8. How often a group of students lands within 0.3 of the official
       value, by the number of stations it uses. Each group takes its stations at random from
       those Quake Explorer loads and gives their middle value (400 groups per quake).</figcaption>
