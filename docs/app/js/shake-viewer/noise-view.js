@@ -3,43 +3,57 @@
 // a busy school day and a loud evening stand out at a glance; the seismic carpet of the science
 // page is many of these days stacked.
 //
-// The class's notes show as faint bands behind the bars (bells and buses next to the noise).
+// The class's notes show here as on the helicorder (D16): a note at one time is a thin line with
+// a flag at the top, a note with a start and end a faint band behind the bars, in its kind's
+// color; pointing at one (or tapping it) shows its note, clicking it also selects it in the
+// page's list, and a note selected there is drawn emphasized here. Hours with no data are a
+// short gray dash, and a run of them is labeled (e.g. "no data from 12:00 AM to 5:00 AM").
 // How to use it is on the plot (D35): "Click a bar to look at that hour" ("Tap" on touch
 // screens) in a pill above the bars, bold until used, then faint. Keyboard: Tab to the chart,
 // left/right choose an hour, Enter opens it in the zoom panel.
 import { niceStep } from '../lib/signal.js';
-import { spanSegments, TIME_ZONE, HOUR_MS } from '../lib/day-view.js';
+import { spanSegments, noteHits, TIME_ZONE, HOUR_MS } from '../lib/day-view.js';
+import { tipLines, sayLine, showTip } from './mark-tip.js';
 
 const TOP = 36; // the hint's strip
 const BOTTOM = 22; // hour labels
 const LEFT = 52;
 const RIGHT = 8;
 const KINDS = ['school', 'traffic', 'event', 'experiment', 'quake', 'weather', 'station', 'other'];
+const HIT_PX = 6; // how close (px) to a note's line the pointer must be to read it
+const TAP_TIP_MS = 6000;
 
 const fmtHour = new Intl.DateTimeFormat('en-US', { timeZone: TIME_ZONE, hour: 'numeric' });
 const fmtSay = new Intl.DateTimeFormat('en-US', { timeZone: TIME_ZONE, hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
 
 export class NoiseView {
   /**
-   * @param {{canvas: HTMLCanvasElement, cue: HTMLElement, live: HTMLElement}} el
-   * @param {{onPick?: (startMs:number)=>void}} [opt] an hour was clicked: its start
+   * @param {{canvas: HTMLCanvasElement, cue: HTMLElement, live: HTMLElement, tip?: HTMLElement}} el
+   * @param {{onPick?: (startMs:number)=>void, onSelectNote?: (id:string)=>void}} [opt]
+   *   an hour was clicked (its start); a note's mark was clicked
    */
-  constructor({ canvas, cue, live }, opt = {}) {
+  constructor({ canvas, cue, live, tip = null }, opt = {}) {
     this.canvas = canvas;
     this.cue = cue;
     this.live = live;
+    this.tip = tip;
     this.ctx = canvas.getContext('2d');
     this.onPick = opt.onPick || (() => {});
+    this.onSelectNote = opt.onSelectNote || (() => {});
     this.levels = null; // Float64Array, one per hour
     this.startMs = 0;
     this.publicUntilMs = null;
+    this.gaps = [];
     this.notes = [];
+    this.selectedId = null;
+    this.hits = [];
     this.unit = 'counts';
     this.hover = -1;
     this.cursor = -1;
     this.learned = false;
     this.touch = matchMedia('(pointer: coarse)').matches;
     this._frame = 0;
+    this._tipTimer = 0;
     canvas.tabIndex = 0;
     canvas.setAttribute('role', 'application');
     canvas.setAttribute('aria-roledescription', 'bar chart');
@@ -53,20 +67,38 @@ export class NoiseView {
     this.resize();
   }
 
-  /** @param {{levels: ArrayLike<number>, startMs: number, publicUntilMs?: number|null, unit?: string}} d */
-  setData({ levels, startMs, publicUntilMs = null, unit = 'counts' }) {
+  /**
+   * @param {object} d
+   * @param {ArrayLike<number>} d.levels one per hour
+   * @param {number} d.startMs start of the first hour
+   * @param {number|null} [d.publicUntilMs] hours from here on are not published yet (shaded)
+   * @param {{startMs:number, endMs:number, label:string}[]} [d.gaps] long stretches with no data, labeled
+   * @param {string} [d.unit]
+   */
+  setData({ levels, startMs, publicUntilMs = null, gaps = [], unit = 'counts' }) {
     this.levels = Float64Array.from(levels);
     this.startMs = startMs;
     this.publicUntilMs = publicUntilMs;
+    this.gaps = gaps;
     this.unit = unit;
     this.cursor = -1;
+    this.hits = [];
+    this._hideTip();
     this._updateCue();
     this.draw();
   }
 
-  clear() { this.levels = null; this._updateCue(); this.draw(); }
+  clear() { this.levels = null; this._hideTip(); this._updateCue(); this.draw(); }
 
-  setNotes(notes) { this.notes = notes || []; this.draw(); }
+  setNotes(notes) {
+    this.notes = notes || [];
+    this.hits = this.hits.filter((h) => this.notes.includes(h.note));
+    if (!this.hits.length) this._hideTip();
+    this.draw();
+  }
+
+  /** The note selected in the page's list, drawn emphasized; null for none. */
+  setSelected(id) { this.selectedId = id ?? null; this.draw(); }
 
   resize() {
     const dpr = window.devicePixelRatio || 1;
@@ -97,6 +129,10 @@ export class NoiseView {
     return { w, h, n, plotW: w - LEFT - RIGHT, plotH: h - TOP - BOTTOM, barW: (w - LEFT - RIGHT) / n };
   }
 
+  _xOfMs(G, ms) { return LEFT + ((ms - this.startMs) / (G.n * HOUR_MS)) * G.plotW; }
+
+  _emphasized(n) { return n.id === this.selectedId || this.hits.some((h) => h.note === n); }
+
   draw() {
     if (this._frame) return;
     this._frame = requestAnimationFrame(() => { this._frame = 0; this._draw(); });
@@ -121,17 +157,26 @@ export class NoiseView {
     const vals = [...this.levels].filter(Number.isFinite);
     const top = vals.length ? Math.max(...vals) * 1.1 : 1;
     const yOf = (v) => TOP + G.plotH - (v / top) * G.plotH;
+    const dayEnd = this.startMs + G.n * HOUR_MS;
 
-    // note spans behind the bars (one "row" = the whole day)
-    const day = [{ startMs: this.startMs, endMs: this.startMs + G.n * HOUR_MS }];
+    // note spans behind the bars (one "row" = the whole day); outlined while emphasized
+    const day = [{ startMs: this.startMs, endMs: dayEnd }];
     for (const n of this.notes) {
       if (n.end == null) continue;
-      ctx.fillStyle = this._kind[n.kind] || this._kind.other;
-      ctx.globalAlpha = 0.18;
+      const emph = this._emphasized(n);
       for (const s of spanSegments(n.start, n.end, day, G.n * HOUR_MS)) {
-        ctx.fillRect(LEFT + s.f0 * G.plotW, TOP, Math.max(1, (s.f1 - s.f0) * G.plotW), G.plotH);
+        const x = LEFT + s.f0 * G.plotW;
+        const w = Math.max(2, (s.f1 - s.f0) * G.plotW);
+        ctx.fillStyle = this._kind[n.kind] || this._kind.other;
+        ctx.globalAlpha = emph ? 0.32 : 0.18;
+        ctx.fillRect(x, TOP, w, G.plotH);
+        ctx.globalAlpha = 1;
+        if (emph) {
+          ctx.strokeStyle = this._kind[n.kind] || this._kind.other;
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x, TOP, w, G.plotH);
+        }
       }
-      ctx.globalAlpha = 1;
     }
     // y grid and labels
     const step = niceStep(top, 4);
@@ -179,6 +224,38 @@ export class NoiseView {
         ctx.strokeRect(x + 0.75, TOP + 0.75, G.barW - 1.5, G.plotH - 1.5);
       }
     }
+
+    // notes at one time (and every note's start): a line with a flag at the top
+    for (const n of this.notes) {
+      if (n.start < this.startMs || n.start >= dayEnd) continue;
+      const emph = this._emphasized(n);
+      const color = this._kind[n.kind] || this._kind.other;
+      const x = Math.round(this._xOfMs(G, n.start)) + 0.5;
+      ctx.strokeStyle = color;
+      ctx.lineWidth = emph ? 3 : 1.5;
+      ctx.globalAlpha = emph ? 1 : 0.85;
+      ctx.beginPath(); ctx.moveTo(x, TOP); ctx.lineTo(x, TOP + G.plotH); ctx.stroke();
+      ctx.globalAlpha = 1;
+      const k = emph ? 1.5 : 1;
+      ctx.fillStyle = color;
+      ctx.strokeStyle = col.bg;
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x, TOP); ctx.lineTo(x + 9 * k, TOP + 4 * k); ctx.lineTo(x, TOP + 8 * k); ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+
+    // runs of hours with no data, labeled in the middle (the label shortened to fit)
+    for (const g of this.gaps) {
+      const x0 = Math.max(LEFT, this._xOfMs(G, g.startMs));
+      const x1 = Math.min(G.w - RIGHT, this._xOfMs(G, g.endMs));
+      if (x1 - x0 < 30) continue;
+      const text = [g.label, 'no data'].find((t) => ctx.measureText(t).width <= x1 - x0 - 8);
+      if (!text) continue;
+      ctx.fillStyle = col.text;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, (x0 + x1) / 2, TOP + G.plotH * 0.6);
+    }
+
     // hour labels every 3 hours (6 on narrow screens)
     const every = G.barW < 18 ? 6 : 3;
     ctx.fillStyle = col.text;
@@ -188,7 +265,7 @@ export class NoiseView {
       const x = LEFT + i * G.barW;
       ctx.strokeStyle = col.border;
       ctx.beginPath(); ctx.moveTo(Math.round(x) + 0.5, TOP + G.plotH); ctx.lineTo(Math.round(x) + 0.5, TOP + G.plotH + 4); ctx.stroke();
-      const label = fmtHour.format(new Date(this.startMs + i * HOUR_MS)).replace(' ', ' ');
+      const label = fmtHour.format(new Date(this.startMs + i * HOUR_MS)).replace(' ', ' ');
       ctx.textAlign = i === 0 ? 'left' : i >= G.n ? 'right' : 'center';
       ctx.fillText(label, x, TOP + G.plotH + 5);
     }
@@ -213,20 +290,48 @@ export class NoiseView {
     this.canvas.setAttribute('aria-label', 'Noise in each hour of the day. Left and right arrows choose an hour; Enter opens it.');
   }
 
-  _barAt(e) {
+  /** The bar (hour index) and the moment under the pointer, or {i: -1}. */
+  _at(e) {
     const r = this.canvas.getBoundingClientRect();
     const x = e.clientX - r.left;
     const y = e.clientY - r.top;
     const G = this._geom;
-    if (x < LEFT || x > G.w - RIGHT || y < TOP - 4 || y > TOP + G.plotH + BOTTOM) return -1;
-    return Math.min(G.n - 1, Math.floor((x - LEFT) / G.barW));
+    if (x < LEFT || x > G.w - RIGHT || y < TOP - 4 || y > TOP + G.plotH + BOTTOM) return { i: -1 };
+    return { i: Math.min(G.n - 1, Math.floor((x - LEFT) / G.barW)), ms: this.startMs + ((x - LEFT) / G.plotW) * G.n * HOUR_MS };
   }
 
-  _open(i) {
+  /** The notes under moment ms: a note's line within HIT_PX, then the spans covering it. */
+  _hitsAt(ms) {
+    if (!this.levels || ms == null) return [];
+    const G = this._geom;
+    return noteHits(this.notes, ms, (HIT_PX * G.n * HOUR_MS) / G.plotW, this.startMs, this.startMs + G.n * HOUR_MS)
+      .filter((h) => h.part === 'flag' || h.part === 'span'); // P and S are drawn on the helicorder only
+  }
+
+  _explain(ms) {
+    const before = this.hits;
+    this.hits = this._hitsAt(ms);
+    if (this.hits.length) {
+      const G = this._geom;
+      const h = this.hits[0];
+      const x = this._xOfMs(G, h.part === 'flag' ? h.note.start : ms);
+      showTip(this.tip, tipLines(this.hits), { x, top: -1e9, bottom: TOP + 6, width: G.w }); // inside, under the flags
+    } else this._hideTip();
+    if (before.length !== this.hits.length || before.some((h, i) => h.note !== this.hits[i]?.note)) this.draw();
+  }
+
+  _hideTip() {
+    clearTimeout(this._tipTimer);
+    if (this.tip) this.tip.hidden = true;
+  }
+
+  _open(i, ms) {
     if (!this.levels || i < 0) return;
     this.learned = true;
     this._updateCue();
     this.onPick(this.startMs + i * HOUR_MS);
+    const hit = ms == null ? null : this._hitsAt(ms)[0];
+    if (hit) this.onSelectNote(hit.note.id);
   }
 
   _wire() {
@@ -237,14 +342,22 @@ export class NoiseView {
       if (!down) return;
       const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8;
       down = null;
-      if (!moved) this._open(this._barAt(e));
+      if (moved) return;
+      const at = this._at(e);
+      this._open(at.i, at.ms);
+      if (e.pointerType === 'touch' && at.i >= 0) {
+        this._explain(at.ms);
+        clearTimeout(this._tipTimer);
+        this._tipTimer = setTimeout(() => { this.hits = []; this._hideTip(); this.draw(); }, TAP_TIP_MS);
+      }
     });
     c.addEventListener('pointermove', (e) => {
       if (e.pointerType === 'touch') return;
-      const i = this._barAt(e);
-      if (i !== this.hover) { this.hover = i; this.draw(); }
+      const at = this._at(e);
+      if (at.i !== this.hover) { this.hover = at.i; this.draw(); }
+      if (at.i < 0) { if (this.hits.length) { this.hits = []; this._hideTip(); this.draw(); } } else this._explain(at.ms);
     });
-    c.addEventListener('pointerleave', () => { this.hover = -1; this.draw(); });
+    c.addEventListener('pointerleave', () => { this.hover = -1; this.hits = []; this._hideTip(); this.draw(); });
     c.addEventListener('keydown', (e) => {
       if (!this.levels) return;
       const n = this.levels.length;
@@ -258,7 +371,12 @@ export class NoiseView {
       e.preventDefault();
       this.cursor = i;
       const v = this.levels[i];
-      this.live.textContent = `${fmtSay.format(new Date(this.startMs + i * HOUR_MS))}: ${Number.isFinite(v) ? `${v.toFixed(1)} ${this.unit}` : 'no data'}`;
+      const t = this.startMs + i * HOUR_MS;
+      // the notes in this hour, for screen readers
+      const inHour = this.notes.filter((x) => x.start < t + HOUR_MS && (x.end ?? x.start) >= t)
+        .map((note) => ({ note, part: note.end != null && note.start < t ? 'span' : 'flag' }));
+      const notes = inHour.length ? `. Notes: ${tipLines(inHour).map(sayLine).join('. ')}` : '';
+      this.live.textContent = `${fmtSay.format(new Date(t))}: ${Number.isFinite(v) ? `${v.toFixed(1)} ${this.unit}` : 'no data'}${notes}`;
       this.draw();
     });
     c.addEventListener('blur', () => { this.cursor = -1; this.draw(); });

@@ -66,10 +66,11 @@ the local days too.
 
 ## 2. Read the day: the helicorder
 
-![A helicorder of 48 lines of 30 minutes: thin lines at night, thick from 7 am to 3 pm, orange note flags at the bell times](img/sv-day.png){ loading=lazy }
+![A helicorder of 48 lines of 30 minutes: thin lines at night, thick from 7 am to 3 pm, orange note flags at the bell times, the lunch note as a shaded span with a box reading it](img/sv-day.png){ loading=lazy }
 
 *Figure 1. A day at station HEB near Heber City, Tuesday, November 17, 2026, with the example
-notes (orange).*
+notes (orange). The legend above the plot says what each mark is; the pointer is on the lunch
+span, and the box reads its note.*
 
 Each line is 30 minutes, read like a book: left to right, then the next line down (see
 [A day at a glance](../theory/plots.md#a-day-at-a-glance-the-helicorder)). Quiet nights are
@@ -79,69 +80,101 @@ or something big nearby.
 - **Click a line to zoom in** (tap on a phone): the label on the plot says so until you do.
   With the keyboard, Tab to the plot, move with the arrow keys and press Enter.
 - **Filter:** 1–10 Hz shows quakes best; 5–20 Hz shows people and traffic.
-- **Each line:** 15 minutes, 30 minutes or an hour. **Size − +** draws the wiggles smaller or
-  bigger.
-- Notes show as colored flags (a moment) or bands (a span), quakes with a small **P** and **S**
-  where their waves should arrive. Point at the plot to read the time and the notes there.
+- **Minutes per line:** 15, 30 or 60. It only lays out the 24 hours (more, shorter lines or
+  fewer, longer ones); it doesn't change what Zoom in shows. **Size − +** draws the wiggles
+  smaller or bigger.
+- **The legend** above the plot lists only the marks drawn on it:
+    - a **flag** is a note at one time, and a **shaded span** with a flag at its start is a note
+      with a start and an end, both in the color of the note's kind (orange: school day and
+      bells);
+    - a quake also gets a small **P** and **S** where its waves should arrive;
+    - the **yellow box** is what Zoom in shows;
+    - gray shading is the part of the day **not published yet**.
+- **Point at a flag or span** (or tap it) to read its note in a small box. Clicking it also
+  zooms in there and selects the note in the list (section 4).
+- Lines with no data are left blank and labeled ("no data from … to …"; for the example's early
+  morning, see [the test folder](#the-test-folder)).
 
 ## 3. Zoom in: the trace and its spectrogram
 
-![The zoom panel: two minutes at 12:15 pm with a burst at 12:16:27, and its spectrogram](img/sv-zoom.png){ loading=lazy }
+![The zoom panel: two minutes at 12:15 pm with a burst at 12:16:27, its spectrogram with the 1 and 10 Hz edges marked](img/sv-zoom.png){ loading=lazy }
 
 *Figure 2. Two minutes at HEB, 12:15 to 12:17 pm. The burst at 12:16:27 is not in the USGS quake
-catalog: something near the station. Its spectrogram shows mostly low notes, 2–5 Hz.*
+catalog: something near the station. Its spectrogram shows mostly low notes, 2–5 Hz. The dashed
+lines at 1 and 10 Hz mark the band the trace above uses.*
 
-- **Window:** 1 minute to 1 hour. **◀ Earlier** and **Later ▶** step along the day.
-- **Drag** the trace to slide it, and zoom with the mouse wheel or **＋ −**.
+- **Zoom length:** 1 minute to 1 hour, how much of the day Zoom in opens. It is the yellow box
+  on the helicorder, and the box changes size with it. **◀ Earlier** and **Later ▶** step along
+  the day.
+- **Drag** the trace to slide it, and zoom further with the mouse wheel or **＋ −**: the yellow
+  box follows, so it always shows what is on screen here.
 - **The spectrogram** (as in [Quake Explorer](quake-explorer.md#b)): time across, pitch up, color
-  for strength. **Drag up or down on it** to choose a band of notes; the trace is then filtered
-  to that band.
+  for strength. It always shows **every frequency**, even when the trace above it is filtered.
+  The band the trace uses is marked by two dashed lines, and the label on the plot says which
+  ("Trace above: 1–10 Hz"; with **Raw**, no lines and "unfiltered").
+- **Choose the band either way:** pick one in the **Filter** menu and its edges appear on the
+  spectrogram; or **drag up or down on the spectrogram** and the menu shows your band ("2–8 Hz
+  (from the spectrogram)"). Drag an edge to move it; a double-click goes back to raw.
 - **Note this window** turns what is on screen into a note.
-- **Download CSV** saves the window on screen as a spreadsheet file: UTC time, seconds, the raw
+- **Download CSV** saves what is on screen as a spreadsheet file: UTC time, seconds, the raw
   counts and the filtered counts, with notes at the bottom (channel, filter, credit). Up to an
   hour (360,000 rows).
 
 ## 4. Notes
 
-The notes are the class's own record of what happened. HEB comes with example notes: the
-published bell times of Wasatch High School and Rocky Mountain Middle School in Heber City for
-that Tuesday. Does the town get busier when school starts?
+![The notes list: five bell-time notes, each a line with its time, kind and words, and Zoom in, Edit and Delete; the lunch note is selected](img/sv-notes.png){ loading=lazy }
 
-- **Add a note on the helicorder,** then click the time it happened. Change its time (Mountain
-  time), kind and words in the list. A note can have an end time (a span).
-- **Mark quakes (USGS)** adds the quakes of the day from the U.S. Geological Survey catalog:
+*Figure 3. The example's notes, with the lunch note selected: its span is outlined on the
+helicorder and the hourly noise.*
+
+A note says what happened at a time: bells, buses, a game, a class experiment, a quake. Each
+note is a mark on the helicorder and on the hourly noise. HEB comes with example notes (the
+list says so): the published bell times of Wasatch High School and Rocky Mountain Middle School
+in Heber City for that Tuesday. Does the town get busier when school starts?
+
+- Each note is one line: when (Mountain time), its kind and its words. **Click a note** to light
+  up its mark on the plots; **click a mark** on a plot to find its note here.
+- **Zoom in** opens the note's time in the zoom panel. **Edit** opens its time, an optional end
+  time (for a span), kind and words; **Done** closes them. **Delete** removes it.
+- **Add a note on the helicorder:** the label on the plot then says "Click the line where your
+  note goes", and the box by the pointer gives the time. Click, then type what happened.
+- **Mark quakes (USGS)** adds the day's quakes from the U.S. Geological Survey catalog as notes:
   in the Utah region from magnitude 2, anywhere from magnitude 6. **P** and **S** mark when their
   waves should reach the station (straight lines at Quake Locator's speeds within 150 km, the
   iasp91 Earth model farther away).
-- **Download notes** saves them as a small file (JSON); **Open a notes file** brings them back,
-  on any computer. The page also keeps them in this browser, one set per station. Nothing is
+- Notes stay in this browser, one set per station, unless you download them. **Download notes**
+  saves them as a small file (JSON); **Open a notes file** adds them on any computer, which is
+  how a class shares them. A note that is already in the list isn't added twice. Nothing is
   uploaded.
 - **No student names.** Write what happened, not who did it.
 
 ## 5. Noise in each hour
 
-![Hourly noise at HEB: low at night, rising from 6 am, highest around 9 am](img/sv-noise.png){ loading=lazy }
+![Hourly noise at HEB: low at night, rising from 6 am, highest around 9 am, with the bell-time flags and the lunch span](img/sv-noise.png){ loading=lazy }
 
-*Figure 3. The typical shaking in each hour at HEB, 5–20 Hz (the median of the one-minute RMS
-values, in counts). The lunch note shows as a band.*
+*Figure 4. The typical shaking in each hour at HEB, 5–20 Hz (the median of the one-minute RMS
+values, in counts), with the example's notes: flags at the bell times, the lunch span shaded.*
 
 Each bar is one hour; the [seismic carpet](../theory/plots.md#months-at-a-glance-the-seismic-carpet)
 stacks many days of these. **Click a bar** to open that hour in the zoom panel. Choose the band
-at the top right.
+at the top right. Notes show here as on the helicorder (with their own legend); point at one to
+read it.
 
 ## The test folder { #the-test-folder }
 
-![The same day from the test folder: data from 5 am, shaded after 9 pm](img/sv-school.png){ loading=lazy }
+![The same day from the test folder: blank and labeled before 5 am, shaded after 9 pm](img/sv-school.png){ loading=lazy }
 
-*Figure 4. HEB from the test folder: the files start at 5 am and are published up to 9:00 pm, so
-the rest of the day is shaded "not published yet".*
+*Figure 5. HEB from the test folder. Its files start at 5 am, so the lines before are blank and
+labeled "not in the test folder"; they are published up to 9:00 pm, so the rest of the day is
+shaded "not published yet".*
 
 UHSN plans to collect each school Shake's data at DRI and publish it as files on the web, laid
 out in a fixed way so that every app can read them. **School Shakes (test folder)**, and
 **Try the example**, read a small folder that comes with this site, laid out exactly that way
 and made from University of Utah data: part of HEB's November 17, as if a school's Shake had
-been connected at 5 am and the last publish run were at 9 pm. The badge says how recent the data are ("data up to 9:00 PM"), and later times are shaded.
-The page reads only the few kilobytes it needs from each file.
+been connected at 5 am and the last publish run were at 9 pm. The badge says how recent the
+data are ("data up to 9:00 PM"), and later times are shaded. The page reads only the few
+kilobytes it needs from each file.
 
 When DRI runs a test server, add `?uhsn=` and its address to this page's address to read it
 instead. If that server has not updated its files for more than an hour, the line under the
@@ -150,7 +183,7 @@ station says "Data paused".
 ## What to try and send
 
 **Try:** the example, a day at your own school's stand-in, and (if you can) a day file downloaded
-from a Shake. Zoom into something, choose a band on the spectrogram,
+from a Shake. Zoom into something, choose a band in the Filter menu and on the spectrogram,
 add a note, mark the quakes, download a CSV and the notes.
 
 **Send to Gus:** what was useful, what was confusing, and what a class would need. The site

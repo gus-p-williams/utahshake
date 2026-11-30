@@ -13,18 +13,21 @@
       --note-school: #d97706; --note-traffic: #0e7490; --note-event: #db2777; --note-experiment: #16a34a;
       --note-quake: #dc2626; --note-weather: #2563eb; --note-station: #6b7280; --note-other: #7c3aed;
       --heli-alt: #1d4ed8; --unpublished: rgba(100, 110, 125, .30); --school-badge: #0e7490;
+      --zoom-fill: rgba(250, 204, 21, .35);
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
         --note-school: #fbbf24; --note-traffic: #22d3ee; --note-event: #f472b6; --note-experiment: #4ade80;
         --note-quake: #f87171; --note-weather: #60a5fa; --note-station: #9ca3af; --note-other: #c4b5fd;
         --heli-alt: #7aa7ff; --unpublished: rgba(160, 170, 185, .22); --school-badge: #22d3ee;
+        --zoom-fill: rgba(250, 204, 21, .30);
       }
     }
     :root[data-theme="dark"] {
       --note-school: #fbbf24; --note-traffic: #22d3ee; --note-event: #f472b6; --note-experiment: #4ade80;
       --note-quake: #f87171; --note-weather: #60a5fa; --note-station: #9ca3af; --note-other: #c4b5fd;
       --heli-alt: #7aa7ff; --unpublished: rgba(160, 170, 185, .22); --school-badge: #22d3ee;
+      --zoom-fill: rgba(250, 204, 21, .30);
     }
     .badge.school { color: var(--school-badge); border-color: currentColor; }
     .sv-notice { margin: 0; padding: .5rem .75rem; border: 1px solid var(--border); border-left: 4px solid var(--proto);
@@ -68,15 +71,28 @@
     .cue.static { position: static; display: inline-block; }
     @media (prefers-reduced-motion: reduce) { .cue { transition: none; } }
     .readout { min-height: 1.3em; margin: .35rem 0 0; font-size: .88rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .legend { display: flex; flex-wrap: wrap; gap: .25rem .9rem; font-size: .82rem; color: var(--muted); margin-top: .3rem; }
+    /* Legends list only the marks drawn (lib/day-view.js legendEntries), each with a small picture of it. */
+    .legend { display: flex; flex-wrap: wrap; gap: .25rem .9rem; font-size: .82rem; color: var(--muted); margin: 0 0 .4rem; }
+    .legend:empty, .legend[hidden] { display: none; }
     .legend span { display: inline-flex; align-items: center; gap: .3rem; }
-    .sw { display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; flex: none; }
-    .sw-school { background: var(--note-school); } .sw-traffic { background: var(--note-traffic); }
-    .sw-event { background: var(--note-event); } .sw-experiment { background: var(--note-experiment); }
-    .sw-quake { background: var(--note-quake); } .sw-weather { background: var(--note-weather); }
-    .sw-station { background: var(--note-station); } .sw-other { background: var(--note-other); }
-    .sw-unpublished { background: var(--unpublished); border: 1px solid var(--border); }
+    .legend .tail { font-style: italic; }
+    .mk { display: inline-block; width: 12px; height: 14px; flex: none; vertical-align: -2px; }
+    .mk.wide { width: 26px; }
+    .mk-ps { white-space: nowrap; }
+    .k-school { color: var(--note-school); } .k-traffic { color: var(--note-traffic); }
+    .k-event { color: var(--note-event); } .k-experiment { color: var(--note-experiment); }
+    .k-quake { color: var(--note-quake); } .k-weather { color: var(--note-weather); }
+    .k-station { color: var(--note-station); } .k-other { color: var(--note-other); }
+    .zoom-box { fill: var(--zoom-fill); stroke: var(--text); stroke-width: 1.6; }
+    .unpub-box { fill: var(--unpublished); stroke: var(--border); }
+    /* The box that reads a note by its mark (mark-tip.js) */
+    .mark-tip { position: absolute; z-index: 3; max-width: min(24rem, calc(100% - 8px)); padding: .3rem .55rem;
+      border: 1px solid var(--border); border-radius: 6px; background: var(--card); color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .18); font-size: .84rem; line-height: 1.35; pointer-events: none; }
+    .mark-tip[hidden] { display: none; }
     .toolbar label.inline { white-space: nowrap; }
+    .toolbar label.inline .mk { margin-right: .1rem; }
+    .toolbar .grp { display: inline-flex; flex-wrap: nowrap; gap: .35rem; }
 
     /* 3. Zoom and 4. Notes */
     #zoom-spec { height: 230px; border: 1px solid var(--border); border-radius: 6px; margin-top: 6px; display: block; width: 100%; touch-action: none; }
@@ -88,28 +104,39 @@
       border-radius: 6px; background: var(--card); cursor: pointer; font-size: .9rem; }
     .notes-actions label.filebtn:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
     .notes-actions label.filebtn input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-    button[aria-pressed=true] { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
-    /* One note = two lines: when, kind and buttons; then what happened (fits a narrow card). */
-    .table-wrap.notes { max-height: 460px; overflow-x: hidden; }
-    table.notes { width: 100%; border-collapse: collapse; font-size: .88rem; }
-    table.notes thead { display: none; }
-    table.notes tr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .3rem .45rem; align-items: center;
-      padding: .45rem .5rem; border-bottom: 1px solid var(--border); }
-    table.notes td { padding: 0; min-width: 0; }
-    table.notes td.t { white-space: nowrap; }
-    table.notes td.t .sw { vertical-align: middle; margin-right: .2rem; }
-    table.notes input[type=time] { width: 7.2rem; padding: .15rem .25rem; }
-    table.notes .to { color: var(--muted); font-size: .8rem; }
-    table.notes td.lbl { grid-column: 1 / -1; }
-    table.notes input[type=text] { width: 100%; }
-    table.notes select { width: 100%; max-width: 12rem; }
-    table.notes td.act { white-space: nowrap; }
-    table.notes .pq { display: block; color: var(--muted); margin-top: .15rem; }
-    table.notes button { padding: .1rem .45rem; }
+    .notes-actions button[aria-pressed=true] { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+    .notes-intro { margin-top: 0; }
+    #notes-adding { color: var(--accent); font-weight: 600; }
+    /* One note = a readable line (its mark, when, kind, words) and its actions; Edit opens its fields. */
+    .notes-scroll { max-height: 460px; overflow-y: auto; overflow-x: hidden; border: 1px solid var(--border); border-radius: 8px; }
+    .notes-scroll[hidden] { display: none; }
+    .note-list { list-style: none; margin: 0; padding: 0; font-size: .88rem; }
+    .note-list > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .5rem; align-items: start;
+      padding: .35rem .45rem; border-bottom: 1px solid var(--border); border-left: 4px solid transparent; }
+    .note-list > li:last-child { border-bottom: 0; }
+    .note-list > li.selected { background: var(--selected); border-left-color: var(--accent); }
+    .n-pick { display: flex; gap: .45rem; align-items: flex-start; width: 100%; min-width: 0; margin: 0; padding: .15rem .2rem;
+      border: 0; border-radius: 4px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+    .n-pick:hover .n-text { text-decoration: underline; }
+    .n-pick .mk { margin-top: .15rem; }
+    .n-line { min-width: 0; overflow-wrap: anywhere; }
+    .n-when { font-variant-numeric: tabular-nums; }
+    .n-kind { color: var(--muted); font-size: .8rem; margin-left: .15rem; }
+    .n-text { display: block; }
+    .n-pq { display: block; color: var(--muted); }
+    .n-acts { display: flex; gap: .25rem; white-space: nowrap; }
+    .n-acts button { padding: .1rem .45rem; font-size: .82rem; }
+    .n-form { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .35rem .7rem; align-items: center;
+      padding: .4rem .2rem .2rem; font-size: .85rem; }
+    .n-form label { display: inline-flex; align-items: center; gap: .3rem; }
+    .n-form label.wide { flex: 1 1 100%; }
+    .n-form input[type=time] { width: 8.6rem; padding: .15rem .25rem; }
+    .n-form input[type=text] { flex: 1 1 auto; min-width: 0; }
+    .n-form .opt, .n-src { color: var(--muted); font-size: .8rem; }
     .privacy { font-size: .84rem; }
     @media (max-width: 520px) {
-      table.notes tr { grid-template-columns: minmax(0, 1fr) auto; }
-      table.notes td.t { grid-column: 1 / -1; white-space: normal; }
+      .note-list > li { grid-template-columns: minmax(0, 1fr); }
+      .n-acts { justify-content: flex-end; }
     }
   </style>
   <script type="module" src="../js/shake-viewer/app.js"></script>
@@ -184,18 +211,19 @@
         </div>
         <div class="toolbar">
           <label class="inline">Filter <select id="heli-filter"></select></label>
-          <label class="inline">Each line <select id="heli-rows">
-            <option value="900">15 min</option><option value="1800" selected>30 min</option><option value="3600">1 hour</option>
+          <label class="inline" title="How the 24 hours are laid out: each line of the page is this long">Minutes per line <select id="heli-rows">
+            <option value="900">15</option><option value="1800" selected>30</option><option value="3600">60</option>
           </select></label>
           <span class="inline">Size <button type="button" id="gain-down" aria-label="Draw the wiggles smaller">−</button>
             <button type="button" id="gain-up" aria-label="Draw the wiggles bigger">+</button></span>
         </div>
+        <div class="legend" id="legend" aria-label="What the marks on the helicorder mean"></div>
         <div class="plot-wrap">
           <canvas id="heli"></canvas>
           <div class="cue" id="heli-cue" aria-hidden="true" hidden></div>
+          <div class="mark-tip" id="heli-tip" aria-hidden="true" hidden></div>
         </div>
         <p class="readout" id="heli-readout">&nbsp;</p>
-        <div class="legend" id="legend"></div>
         <span class="visually-hidden" id="heli-live" aria-live="polite"></span>
       </section>
 
@@ -208,12 +236,12 @@
           <p class="hint" id="zoom-empty">Click a line of the helicorder (or a bar of the hourly noise) to look closer here.</p>
           <div id="zoom-body" hidden>
             <div class="toolbar">
-              <label class="inline">Window <select id="zoom-span"></select></label>
+              <label class="inline" title="How much of the day Zoom in opens: the yellow box on the helicorder"><svg class="mk wide" viewBox="0 0 26 14" aria-hidden="true"><rect class="zoom-box" x="1.5" y="2" width="23" height="10"/></svg>Zoom length <select id="zoom-span"></select></label>
               <label class="inline">Filter <select id="zoom-filter"></select></label>
-              <button type="button" id="zoom-prev">◀ Earlier</button>
-              <button type="button" id="zoom-next">Later ▶</button>
-              <button type="button" id="zoom-in" aria-label="Zoom in">＋</button>
-              <button type="button" id="zoom-out" aria-label="Zoom out">－</button>
+              <span class="grp"><button type="button" id="zoom-prev">◀ Earlier</button>
+                <button type="button" id="zoom-next">Later ▶</button>
+                <button type="button" id="zoom-in" aria-label="Zoom in">＋</button>
+                <button type="button" id="zoom-out" aria-label="Zoom out">－</button></span>
               <span class="spacer"></span>
               <button type="button" id="note-window">Note this window</button>
               <button type="button" id="csv">Download CSV</button>
@@ -230,24 +258,32 @@
             <h2 id="h-notes"><span class="step">4</span> Notes</h2>
             <span class="hint" id="notes-count"></span>
           </div>
+          <p class="hint notes-intro">A note says what happened at a time: bells, buses, a game, a class
+            experiment, a quake. Each shows on the helicorder and the hourly noise as a <b>flag</b> (a note at
+            one time) or a <b>shaded span</b> (a start and an end). Click a note to light up its mark; click a
+            mark to find its note.</p>
           <div class="notes-actions">
             <button type="button" id="note-add" aria-pressed="false">Add a note on the helicorder</button>
             <button type="button" id="note-quakes">Mark quakes (USGS)</button>
+          </div>
+          <p class="hint" id="notes-adding" hidden>Now click the line of the helicorder where the note goes (Esc cancels).</p>
+          <p class="hint"><b>Mark quakes</b> adds the day's quakes from the U.S. Geological Survey catalog as notes
+            (Utah from magnitude 2, anywhere from 6), with when their P and S waves should reach this station.</p>
+          <p class="hint" id="notes-info" hidden></p>
+          <p class="hint" id="notes-none">No notes on this day yet.</p>
+          <div class="notes-scroll">
+            <ul class="note-list" id="notes-list" aria-label="Notes, Mountain time" hidden></ul>
+          </div>
+          <span class="visually-hidden" id="notes-live" aria-live="polite"></span>
+          <p class="hint privacy">Notes stay in this browser, for this station, unless you download them. A notes
+            file is how a class shares them: download it here, open it on another computer. Nothing is uploaded.
+            <b>No student names:</b> write what happened, not who did it.</p>
+          <div class="notes-actions">
             <label class="filebtn">Open a notes file<input type="file" id="notes-file" accept=".json,application/json"></label>
             <button type="button" id="notes-download">Download notes</button>
             <button type="button" id="notes-example" hidden>Load the example notes</button>
             <button type="button" id="notes-clear">Delete all notes</button>
           </div>
-          <p class="hint" id="notes-none">No notes on this day yet.</p>
-          <div class="table-wrap notes">
-            <table class="notes" id="notes-table" hidden>
-              <thead><tr><th>When (Mountain time)</th><th>Kind</th><th>What happened</th><th><span class="visually-hidden">Actions</span></th></tr></thead>
-              <tbody id="notes-body"></tbody>
-            </table>
-          </div>
-          <p class="hint" id="notes-info"></p>
-          <p class="hint privacy">Notes stay in this browser and in the file you download; nothing is uploaded.
-            <b>No student names:</b> write what happened, not who did it.</p>
         </section>
       </div>
 
@@ -256,9 +292,11 @@
           <h2 id="h-noise"><span class="step">5</span> Noise in each hour</h2>
           <label class="inline">Band <select id="noise-band"></select></label>
         </div>
+        <div class="legend" id="noise-legend" aria-label="What the marks on the hourly noise mean" hidden></div>
         <div class="plot-wrap">
           <canvas id="noise"></canvas>
           <div class="cue" id="noise-cue" aria-hidden="true" hidden></div>
+          <div class="mark-tip" id="noise-tip" aria-hidden="true" hidden></div>
         </div>
         <p class="hint">Each bar: the typical shaking in that hour (the median of its one-minute RMS values, in counts).
           The seismic carpet on the science page stacks many days of these.</p>

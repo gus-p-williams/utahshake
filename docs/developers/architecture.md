@@ -74,7 +74,9 @@ docs/app/
     build-a-wiggle/app.js  the Build a Wiggle page controller (canvas)
     phone-bench/           Phone Bench: app.js (controller), sources.js (device or made-up phone),
                            mic-worklet.js (microphone meter; keeps no sound)
-    shake-viewer/          School Shake Viewer: app.js (controller), helicorder-view.js, noise-view.js, config.js
+    shake-viewer/          School Shake Viewer: app.js (controller), helicorder-view.js, noise-view.js,
+                           mark-tip.js (a note's box by its mark), zoom-filter.js (Filter menu and
+                           spectrogram band in step), config.js
   vendor/                  seisplotjs + Leaflet bundles (generated; see below)
   data/samples/<event>/    offline sample: event, stations, picks, waveforms.mseed
   data/samples/qe-*/       Quake Explorer's offline samples (the "explorer" list in index.json, each with UUSS's

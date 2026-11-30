@@ -5,9 +5,15 @@
 //   uu    a day of a University of Utah stand-in station, from EarthScope (the DataSource);
 //   uhsn  files laid out as the UHSN data spec describes, read by UHSNSource (data/uhsn.js):
 //         the bundled test folder, or DRI's server with ?uhsn=<address>.
-// Then: a 24-hour helicorder (click a line to zoom in), the zoom window's trace and
-// spectrogram (drag on it to choose a band), hourly noise levels, notes (drawn on the
-// helicorder, edited here, downloaded as a file) and a CSV of the zoom window.
+// Then: a 24-hour helicorder (click a line to zoom in), the zoom panel's trace and spectrogram
+// (the Filter menu or a drag on the spectrogram chooses the trace's band: zoom-filter.js),
+// hourly noise levels, notes (marks on the helicorder and the noise chart, listed and edited
+// here, downloaded as a file) and a CSV of what the zoom panel shows.
+//
+// Every mark on the plots explains itself (D16, Gus 2026-11-30): the legends list only the
+// marks drawn (lib/day-view.js legendEntries), pointing at a note's flag or span reads it
+// (mark-tip.js), a note selected in the list is emphasized on the plots and clicking a mark
+// selects its note; the yellow box on the helicorder is exactly what the zoom panel shows.
 //
 // Nothing loads until the user presses a button (Gus, 2026-11-25). "Try the example" opens HEB
 // on Nov 17, 2026 from the test folder that comes with the site, so it downloads nothing from
@@ -28,6 +34,7 @@ import { SpectrogramView, followTraceView } from '../quake-explorer/spectrogram-
 import { esc, showCredits, downloadCsv } from '../ui/page.js';
 import { HelicorderView } from './helicorder-view.js';
 import { NoiseView } from './noise-view.js';
+import { zoomFilterOptions, zoomFilter, spectrogramBand, afterSpectrogramBand, traceFilterName } from './zoom-filter.js';
 import {
   STAND_INS, EXAMPLE, UHSN_DEMO_BASE, HELI_FILTERS, NOISE_BANDS, ZOOM_SPANS, DEFAULT_ZOOM_SEC, QUAKES,
 } from './config.js';
@@ -39,9 +46,11 @@ const fmtDay = new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'short'
 const fmtClock = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit', second: '2-digit' });
 const fmtClockZ = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit', second: '2-digit', timeZoneName: 'short' });
 const fmtShort = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+const fmtHM = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' });
 const fmtShortDay = new Intl.DateTimeFormat('en-US', { timeZone: TZ, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
 const zoneName = (ms) => new Intl.DateTimeFormat('en-US', { timeZone: TZ, timeZoneName: 'short' })
   .formatToParts(new Date(ms)).find((p) => p.type === 'timeZoneName')?.value ?? '';
+const hm = (ms) => fmtHM.format(new Date(ms)).replace(/\s/g, ' ');
 const tick = () => new Promise((r) => setTimeout(r, 0)); // let the page repaint before heavy work
 
 const es = new EarthScopeUSGSSource(); // UU stations and USGS quakes
@@ -54,18 +63,21 @@ const state = {
   win: null, // {startMs, endMs}
   station: null, // {key, net, sta, loc, cha, lat?, lon?, label}
   publicUntilMs: null,
+  gaps: [], // long stretches with no data, labeled: {startMs, endMs, label}
   filtered: new Map(), // filter id -> Float32Array (day-long, aligned with trace)
   gain: 1,
   background: NaN,
   heliFilter: HELI_FILTERS[0].id,
   rowSec: 1800,
   noiseBand: NOISE_BANDS[0].id,
-  zoom: null, // {startMs, endMs, slice, filt}
+  zoom: null, // {startMs, endMs, slice, filt}: the window loaded in the zoom panel
   zoomSpan: DEFAULT_ZOOM_SEC,
-  zoomFilter: 'bp1-10',
-  band: null, // {lo, hi} from the spectrogram
+  zoomFilter: 'bp1-10', // an id in zoomFilterOptions
+  dragged: null, // {lo, hi}: the band last dragged on the spectrogram
   notes: [],
-  notesInfo: '', // where the notes came from (shown under the list)
+  notesInfo: '', // where the notes came from (shown above the list)
+  selectedId: null, // the note selected in the list, emphasized on the plots
+  editingId: null, // the note whose fields are open
   quakesMarked: false,
   files: null, // {name, channels: Map(id -> Trace)}
   loadId: 0,
@@ -74,26 +86,40 @@ const state = {
 // ---------------------------------------------------------------------------------------------
 // Views
 
-const heli = new HelicorderView({ canvas: $('heli'), cue: $('heli-cue'), live: $('heli-live') }, {
+const heli = new HelicorderView({ canvas: $('heli'), cue: $('heli-cue'), live: $('heli-live'), tip: $('heli-tip') }, {
   onZoom: (ms) => openZoom(ms),
   onAddNote: (ms) => addNoteAt(ms),
   onCancelAdd: () => setAddMode(false),
   onHover: (info) => showReadout(info?.ms ?? null),
+  onSelectNote: (id) => selectNote(id, { fromPlot: true }),
 });
-const noise = new NoiseView({ canvas: $('noise'), cue: $('noise-cue'), live: $('noise-live') }, {
+const noise = new NoiseView({ canvas: $('noise'), cue: $('noise-cue'), live: $('noise-live'), tip: $('noise-tip') }, {
   onPick: (startMs) => { state.zoomSpan = 3600; $('zoom-span').value = '3600'; openZoom(startMs + 1800000); $('zoom-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); },
+  onSelectNote: (id) => selectNote(id, { fromPlot: true }),
 });
 const traceView = new TraceView($('zoom-trace'), { interactive: true, axisUnit: 's' });
 const spectro = new SpectrogramView($('zoom-spec'), {
   axisUnit: 's',
+  bandStyle: 'edges', // every frequency shown; only the trace's band edges marked (D16)
   onBand: (lo, hi) => {
-    state.band = lo == null ? null : { lo, hi };
-    state.zoomFilter = state.band ? 'band' : 'bp1-10';
+    const next = afterSpectrogramBand(lo, hi, state.dragged);
+    state.dragged = next.dragged;
+    state.zoomFilter = next.id;
     syncZoomFilterSelect();
     refilterZoom();
   },
 });
 followTraceView(spectro, traceView);
+// The yellow box on the helicorder is what the zoom panel shows: it follows the trace's own
+// zoom and slide (TraceView has no "view changed" callback; followTraceView wraps draw the same way).
+{
+  const drawAndFollow = traceView.draw;
+  traceView.draw = function drawAndBox(...args) {
+    const r = drawAndFollow.apply(this, args);
+    zoomViewChanged();
+    return r;
+  };
+}
 
 // ---------------------------------------------------------------------------------------------
 // Status, badge, credits
@@ -345,6 +371,22 @@ function setAddress(p) {
 // ---------------------------------------------------------------------------------------------
 // The day
 
+/**
+ * Long stretches of the day with no data, labeled truthfully (D16 item 5): the bundled test
+ * folder holds HEB only from 5 am, so before that it says the test folder starts there.
+ */
+function gapsFor(trace, win, publicUntilMs) {
+  const testFolder = state.mode === 'uhsn' && !params.get('uhsn');
+  return DV.noDataSpans(trace.data, trace.sampleRate, trace.startMs, {
+    startMs: win.startMs, endMs: win.endMs, untilMs: publicUntilMs, minMs: 10 * 60000,
+  }).map((g) => ({
+    ...g,
+    label: testFolder && g.startMs === win.startMs
+      ? `not in the test folder, which starts at ${hm(g.endMs)}`
+      : `no data from ${hm(g.startMs)} to ${hm(g.endMs)}`,
+  }));
+}
+
 async function showDay({ trace, win, station, publicUntilMs }) {
   state.trace = trace;
   state.win = win;
@@ -352,10 +394,12 @@ async function showDay({ trace, win, station, publicUntilMs }) {
   state.publicUntilMs = publicUntilMs;
   state.filtered.clear();
   state.zoom = null;
-  state.band = null;
+  state.dragged = null;
+  if (state.zoomFilter === 'band') state.zoomFilter = 'bp1-10';
   state.quakesMarked = false;
   status('Filtering the day…');
   await tick();
+  state.gaps = gapsFor(trace, win, publicUntilMs);
   const good = trace.data.reduce((n, v) => n + (Number.isNaN(v) ? 0 : 1), 0);
   const hours = good / trace.sampleRate / 3600;
   const pu = publicUntilMs ? ` Data up to ${fmtShortDay.format(new Date(publicUntilMs))}.` : '';
@@ -364,6 +408,7 @@ async function showDay({ trace, win, station, publicUntilMs }) {
   drawNoise();
   loadNotesFor(station.key);
   clearZoom();
+  syncZoomFilterSelect();
   setBadge();
   setCredits();
   $('day-cards').hidden = false;
@@ -384,42 +429,75 @@ function drawHelicorder() {
     data, dataStartMs: state.trace.startMs, sampleRate: state.trace.sampleRate,
     startMs: state.win.startMs, endMs: state.win.endMs, rowSec: state.rowSec,
     countsPerLine: DV.countsPerLine(state.background, state.gain), publicUntilMs: state.publicUntilMs,
+    gaps: state.gaps,
   });
-  heli.setZoom(state.zoom);
+  heli.setZoom(state.zoom ? zoomView() : null);
 }
 
 function drawNoise() {
   const band = NOISE_BANDS.find((b) => b.id === state.noiseBand);
   const levels = DV.hourlyLevels(dayFiltered(band), state.trace.sampleRate);
-  noise.setData({ levels, startMs: state.win.startMs, publicUntilMs: state.publicUntilMs, unit: 'counts' });
+  noise.setData({ levels, startMs: state.win.startMs, publicUntilMs: state.publicUntilMs, gaps: state.gaps, unit: 'counts' });
 }
 
 function showReadout(ms) {
   const el = $('heli-readout');
   if (ms == null || !state.trace) { el.innerHTML = '&nbsp;'; return; }
-  const near = state.notes.filter((n) => {
-    const b = n.end ?? n.start;
-    return (ms >= n.start - 90000 && ms <= b + 90000);
-  }).map((n) => n.label || n.kind);
-  el.textContent = `${fmtClockZ.format(new Date(ms))}${near.length ? ` · ${near.join(' · ')}` : ''}`;
+  el.textContent = fmtClockZ.format(new Date(ms));
+}
+
+// --- the legends: only the marks drawn (D16) ---
+
+/** A small picture of a mark, as drawn on the plots (legends and the notes list). */
+function markIcon(icon, kind) {
+  const k = kind ? ` k-${esc(kind)}` : '';
+  switch (icon) {
+    case 'flag':
+      return `<svg class="mk${k}" viewBox="0 0 12 14" aria-hidden="true"><path d="M2 1v13" stroke="currentColor" stroke-width="2.4"/><path d="M2 .5 10 4 2 7.5z" fill="currentColor"/></svg>`;
+    case 'span':
+      return `<svg class="mk wide${k}" viewBox="0 0 26 14" aria-hidden="true"><rect x="2" y="4" width="23" height="9" fill="currentColor" opacity=".25"/>`
+        + '<rect x="2" y="4" width="23" height="2.4" fill="currentColor"/><path d="M2 1v13" stroke="currentColor" stroke-width="2.4"/>'
+        + '<path d="M2 .5 9 3.5 2 6.5z" fill="currentColor"/></svg>';
+    case 'ps': return '<span class="mk-ps" aria-hidden="true"><b class="pick-p">P</b> <b class="pick-s">S</b></span>';
+    case 'zoom': return '<svg class="mk wide" viewBox="0 0 26 14" aria-hidden="true"><rect class="zoom-box" x="1.5" y="2" width="23" height="10"/></svg>';
+    case 'unpublished': return '<svg class="mk wide" viewBox="0 0 26 14" aria-hidden="true"><rect class="unpub-box" x="1" y="2" width="24" height="10"/></svg>';
+    default: return '';
+  }
+}
+
+function legendHtml(entries, tail = '') {
+  const items = entries.map((e) => `<span>${markIcon(e.icon, e.kind)}${esc(e.text)}</span>`);
+  if (tail) items.push(`<span class="tail">${esc(tail)}</span>`);
+  return items.join('');
+}
+
+function renderLegend() {
+  if (!state.win) return;
+  const { startMs, endMs } = state.win;
+  const heliEntries = DV.legendEntries({ notes: state.notes, startMs, endMs, zoom: state.zoom ? zoomView() : null, publicUntilMs: state.publicUntilMs });
+  const noted = heliEntries.some((e) => e.icon === 'flag' || e.icon === 'span');
+  $('legend').innerHTML = legendHtml(heliEntries, noted ? 'Point at a flag or span (or tap it) to read its note.' : '');
+  const noiseEntries = DV.legendEntries({ notes: state.notes, startMs, endMs, publicUntilMs: state.publicUntilMs, arrivals: false });
+  $('noise-legend').innerHTML = legendHtml(noiseEntries);
+  $('noise-legend').hidden = !noiseEntries.length;
 }
 
 // ---------------------------------------------------------------------------------------------
 // Zoom panel: trace and spectrogram of a window
 
-const ZOOM_FILTERS = [...HELI_FILTERS.filter((f) => f.id !== 'raw'), { id: 'raw', label: 'Raw (mean removed)' }];
-
-function zoomPreset() {
-  if (state.zoomFilter === 'band' && state.band) return { id: 'band', lo: state.band.lo, hi: state.band.hi, label: `${state.band.lo.toFixed(1)}–${state.band.hi.toFixed(1)} Hz (from the spectrogram)` };
-  return ZOOM_FILTERS.find((f) => f.id === state.zoomFilter) || ZOOM_FILTERS[0];
-}
+/** The filter in use in the zoom panel (zoom-filter.js). */
+const zoomPreset = () => zoomFilter(state.zoomFilter, state.dragged);
 
 function syncZoomFilterSelect() {
   const sel = $('zoom-filter');
-  const opts = ZOOM_FILTERS.map((f) => `<option value="${f.id}">${esc(f.label)}</option>`);
-  if (state.band) opts.push(`<option value="band">${esc(zoomPreset().id === 'band' ? zoomPreset().label : `${state.band.lo.toFixed(1)}–${state.band.hi.toFixed(1)} Hz (from the spectrogram)`)}</option>`);
-  sel.innerHTML = opts.join('');
-  sel.value = state.zoomFilter === 'band' && !state.band ? 'bp1-10' : state.zoomFilter;
+  sel.innerHTML = zoomFilterOptions(state.dragged).map((f) => `<option value="${esc(f.id)}">${esc(f.label)}</option>`).join('');
+  sel.value = zoomPreset().id;
+}
+
+/** The spectrogram marks the edges of the band the trace uses (none for raw). */
+function showBandOnSpectrogram() {
+  const b = spectrogramBand(zoomPreset());
+  spectro.setBand(b?.lo ?? null, b?.hi ?? null);
 }
 
 function clearZoom() {
@@ -428,6 +506,7 @@ function clearZoom() {
   $('zoom-body').hidden = true;
   $('zoom-title').textContent = '';
   heli.setZoom(null);
+  renderLegend();
 }
 
 function openZoom(centerOrWin) {
@@ -446,22 +525,22 @@ function openZoom(centerOrWin) {
   const i1 = Math.min(tr.data.length, Math.ceil(((b - tr.startMs) / 1000) * sr));
   const slice = { net: tr.net, sta: tr.sta, loc: tr.loc, cha: tr.cha, sampleRate: sr,
     startMs: tr.startMs + (i0 / sr) * 1000, data: Float32Array.from(tr.data.subarray(i0, i1)) };
+  const wasOpen = !!state.zoom;
   state.zoom = { startMs: win.startMs, endMs: win.endMs, slice, filt: null };
   $('zoom-empty').hidden = true;
   $('zoom-body').hidden = false;
   const unit = `s after ${fmtClock.format(new Date(win.startMs))}`;
   traceView.axisUnit = unit;
   spectro.axisUnit = unit;
-  $('zoom-title').textContent = `${fmtClock.format(new Date(win.startMs))} – ${fmtClockZ.format(new Date(win.endMs))}`;
   // spectrogram of the raw slice: longer windows for longer spans, so it stays a few thousand columns
   const windowSec = span <= 600000 ? 2.56 : span <= 1800000 ? 5.12 : 10.24;
   const spec = stft(slice.data, sr, { windowSec, overlap: span <= 600000 ? 0.75 : 0.5, fMin: 0.4, fMax: Math.min(50, sr / 2) });
   spectro.setData(spec, { startMs: slice.startMs, refMs: win.startMs, fromSec: 0, toSec: span / 1000 });
-  if (state.band) spectro.setBand(state.band.lo, state.band.hi);
-  refilterZoom(true);
-  heli.setZoom({ startMs: win.startMs, endMs: win.endMs });
+  showBandOnSpectrogram();
+  refilterZoom(true); // draws the trace, which moves the yellow box (zoomViewChanged)
   $('zoom-prev').disabled = win.startMs <= state.win.startMs;
   $('zoom-next').disabled = win.endMs >= state.win.endMs;
+  if (!wasOpen) renderLegend();
 }
 
 function refilterZoom(reset = false) {
@@ -469,8 +548,7 @@ function refilterZoom(reset = false) {
   if (!z) return;
   const preset = zoomPreset();
   z.filt = filteredData(z.slice, preset);
-  const label = preset.id === 'raw' ? 'raw (mean removed)' : preset.label.replace(/ \(.*\)$/, '');
-  traceView.setData([{ label: `${z.slice.sta}.${z.slice.cha} · ${label}`, data: z.filt, startMs: z.slice.startMs, sampleRate: z.slice.sampleRate }],
+  traceView.setData([{ label: `${z.slice.sta}.${z.slice.cha} · ${traceFilterName(preset)}`, data: z.filt, startMs: z.slice.startMs, sampleRate: z.slice.sampleRate }],
     z.startMs, 0, (z.endMs - z.startMs) / 1000, !reset);
 }
 
@@ -482,10 +560,18 @@ function shiftZoom(dir) {
   openZoom({ startMs: start, endMs: start + span });
 }
 
-/** The part of the zoom window on screen (the trace view can be zoomed further). */
+/** The part of the day on screen in the zoom panel (the trace view can be zoomed further). */
 function zoomView() {
   const z = state.zoom;
   return { startMs: z.startMs + traceView.view.from * 1000, endMs: z.startMs + traceView.view.to * 1000 };
+}
+
+/** The trace was zoomed or slid: move the yellow box and the panel's title with it. */
+function zoomViewChanged() {
+  if (!state.zoom) return;
+  const v = zoomView();
+  heli.setZoom(v);
+  $('zoom-title').textContent = `${fmtClock.format(new Date(v.startMs))} – ${fmtClockZ.format(new Date(v.endMs))}`;
 }
 
 function downloadWindowCsv() {
@@ -500,7 +586,7 @@ function downloadWindowCsv() {
   notes.push('times in UTC; the School Shake Viewer shows Mountain time');
   const { lines, rows, capped } = DV.windowCsv({
     trace: z.slice, filtered: preset.id === 'raw' ? null : z.filt,
-    filterLabel: `${preset.label.replace(/ \(.*\)$/, '')} band-pass (4-pole Butterworth, causal)`,
+    filterLabel: `${traceFilterName(preset)} band-pass (4-pole Butterworth, causal)`,
     startMs: v.startMs, endMs: v.endMs, notes,
   });
   downloadCsv(DV.csvFileName(z.slice, v.startMs), lines);
@@ -521,12 +607,14 @@ function saveNotes() {
 async function loadNotesFor(key) {
   state.notes = [];
   state.notesInfo = '';
+  state.selectedId = null;
+  state.editingId = null;
   let saved = null;
   try { saved = localStorage.getItem(storeKey(key)); } catch { /* storage blocked */ }
   if (saved) {
     try {
       state.notes = DV.parseNotesFile(saved).notes;
-      state.notesInfo = 'Notes saved in this browser for this station.';
+      state.notesInfo = 'These notes were saved in this browser for this station.';
     } catch { state.notes = []; }
   } else if (key === EXAMPLE.station) {
     await loadExampleNotes(false);
@@ -540,8 +628,12 @@ async function loadExampleNotes(save = true) {
     const res = await fetch(new URL(EXAMPLE.notesUrl, import.meta.url));
     if (!res.ok) throw new Error(`server said ${res.status}`);
     const f = DV.parseNotesFile(await res.text());
+    const before = state.notes.length;
     mergeNotes(f.notes);
-    state.notesInfo = `Example notes: ${f.title}.`;
+    const title = f.title.replace(/^Example:\s*/i, '');
+    state.notesInfo = state.notes.length > before || !save
+      ? `These came with the example: ${title}.`
+      : 'The example notes are already in the list.';
   } catch (err) {
     state.notesInfo = `The example notes could not be loaded (${err.message}).`;
   }
@@ -549,15 +641,17 @@ async function loadExampleNotes(save = true) {
 }
 
 function mergeNotes(incoming) {
-  const byId = new Map(state.notes.map((n) => [n.id, n]));
-  for (const n of incoming) byId.set(n.id, n);
-  state.notes = [...byId.values()].sort((a, b) => a.start - b.start);
+  state.notes = DV.mergeNotes(state.notes, incoming);
 }
 
 function notesChanged(save = true) {
   if (save && state.station) saveNotes();
+  if (!state.notes.some((n) => n.id === state.selectedId)) state.selectedId = null;
+  if (!state.notes.some((n) => n.id === state.editingId)) state.editingId = null;
   heli.setNotes(state.notes);
   noise.setNotes(state.notes);
+  heli.setSelected(state.selectedId);
+  noise.setSelected(state.selectedId);
   renderNotes();
   renderLegend();
   setCredits();
@@ -565,43 +659,91 @@ function notesChanged(save = true) {
 
 const KIND_OPTIONS = DV.NOTE_KINDS.map((k) => `<option value="${k.id}">${esc(k.label)}</option>`).join('');
 
+/** A note as a readable line: its mark, when, kind and words (and a quake's expected P and S). */
+function noteLineHtml(n) {
+  const pq = n.p != null ? `Expected P ${fmtClock.format(new Date(n.p))}${n.s != null ? `, S ${fmtClock.format(new Date(n.s))}` : ''}` : '';
+  return `${markIcon(n.end != null ? 'span' : 'flag', n.kind)}<span class="n-line"><b class="n-when">${esc(DV.noteWhenText(n))}</b>`
+    + ` <span class="n-kind">${esc(DV.kindLabel(n.kind))}</span><span class="n-text">${esc(n.label || '(no words yet)')}</span>`
+    + `${pq ? `<small class="n-pq">${esc(pq)}</small>` : ''}</span>`;
+}
+
+/** The fields of a note being edited. */
+function noteFormHtml(n) {
+  return `<div class="n-form">
+      <label>From <input type="time" step="1" class="n-start" value="${DV.localTimeString(n.start)}"></label>
+      <label>to <input type="time" step="1" class="n-end" value="${n.end != null ? DV.localTimeString(n.end) : ''}">
+        <span class="opt">(an end is optional)</span></label>
+      <label>Kind <select class="n-kind-sel">${KIND_OPTIONS}</select></label>
+      <label class="wide">What happened <input type="text" class="n-label" maxlength="${DV.MAX_LABEL}" value="${esc(n.label)}"></label>
+      ${n.source ? `<small class="n-src">Source: ${esc(n.source)}</small>` : ''}
+    </div>`;
+}
+
 function renderNotes() {
-  const body = $('notes-body');
+  const list = $('notes-list');
   const shown = state.win ? DV.notesInWindow(state.notes, state.win.startMs, state.win.endMs) : [];
   $('notes-count').textContent = state.notes.length
     ? `${shown.length} on this day${state.notes.length > shown.length ? ` (${state.notes.length} in all)` : ''}` : '';
-  $('notes-table').hidden = !shown.length;
+  list.hidden = !shown.length;
+  list.parentElement.hidden = !shown.length; // the scrolling box around it
   $('notes-none').hidden = !!shown.length;
-  body.innerHTML = shown.map((n) => {
-    const pq = n.p != null ? ` P ${fmtClock.format(new Date(n.p))}${n.s != null ? `, S ${fmtClock.format(new Date(n.s))}` : ''}` : '';
-    return `<tr data-id="${esc(n.id)}">
-      <td class="t"><span class="sw sw-${esc(n.kind)}" aria-hidden="true"></span>
-        <input type="time" step="1" class="n-start" value="${DV.localTimeString(n.start)}" aria-label="Start, Mountain time">
-        <span class="to">to</span>
-        <input type="time" step="1" class="n-end" value="${n.end != null ? DV.localTimeString(n.end) : ''}" aria-label="End (optional), Mountain time"></td>
-      <td><select class="n-kind" aria-label="Kind">${KIND_OPTIONS}</select></td>
-      <td class="act"><button type="button" class="n-go" title="Show in the zoom panel" aria-label="Show this note in the zoom panel">🔍</button>
-        <button type="button" class="n-del" title="Delete this note" aria-label="Delete this note">×</button></td>
-      <td class="lbl"><input type="text" class="n-label" maxlength="${DV.MAX_LABEL}" value="${esc(n.label)}" aria-label="What happened"${n.source ? ` title="Source: ${esc(n.source)}"` : ''}>
-        ${pq ? `<small class="pq">Expected${esc(pq)}</small>` : ''}</td>
-    </tr>`;
+  list.innerHTML = shown.map((n) => {
+    const sel = n.id === state.selectedId;
+    const editing = n.id === state.editingId;
+    return `<li class="note${sel ? ' selected' : ''}${editing ? ' editing' : ''}" data-id="${esc(n.id)}">
+      <button type="button" class="n-pick" aria-pressed="${sel}" title="Show its mark on the helicorder">${noteLineHtml(n)}</button>
+      <span class="n-acts">
+        <button type="button" class="n-go" title="Open this note's time in the zoom panel">Zoom in</button>
+        <button type="button" class="n-edit" aria-expanded="${editing}">${editing ? 'Done' : 'Edit'}</button>
+        <button type="button" class="n-del" title="Delete this note">Delete</button>
+      </span>
+      ${editing ? noteFormHtml(n) : ''}
+    </li>`;
   }).join('');
-  for (const tr of body.querySelectorAll('tr')) tr.querySelector('.n-kind').value = state.notes.find((n) => n.id === tr.dataset.id)?.kind ?? 'other';
+  for (const li of list.querySelectorAll('li.editing')) {
+    li.querySelector('.n-kind-sel').value = state.notes.find((n) => n.id === li.dataset.id)?.kind ?? 'other';
+  }
   $('notes-info').textContent = state.notesInfo;
+  $('notes-info').hidden = !state.notesInfo;
   $('notes-example').hidden = state.station?.key !== EXAMPLE.station;
 }
 
-function renderLegend() {
-  const kinds = new Set((state.win ? DV.notesInWindow(state.notes, state.win.startMs, state.win.endMs) : []).map((n) => n.kind));
-  const items = DV.NOTE_KINDS.filter((k) => kinds.has(k.id)).map((k) => `<span><i class="sw sw-${k.id}"></i>${esc(k.label)}</span>`);
-  if (state.notes.some((n) => n.p != null)) items.push('<span><b class="pick-p">P</b> <b class="pick-s">S</b> expected arrivals</span>');
-  if (state.publicUntilMs && state.publicUntilMs < state.win.endMs) items.push('<span><i class="sw sw-unpublished"></i>Not published yet</span>');
-  $('legend').innerHTML = items.join('');
+/** Update one note's readable line in place (while its fields are being edited). */
+function refreshNoteLine(n) {
+  const btn = $('notes-list').querySelector(`li[data-id="${CSS.escape(n.id)}"] .n-pick`);
+  if (btn) btn.innerHTML = noteLineHtml(n);
+}
+
+/**
+ * Select a note (null for none): its row is highlighted and its mark emphasized on both plots.
+ * From a plot, the list scrolls to the row (the page itself doesn't jump).
+ */
+function selectNote(id, { fromPlot = false } = {}) {
+  state.selectedId = id;
+  heli.setSelected(id);
+  noise.setSelected(id);
+  const list = $('notes-list');
+  for (const li of list.children) {
+    const on = li.dataset.id === id;
+    li.classList.toggle('selected', on);
+    li.querySelector('.n-pick').setAttribute('aria-pressed', String(on));
+  }
+  if (fromPlot && id) {
+    const li = list.querySelector(`li[data-id="${CSS.escape(id)}"]`);
+    const box = list.parentElement; // the scrolling wrapper
+    if (li && box) {
+      const r = li.getBoundingClientRect();
+      const b = box.getBoundingClientRect();
+      if (r.top < b.top || r.bottom > b.bottom) box.scrollTop += r.top - b.top - 8;
+    }
+    const n = state.notes.find((x) => x.id === id);
+    if (n) $('notes-live').textContent = `Selected in the notes list: ${DV.noteWhenText(n)}, ${n.label}`;
+  }
 }
 
 function noteFromRow(el) {
-  const tr = el.closest('tr');
-  return tr && state.notes.find((n) => n.id === tr.dataset.id);
+  const li = el.closest('li[data-id]');
+  return li && state.notes.find((n) => n.id === li.dataset.id);
 }
 
 function onNotesEdit(e) {
@@ -619,18 +761,40 @@ function onNotesEdit(e) {
   } else if (t.classList.contains('n-end')) {
     const ms = t.value ? DV.localDateTime(date, t.value) : null;
     n.end = ms != null && ms > n.start ? ms : null;
-  } else if (t.classList.contains('n-kind')) n.kind = t.value;
+  } else if (t.classList.contains('n-kind-sel')) n.kind = t.value;
   else if (t.classList.contains('n-label')) n.label = DV.cleanText(t.value);
   else return;
+  // the fields stay as they are while typing; the list is re-sorted when the note is closed (Done)
+  refreshNoteLine(n);
+  heli.setNotes(state.notes);
+  noise.setNotes(state.notes);
+  if (e.type === 'change') renderLegend();
+  saveNotes();
+}
+
+function editNote(id) {
+  state.editingId = state.editingId === id ? null : id;
   state.notes.sort((a, b) => a.start - b.start);
-  if (e.type === 'change') notesChanged(); else { heli.setNotes(state.notes); saveNotes(); }
+  notesChanged();
+  if (state.editingId) {
+    const input = $('notes-list').querySelector(`li[data-id="${CSS.escape(id)}"] .n-label`);
+    if (input) input.focus();
+  } else {
+    $('notes-list').querySelector(`li[data-id="${CSS.escape(id)}"] .n-edit`)?.focus();
+  }
 }
 
 function setAddMode(on) {
   heli.setAddMode(on);
   $('note-add').setAttribute('aria-pressed', String(on));
   $('note-add').textContent = on ? 'Cancel: don’t add a note' : 'Add a note on the helicorder';
-  if (on) $('heli').focus({ preventScroll: true });
+  $('notes-adding').hidden = !on;
+  if (on) {
+    // the helicorder says what to do next (D35), so bring its top into view if it is above
+    const card = $('h-heli').closest('section');
+    if (card.getBoundingClientRect().top < 0) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $('heli').focus({ preventScroll: true });
+  }
 }
 
 function addNote(fields) {
@@ -638,8 +802,10 @@ function addNote(fields) {
   if (!n) return;
   state.notes.push(n);
   state.notes.sort((a, b) => a.start - b.start);
+  state.selectedId = n.id;
+  state.editingId = n.id;
   notesChanged();
-  const input = $('notes-body').querySelector(`tr[data-id="${CSS.escape(n.id)}"] .n-label`);
+  const input = $('notes-list').querySelector(`li[data-id="${CSS.escape(n.id)}"] .n-label`);
   if (input) { input.focus(); input.select(); }
 }
 
@@ -668,9 +834,11 @@ async function markQuakes() {
     mergeNotes(notes);
     state.quakesMarked = state.quakesMarked || notes.length > 0;
     notesChanged();
-    status(notes.length
+    const msg = notes.length
       ? `Marked ${notes.length} quake${notes.length > 1 ? 's' : ''} from the USGS catalog (Utah M${QUAKES.regionalMinMag}+, anywhere M${QUAKES.worldMinMag}+).${st ? ' P and S show where their waves should arrive.' : ' The station’s position is not known, so only the origin times are marked.'}`
-      : `No quakes in the USGS catalog for this day (Utah M${QUAKES.regionalMinMag}+, anywhere M${QUAKES.worldMinMag}+).`);
+      : `No quakes in the USGS catalog for this day (Utah M${QUAKES.regionalMinMag}+, anywhere M${QUAKES.worldMinMag}+).`;
+    status(msg);
+    $('notes-live').textContent = msg;
   } catch (err) {
     status(`Quakes: ${err.message}`, true);
   } finally {
@@ -697,9 +865,12 @@ async function openNotesFile(file) {
   try {
     if (file.size > 2e6) throw new Error('the file is too big for a notes file');
     const f = DV.parseNotesFile(await file.text());
+    const before = state.notes.length;
     mergeNotes(f.notes);
+    const added = state.notes.length - before;
     const other = f.station && state.station && f.station !== state.station.key ? ` They were written for ${f.station}; you are looking at ${state.station.key}.` : '';
-    state.notesInfo = `Opened ${f.notes.length} notes from ${file.name}.${f.skipped ? ` ${f.skipped} could not be read.` : ''}${other}`;
+    const same = f.notes.length - added;
+    state.notesInfo = `Opened ${f.notes.length} notes from ${file.name}${same ? ` (${same} already in the list)` : ''}.${f.skipped ? ` ${f.skipped} could not be read.` : ''}${other}`;
     notesChanged();
   } catch (err) {
     state.notesInfo = `Could not open ${file.name}: ${err.message}`;
@@ -749,14 +920,14 @@ function wire() {
   $('gain-up').addEventListener('click', () => { state.gain *= 1.5; heli.setCountsPerLine(DV.countsPerLine(state.background, state.gain)); });
   $('gain-down').addEventListener('click', () => { state.gain /= 1.5; heli.setCountsPerLine(DV.countsPerLine(state.background, state.gain)); });
 
-  $('zoom-span').innerHTML = ZOOM_SPANS.map((s) => `<option value="${s}">${s < 60 ? `${s} s` : `${s / 60} min`}</option>`).join('');
+  $('zoom-span').innerHTML = ZOOM_SPANS.map((s) => `<option value="${s}">${s < 60 ? `${s} s` : s < 3600 ? `${s / 60} min` : `${s / 3600} hour`}</option>`).join('');
   $('zoom-span').value = String(state.zoomSpan);
   $('zoom-span').addEventListener('change', (e) => {
     state.zoomSpan = Number(e.target.value);
-    if (state.zoom) openZoom((state.zoom.startMs + state.zoom.endMs) / 2);
+    if (state.zoom) { const v = zoomView(); openZoom((v.startMs + v.endMs) / 2); }
   });
   syncZoomFilterSelect();
-  $('zoom-filter').addEventListener('change', (e) => { state.zoomFilter = e.target.value; refilterZoom(); });
+  $('zoom-filter').addEventListener('change', (e) => { state.zoomFilter = e.target.value; showBandOnSpectrogram(); refilterZoom(); });
   $('zoom-in').addEventListener('click', () => { traceView.zoom(1 / 1.5); zoomLearned(); });
   $('zoom-out').addEventListener('click', () => { traceView.zoom(1.5); zoomLearned(); });
   // D35: the zoom trace's label fades once it has been dragged or zoomed
@@ -783,21 +954,29 @@ function wire() {
   $('noise-band').addEventListener('change', (e) => { state.noiseBand = e.target.value; drawNoise(); });
 
   $('note-add').addEventListener('click', () => setAddMode($('note-add').getAttribute('aria-pressed') !== 'true'));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && heli.addMode) setAddMode(false); }); // wherever the focus is
   $('note-quakes').addEventListener('click', markQuakes);
   $('notes-download').addEventListener('click', downloadNotes);
   $('notes-file').addEventListener('change', (e) => { openNotesFile(e.target.files[0]); e.target.value = ''; });
   $('notes-example').addEventListener('click', () => loadExampleNotes(true));
   $('notes-clear').addEventListener('click', clearNotes);
-  const body = $('notes-body');
-  body.addEventListener('change', onNotesEdit);
-  body.addEventListener('input', (e) => { if (e.target.classList.contains('n-label')) onNotesEdit(e); });
-  body.addEventListener('click', (e) => {
+  const list = $('notes-list');
+  list.addEventListener('change', onNotesEdit);
+  list.addEventListener('input', (e) => { if (e.target.classList.contains('n-label')) onNotesEdit(e); });
+  list.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target.classList.contains('n-label')) { e.preventDefault(); editNote(noteFromRow(e.target).id); }
+  });
+  list.addEventListener('click', (e) => {
     const n = noteFromRow(e.target);
-    if (!n) return;
-    if (e.target.classList.contains('n-del')) {
+    const btn = e.target.closest('button');
+    if (!n || !btn) return;
+    if (btn.classList.contains('n-pick')) selectNote(state.selectedId === n.id ? null : n.id);
+    else if (btn.classList.contains('n-edit')) editNote(n.id);
+    else if (btn.classList.contains('n-del')) {
       state.notes = state.notes.filter((x) => x !== n);
       notesChanged();
-    } else if (e.target.classList.contains('n-go')) {
+    } else if (btn.classList.contains('n-go')) {
+      selectNote(n.id);
       if (n.end != null && n.end - n.start <= 3600000) openZoom({ startMs: Math.max(state.win.startMs, n.start - 30000), endMs: Math.min(state.win.endMs, n.end + 30000) });
       else openZoom(n.p != null ? (n.p + (n.s ?? n.p)) / 2 : n.start);
       $('zoom-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });

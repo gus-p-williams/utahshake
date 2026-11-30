@@ -10,18 +10,22 @@ from the "file-first viewer" in the feasibility review of a school Shake viewer
 ```
 docs/app/shake-viewer/index.html     the page (top bar with the Prototype badge, five cards, note colors)
 docs/app/js/shake-viewer/
-  app.js                             controller: the three data paths, the day, zoom, notes, CSV
-  helicorder-view.js                 the 24-hour helicorder (canvas): notes, shading, click and keys
-  noise-view.js                      hourly noise bars (canvas)
+  app.js                             controller: the three data paths, the day, zoom, notes, legends, CSV
+  helicorder-view.js                 the 24-hour helicorder (canvas): marks, shading, labels, click and keys
+  noise-view.js                      hourly noise bars (canvas), with the notes' marks
+  mark-tip.js                        the box that reads a note by its mark (both plots)
+  zoom-filter.js                     the zoom panel's Filter menu and the spectrogram's band, in step
   config.js                          stand-in stations (channel, position), the example, filters
-docs/app/js/lib/day-view.js          pure logic: local days, geometry, notes files, arrivals, CSV
+docs/app/js/lib/day-view.js          pure logic: local days, geometry, gaps, notes (files, merging,
+                                     marks under a point, legend entries), arrivals, CSV
 docs/app/js/lib/mseed-index.js       miniSEED headers: record times, gaps, coverage, seek, ranges
 docs/app/js/data/uhsn.js             UHSNSource: the UHSN data layout (see Data sources)
 docs/app/data/notes/heb-example.json the example notes (bell times in Heber City)
 docs/app/data/uhsn-demo/v1/          the test folder in the UHSN layout (made by a script)
 tools/uhsn-test/make-tree.mjs        makes a test folder from University of Utah data
 tools/figures/shake-viewer-screens.mjs  the guide's screenshots (apps/img/sv-*.png)
-tests/day-view.test.js, mseed-index.test.js, uhsn-source.test.js, uhsn-demo-tree.test.js
+tests/day-view.test.js, shake-viewer-marks.test.js, shake-viewer-zoom-filter.test.js,
+  mseed-index.test.js, uhsn-source.test.js, uhsn-demo-tree.test.js
 ```
 
 It reuses: `lib/helicorder.js` (lines, pen, gaps), `lib/carpet.js` (`stepLevels`, the noise
@@ -29,7 +33,11 @@ measure), Quake Explorer's `SpectrogramView` and `lib/spectral.js` (`stft`), `ui
 `data/mseed.js` (seisplotjs's miniSEED parser) and the new `filteredLong` in `data/filters.js`
 (a day filtered at once: gaps bridged, filtered, put back; the spec's shared processing).
 `TraceView` and `SpectrogramView` gained an `axisUnit` option ("s after 12:15:00 PM" instead of
-"s after origin"); the default is unchanged.
+"s after origin"); the default is unchanged. `SpectrogramView` also has `bandStyle: 'edges'`
+(session D16-viewer-fixes): the picture is never dimmed, only the band's two edges are drawn
+(dashed), and the label on the plot is `traceBandLabel` ("Trace above: 1–10 Hz · the spectrogram
+shows every frequency"; raw: "unfiltered"). The default, `'dim'`, is what Quake Explorer B uses
+and is unchanged; `tests/shake-viewer-zoom-filter.test.js` checks that B doesn't set it.
 
 ## Data paths
 
@@ -60,15 +68,44 @@ they see.
 
 `HelicorderView` draws the lines once per size, theme, record and scale into an off-screen
 canvas, then on each frame: note spans behind, the record, the "not published yet" shading,
-note ticks and P/S marks, the zoom window (yellow), the pointer. The pen scale is
+the labels of long stretches with no data, the spans' top strips, the flags at each note's
+start and quakes' P/S marks, the zoom box (yellow), the pointer. A note selected in the list,
+or under the pointer, is drawn emphasized (span outlined, bigger flag). The pen scale is
 `countsPerLine(background, gain)`: the background is the median of the day's one-minute RMS
 values, so the usual shaking fills about a tenth of the line spacing, as on the science page's
-helicorder; **Size − +** changes `gain` by 1.5×.
+helicorder; **Size − +** changes `gain` by 1.5×. "Minutes per line" (`rowSec`) only lays out
+the day.
 
 On-plot labels (D35): the helicorder's label sits in a 38 px strip above the first line, the
 noise chart's likewise, the zoom trace's just above it, and the spectrogram keeps its own.
 Keyboard: arrows move a cursor (one minute, Shift five; up and down a line), Enter zooms or
-places a note, Escape cancels placing; a hidden status line reads the time.
+places a note, Escape cancels placing; a hidden status line reads the time and any note there.
+
+**Marks explain themselves** (D16, Gus 2026-11-30). Each plot's legend (above it) is built by
+`legendEntries` from what is drawn: a flag per kind with notes at one time, a span per kind with
+spans, P and S, the zoom box ("What Zoom in shows") and "Not published yet"; nothing else. The
+pictures in the legend and the notes list are small SVGs (`markIcon` in `app.js`) in the kind's
+CSS color. Pointing at a mark (`noteHits`: a flag or P/S mark within 7 px on the line under the
+pointer, then the spans covering it), tapping it, or the keyboard cursor within half a minute,
+shows `mark-tip.js`'s box; clicking also calls `onSelectNote`. Clicking a mark still zooms in.
+
+**No data.** `noDataSpans` finds stretches of at least 10 minutes with no samples (before the
+record, NaN runs, after it), up to `publicUntil`; `app.js` labels them "no data from … to …",
+or, for the bundled test folder's start, "not in the test folder, which starts at 5:00 AM".
+The noise chart labels the same stretches.
+
+## The zoom panel
+
+`state.zoom` is the window loaded (Zoom length, centered where the helicorder was clicked);
+the trace can be zoomed and slid inside it. The yellow box on the helicorder is `zoomView()`,
+the part on screen: `app.js` wraps `traceView.draw` (as `followTraceView` does) to move the box
+and the panel's title after every zoom and slide. CSV and "Note this window" use the same view.
+
+Filter and band (`zoom-filter.js`): the menu holds the presets (the helicorder's bands, then
+raw) and, once a band has been dragged on the spectrogram, that band ("2–8 Hz (from the
+spectrogram)"). Choosing in the menu calls `spectro.setBand` with the preset's edges (none for
+raw); a drag calls `onBand`, which selects the dragged band in the menu
+(`afterSpectrogramBand`); a double-click or Escape clears it, which means raw.
 
 ## Notes
 
@@ -84,10 +121,18 @@ order: school, traffic, event, experiment, quake, weather, station, other (the r
 ```
 
 Notes are kept per station in `localStorage` (`uhsn.shakeViewer.notes.<NET.STA>`) and in the
-file the teacher downloads; opening a file merges by `id`. Labels are cut to 120 characters
+file the teacher downloads. Files keep no ids, so `mergeNotes` drops an incoming note whose
+times, kind and words match one already there (the example loaded twice, a file opened twice)
+and replaces one with the same id (a quake marked again). Labels are cut to 120 characters
 with control characters removed and are always escaped. No student data: the page says so where
 notes are written. The example's bell times are sourced in each note and in
 `planning/shake-viewer-sources.md`.
+
+The list shows each note as a readable line (`noteWhenText`, `kindLabel`, the words) with
+**Zoom in**, **Edit** and **Delete**; Edit opens the fields of that one note (`state.editingId`),
+and edits update the line and the plots in place (the list is re-sorted on Done). Clicking a
+line selects the note (`state.selectedId`); the plots emphasize it, and a click on a mark
+selects its note and scrolls only the list (not the page) to it.
 
 ## The test folder
 
@@ -103,7 +148,10 @@ its `ABOUT.txt`. Without `--demo` it writes any stations and span to
 ## Checks
 
 `npm test` runs `day-view.test.js` (time zones, geometry, levels, notes files including the
-example's labels against their times, arrivals, CSV), `mseed-index.test.js` (against
+example's labels against their times, arrivals, CSV), `shake-viewer-marks.test.js` (legend
+entries from what is drawn, the note under a point, note times, merging, no-data stretches and
+the test folder's 5 am start), `shake-viewer-zoom-filter.test.js` (each filter's band edges on
+the spectrogram, the menu and a drag in step, the label on the plot), `mseed-index.test.js` (against
 seisplotjs on a real sample), `uhsn-source.test.js` (a made-up folder across midnight, with
 and without `Range`), `uhsn-demo-tree.test.js` (the test folder against the spec) and
 `uhsn-check-tree.test.js` (the checker for DRI's server on the test folder). After

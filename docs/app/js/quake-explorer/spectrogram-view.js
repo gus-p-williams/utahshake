@@ -14,6 +14,12 @@
 // (all notes, after a double-click or Escape) the hint comes back. Without
 // onBand (or with selectBand: false) the view is look-only. setCursor draws the
 // moving line while the sound plays.
+//
+// Two ways to show the band (bandStyle): 'dim' (Quake Explorer B) dims every
+// frequency outside it, so the plot shows what the filter keeps; 'edges' (the School
+// Shake Viewer) leaves the whole spectrogram as it is and marks only the band's two
+// edges, with a label saying which band the trace above uses (traceBandLabel), since
+// there the band is chosen from a menu as often as by dragging (D16).
 import { niceStep } from '../lib/signal.js';
 import { dbRange } from '../lib/spectral.js';
 
@@ -65,6 +71,32 @@ export function bandLabel(band, learned) {
   const r = `${fmtBandHz(band.lo)}–${fmtBandHz(band.hi)} Hz`;
   return { hint: false, choices: [`${r} · drag an edge to change it · double-click for all notes`,
     `${r} · drag an edge to change it`, `${r} · drag an edge`, r] };
+}
+
+/** A band edge without a needless ".0" (as the School Shake Viewer's menu writes it): 1, 2.5, 10, 0.50. */
+export function fmtHzPlain(f) {
+  return fmtBandHz(f).replace(/\.0$/, '');
+}
+
+/**
+ * The label for bandStyle 'edges' (the School Shake Viewer): which band the trace above uses,
+ * and that the spectrogram itself shows every frequency; null = the trace is raw (unfiltered).
+ * Until the student has dragged once, it leads with how to choose a band (D35).
+ * @param {{lo:number, hi:number}|null} band
+ * @param {boolean} learned
+ * @returns {{hint:boolean, choices:string[]}} longest first
+ */
+export function traceBandLabel(band, learned) {
+  if (!band) {
+    return learned
+      ? { hint: false, choices: ['Trace above: raw, unfiltered · drag up or down to choose a band', 'Trace above: raw, unfiltered', 'Trace: unfiltered'] }
+      : { hint: true, choices: ['↕ Drag up or down to choose a band · Trace above: raw, unfiltered', '↕ Drag to choose a band · trace unfiltered', '↕ Drag to choose a band'] };
+  }
+  const r = `${fmtHzPlain(band.lo)}–${fmtHzPlain(band.hi)} Hz`;
+  return learned
+    ? { hint: false, choices: [`Trace above: ${r} · the spectrogram shows every frequency`, `Trace above: ${r} · every frequency shown`, `Trace above: ${r}`, r] }
+    : { hint: true, choices: [`↕ Drag up or down to choose a band · Trace above: ${r} · the spectrogram shows every frequency`,
+      `↕ Drag to choose a band · Trace above: ${r} · every frequency shown`, `↕ Drag to choose a band · Trace above: ${r}`, `↕ Drag · trace ${r}`] };
 }
 
 /** The first text whose width (measure(text), px) is at most maxW; the last one if none fits. */
@@ -153,10 +185,13 @@ export class SpectrogramView {
    * @param {boolean} [opt.selectBand] students can choose a band (default: when onBand is given);
    *   false = look only (hover readout, no band, no hint)
    * @param {string} [opt.axisUnit='s after origin'] time-axis unit on wide screens ('s' on narrow)
+   * @param {'dim'|'edges'} [opt.bandStyle='dim'] 'dim': frequencies outside the band are dimmed;
+   *   'edges': nothing is dimmed, only the band's edges are marked and labeled (traceBandLabel)
    */
   constructor(canvas, opt = {}) {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
+    this.bandStyle = opt.bandStyle === 'edges' ? 'edges' : 'dim';
     this.axis = opt.axis ?? true;
     this.axisUnit = opt.axisUnit ?? 's after origin';
     this.legend = opt.legend ?? true;
@@ -527,22 +562,28 @@ export class SpectrogramView {
     ctx.fillText(label, x, y);
   }
 
-  /** The kept band: everything outside it is dimmed, its edges outlined, with a grip on each. */
+  /**
+   * The band. 'dim': everything outside it is dimmed, its edges outlined. 'edges': the picture
+   * is left whole and only the two edges are drawn, as light dashed lines. A grip on each edge.
+   */
   _drawBand(w) {
     if (!this.band) return;
     const { ctx } = this;
     const plotH = this._plotH;
     const yHi = Math.max(0, Math.min(plotH, this._yOfF(this.band.hi)));
     const yLo = Math.max(0, Math.min(plotH, this._yOfF(this.band.lo)));
-    ctx.save();
-    ctx.globalAlpha = 0.6;
-    ctx.fillStyle = this._col.bg;
-    ctx.fillRect(0, 0, w, yHi);
-    ctx.fillRect(0, yLo, w, plotH - yLo);
-    ctx.restore();
+    const edges = this.bandStyle === 'edges';
+    if (!edges) {
+      ctx.save();
+      ctx.globalAlpha = 0.6;
+      ctx.fillStyle = this._col.bg;
+      ctx.fillRect(0, 0, w, yHi);
+      ctx.fillRect(0, yLo, w, plotH - yLo);
+      ctx.restore();
+    }
     for (const [y, f] of [[yHi, this.band.hi], [yLo, this.band.lo]]) {
-      this._haloLine(0, y, w, y);
-      const label = `${fmtBandHz(f)} Hz`; // as in the label at the top and the page's readouts
+      this._haloLine(0, y, w, y, edges ? [7, 5] : null);
+      const label = `${(edges ? fmtHzPlain : fmtBandHz)(f)} Hz`; // as in the label at the top and the page's readouts
       const tw = ctx.measureText(label).width;
       const ly = y === yHi ? Math.max(9, y - 10) : Math.min(plotH - 9, y + 10);
       this._labelBox(label, w - tw - 8, ly, tw);
@@ -593,7 +634,7 @@ export class SpectrogramView {
     if (!this.selectable) return;
     const { ctx } = this;
     const col = this._col;
-    const { hint, choices } = bandLabel(this.band, this.bandLearned);
+    const { hint, choices } = (this.bandStyle === 'edges' ? traceBandLabel : bandLabel)(this.band, this.bandLearned);
     ctx.save();
     ctx.font = `${hint ? '600 ' : ''}${w >= 600 ? 13 : 12}px system-ui, sans-serif`;
     const maxW = w - 2 * LABEL.side - 2 * LABEL.pad;
@@ -625,11 +666,12 @@ export class SpectrogramView {
     ctx.restore();
   }
 
-  /** A white line with a dark edge: easy to see on every colour of the map. */
-  _haloLine(x0, y0, x1, y1) {
+  /** A white line with a dark edge: easy to see on every colour of the map; dash e.g. [7, 5] for a lighter one. */
+  _haloLine(x0, y0, x1, y1, dash = null) {
     const { ctx } = this;
     ctx.save();
     ctx.lineCap = 'butt';
+    if (dash) ctx.setLineDash(dash);
     ctx.strokeStyle = 'rgba(0,0,0,0.65)';
     ctx.lineWidth = 3.5;
     ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
@@ -703,6 +745,14 @@ export class SpectrogramView {
   _updateAria() {
     const what = 'Spectrogram: time across, frequency up, color shows how strong each note is.';
     if (!this.selectable) { this.canvas.setAttribute('aria-label', what); return; }
+    if (this.bandStyle === 'edges') {
+      const used = this.band
+        ? ` The trace above uses ${fmtHzPlain(this.band.lo)} to ${fmtHzPlain(this.band.hi)} Hz; its edges are marked.`
+        : ' The trace above is raw, unfiltered.';
+      this.canvas.setAttribute('aria-label', `${what} It shows every frequency.${used} Drag up or down to choose a band for the trace; ` +
+        'arrow keys move the top edge, Shift + arrow keys the bottom edge, Escape or a double-click: raw.');
+      return;
+    }
     const band = this.band ? ` Kept notes: ${fmtBandHz(this.band.lo)} to ${fmtBandHz(this.band.hi)} Hz.` : ' All notes kept.';
     this.canvas.setAttribute('aria-label', `${what}${band} Drag up or down to choose a band of notes; ` +
       'arrow keys move the top edge, Shift + arrow keys the bottom edge, Escape or a double-click keeps all notes.');

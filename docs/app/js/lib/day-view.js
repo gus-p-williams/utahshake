@@ -158,6 +158,47 @@ export function zoomWindow(centerMs, spanSec, lo, hi) {
 }
 
 /**
+ * Stretches of a record with no data, at least minMs long, as [{startMs, endMs}] in time
+ * order: missing samples (NaN) inside the record, and any part of [startMs, endMs) before
+ * the record starts or after it ends. Anything at or after untilMs is left out (the part not
+ * published yet, which has its own label).
+ * @param {ArrayLike<number>} data NaN where missing
+ * @param {number} sampleRate
+ * @param {number} dataStartMs time of data[0]
+ * @param {{startMs?: number, endMs?: number, minMs?: number, untilMs?: number|null}} [opt]
+ *   the plot's span (default: the record's), the shortest stretch to report (default 10 min)
+ */
+export function noDataSpans(data, sampleRate, dataStartMs, opt = {}) {
+  const dataEndMs = dataStartMs + (data.length / sampleRate) * 1000;
+  const startMs = opt.startMs ?? dataStartMs;
+  const endMs = Math.min(opt.endMs ?? dataEndMs, opt.untilMs ?? Infinity);
+  const minMs = opt.minMs ?? 600000;
+  const raw = [];
+  if (startMs < dataStartMs) raw.push([startMs, dataStartMs]);
+  let gap = -1; // index where the current run of missing samples began
+  for (let i = 0; i <= data.length; i++) {
+    const missing = i < data.length && Number.isNaN(data[i]);
+    if (missing && gap < 0) gap = i;
+    else if (!missing && gap >= 0) {
+      raw.push([dataStartMs + (gap / sampleRate) * 1000, dataStartMs + (i / sampleRate) * 1000]);
+      gap = -1;
+    }
+  }
+  if (dataEndMs < endMs) raw.push([dataEndMs, endMs]);
+  // join touching pieces (a record that starts late and then has a gap), clip, keep long ones
+  const out = [];
+  for (const [a0, b0] of raw.sort((x, y) => x[0] - y[0])) {
+    const a = Math.max(a0, startMs);
+    const b = Math.min(b0, endMs);
+    if (b <= a) continue;
+    const last = out[out.length - 1];
+    if (last && a <= last.endMs + 1) last.endMs = Math.max(last.endMs, b);
+    else out.push({ startMs: a, endMs: b });
+  }
+  return out.filter((s) => s.endMs - s.startMs >= minMs);
+}
+
+/**
  * The background shaking of a record: the median of its 1-minute RMS values (the carpet's
  * measure, lib/carpet.js), in the record's units. NaN with less than a minute of data.
  */
@@ -291,6 +332,26 @@ export function notesFile({ station = '', title = '', notes = [], generatedMs = 
   };
 }
 
+/** A note's identity when merging: the same times, kind and words make the same note. */
+const noteKey = (n) => [n.start, n.end, n.kind, n.label, n.p, n.s].join('|');
+
+/**
+ * Notes merged with more notes, sorted by start: an incoming note replaces the one with its
+ * id (a quake marked again), and is left out if a note with the same times, kind and words is
+ * already there. Files don't keep ids, so this is what stops the example's notes, or a notes
+ * file opened twice, from being added twice.
+ */
+export function mergeNotes(existing, incoming) {
+  const byId = new Map(existing.map((n) => [n.id, n]));
+  const keys = new Set(existing.map(noteKey));
+  for (const n of incoming) {
+    if (!byId.has(n.id) && keys.has(noteKey(n))) continue;
+    byId.set(n.id, n);
+    keys.add(noteKey(n));
+  }
+  return [...byId.values()].sort((a, b) => a.start - b.start);
+}
+
 /** The notes that touch [startMs, endMs) (a point note at its start; a quake also at its S). */
 export function notesInWindow(notes, startMs, endMs) {
   return notes.filter((n) => {
@@ -298,6 +359,91 @@ export function notesInWindow(notes, startMs, endMs) {
     const b = Math.max(n.end ?? a, n.s ?? a);
     return b >= startMs && a < endMs;
   });
+}
+
+const fmtWhen = new Intl.DateTimeFormat('en-US', { timeZone: TIME_ZONE, hour: 'numeric', minute: '2-digit' });
+const fmtWhenSec = new Intl.DateTimeFormat('en-US', { timeZone: TIME_ZONE, hour: 'numeric', minute: '2-digit', second: '2-digit' });
+
+/**
+ * When a note happened, as the notes list and the plots' labels write it (Mountain time):
+ * "7:40 AM", "11:13–11:53 AM", "11:50 AM–12:10 PM"; seconds only when a time has them.
+ */
+export function noteWhenText(n) {
+  // (newer browsers put a narrow no-break space before AM/PM; a plain space reads the same)
+  const one = (ms) => (Math.round(ms / 1000) % 60 ? fmtWhenSec : fmtWhen).format(new Date(ms)).replace(/\s/g, ' ');
+  const a = one(n.start);
+  if (n.end == null) return a;
+  const b = one(n.end);
+  const [, aTime, aHalf] = a.match(/^(.*) ([AP]M)$/) ?? [];
+  return aHalf && b.endsWith(` ${aHalf}`) ? `${aTime}–${b}` : `${a}–${b}`;
+}
+
+/** The kind's name for people: "School day and bells". */
+export function kindLabel(kind) {
+  return (NOTE_KINDS.find((k) => k.id === kind) ?? NOTE_KINDS[NOTE_KINDS.length - 1]).label;
+}
+
+// --- Marks on the plots ---------------------------------------------------------------------
+// Every note is a mark on the helicorder and the hourly noise: a flag at its start (a note at
+// one time), or a shaded span from its start to its end; a quake also gets P and S marks. The
+// legend lists only the marks drawn, and pointing at a mark reads its note (D16, item 1).
+
+/**
+ * The notes under a moment on a plot, nearest first: a flag (a note's start) or a quake's P or
+ * S mark within tolMs of ms, then the notes whose span covers ms. Marks outside [lo, hi) are
+ * not counted (on the helicorder, the line under the pointer: a flag at the end of one line is
+ * drawn at the start of the next).
+ * @returns {{note: object, part: 'flag'|'p'|'s'|'span', d: number}[]}
+ */
+export function noteHits(notes, ms, tolMs, lo = -Infinity, hi = Infinity) {
+  const out = [];
+  for (const n of notes) {
+    let best = null;
+    for (const [part, t] of [['flag', n.start], ['p', n.p], ['s', n.s]]) {
+      if (t == null || t < lo || t >= hi) continue;
+      const d = Math.abs(ms - t);
+      if (d <= tolMs && (!best || d < best.d)) best = { note: n, part, d };
+    }
+    if (best) out.push(best);
+    else if (n.end != null && ms >= n.start && ms < n.end) out.push({ note: n, part: 'span', d: Infinity });
+  }
+  return out.sort((a, b) => a.d - b.d || a.note.start - b.note.start);
+}
+
+/**
+ * What a plot's legend lists: only the marks drawn on it now, notes in legend order (kind,
+ * then a flag before a span), then quake arrivals, the zoom box and the unpublished shading.
+ * @param {object} a
+ * @param {object[]} a.notes
+ * @param {number} a.startMs
+ * @param {number} a.endMs the plot's span
+ * @param {{startMs:number, endMs:number}|null} [a.zoom] the yellow box (helicorder only)
+ * @param {number|null} [a.publicUntilMs] shaded from here to endMs
+ * @param {boolean} [a.arrivals=true] this plot draws quakes' P and S marks
+ * @returns {{id: string, icon: 'flag'|'span'|'ps'|'zoom'|'unpublished', kind?: string, text: string}[]}
+ */
+export function legendEntries({ notes = [], startMs, endMs, zoom = null, publicUntilMs = null, arrivals = true }) {
+  const flags = new Set();
+  const spans = new Set();
+  let ps = false;
+  for (const n of notes) {
+    if (n.end != null) {
+      if (n.end > startMs && n.start < endMs) spans.add(n.kind);
+    } else if (n.start >= startMs && n.start < endMs) flags.add(n.kind);
+    if (arrivals && [n.p, n.s].some((t) => t != null && t >= startMs && t < endMs)) ps = true;
+  }
+  const out = [];
+  for (const k of NOTE_KINDS) {
+    if (flags.has(k.id)) {
+      out.push({ id: `flag-${k.id}`, icon: 'flag', kind: k.id,
+        text: k.id === 'quake' ? 'Quake: when it happened' : `${k.label}: a note at one time` });
+    }
+    if (spans.has(k.id)) out.push({ id: `span-${k.id}`, icon: 'span', kind: k.id, text: `${k.label}: a note with a start and end` });
+  }
+  if (ps) out.push({ id: 'ps', icon: 'ps', text: 'when a quake’s P and S waves should arrive' });
+  if (zoom && zoom.endMs > startMs && zoom.startMs < endMs) out.push({ id: 'zoom', icon: 'zoom', text: 'What Zoom in shows' });
+  if (publicUntilMs != null && publicUntilMs < endMs) out.push({ id: 'unpublished', icon: 'unpublished', text: 'Not published yet' });
+  return out;
 }
 
 // --- Quakes ---------------------------------------------------------------------------------
