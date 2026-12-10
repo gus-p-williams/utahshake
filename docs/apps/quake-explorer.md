@@ -105,8 +105,10 @@ steady speed makes its arrivals line up. The steeper the line, the faster the wa
 **The bend.** For the Magna quake, look past about 150 km. The first arrivals leave the P line
 and follow a faster one, about 7.8 km/s. Those waves went down to the top of the mantle (the
 **Moho**), raced along it in faster rock and came back up. Follow the faster line back to 0 km:
-it starts about 6 s after the quake, not at 0. That head start is the time the wave spent going
-down to the Moho and back up, so it tells you how thick the crust is: about 37 km here.
+it starts about 6 s after the quake, not at 0. That late start is what the trip down to the Moho
+and back up costs: those two slanted legs cross slow crust, so they take longer than covering the
+same ground at mantle speed would. A thicker crust costs more, so the delay tells you how thick
+the crust is: about 37 km here.
 [Travel times and Earth's layers](../theory/travel-times.md) explains how.
 
 **Each trace stretched to fit, or true ground speed?** Normally every trace is stretched to the

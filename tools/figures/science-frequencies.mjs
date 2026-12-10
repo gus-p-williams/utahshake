@@ -16,10 +16,11 @@
 //                               peaks and high/low ratios.
 //   bad-channel.svg             (for Reading a seismogram, "A faulty channel") The Junction quake on
 //                               the three sensors of SRU (healthy) and SUU (faulty up-down sensor),
-//                               filtered to low notes (1–5 Hz) and to high notes (8–20 Hz).
+//                               filtered to low notes (1–3 Hz) and to high notes (10–20 Hz).
 //
-// SUU's up-down sensor (EHZ, the Juab stand-in) reads its low notes (1–5 Hz) about 20 times too
-// weak against its own sideways sensors, while its high notes agree (science review
+// SUU's up-down sensor (EHZ, the Juab stand-in) records about a twentieth of what its own sideways
+// sensors do in low notes (1–5 Hz), where healthy stations record 0.3–0.7 (so it reads 6–14 times
+// too weak), while its high notes agree (science review
 // 2026-12-04, S1; Reading a seismogram, "A faulty channel"). Figures 2 and 3 still show it,
 // marked, but leave it out of their fits and medians; Figure 4 uses NLU's healthy HHZ.
 //

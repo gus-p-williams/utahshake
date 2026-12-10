@@ -49,8 +49,9 @@ test('the errors L1 and L2 stay fixed: P is never Pdiff, S is never SKS', () => 
     if (Number.isFinite(t.P)) assert.ok(['P', 'p', 'Pn', 'Pg'].includes(t.Pphase), `${p.distDeg}°: ${t.Pphase}`);
     if (Number.isFinite(t.S)) assert.ok(['S', 's', 'Sn', 'Sg'].includes(t.Sphase), `${p.distDeg}°: ${t.Sphase}`);
   }
-  // The review's numbers: at 120° Pdiff 913.8 s and PKIKP 1130.6 s (shallow quake);
-  // at 86° SKS 1385.7 s and S 1395.0 s.
+  // For a 33 km deep quake (TauP, iasp91): at 120° Pdiff 910.2 s and PKIKP 1126.9 s; at 86° SKS
+  // 1379.4 s and S 1388.9 s. (The review quotes 913.8/1130.6 s and 1385.7/1395.0 s, for a
+  // shallower quake.)
   const at120 = fixture.points.find((p) => p.depthKm === 33 && p.distDeg === 120).times;
   assert.ok(at120.PKIKP - at120.Pdiff > 200);
   const t = bodyWaveTimes(table, 120, 33);

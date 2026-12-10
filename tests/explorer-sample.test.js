@@ -179,7 +179,7 @@ test('Leamington blast vs quake of the same size at NLU: the blast has fewer hig
   assert.ok(Math.abs(blast.ps - 0.55) < 0.005 && Math.abs(quake.ps - 0.22) < 0.005, `P/S ${blast.ps} ${quake.ps}`);
 });
 
-test('a faulty channel: SUU\'s up-down sensor reads low notes about 20 times too weak (Reading a seismogram)', () => {
+test('a faulty channel: in low notes SUU\'s up-down sensor records about a twentieth of its sideways ones (Reading a seismogram)', () => {
   // Junction quake, over the whole quake (P − 0.5 s to S + 15 s), counts ÷ sensitivity. A healthy
   // vertical records 0.3–1 times its sideways sensors at 1–5 Hz (S shakes mostly sideways); SUU's
   // records about a twentieth, though at 8–20 Hz all three of its sensors agree.

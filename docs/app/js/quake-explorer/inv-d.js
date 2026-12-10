@@ -189,12 +189,14 @@ export function createD(ctx) {
     const CORE = { PKIKP: 'through the core', PKP: 'through the core', Pdiff: 'weak, bent around the core',
       SKS: 'crossed the core as P', SKIKS: 'crossed the core as P', Sdiff: 'weak, bent around the core' };
     const named = (wave, phase) => (CORE[phase] ? `${wave} (${phase}: ${CORE[phase]})` : wave);
-    const beyond = model.deg > (m?.maxDeg ?? spRange(table, Math.max(0, ctx.event.depthKm)).maxDeg);
+    // One limit for this quake's depth, for the test and the text (picks or not).
+    const limitDeg = spRange(table, Math.max(0, ctx.event.depthKm)).maxDeg;
+    const beyond = model.deg > limitDeg;
     steps.result.innerHTML = `<div class="qe-result">
       <p>Real distance: <span class="big">${model.deg.toFixed(1)}°</span>
         (${Math.round(model.deg * KM_PER_DEG).toLocaleString('en-US')} km).
         ${m && Number.isFinite(m.deg) ? `Your S − P gave ${m.deg.toFixed(1)}°: ${Math.abs(m.deg - model.deg) <= 3 ? 'very close' : `${Math.abs(m.deg - model.deg).toFixed(0)}° off`}.` : ''}</p>
-      ${beyond ? `<p class="hint">This quake is too far for S − P. ${farText(m?.maxDeg ?? 83)} For S − P, choose
+      ${beyond ? `<p class="hint">This quake is too far for S − P. ${farText(limitDeg)} For S − P, choose
         a quake 25–80° away.</p>` : ''}
       <div class="qe-readout">
         <div><span></span><b>you · Earth model</b></div>

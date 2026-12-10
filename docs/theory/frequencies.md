@@ -169,7 +169,7 @@ to 15 seconds after S.
 
 - Near the quake (MTPU, 29 km) the high notes are about a fifth as strong as the low ones
   (0.22). At 299 km (BGU) they are less than a tenth (0.08).
-- Over all 24 stations the ratio falls by more than half every 100 km: the two stations
+- Over the 23 working stations the ratio falls by more than half every 100 km: the two stations
   within 50 km have a median of 0.25, the eight beyond 200 km a median of 0.04.
 - Some stations (FOR1, SZCU) keep more high notes than their neighbors. The ground right
   under a station changes the notes too: hard rock passes high notes better than soft

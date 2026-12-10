@@ -151,11 +151,13 @@ the others appear when students switch **Station** and press the button again:
 
 The blast has fewer high notes at all four working stations, but a clearly stronger P at only
 one (NLU). A check with 12 stations found the same pattern: fewer high notes in the blast at
-all 12, a stronger P at 8 of them. SUU's up-down sensor records the low notes far too weakly,
-which makes both of its numbers too high; if students switch to SUU, that is a chance to talk
-about [a faulty channel](../theory/seismograms.md#a-faulty-channel). That is why the app calls it "evidence, not proof". Seismologists add
+all 12, a stronger P at 8 of them. That is why the app calls it "evidence, not proof". Seismologists add
 the place (a known quarry), the time (almost all of Utah's blasts happen between 8 am and 6 pm
 on weekdays: see [Blasts and mines](../theory/seismograms.md#blasts-and-mines)) and the depth.
+
+SUU's up-down sensor records the low notes far too weakly, which makes both of its numbers too
+high. If students switch to SUU, that is a chance to talk about
+[a faulty channel](../theory/seismograms.md#a-faulty-channel).
 
 Why might a blast differ? An explosion pushes outward in every direction, which makes P; it
 does little shearing, so its S is weak. A quake is rock sliding along a fault, a shearing

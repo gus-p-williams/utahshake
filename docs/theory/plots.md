@@ -35,8 +35,7 @@ What to look for:
   little. To measure it, zoom in on the seismogram.
 - **Not everything is in the catalog.** The earthquake catalog lists quakes and blasts.
   The bursts at marker 1 showed up only at SUU: stations 20 to 42 km away recorded nothing, so
-  something close to the station made them, or the station itself (its up-down sensor is
-  [faulty](seismograms.md#a-faulty-channel)). The five bursts at marker 3 aren't in the catalog
+  something close to the station made them. The five bursts at marker 3 aren't in the catalog
   either. Station NLU, 25 km to the west, recorded them too, and they came on a Monday late
   morning. What could they be? (Look again at the times of day of blasts in
   [Blasts and mines](seismograms.md#blasts-and-mines).)

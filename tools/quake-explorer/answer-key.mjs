@@ -124,7 +124,8 @@ const hfAt = (d, sta) => {
   return { d, sta, km: st.distKm.toFixed(0), 'HF 8-20/1-5 Hz': (band(8, 20) / band(1, 5)).toFixed(3), 'P/S': ps.toFixed(2), type: s.sample.eventType ?? s.event.eventType };
 };
 // NLU: where the app opens the pair. SUU (Juab's stand-in) is listed last for reference only:
-// its up-down sensor reads low notes about 20 times too weak, so its numbers aren't the ground's.
+// in low notes its up-down sensor records about a twentieth of its sideways ones (healthy: 0.3–0.7),
+// so its numbers aren't the ground's.
 console.log(table([hfAt('qe-leamington-blast', 'NLU'), hfAt('qe-leamington-quake', 'NLU'),
   hfAt('qe-leamington-blast', 'LEVU'), hfAt('qe-leamington-quake', 'LEVU'),
   hfAt('qe-junction', 'MTPU'), hfAt('qe-junction', 'SGU'), hfAt('qe-junction', 'LIUT'), hfAt('qe-junction', 'BGU'),

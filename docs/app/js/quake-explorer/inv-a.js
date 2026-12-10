@@ -130,8 +130,10 @@ export function createA(ctx) {
         That wave went down to the top of the mantle (the Moho), raced along it in faster rock and
         came back up: Pn.</p>
       <p>Follow the faster line back to 0 km: it starts about <b>${f1(fits.bend.far.interceptSec)} s</b> after
-        the quake, not at 0. That head start is the time the wave spent going down to the Moho and
-        back up, so it tells how thick the crust is: about <b>${Math.round(fits.bend.crustKm)} km</b> here.
+        the quake, not at 0. That late start is what the trip down to the Moho and back up costs: those
+        two slanted legs cross slow crust, so they take longer than covering the same ground at mantle
+        speed would. A thicker crust costs more, so the delay tells how thick the crust is: about
+        <b>${Math.round(fits.bend.crustKm)} km</b> here.
         Tick <b>Reduced time</b> to make an 8 km/s wave run straight down the page.</p>
       <p><a href="../../theory/travel-times/" target="_blank" rel="noopener">How the crust's thickness comes from the bend ↗</a></p>
     </div>` : `<div class="qe-result">

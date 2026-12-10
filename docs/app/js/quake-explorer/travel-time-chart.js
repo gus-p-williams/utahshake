@@ -149,8 +149,11 @@ export class TravelTimeChart {
       g.beginPath(); g.moveTo(X(trueDeg), M.t); g.lineTo(X(trueDeg), h - M.b); g.stroke();
       g.setLineDash([]);
       g.fillStyle = C.ok;
-      g.textAlign = 'left';
-      g.fillText(`real distance ${trueDeg.toFixed(1)}°`, X(trueDeg) + 4, M.t + 26);
+      // right of the line, or left of it where it would run off the chart (far quakes, phones)
+      const label = `real distance ${trueDeg.toFixed(1)}°`;
+      const right = X(trueDeg) + 4 + g.measureText(label).width <= w - M.r;
+      g.textAlign = right ? 'left' : 'right';
+      g.fillText(label, X(trueDeg) + (right ? 4 : -4), M.t + 26);
     }
     // The student's picks, drawn at the distance their S − P gives (or the real one if no S yet).
     const at = Number.isFinite(estDeg) ? estDeg : trueDeg;
@@ -167,8 +170,10 @@ export class TravelTimeChart {
       }
       if (Number.isFinite(estDeg)) {
         g.fillStyle = C.text;
-        g.textAlign = 'left';
-        g.fillText(`your picks: ${estDeg.toFixed(1)}° from S − P`, X(at) + 9, Y((picks?.[0]?.tSec ?? 0) / 60) + 4);
+        const label = `your picks: ${estDeg.toFixed(1)}° from S − P`;
+        const right = X(at) + 9 + g.measureText(label).width <= w - M.r;
+        g.textAlign = right ? 'left' : 'right';
+        g.fillText(label, X(at) + (right ? 9 : -9), Y((picks?.[0]?.tSec ?? 0) / 60) + 4);
       }
     }
   }

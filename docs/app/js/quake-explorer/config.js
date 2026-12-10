@@ -62,7 +62,8 @@ export const EXPLORER_PRESETS = [
         'Its up-down sensor also read about 100 times too weak from December 2023 to May 2024',
     } },
   // The Leamington pair opens at NLU (healthy, about 47 km from both). Not SUU, the Juab
-  // stand-in: its up-down sensor reads low notes about 20 times too weak (science review S1).
+  // stand-in: in low notes its up-down sensor records about a twentieth of its sideways ones, where
+  // healthy stations record 0.3–0.7 (science review S1).
   { id: 'uu80161881', sample: 'qe-leamington-blast', views: ['frequencies'], pair: 'uu80120191', station: 'NLU',
     label: '2026 quarry blast near Leamington (M2.1)', note: 'compare with the quake 13 km away' },
   { id: 'uu80120191', sample: 'qe-leamington-quake', views: ['frequencies'], pair: 'uu80161881', station: 'NLU',
