@@ -26,6 +26,10 @@ see, analyze and do research with seismic data from their own school and the reg
   `planning/science-review-2026-12-04.md`, with its check scripts and outputs in
   `tools/science-review/2026-12-04/` (3 errors, 12 misleading points, 20 nits; ideas for new
   apps at the end). Fixes: session D17-science-fixes.
+- Ideas for new apps, activities and Python notebooks, for Dale and Cleat: `planning/ideas.md`
+  (18 ideas I1–I18, four questions; source log `planning/ideas-sources.md`) + Word copy
+  "planning/UHSN ideas - new apps and notebooks.docx"; Figure 1 from
+  `tools/planning-docx/ideas-figures.py`.
 - For DRI IT (via Cleat): `planning/brief-dri-it.md` and the data spec
   `planning/spec-uhsn-data.md` (Word copies "UHSN brief - DRI IT.docx" and "UHSN data spec -
   DRI server.docx"). Feasibility reviews: `planning/review-shake-viewer.md` and
@@ -188,10 +192,10 @@ sequences the work and integrates it.
   | D14-spec-sync | Bring the demo-tree generator and comments in line with data spec 1.1; a conformance checker for DRI's server (`tools/uhsn-test/check-tree.mjs`) | `-specsync`, branch `spec-sync` | merged 2026-11-25 |
   | D15-web-design | A little visual interest without losing the minimal design: options first (app-card thumbnails, a home graphic, index icons), then build what Gus picks | `-design`, branch `web-design` | merged 2026-11-25 (D42) |
   | D16-viewer-fixes | School Shake Viewer: Gus's four usability problems (the pale red selection, the band filter not shown on the spectrogram, what notes are, the two zoom-length controls) | `-viewerfix`, branch `viewer-fixes` | merged 2026-11-30 (D44), then `viewer-axis`: the log/linear axis toggle, merged 2026-11-30 |
-  | D17-science-fixes | Fix the science review's findings (`planning/science-review-2026-12-04.md`): the three errors first (distant-quake table L1/L2, SUU's faulty vertical S1), then the misleading points, reference tests and nits; the S − P constant (L6) goes to Gus | `-science`, branch `science-fixes` | active |
-  | P6-ideas | A document for Dale and Cleat: ideas for new apps, activities and Python notebooks (`planning/ideas.md` + Word copy) | main folder, `planning/` | prompt ready |
-  | D18-apps-layout | Phase 0 only: three or four prototype layouts for the All apps page (shorter, see every app at once) for Gus to choose; the live page is unchanged | `-appslayout`, branch `apps-layout` | prompt ready |
-  | P7-notebooks | Plan for a working notebook activity (a page showing a notebook that opens to run: Colab, JupyterLite, Binder), with a prototype notebook (`planning/plan-notebooks.md`) | main folder, `planning/` | prompt ready |
+  | D17-science-fixes | Fix the science review's findings (`planning/science-review-2026-12-04.md`): the three errors first (distant-quake table L1/L2, SUU's faulty vertical S1), then the misleading points, reference tests and nits; the S − P constant (L6) goes to Gus | `-science`, branch `science-fixes` | phase 1 merged 2026-12-10 (D45); phase 2 active |
+  | P6-ideas | A document for Dale and Cleat: ideas for new apps, activities and Python notebooks (`planning/ideas.md` + Word copy) | main folder, `planning/` | done, committed 2026-12-10; for Gus to send |
+  | D18-apps-layout | Phase 0 only: three or four prototype layouts for the All apps page (shorter, see every app at once) for Gus to choose; the live page is unchanged | `-appslayout`, branch `apps-layout` | active |
+  | P7-notebooks | Plan for a working notebook activity (a page showing a notebook that opens to run: Colab, JupyterLite, Binder), with two prototype notebooks, one without ObsPy and one with (`planning/plan-notebooks.md`) | main folder, `planning/` | active |
 
   Review process for planning studies (Gus, 2026-11-25): authors (P) write; two independent
   critics (R, one in Claude and one in Codex) review without seeing each other's critique;
@@ -508,10 +512,33 @@ out of the menus:
     - the distant-quake table stores Pdiff (99–158°) as "P" and SKS (from 84°) as "S", so
       Quake Explorer D's chart crosses the core shadow and S − P distances beyond about 83°
       are wrong;
-    - SUU's vertical (EHZ) is about 20 times weak at 1–5 Hz, yet Frequencies and the "What
-      notes" card present it as the ground's physics.
+    - SUU's vertical (EHZ) reads a twentieth of its sideways sensors at 1–5 Hz (a healthy
+      vertical: a third to two thirds), yet Frequencies and the "What notes" card present it as
+      the ground's physics.
   - Fix prompt for D17-science-fixes written. Worktrees D16 `-viewerfix` and its branches
     were removed (Gus).
+- 2026-12-10: **Science fixes, phase 1 merged** (D45, session D17-science-fixes).
+  - Distant quakes: each wave has its own column in the iasp91 table (ObsPy TauP, checked by a
+    fixture test). S − P stops at about 83°. D's chart shows the core shadow and PKP, names
+    waves that went through the core, and asks for quakes 25–80° away.
+  - SUU's vertical is treated as faulty. Frequencies Figure 4 and the "What notes" card use NLU;
+    the Leamington pair opens at NLU; Reading a seismogram has a new Figure 11, "A faulty
+    channel" (later figures 12–14).
+  - Pages and cards: the outer core is liquid because waves cross it only as P; the crust from
+    the Pn intercept (a late start; 37 km at Magna); far S − P (Pn first only beyond about
+    200 km), which answers the old question for UUSS.
+  - M1's review (an independent code read) found, and D17 fixed: the intercept called a "head
+    start" on three pages; D's too-far text for deep quakes; chart labels running off far
+    charts; three wording points.
+  - Planning: question 9 of the questions document and its Word copy (SUU), the Quake Explorer
+    plan's blast numbers, a figure number in `plots-sources.md`.
+  - `npm test` = 441; site check 43.
+- 2026-12-10: **Ideas document committed** (session P6-ideas; for Gus to send to Dale and Cleat).
+  18 ideas (17 from the science review, one new: I7, Utah's faults), our first five (I1
+  Warning Clock, I2 Aftershock Lab, I3 Shake Your School, I8 Template Hunter, I11 How Low Can
+  We Hear?), four questions, notebooks matching P7's plan (two prototypes: Aftershock Lab and
+  "Find the school day in the noise"). 15 pages; Gus kept Appendix A in full. Its notebook
+  facts come from P7's v1, not yet reviewed by M1.
 
 ## Next steps
 
@@ -549,9 +576,13 @@ out of the menus:
       graduates with an activity card, and D22, D23 and E11 change.
    k. School Shake Viewer usability (Gus, 2026-11-30, testing with HEB): merged (D44),
       with a log/linear frequency-axis toggle. Open: tapping marks on a real phone or tablet.
-   l. Science review (2026-12-04, committed 2026-12-10): session D17-science-fixes fixes its
-      findings in two merges (the errors and physics wording first). Gus decides the S − P
-      constant (L6). The review's 17 ideas for new apps wait for Dale and Cleat's answers.
+   l. Science review (2026-12-04, committed 2026-12-10): phase 1 merged (D45). Phase 2
+      (D17): SUU notes in Quake Explorer B and C and the School Shake Viewer (Gus); D's text
+      when the record ends before the surface waves (Gus); depth-aware wave ranges, the chart's
+      SKS and PKIKP labels, more TauP checks; the helicorder's day/night ratio (SUU); the
+      review's other misleading points and nits. Gus decides the S − P constant (L6) from
+      D17's options table. The review's 17 ideas are in P6's ideas document for Dale and
+      Cleat.
    j. Data spec 1.2, when next revised: say whether a filling day's sidecar is rewritten
       when no new data arrive (its coverage depends on publicUntil, which moves every run),
       and that the publish step switches a day to "closed" once publicUntil passes its end
@@ -584,6 +615,6 @@ out of the menus:
 8. Move to DRI at some point (Gus raised it with Dale and Cleat in the cover note): the repo
    to a DRI GitHub organization (GitHub redirects old links) and the site to a DRI web server
    (update site_url/repo_url; the site is static, so any web server works). Optional: confirm
-   SEEd wording against the current USBE PDF; ask UUSS about the S − P page's "beyond about 120 km" (the sample's
-   far P picks suggest a crossover near 140–160 km; blocks plan figure S5).
+   SEEd wording against the current USBE PDF. (The question for UUSS about where Pn overtakes
+   Pg is answered: beyond about 200 km, D45; plan figure S5 is no longer blocked.)
 9. Delete the empty folder `G:\GIT_Repo\2026_11_Shake-qexp` once nothing holds it open.

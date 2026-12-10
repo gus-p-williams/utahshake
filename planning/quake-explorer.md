@@ -83,7 +83,7 @@ Kept from Wave Race:
     the top of human hearing: the Nyquist limit made audible.
 - **Elaborate: quake or blast?** Compare the Junction M3.3 quake with the M3.4 mining
   explosion near Vernal (us7000s0lb), or the quarry blast at Leamington near Juab and
-  Millard (uu80161881, clear at SUU). What is different, and does it prove anything? Framed
+  Millard (uu80161881, clear at NLU; not SUU, whose vertical is faulty, D45). What is different, and does it prove anything? Framed
   as evidence, not proof; leads into Signal Detective and research Project A.
 
 ### C. "Which way did the ground move?" (particle motion)
@@ -212,7 +212,7 @@ standard app top bar), so Quake Explorer is not a third hand-copied version.
 - A new kind of sample (`"kind": "explorer"` in `samples/index.json`), so
   `tests/sample.test.js` keeps checking Wave Race's 10-station sample without breaking.
 - Contents: the Junction record section (24 stations, 3 minutes); one distant quake at TMU
-  and SGU (60 minutes); the Leamington blast at SUU. About 4 to 5 MB in git.
+  and SGU (60 minutes); the Leamington blast and quake at five stations (opening at NLU, D45). About 4 to 5 MB in git.
 
 ## 5. Docs and teacher materials (same template as Wave Race)
 
@@ -333,9 +333,11 @@ that depends on these results waits for Gus's OK.**
   at far stations and gave 0.14 at both SGU and LIUT; corrected while writing the docs.)
 - **Blast vs quake of the same size.** Leamington quarry blast uu80161881 (M2.11, 17:33 MDT)
   against earthquake uu80120191 (M2.11, 13 km away, 20:30 MDT):
-  - At 13 stations, the blast has fewer high notes at all 13 (median 0.27 vs 0.61) and a larger
-    P/S amplitude ratio at 9 of 13 (median 0.67 vs 0.34).
-  - At SUU (Juab stand-in): high/low 1.89 vs 3.04; P/S 2.44 vs 0.66.
+  - At 12 stations (SUU left out: its vertical is faulty, D45), the blast has fewer high notes
+    at all 12 (median 0.22 vs 0.58) and a larger P/S amplitude ratio at 8 of 12. (With SUU,
+    13 stations: 0.27 vs 0.61, and P/S larger at 9 of 13, median 0.67 vs 0.34.)
+  - At NLU (47 km): high/low 0.27 vs 0.76; P/S 0.55 vs 0.22. (This plan first used SUU, the
+    Juab stand-in: 1.89 vs 3.04 and P/S 2.44 vs 0.66, numbers its faulty vertical distorted.)
   - A second quake (uu80160971) agrees: 0.35 vs 0.97, with P/S larger at 6 of 8 stations.
   - This supports "evidence, not proof".
 
@@ -487,7 +489,7 @@ the C card. With five cards, the Teachers sidebar groups them under "Activity ca
 | Worked example, record section | Junction M3.3, 2026-10-31 | uu80162166 | 81 UU velocity stations within 300 km; already the Wave Race offline sample |
 | Big local quake | Magna M5.7, 2020-03-18 | uu60363602 | 89 stations; nearest broadband clipped |
 | Blast vs quake | Mining explosion M3.4 near Vernal, 2026-02-26 | us7000s0lb | Same size as Junction; us7000qx4d (M3.4) is another |
-| Blast near the schools | Quarry blast M2.1 near Leamington, 2026-10-26 | uu80161881 | Clear at SUU on 3 channels (37.9 KB for 90 s) |
+| Blast near the schools | Quarry blast M2.1 near Leamington, 2026-10-26 | uu80161881 | Clear at SUU and NLU on 3 channels (37.9 KB for 90 s); opens at NLU (D45) |
 | Distant, ~36° | Sand Point, Alaska M7.3, 2025-07-16 | us7000qd1y | Full 60 min at SGU confirmed |
 | Distant, ~75° | Aomori, Japan M7.6, 2025-12-08 | us6000rtdt | Full 60 min at TMU (vertical) confirmed |
 | Distant, deep | Tonga M7.5, 234 km deep, 2026-03-24 | us7000s789 | Weak surface waves expected; not yet fetched |

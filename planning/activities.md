@@ -49,8 +49,10 @@ The document runs in this order:
    you change any?
 9. **Could you pass this on to UUSS?** At SUU, the University of Utah station that stands in
    for Juab, the vertical channel records about 10 times weaker than the station's own
-   horizontal channels and its neighbors, on three nights checked in 2025–26. It doesn't
-   affect our figures.
+   horizontal channels and its neighbors, on three nights checked in 2025–26. During the
+   Junction quake (October 2026), at 1–5 Hz it read a twentieth of its own sideways channels,
+   where a healthy vertical reads a third to two thirds. Three figures on our Frequencies page
+   and a teacher card had used it; they now use a healthy station (NLU).
 
 More questions, for Gus and DRI, are in Appendix G.
 
