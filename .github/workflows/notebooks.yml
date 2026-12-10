@@ -16,7 +16,7 @@ permissions:
   contents: read
 concurrency:
   group: notebooks-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}   # a push never cancels the weekly live run
 jobs:
   saved-data:
     # After a change: both notebooks on their saved data, no internet needed.
@@ -32,10 +32,13 @@ jobs:
           cache-dependency-path: |
             docs/notebooks/requirements.txt
             tools/notebooks/requirements-ci.txt
+            tools/notebooks/constraints-ci.txt
       - name: The notebooks' pinned packages and the check tools
-        run: pip install -r docs/notebooks/requirements.txt -r tools/notebooks/requirements-ci.txt
+        run: pip install -r docs/notebooks/requirements.txt -r tools/notebooks/requirements-ci.txt -c tools/notebooks/constraints-ci.txt
       - name: Both notebooks run on their saved data
         run: python tools/notebooks/check.py
+      - name: JupyterLite still builds (into a temporary folder; pages.yml builds the real one)
+        run: python tools/notebooks/build_lite.py "${{ runner.temp }}/lab"
   live:
     # Every Monday: both notebooks live from the USGS and EarthScope, then without their data
     # folder (as in Colab), so the saved copies must download from the site or GitHub.
@@ -51,8 +54,9 @@ jobs:
           cache-dependency-path: |
             docs/notebooks/requirements.txt
             tools/notebooks/requirements-ci.txt
+            tools/notebooks/constraints-ci.txt
       - name: The notebooks' pinned packages and the check tools
-        run: pip install -r docs/notebooks/requirements.txt -r tools/notebooks/requirements-ci.txt
+        run: pip install -r docs/notebooks/requirements.txt -r tools/notebooks/requirements-ci.txt -c tools/notebooks/constraints-ci.txt
       - name: Both notebooks, live from the USGS and EarthScope
         run: python tools/notebooks/check.py --live
       - name: Both notebooks, saved copies downloaded from the site or GitHub

@@ -14,7 +14,7 @@ choices are in `planning/notebooks-sources.md`.
 | --- | --- | --- |
 | The notebooks | `docs/notebooks/*.ipynb` | Saved **without outputs**. MkDocs copies them as plain files, so the hub's Download button serves them. |
 | Saved copies | `docs/notebooks/data/` | What each notebook reads when the data service is blocked, when `USE_SAVED_COPY = True`, or when the environment variable `UHSN_OFFLINE=1` is set (CI). Beside the notebook first; if there is no `data` folder (Colab), downloaded from the site (`…/utahshake/notebooks/data/`), then from GitHub (`main`). |
-| Pinned versions | `docs/notebooks/requirements.txt` | numpy, matplotlib, scipy, ObsPy. Binder and CI use the same pins. |
+| Pinned versions | `docs/notebooks/requirements.txt` | numpy, matplotlib, scipy, ObsPy. Binder and CI use the same pins. CI also holds every other package to one version with `tools/notebooks/constraints-ci.txt` (see [Updating the pins](#updating-the-pins)). |
 | Hub pages | `docs/apps/aftershock-lab.md`, `docs/apps/school-day-noise.md` | Written by hand: there is no mkdocs-jupyter plugin (plan 3.4 A). Their pictures come from the notebooks (`figures.py`), and their numbers are checked against the notebooks (`expected.json`). |
 | JupyterLite | built into `site/lab/` | Python in the browser (Pyodide), from our own site: no account, no install. It carries only the files in `tools/notebooks/lite-contents.json`, which today means notebook 1 and its catalog. `docs/lab/notebooks/index.html` is a placeholder so that MkDocs and the link tests accept links to `../lab/…`; the build replaces it. |
 | Colab | opens the notebook from GitHub | Needs a Google account. The hub's link names a branch or tag (see [Links](#links)). |
@@ -37,13 +37,15 @@ everything when the tab closes). The notebooks never read Raspberry Shake's serv
 The two workflows:
 
 - **`pages.yml`** (build and deploy) adds three steps after `mkdocs build`: install the pinned
-  notebook tools, run notebook 1 on its saved data, build JupyterLite into `site/lab/`. If
-  notebook 1 breaks, the site does not deploy, because the browser button would open a broken
-  notebook.
+  notebook tools (held to `constraints-ci.txt`), run notebook 1 on its saved data, build
+  JupyterLite into `site/lab/`. If notebook 1 breaks, the site does not deploy, because the
+  browser button would open a broken notebook.
 - **`notebooks.yml`** (its own workflow, `contents: read` only) runs both notebooks on their
-  saved data whenever a notebook, its data, these tools or `binder/` change, and every Monday
-  runs both **live** from the USGS and EarthScope, then once more without their `data` folder
-  so the saved copies must download from the site or GitHub. A failure there sends an email
+  saved data whenever a notebook, its data, these tools or `binder/` change, and checks that
+  JupyterLite still builds (into a temporary folder), so a break shows on the branch before it
+  can stop a deploy. Every Monday it runs both **live** from the USGS and EarthScope, then once
+  more without their `data` folder so the saved copies must download from the site or GitHub.
+  A push cancels an older push's run, but never the Monday run. A failure there sends an email
   but never stops a deploy. GitHub pauses scheduled runs after 60 days without a commit; the
   Actions tab has a button to turn the schedule back on.
 
@@ -52,7 +54,7 @@ Running them on your computer (one environment for all of it; never change Anaco
 ```bash
 conda create -n uhsn-notebooks python=3.12
 conda activate uhsn-notebooks
-pip install -r docs/notebooks/requirements.txt -r tools/notebooks/requirements-ci.txt
+pip install -r docs/notebooks/requirements.txt -r tools/notebooks/requirements-ci.txt -c tools/notebooks/constraints-ci.txt
 
 python tools/notebooks/check.py                  # both, saved data
 python tools/notebooks/check.py --live           # both, live
@@ -81,6 +83,7 @@ revised its catalog. Offline, `check.py` fails until the texts agree again:
 4. `python tools/notebooks/figures.py`, then `node tools/figures/site-graphics.mjs` (the All
    apps pictures). Check that the figures' alt text still describes them.
 5. If notebook 1 changed: rebuild JupyterLite and run `lite-check.mjs`.
+6. A changed notebook needs a new tag, so that Colab and Binder open it (see [Links](#links)).
 
 ## Links { #links }
 
@@ -92,11 +95,21 @@ The forms that `tests/notebooks.test.js` accepts:
 - Binder: `https://mybinder.org/v2/gh/gus-p-williams/utahshake/<ref>?urlpath=lab/tree/docs/notebooks/<notebook>`
 - GitHub: `https://github.com/gus-p-williams/utahshake/blob/<ref>/<path>`
 
-`<ref>` is `main` or the tag `notebooks-v1`. The hub pages use the tag once it exists, so that a
-change on `main` can't put a hub page's numbers out of step with the notebook that Colab or
-Binder opens, and so that Binder reuses one built environment instead of rebuilding after every
-commit. A new tag (`notebooks-v2`) goes with a change to a notebook. The notebooks' own fallback
-addresses for their saved copies point at the site and at `main`.
+`<ref>` is a tag, `notebooks-v1`, `notebooks-v2` and so on, for every link that opens a
+notebook (the test requires a tag there, and the same tag on every page; other GitHub links may
+name `main`). The tag fixes the version that Colab and Binder open, so a change on `main` can't
+put a hub page's numbers out of step with the notebook a student runs, and Binder reuses one
+built environment instead of rebuilding after every commit.
+
+Each change to a notebook, its data or `binder/` gets a new tag:
+
+1. In the branch, change every `notebooks-vN` link to `notebooks-vN+1` (search the `docs/`
+   folder; the hub pages and All apps).
+2. After the merge, tag the merge commit on `main` and push the tag with it:
+   `git tag notebooks-vN+1` then `git push origin main notebooks-vN+1`.
+
+Until the tag is pushed, those links fail. The notebooks' own fallback addresses for their saved
+copies point at the site and at `main`.
 
 ## Updating the pins { #updating-the-pins }
 
@@ -107,10 +120,25 @@ addresses for their saved copies point at the site and at `main`.
    `tools/notebooks/requirements-ci.txt`. The kernel's version fixes the Pyodide release, and
    with it the Python, numpy and matplotlib that run in the browser (0.8.8: Pyodide 314.0.8,
    Python 3.14.2, numpy 2.4.6, matplotlib 3.10.8).
-3. Rebuild your environment and run every check above, offline and live. Then follow
+3. Remake the constraints file, which holds every package that CI installs (the pins above and
+   everything they bring) to one version, for Linux and Python 3.12 as on GitHub's runners. It
+   needs [uv](https://docs.astral.sh/uv/) (`pip install uv`); the command is also at the top of
+   the file:
+
+    ```bash
+    uv pip compile docs/notebooks/requirements.txt tools/notebooks/requirements-ci.txt \
+      --python-version 3.12 --python-platform x86_64-manylinux_2_28 \
+      -o tools/notebooks/constraints-ci.txt
+    ```
+
+    Remake it also when nothing else changes but you want newer versions of the other
+    packages (`--upgrade`); without that, uv keeps the versions already in the file.
+
+4. Rebuild your environment and run every check above, offline and live. Then follow
    [When a number changes](#when-a-number-changes) if any number moved.
-4. Python itself: `binder/runtime.txt` and the workflows' `python-version` must agree (the test
-   checks).
+
+5. Python itself: `binder/runtime.txt` and the workflows' `python-version` must agree (the test
+   checks), and the constraints file's `--python-version` with them.
 
 ## The saved copies { #provenance }
 

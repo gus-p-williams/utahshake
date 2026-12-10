@@ -2,7 +2,7 @@
 // cell in the browser's own Python (Pyodide), and check its numbers, as a student's
 // Chromebook would. Part of the integration checklist, next to tools/site-check.mjs.
 //
-//   C:/Users/williagp/anaconda3/Scripts/mkdocs build --strict -d site
+//   mkdocs build --strict -d site
 //   python tools/notebooks/build_lite.py site/lab
 //   node tools/notebooks/lite-check.mjs [site] [options]
 //
