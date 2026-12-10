@@ -1,0 +1,4 @@
+{
+ "about": "Files from docs/notebooks/ that tools/notebooks/build_lite.py puts into JupyterLite (/lab/). Only notebooks that run without ObsPy.",
+ "files": ["aftershock-lab.ipynb", "data/magna-2020-usgs.csv"]
+}

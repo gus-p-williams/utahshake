@@ -1,0 +1,347 @@
+{
+ "about": "Key numbers of the site's notebooks, checked by tools/notebooks/check.py (in CI) and lite-check.mjs (in the browser) against the notebooks' results, and by tests/notebooks.test.js against the hub pages ('page': docs/apps/<notebook>.md) and the notebooks' own text ('notebook'). Each template is filled from the probe's values (tools/notebooks/probes/); offline it must give 'text' exactly. Whitespace in pages is read as single spaces. 'live_range': values a live run must stay within. How to change a number: docs/developers/notebooks.md#when-a-number-changes",
+ "aftershock-lab.ipynb": {
+  "page": "docs/apps/aftershock-lab.md",
+  "live_range": {
+   "n": [
+    2400,
+    2700
+   ],
+   "Mc": [
+    0.5,
+    1.0
+   ],
+   "b": [
+    0.75,
+    0.95
+   ],
+   "p": [
+    0.95,
+    1.25
+   ],
+   "inside": [
+    18,
+    30
+   ]
+  },
+  "facts": [
+   {
+    "template": "{n:,} quakes",
+    "text": "2,533 quakes",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "{before}",
+    "text": "0",
+    "in": []
+   },
+   {
+    "template": "M{biggest_mag:.1f}, {biggest_min:.0f} minutes after the main quake",
+    "text": "M4.6, 53 minutes after the main quake",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "{gap:.1f} smaller",
+    "text": "1.1 smaller",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "magnitude ({m_most:.1f})",
+    "text": "magnitude (0.5)",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "Mc = {Mc:.1f}",
+    "text": "Mc = 0.7",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "b = {b:.2f} ± {b_err:.2f}",
+    "text": "b = 0.86 ± 0.03",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "from {n_b} quakes",
+    "text": "from 920 quakes",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "between {b_min:.2f} and {b_max:.2f}",
+    "text": "between 0.84 and 0.90",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "drops to about {b_kept:.2f}",
+    "text": "drops to about 0.68",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "comes out about {b_kept:.1f}",
+    "text": "comes out about 0.7",
+    "in": [
+     "notebook"
+    ]
+   },
+   {
+    "template": "p = {p:.2f}",
+    "text": "p = 1.10",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "c = {c:.3f} days",
+    "text": "c = 0.126 days",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "K = {K:.0f} per day",
+    "text": "K = 237 per day",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "first 10 days, p = {p10:.2f}",
+    "text": "first 10 days, p = 1.27",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "bigger (about {p10:.1f})",
+    "text": "bigger (about 1.3)",
+    "in": [
+     "notebook"
+    ]
+   },
+   {
+    "template": "{inside} of {n_days} days",
+    "text": "23 of 30 days",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "About {inside} of the {n_days} days",
+    "text": "About 23 of the 30 days",
+    "in": [
+     "notebook"
+    ]
+   },
+   {
+    "template": "average miss was {miss:.1f} quakes, against {miss_lazy:.1f}",
+    "text": "average miss was 5.6 quakes, against 25.0",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "an average miss of about {miss:.0f} quakes against about {miss_lazy:.0f}",
+    "text": "an average miss of about 6 quakes against about 25",
+    "in": [
+     "notebook"
+    ]
+   },
+   {
+    "template": "{m4_d1:.0f}% on day 1, {m4_d7:.0f}% on day 7, and {m4_d21:.0f}% on days 21 and 28",
+    "text": "33% on day 1, 12% on day 7, and 5% on days 21 and 28",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "{m4_d28:.0f}%",
+    "text": "5%",
+    "in": []
+   },
+   {
+    "template": "M4+ in the week after day 21: {real_m4_d21}; after day 28: {real_m4_d28}",
+    "text": "M4+ in the week after day 21: 1; after day 28: 1",
+    "in": []
+   }
+  ]
+ },
+ "school-day-noise.ipynb": {
+  "page": "docs/apps/school-day-noise.md",
+  "live_range": {
+   "quiet": [
+    3,
+    7
+   ],
+   "level_1pm": [
+    30,
+    100
+   ],
+   "n_hours": [
+    160,
+    168
+   ]
+  },
+  "facts": [
+   {
+    "template": "{sensor:.12}",
+    "text": "Geotech S-13",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "{elevation:,.0f} m",
+    "text": "1,925 m",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "({resp10:.2f})",
+    "text": "(0.53)",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "({resp15:.2f})",
+    "text": "(0.07)",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "{level_2am:.1f} nm/s",
+    "text": "4.1 nm/s",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "{level_1pm:.1f} nm/s",
+    "text": "63.0 nm/s",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "{quiet:.1f} nm/s",
+    "text": "4.5 nm/s",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "{n_hours}",
+    "text": "168",
+    "in": []
+   },
+   {
+    "template": "| Monday | {rule3[Mon]}",
+    "text": "| Monday | 7:00 to 18:00",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "| Tuesday | {rule3[Tue]}",
+    "text": "| Tuesday | 7:00 to 17:00",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "| Wednesday | {rule3[Wed]}",
+    "text": "| Wednesday | 7:00 to 18:00",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "| Thursday | {rule3[Thu]}",
+    "text": "| Thursday | 7:00 to 17:00",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "| Friday | {rule3[Fri]}",
+    "text": "| Friday | 8:00 to 17:00",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "| Saturday | {rule3[Sat]}",
+    "text": "| Saturday | 12:00 to 13:00",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "| Sunday | {rule3[Sun]}",
+    "text": "| Sunday | never",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "stayed below {night_max_up} times",
+    "text": "stayed below 2.5 times",
+    "in": [
+     "page",
+     "notebook"
+    ]
+   },
+   {
+    "template": "Sunday gets a working day, {rule2[Sun]}",
+    "text": "Sunday gets a working day, 12:00 to 18:00",
+    "in": [
+     "page",
+     "notebook"
+    ]
+   },
+   {
+    "template": "Tuesday's day runs only {rule5[Tue]}",
+    "text": "Tuesday's day runs only 7:00 to 14:00",
+    "in": [
+     "page",
+     "notebook"
+    ]
+   },
+   {
+    "template": "{diff_p10:.0f} to {diff_p90:.0f} dB",
+    "text": "18 to 28 dB",
+    "in": [
+     "page",
+     "notebook"
+    ]
+   },
+   {
+    "template": "sits {above_nlnm_p10:.0f} to {above_nlnm_p90:.0f} dB above the low-noise model",
+    "text": "sits 13 to 20 dB above the low-noise model",
+    "in": [
+     "page",
+     "notebook"
+    ]
+   }
+  ]
+ }
+}
