@@ -188,7 +188,10 @@ sequences the work and integrates it.
   | D14-spec-sync | Bring the demo-tree generator and comments in line with data spec 1.1; a conformance checker for DRI's server (`tools/uhsn-test/check-tree.mjs`) | `-specsync`, branch `spec-sync` | merged 2026-11-25 |
   | D15-web-design | A little visual interest without losing the minimal design: options first (app-card thumbnails, a home graphic, index icons), then build what Gus picks | `-design`, branch `web-design` | merged 2026-11-25 (D42) |
   | D16-viewer-fixes | School Shake Viewer: Gus's four usability problems (the pale red selection, the band filter not shown on the spectrogram, what notes are, the two zoom-length controls) | `-viewerfix`, branch `viewer-fixes` | merged 2026-11-30 (D44), then `viewer-axis`: the log/linear axis toggle, merged 2026-11-30 |
-  | D17-science-fixes | Fix the science review's findings (`planning/science-review-2026-12-04.md`): the three errors first (distant-quake table L1/L2, SUU's faulty vertical S1), then the misleading points, reference tests and nits; the S − P constant (L6) goes to Gus | `-science`, branch `science-fixes` | prompt ready (Gus starts it) |
+  | D17-science-fixes | Fix the science review's findings (`planning/science-review-2026-12-04.md`): the three errors first (distant-quake table L1/L2, SUU's faulty vertical S1), then the misleading points, reference tests and nits; the S − P constant (L6) goes to Gus | `-science`, branch `science-fixes` | active |
+  | P6-ideas | A document for Dale and Cleat: ideas for new apps, activities and Python notebooks (`planning/ideas.md` + Word copy) | main folder, `planning/` | prompt ready |
+  | D18-apps-layout | Phase 0 only: three or four prototype layouts for the All apps page (shorter, see every app at once) for Gus to choose; the live page is unchanged | `-appslayout`, branch `apps-layout` | prompt ready |
+  | P7-notebooks | Plan for a working notebook activity (a page showing a notebook that opens to run: Colab, JupyterLite, Binder), with a prototype notebook (`planning/plan-notebooks.md`) | main folder, `planning/` | prompt ready |
 
   Review process for planning studies (Gus, 2026-11-25): authors (P) write; two independent
   critics (R, one in Claude and one in Codex) review without seeing each other's critique;
