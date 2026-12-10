@@ -1,0 +1,60 @@
+# Checks that the site's Python notebooks still run (docs/developers/notebooks.md#checks).
+# Separate from pages.yml on purpose: a break here (ObsPy, EarthScope or the USGS changing)
+# shows as a failed run and an email, but never stops the site from deploying.
+name: Notebooks
+on:
+  push:
+    paths:
+      - docs/notebooks/**
+      - tools/notebooks/**
+      - binder/**
+      - .github/workflows/notebooks.yml
+  schedule:
+    - cron: "17 13 * * 1"   # Mondays 13:17 UTC (6:17 am in Utah): the live run
+  workflow_dispatch:         # by hand: both jobs
+permissions:
+  contents: read
+concurrency:
+  group: notebooks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  saved-data:
+    # After a change: both notebooks on their saved data, no internet needed.
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            docs/notebooks/requirements.txt
+            tools/notebooks/requirements-ci.txt
+      - name: The notebooks' pinned packages and the check tools
+        run: pip install -r docs/notebooks/requirements.txt -r tools/notebooks/requirements-ci.txt
+      - name: Both notebooks run on their saved data
+        run: python tools/notebooks/check.py
+  live:
+    # Every Monday: both notebooks live from the USGS and EarthScope, then without their data
+    # folder (as in Colab), so the saved copies must download from the site or GitHub.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            docs/notebooks/requirements.txt
+            tools/notebooks/requirements-ci.txt
+      - name: The notebooks' pinned packages and the check tools
+        run: pip install -r docs/notebooks/requirements.txt -r tools/notebooks/requirements-ci.txt
+      - name: Both notebooks, live from the USGS and EarthScope
+        run: python tools/notebooks/check.py --live
+      - name: Both notebooks, saved copies downloaded from the site or GitHub
+        if: success() || failure()   # also after a failed live run, not after a cancel
+        run: python tools/notebooks/check.py --no-data

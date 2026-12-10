@@ -20,8 +20,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements-docs.txt
+            tools/notebooks/requirements-ci.txt
+            docs/notebooks/requirements.txt
       - run: pip install -r requirements-docs.txt
       - run: mkdocs build --strict
+      # Notebooks (docs/developers/notebooks.md). Aftershock Lab must still run on its saved data,
+      # then JupyterLite is built into site/lab/ so it runs in the browser from the site.
+      # Notebook 2 (ObsPy) is checked in notebooks.yml, which cannot stop a deploy.
+      - name: Notebook tools (pinned)
+        run: pip install -r tools/notebooks/requirements-ci.txt -c docs/notebooks/requirements.txt numpy matplotlib
+      - name: Aftershock Lab runs on its saved data
+        run: python tools/notebooks/check.py aftershock-lab.ipynb
+      - name: JupyterLite into site/lab/
+        run: python tools/notebooks/build_lite.py site/lab
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

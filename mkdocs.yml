@@ -63,6 +63,8 @@ nav:
       - In development:
           - Phone Bench: apps/phone-bench.md
           - School Shake Viewer: apps/shake-viewer.md
+          - Aftershock Lab (notebook): apps/aftershock-lab.md
+          - Find the school day in the noise (notebook): apps/school-day-noise.md
   - The Science:
       - theory/index.md
       - Seismic waves: theory/waves.md
@@ -97,3 +99,4 @@ nav:
           - Quake Explorer: developers/quake-explorer.md
           - Phone Bench: developers/phone-bench.md
           - School Shake Viewer: developers/shake-viewer.md
+          - Python notebooks: developers/notebooks.md
