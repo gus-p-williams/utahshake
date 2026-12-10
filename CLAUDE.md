@@ -30,6 +30,9 @@ see, analyze and do research with seismic data from their own school and the reg
   (18 ideas I1–I18, four questions; source log `planning/ideas-sources.md`) + Word copy
   "planning/UHSN ideas - new apps and notebooks.docx"; Figure 1 from
   `tools/planning-docx/ideas-figures.py`.
+- Notebook plan (P7): `planning/plan-notebooks.md`, with two prototype notebooks in
+  `planning/prototypes/notebooks/` (Aftershock Lab, no ObsPy, runs in JupyterLite; "Find the
+  school day in the noise", ObsPy) and the source log `planning/notebooks-sources.md`.
 - For DRI IT (via Cleat): `planning/brief-dri-it.md` and the data spec
   `planning/spec-uhsn-data.md` (Word copies "UHSN brief - DRI IT.docx" and "UHSN data spec -
   DRI server.docx"). Feasibility reviews: `planning/review-shake-viewer.md` and
@@ -195,7 +198,7 @@ sequences the work and integrates it.
   | D17-science-fixes | Fix the science review's findings (`planning/science-review-2026-12-04.md`): the three errors first (distant-quake table L1/L2, SUU's faulty vertical S1), then the misleading points, reference tests and nits; the S − P constant (L6) goes to Gus | `-science`, branch `science-fixes` | phase 1 merged 2026-12-10 (D45); phase 2 active |
   | P6-ideas | A document for Dale and Cleat: ideas for new apps, activities and Python notebooks (`planning/ideas.md` + Word copy) | main folder, `planning/` | done, committed 2026-12-10; for Gus to send |
   | D18-apps-layout | Phase 0 only: three or four prototype layouts for the All apps page (shorter, see every app at once) for Gus to choose; the live page is unchanged | `-appslayout`, branch `apps-layout` | active |
-  | P7-notebooks | Plan for a working notebook activity (a page showing a notebook that opens to run: Colab, JupyterLite, Binder), with two prototype notebooks, one without ObsPy and one with (`planning/plan-notebooks.md`) | main folder, `planning/` | active |
+  | P7-notebooks | Plan for a working notebook activity (a page showing a notebook that opens to run: Colab, JupyterLite, Binder), with two prototype notebooks, one without ObsPy and one with (`planning/plan-notebooks.md`) | main folder, `planning/` | v1 committed 2026-12-10; critiques R5/R6 if Gus wants |
 
   Review process for planning studies (Gus, 2026-11-25): authors (P) write; two independent
   critics (R, one in Claude and one in Codex) review without seeing each other's critique;
@@ -538,7 +541,12 @@ out of the menus:
   Warning Clock, I2 Aftershock Lab, I3 Shake Your School, I8 Template Hunter, I11 How Low Can
   We Hear?), four questions, notebooks matching P7's plan (two prototypes: Aftershock Lab and
   "Find the school day in the noise"). 15 pages; Gus kept Appendix A in full. Its notebook
-  facts come from P7's v1, not yet reviewed by M1.
+  facts come from P7's v1.
+- 2026-12-10: **Notebook plan v1 committed** (session P7-notebooks). Notebooks will live in
+  `docs/notebooks/` (Gus); notebook 1 opens in JupyterLite on our site (no account), notebook 2
+  in Colab or Binder; a hand-written hub page each under Apps › In development; CI runs both.
+  Open for Gus: notebook 2's check in its own `notebooks.yml` (P7 and M1 recommend) or in
+  `pages.yml`. Next: optional critiques (R5 Claude, R6 Codex), then a D session builds it.
 
 ## Next steps
 
