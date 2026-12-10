@@ -149,9 +149,10 @@ keep working.
   distance, for example when S was picked before P.
 - **Quakes beyond 80°.** S − P gives the distance only out to about 83°. Farther, SKS, an S wave
   that crossed the core as a P wave, arrives before the direct S, so S − P no longer gives the
-  distance: the panel says "over 83°" and why. Beyond about 98° the core blocks direct P and S
-  altogether; from about 100° to 145° (shaded on the chart as "core shadow") only weak P waves
-  arrive. Leave quakes beyond 80° out of the class chart.
+  distance: the panel says "over 83°" (a little less for a deep quake) and why. On the chart,
+  SKS is the dashed red line. Beyond about 98° the core blocks direct P and S altogether; from
+  about 100° to 145° (shaded on the chart as "core shadow") only weak P waves arrive, such as
+  the dashed blue PKIKP. Leave quakes beyond 80° out of the class chart.
 - **Discussion prompt: the model and the real Earth.** *The Earth model averages the whole
   planet. At SGU, P arrived about 3 s later than the model said and S about 13 s later. What
   could make waves under Utah slower than average? Why might S be delayed more than P?* (Let

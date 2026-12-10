@@ -419,7 +419,9 @@ async function showDay({ trace, win, station, publicUntilMs }) {
   setBadge();
   setCredits();
   $('day-cards').hidden = false;
-  status(`${station.label}: ${hours.toFixed(1)} hours of record, ${trace.sampleRate} samples a second.${pu}`);
+  // a known fault in this station's sensor on this day (shake-viewer/config.js STAND_INS)
+  const fault = station.note && win.startMs >= station.note.fromMs ? ` ${station.note.text}` : '';
+  status(`${station.label}: ${hours.toFixed(1)} hours of record, ${trace.sampleRate} samples a second.${pu}${fault}`);
 }
 
 /** The day filtered to a preset (cached): gaps bridged, filtered once, gaps put back. */

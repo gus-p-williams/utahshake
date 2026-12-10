@@ -6,10 +6,13 @@
 // travel faster on average. Twice the distance takes less than twice the time.
 //
 // Each curve is one kind of wave (lib/teleseism.js): direct P, which stops at the ray that
-// grazes the core (about 98°); direct S, which stops just beyond (about 99°); and PKP, P that
-// crossed the core (PKIKP from about 114°). The shaded band is the P shadow zone, about
-// 100–145° in this model. The weak waves bent around the core (Pdiff) are left off.
-import { bodyWaveTimes, SHADOW_DEG } from '../lib/teleseism.js';
+// grazes the core (about 98°); direct S, which stops just beyond (about 99°); P through the
+// core, dashed while it is the weak PKIKP (through the inner core, from about 114°) and solid
+// beyond the shadow (PKP); and SKS (dashed), S that crossed the core as P, from where it
+// starts to arrive before direct S (about 83°): past 99° it is the S the reveal gives. The
+// shaded band is the P shadow zone, about 100–145° in this model. The weak waves bent around
+// the core (Pdiff, Sdiff) are left off. The labels match the science page's whole-Earth figure.
+import { bodyWaveTimes, spLimitDeg, SHADOW_DEG } from '../lib/teleseism.js';
 
 const FONT = '11px system-ui, sans-serif';
 const M = { l: 44, r: 10, t: 22, b: 30 };
@@ -63,13 +66,16 @@ export class TravelTimeChart {
     g.fillRect(0, 0, w, h);
     if (!this.table) return;
 
-    // The model curves, one point a degree (NaN where that wave doesn't reach).
-    const PHASES = [['P', C.p], ['PKP', C.p], ['S', C.s]];
+    // The model curves, one point a degree (NaN where that wave doesn't reach). SKS only from
+    // where it overtakes direct S; PKP dashed while it is the weak PKIKP, inside the shadow.
+    const [sh0, sh1] = SHADOW_DEG;
+    const sksFrom = spLimitDeg(this.table, this.depthKm);
+    const PHASES = [['P', C.p], ['PKP', C.p, (d) => d < sh1], ['S', C.s], ['SKS', C.s, () => true]];
     const curve = {};
     for (const [phase] of PHASES) curve[phase] = [];
     for (let d = 0; d <= this.maxDeg; d += 1) {
       const t = bodyWaveTimes(this.table, d, this.depthKm);
-      for (const [phase] of PHASES) curve[phase].push(t[phase] / 60);
+      for (const [phase] of PHASES) curve[phase].push(phase === 'SKS' && d < Math.floor(sksFrom) ? NaN : t[phase] / 60);
     }
     const latest = Math.max(...Object.values(curve).flat().filter(Number.isFinite));
     const maxMin = Math.ceil(latest / 5) * 5;
@@ -101,7 +107,6 @@ export class TravelTimeChart {
 
     // The P shadow zone (about 100–145° in iasp91): direct P stops at the core's edge, and only
     // weak waves arrive until the waves through the core (PKP) get strong.
-    const [sh0, sh1] = SHADOW_DEG;
     if (this.maxDeg > sh0) {
       const x1 = X(Math.min(sh1, this.maxDeg));
       g.fillStyle = `${C.muted}22`;
@@ -111,33 +116,61 @@ export class TravelTimeChart {
       g.fillText('core shadow', (X(sh0) + x1) / 2, M.t + 12);
     }
 
-    // Model curves, broken where a wave stops.
-    for (const [phase, colour] of PHASES) {
+    // Model curves, broken where a wave stops; dashed where the wave is weak or (SKS) a second S.
+    // Runs of one style are drawn as one path, so the dashes run on smoothly.
+    for (const [phase, colour, dashed] of PHASES) {
       const ys = curve[phase];
       g.strokeStyle = colour;
       g.lineWidth = 2;
-      g.beginPath();
-      let on = false;
-      ys.forEach((t, d) => {
-        if (!Number.isFinite(t)) { on = false; return; }
-        if (on) g.lineTo(X(d), Y(t)); else g.moveTo(X(d), Y(t));
-        on = true;
-      });
-      g.stroke();
+      let run = null;
+      const flush = () => {
+        if (run && run.pts.length > 1) {
+          g.setLineDash(run.dash ? [4, 4] : []);
+          g.beginPath();
+          run.pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y)));
+          g.stroke();
+        }
+        run = null;
+      };
+      for (let d = 0; d < ys.length; d++) {
+        if (!Number.isFinite(ys[d])) { flush(); continue; }
+        const dash = !!dashed?.(d);
+        if (run && run.dash !== dash) { const last = run.pts.at(-1); flush(); run = { dash, pts: [last] }; }
+        (run ||= { dash, pts: [] }).pts.push([X(d), Y(ys[d])]);
+      }
+      flush();
     }
+    g.setLineDash([]);
     g.fillStyle = C.p;
     g.textAlign = 'left';
     g.fillText('P (Earth model)', X(62) + 6, Y(curve.P[62]) + 14);
     g.fillStyle = C.s;
     g.fillText('S (Earth model)', X(62) - 40, Y(curve.S[62]) - 8);
+    // Right-aligned labels that shorten where the long one would run past `left`, with a halo
+    // in the background color so a line crossing them (the real distance) doesn't hide them.
+    const label = (long, short, deg, y, left) => {
+      const text = X(deg) - g.measureText(long).width > left + 2 ? long : short;
+      g.save();
+      g.strokeStyle = C.bg;
+      g.lineWidth = 3;
+      g.lineJoin = 'round';
+      g.strokeText(text, X(deg), y);
+      g.restore();
+      g.fillText(text, X(deg), y);
+    };
+    g.textAlign = 'right';
     const kAt = this.maxDeg - 2;
-    if (Number.isFinite(curve.PKP[kAt])) {
-      g.fillStyle = C.p;
-      g.textAlign = 'right';
-      // the long label only where it fits inside the shaded shadow (on a phone it would run into S's)
-      const long = 'PKP: through the core';
-      const fits = X(kAt) - g.measureText(long).width > X(sh0) + 2;
-      g.fillText(fits ? long : 'PKP', X(kAt), Y(curve.PKP[kAt]) - 8);
+    if (Number.isFinite(curve.SKS[kAt])) {
+      g.fillStyle = C.s;
+      // below its curve: above it sit the shadow's name and the real distance's label
+      label('SKS: crossed the core as P', 'SKS', kAt, Y(curve.SKS[kAt]) + 16, X(102));
+    }
+    g.fillStyle = C.p;
+    // inside the shadow, the weak wave through the inner core; beyond it, the strong PKP
+    const iAt = Math.min(kAt, sh1 - 3);
+    if (Number.isFinite(curve.PKP[iAt])) label('PKIKP: weak', 'PKIKP', iAt, Y(curve.PKP[iAt]) - 8, X(sh0));
+    if (kAt > sh1 + 10 && Number.isFinite(curve.PKP[kAt])) {
+      label('PKP: through the core', 'PKP', kAt, Y(curve.PKP[kAt]) + 16, X(sh1));
     }
 
     // The real distance (after the reveal).

@@ -41,21 +41,64 @@ function interp(xs, x) {
   return [xs.length - 1, xs.length - 1, 0];
 }
 
+// A wave's first and last distance are rounded inward to 0.01°; this much slack lets one wave
+// hand over to the next (direct P to Pdiff) with no gap between them.
+const EDGE_DEG = 0.015;
+
 /**
- * Columns of the table read at (depth, distance): bilinear, NaN if a needed entry is null.
- * time(A, B) reads the column "A, else B" (e.g. direct P, else Pdiff: one smooth curve).
+ * Columns of the table read at (depth, distance), between its rows and columns.
+ *
+ * Whether a wave arrives at all comes from table.reach: its first and last distance at each
+ * depth row (to 0.01°), read between the rows like the times. A wave usually ends between two
+ * whole degrees (direct P at 98.3° for a shallow quake), so where one of the two columns is
+ * empty the line through the nearest two known degrees is carried on, up to the wave's reach.
+ * Without this, a wave would stop at its last whole degree, and between depth rows up to a
+ * degree early (a 100 km deep quake's direct S at 98°, then SKS 47 s earlier).
  */
 function reader(table, distDeg, depthKm) {
   const [d0, d1, fd] = interp(table.depthsKm, depthKm);
   const [x0, x1, fx] = interp(table.distDeg, distDeg);
-  const time = (rows, alt) => {
-    if (!rows) return NaN;
-    const val = (d, x) => rows[d][x] ?? alt?.[d][x] ?? NaN;
-    // Weight-zero neighbors are skipped, so a null just past the end of a wave doesn't spoil it.
-    const along = (d) => (fx === 0 ? val(d, x0) : fx === 1 ? val(d, x1) : val(d, x0) * (1 - fx) + val(d, x1) * fx);
-    return fd === 0 ? along(d0) : fd === 1 ? along(d1) : along(d0) * (1 - fd) + along(d1) * fd;
+  const xs = table.distDeg;
+  const reaches = (key) => {
+    const r = table.reach?.[key];
+    if (!r) return true; // an older table: where its entries are
+    const a = r[d0] ?? r[d1];
+    const b = r[d1] ?? r[d0];
+    if (!a) return false;
+    const lo = a[0] + (b[0] - a[0]) * fd;
+    const hi = a[1] + (b[1] - a[1]) * fd;
+    return distDeg >= lo - EDGE_DEG && distDeg <= hi + EDGE_DEG;
   };
-  const name = (rows) => rows?.[fd < 0.5 ? d0 : d1]?.[fx < 0.5 ? x0 : x1] ?? null;
+  const along = (row) => {
+    const a = row[x0];
+    const b = row[x1];
+    if (a != null && b != null) return a + (b - a) * fx;
+    for (let i = x0; i >= Math.max(1, x0 - 2); i--) {
+      if (row[i] != null && row[i - 1] != null) return row[i] + ((row[i] - row[i - 1]) * (distDeg - xs[i])) / (xs[i] - xs[i - 1]);
+    }
+    for (let i = x1; i <= Math.min(xs.length - 2, x1 + 2); i++) {
+      if (row[i] != null && row[i + 1] != null) return row[i] - ((row[i + 1] - row[i]) * (xs[i] - distDeg)) / (xs[i + 1] - xs[i]);
+    }
+    return NaN;
+  };
+  /** Arrival time of the wave in column key ("P", "SKS", …), NaN where it doesn't arrive. */
+  const time = (key) => {
+    const rows = table[key];
+    if (!rows || !reaches(key)) return NaN;
+    const v0 = along(rows[d0]);
+    if (fd === 0) return v0;
+    const v1 = along(rows[d1]);
+    return fd === 1 ? v1 : v0 * (1 - fd) + v1 * fd;
+  };
+  /** TauP's name for that wave at the nearest table entry that has one. */
+  const name = (key) => {
+    const rows = table[`${key}phase`];
+    if (!rows) return null;
+    const ds = fd < 0.5 ? [d0, d1] : [d1, d0];
+    const near = fx < 0.5 ? [x0, x1, x0 - 1, x1 + 1] : [x1, x0, x1 + 1, x0 - 1];
+    for (const d of ds) for (const x of near) if (rows[d]?.[x]) return rows[d][x];
+    return null;
+  };
   return { time, name };
 }
 
@@ -72,12 +115,12 @@ function reader(table, distDeg, depthKm) {
  */
 export function bodyWaveTimes(table, distDeg, depthKm) {
   const { time, name } = reader(table, distDeg, depthKm);
-  const named = (t, rows) => [t, Number.isFinite(t) ? name(rows) : null];
-  const [P, Pphase] = named(time(table.P), table.Pphase);
-  const [S, Sphase] = named(time(table.S), table.Sphase);
-  const [PKP, PKPphase] = named(time(table.PKP), table.PKPphase);
-  const [SKS, SKSphase] = named(time(table.SKS), table.SKSphase);
-  return { P, Pphase, S, Sphase, Pdiff: time(table.Pdiff), PKP, PKPphase, Sdiff: time(table.Sdiff), SKS, SKSphase };
+  const named = (key) => { const t = time(key); return [t, Number.isFinite(t) ? name(key) : null]; };
+  const [P, Pphase] = named('P');
+  const [S, Sphase] = named('S');
+  const [PKP, PKPphase] = named('PKP');
+  const [SKS, SKSphase] = named('SKS');
+  return { P, Pphase, S, Sphase, Pdiff: time('Pdiff'), PKP, PKPphase, Sdiff: time('Sdiff'), SKS, SKSphase };
 }
 
 /**
@@ -90,12 +133,10 @@ export function bodyWaveTimes(table, distDeg, depthKm) {
  */
 export function expectedArrivals(table, distDeg, depthKm) {
   const t = bodyWaveTimes(table, distDeg, depthKm);
-  const { time } = reader(table, distDeg, depthKm);
   const pick = (opts) => opts.find(([v]) => Number.isFinite(v)) ?? [NaN, null];
-  // Direct, else through the core, else bent around it ("direct, else bent" read as one curve,
-  // so the gap of a degree where the direct wave ends doesn't come out empty).
-  const [P, Pphase] = pick([[t.P, t.Pphase], [t.PKP, t.PKPphase], [time(table.P, table.Pdiff), 'Pdiff']]);
-  const [S, Sphase] = pick([[t.S, t.Sphase], [t.SKS, t.SKSphase], [time(table.S, table.Sdiff), 'Sdiff']]);
+  // Direct, else through the core, else bent around it (Pdiff starts where direct P stops).
+  const [P, Pphase] = pick([[t.P, t.Pphase], [t.PKP, t.PKPphase], [t.Pdiff, 'Pdiff']]);
+  const [S, Sphase] = pick([[t.S, t.Sphase], [t.SKS, t.SKSphase], [t.Sdiff, 'Sdiff']]);
   return { P, Pphase, S, Sphase };
 }
 

@@ -1,0 +1,351 @@
+{
+ "about": "Gain |H| and phase (degrees) of scipy.signal.butter(4, [lo, hiUsed], 'band', fs) at chosen frequencies, applied causally (sosfreqz), for tests/bandpass-reference.test.js. hiUsed = min(hi, 0.9 * Nyquist), as docs/app/js/data/filters.js. Made by tools/reference/bandpass_fixture.py.",
+ "scipy": "1.18.1",
+ "cases": [
+  {
+   "sampleRate": 100,
+   "lo": 1,
+   "hi": 10,
+   "hiUsed": 10,
+   "poles": 8,
+   "points": [
+    {
+     "freq": 0.5,
+     "gain": 0.04579149,
+     "phaseDeg": -71.6682
+    },
+    {
+     "freq": 1,
+     "gain": 0.70710678,
+     "phaseDeg": -180.0
+    },
+    {
+     "freq": 3.162278,
+     "gain": 1.0,
+     "phaseDeg": 1.4131
+    },
+    {
+     "freq": 10,
+     "gain": 0.70710678,
+     "phaseDeg": 180.0
+    },
+    {
+     "freq": 15,
+     "gain": 0.12818511,
+     "phaseDeg": 95.5895
+    },
+    {
+     "freq": 20,
+     "gain": 0.02878079,
+     "phaseDeg": 63.3032
+    }
+   ]
+  },
+  {
+   "sampleRate": 100,
+   "lo": 2,
+   "hi": 8,
+   "hiUsed": 8,
+   "poles": 8,
+   "points": [
+    {
+     "freq": 1.0,
+     "gain": 0.02602038,
+     "phaseDeg": -61.6384
+    },
+    {
+     "freq": 2,
+     "gain": 0.70710678,
+     "phaseDeg": 180.0
+    },
+    {
+     "freq": 4.0,
+     "gain": 1.0,
+     "phaseDeg": 1.19
+    },
+    {
+     "freq": 8,
+     "gain": 0.70710678,
+     "phaseDeg": 180.0
+    },
+    {
+     "freq": 16,
+     "gain": 0.0192511,
+     "phaseDeg": 56.9485
+    }
+   ]
+  },
+  {
+   "sampleRate": 100,
+   "lo": 1,
+   "hi": 5,
+   "hiUsed": 5,
+   "poles": 8,
+   "points": [
+    {
+     "freq": 0.5,
+     "gain": 0.03157656,
+     "phaseDeg": -64.8791
+    },
+    {
+     "freq": 1,
+     "gain": 0.70710678,
+     "phaseDeg": 180.0
+    },
+    {
+     "freq": 2.236068,
+     "gain": 1.0,
+     "phaseDeg": 0.4416
+    },
+    {
+     "freq": 5,
+     "gain": 0.70710678,
+     "phaseDeg": -180.0
+    },
+    {
+     "freq": 10,
+     "gain": 0.02826579,
+     "phaseDeg": 63.0014
+    }
+   ]
+  },
+  {
+   "sampleRate": 100,
+   "lo": 8,
+   "hi": 20,
+   "hiUsed": 20,
+   "poles": 8,
+   "points": [
+    {
+     "freq": 4.0,
+     "gain": 0.01464891,
+     "phaseDeg": -53.0346
+    },
+    {
+     "freq": 8,
+     "gain": 0.70710678,
+     "phaseDeg": 180.0
+    },
+    {
+     "freq": 12.649111,
+     "gain": 1.0,
+     "phaseDeg": 7.8893
+    },
+    {
+     "freq": 20,
+     "gain": 0.70710678,
+     "phaseDeg": 180.0
+    },
+    {
+     "freq": 40,
+     "gain": 0.00058784,
+     "phaseDeg": 23.3922
+    }
+   ]
+  },
+  {
+   "sampleRate": 100,
+   "lo": 0.5,
+   "hi": 2,
+   "hiUsed": 2,
+   "poles": 8,
+   "points": [
+    {
+     "freq": 0.25,
+     "gain": 0.02561814,
+     "phaseDeg": -61.3856
+    },
+    {
+     "freq": 0.5,
+     "gain": 0.70710678,
+     "phaseDeg": 180.0
+    },
+    {
+     "freq": 1.0,
+     "gain": 1.0,
+     "phaseDeg": 0.0739
+    },
+    {
+     "freq": 2,
+     "gain": 0.70710678,
+     "phaseDeg": -180.0
+    },
+    {
+     "freq": 4,
+     "gain": 0.02516926,
+     "phaseDeg": 61.1002
+    }
+   ]
+  },
+  {
+   "sampleRate": 40,
+   "lo": 1,
+   "hi": 10,
+   "hiUsed": 10,
+   "poles": 8,
+   "points": [
+    {
+     "freq": 0.5,
+     "gain": 0.04838394,
+     "phaseDeg": -72.7435
+    },
+    {
+     "freq": 1,
+     "gain": 0.70710678,
+     "phaseDeg": 180.0
+    },
+    {
+     "freq": 3.162278,
+     "gain": 1.0,
+     "phaseDeg": 9.2251
+    },
+    {
+     "freq": 10,
+     "gain": 0.70710678,
+     "phaseDeg": 180.0
+    },
+    {
+     "freq": 15,
+     "gain": 0.02238755,
+     "phaseDeg": 59.2462
+    }
+   ]
+  },
+  {
+   "sampleRate": 40,
+   "lo": 1,
+   "hi": 5,
+   "hiUsed": 5,
+   "poles": 8,
+   "points": [
+    {
+     "freq": 0.5,
+     "gain": 0.03244709,
+     "phaseDeg": -65.3498
+    },
+    {
+     "freq": 1,
+     "gain": 0.70710678,
+     "phaseDeg": -180.0
+    },
+    {
+     "freq": 2.236068,
+     "gain": 1.0,
+     "phaseDeg": 2.795
+    },
+    {
+     "freq": 5,
+     "gain": 0.70710678,
+     "phaseDeg": -180.0
+    },
+    {
+     "freq": 10,
+     "gain": 0.0144664,
+     "phaseDeg": 52.8622
+    }
+   ]
+  },
+  {
+   "sampleRate": 200,
+   "lo": 1,
+   "hi": 10,
+   "hiUsed": 10,
+   "poles": 8,
+   "points": [
+    {
+     "freq": 0.5,
+     "gain": 0.04544441,
+     "phaseDeg": -71.5211
+    },
+    {
+     "freq": 1,
+     "gain": 0.70710678,
+     "phaseDeg": -180.0
+    },
+    {
+     "freq": 3.162278,
+     "gain": 1.0,
+     "phaseDeg": 0.3512
+    },
+    {
+     "freq": 10,
+     "gain": 0.70710678,
+     "phaseDeg": -180.0
+    },
+    {
+     "freq": 15,
+     "gain": 0.14719044,
+     "phaseDeg": 99.58
+    },
+    {
+     "freq": 20,
+     "gain": 0.04086561,
+     "phaseDeg": 69.5049
+    }
+   ]
+  },
+  {
+   "sampleRate": 20,
+   "lo": 0.02,
+   "hi": 1,
+   "hiUsed": 1,
+   "poles": 8,
+   "points": [
+    {
+     "freq": 0.01,
+     "gain": 0.05874313,
+     "phaseDeg": -76.6895
+    },
+    {
+     "freq": 0.02,
+     "gain": 0.70710678,
+     "phaseDeg": -180.0
+    },
+    {
+     "freq": 0.141421,
+     "gain": 1.0,
+     "phaseDeg": 0.1711
+    },
+    {
+     "freq": 1,
+     "gain": 0.70710678,
+     "phaseDeg": 180.0
+    },
+    {
+     "freq": 2,
+     "gain": 0.05303194,
+     "phaseDeg": 74.5778
+    }
+   ]
+  },
+  {
+   "sampleRate": 20,
+   "lo": 1,
+   "hi": 10,
+   "hiUsed": 9.0,
+   "poles": 8,
+   "points": [
+    {
+     "freq": 0.5,
+     "gain": 0.05637088,
+     "phaseDeg": -75.8297
+    },
+    {
+     "freq": 1,
+     "gain": 0.70710678,
+     "phaseDeg": 180.0
+    },
+    {
+     "freq": 3.0,
+     "gain": 0.99999518,
+     "phaseDeg": 35.6262
+    },
+    {
+     "freq": 9.0,
+     "gain": 0.70710678,
+     "phaseDeg": 180.0
+    }
+   ]
+  }
+ ]
+}

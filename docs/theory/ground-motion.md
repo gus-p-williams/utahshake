@@ -83,7 +83,8 @@ its path, so it can move T.
 - **During P,** the T trace stays small: its typical size is only 29% of R's. P moves the
   ground up and down (Z) and toward and away from the quake (R), because its path rises from
   below through the upright slice of ground between the quake and the station.
-- **During S,** T comes alive: it is 27 times bigger than during P, and 1.3 times as big as R.
+- **During S,** T comes alive: it is about 25 times bigger than during P, and 1.3 times as big
+  as R.
 - S also moves R and Z. "Across the path" includes up and down too, not only sideways. Only S
   can shake T, though, so T is the place to look for it.
 - Why is P's T not exactly zero? Real rock is not uniform, so the wave can arrive a little off

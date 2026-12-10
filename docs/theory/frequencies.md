@@ -55,13 +55,21 @@ Things to notice:
   appear along the bottom. Each one is small, but together they make a ragged wiggle.
 - **A filter keeps some notes and throws the rest away.** Press **Ocean hum + quake**, then
   tick the filter. The big slow wave is gone and the quake's notes stay. A band-pass filter
-  does exactly this to a seismogram.
+  does this to a seismogram, but more gently: Build a Wiggle's filter keeps every note from 1
+  to 10 Hz whole and removes the rest completely, while the filter the apps use on real
+  records (a Butterworth filter) fades notes gradually near the edges of the band. Set to
+  1–10 Hz, on a record of 100 samples per second, it keeps about 71% of the size of a 1 Hz or
+  a 10 Hz note, 13% of a 15 Hz note and 5% of a 0.5 Hz note.
 
 **Why does it work?** To find how much of, say, 8 Hz is in a wiggle, the FFT multiplies the
-wiggle by a test sine wave of 8 Hz and adds up the results. If the wiggle has an 8 Hz note,
+wiggle by a test wave of 8 Hz and adds up the results. If the wiggle has an 8 Hz note,
 it rises and falls in step with the test wave, so the products are mostly positive and the sum
 grows. Notes at other frequencies drift in and out of step with the test wave, so their
-products cancel out. The FFT does this for every frequency at once, in a clever, fast way.
+products cancel out. But an 8 Hz note can start at any point in its cycle: one that is a
+quarter of a cycle off from the test wave would give a sum of zero. So the FFT tests with two
+waves a quarter of a cycle apart, a sine and a cosine, and combines the two sums the way
+Pythagoras combines the two short sides of a right triangle. The FFT does this for every
+frequency at once, in a clever, fast way.
 
 ## How a spectrogram is made
 
@@ -88,15 +96,17 @@ time by cutting the record into short pieces:
 
 **The trade-off: sharp in time or sharp in pitch.** To tell two notes apart, you have to
 listen long enough for one of them to get a whole cycle ahead of the other. In a window of
-length \(T\), that takes notes at least
+length \(T\), that happens only for notes at least
 
 $$
 \Delta f = \frac{1}{T}
 $$
 
-apart. With 2.56 s windows, the frequency steps are 1/2.56 = 0.39 Hz. Longer windows give
-finer steps but blur the time; shorter windows sharpen the time but blur the pitch. You can't
-have both.
+apart, so the spectrum's frequency steps are \(1/T\): with 2.56 s windows, 1/2.56 = 0.39 Hz.
+Fading each window's ends (step 2) blurs every note over a few steps, so in practice two
+equally loud notes show up as two separate peaks only when they are about 2 to 2.5 steps
+apart: about 0.8 to 1 Hz with 2.56 s windows. Longer windows give finer steps but blur the
+time; shorter windows sharpen the time but blur the pitch. You can't have both.
 
 Each column is drawn at the center of its window, but it contains everything from 1.28 s
 before that moment to 1.28 s after it. So a column centered up to 1.3 s **before** P already
@@ -111,9 +121,10 @@ cycle.
 
 When a wave passes, the rock squeezes and shears back and forth. Grains rub against each
 other and the water in tiny cracks is pushed around, so in every cycle a small part of the
-wave's energy turns into heat. Seismologists describe this with a number called \(Q\) (the
-"quality factor"): in each cycle a wave loses a fraction \(2\pi / Q\) of its energy. Big \(Q\)
-means little loss.
+wave's energy turns into heat. Cracks and layers in the rock also scatter a little of the wave
+aside in every cycle. Seismologists describe the loss from both, heat and scattering, with a
+number called \(Q\) (the "quality factor"): in each cycle a wave loses a fraction
+\(2\pi / Q\) of its energy. Big \(Q\) means little loss.
 
 The key idea: **the loss happens per cycle, not per kilometer.** On the same trip, a 10 Hz
 wave goes through 10 times as many cycles as a 1 Hz wave, so it pays the toll 10 times more
@@ -127,8 +138,9 @@ of its starting size \(A_0\). The product \(f \cdot t\) is just the number of cy
 way.
 
 Under the Basin and Range, which covers western Utah, USGS seismologists measured \(Q \approx 235\) for
-1 Hz waves and \(Q \approx 235 \, f^{0.56}\) for 1–5 Hz waves. Under the central United
-States, \(Q\) is about 1,300 ([Benz, Frankel and Boore,
+1 Hz waves and \(Q \approx 235 \, f^{0.56}\) for 1–5 Hz waves. That rule was fitted only to
+waves from 1 to 5 Hz; using it for higher notes stretches it past what was measured. Under the
+central United States, \(Q\) is about 1,300 ([Benz, Frankel and Boore,
 1997](https://www.usgs.gov/publications/regional-lg-attenuation-continental-united-states)).
 Old, cold rock loses much less, which is why quakes in the East are
 [felt over much larger areas](https://www.usgs.gov/news/east-vs-west-coast-earthquakes) than
@@ -148,7 +160,8 @@ energy: tiny, but a wave goes through hundreds of cycles on its way.
       5 Hz wave would keep only 13%.)
 
     The **Far quake** example in Build a Wiggle uses this rule: 2, 6 and 14 Hz notes after
-    60 s of travel keep about 34%, 17% and 8% of their size.
+    60 s of travel keep about 34%, 17% and 8% of their size. (For 6 and 14 Hz the rule is
+    stretched past the 1–5 Hz it was measured on: a fair guess, not a measurement.)
 
 Real data shows it. Figure 2 compares the spectra recorded by the nearest and the farthest
 station from the Junction quake, each divided by its own low notes so that both start at the
@@ -195,7 +208,7 @@ Two things weaken a wave as it travels.
   grows only as \(r\), so the size falls as \(1/\sqrt{r}\). That is why far from a big quake,
   the surface waves are the biggest waves.
 
-**2. Loss.** The energy turned into heat, from the section above, plus waves scattered
+**2. Loss.** The loss from the section above: energy turned into heat, and waves scattered
 sideways by cracks and layers (they arrive later, in the coda).
 
 Figure 3 shows how fast the ground moved at each station during the Junction quake. To get

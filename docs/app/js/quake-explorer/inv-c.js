@@ -10,7 +10,7 @@ import * as L from '../../vendor/leaflet.js';
 import { loadStation, trimToData } from './data.js';
 import { fillStationSelect } from './station-select.js';
 import { renderSteps } from './steps.js';
-import { QUAKE_EXPLORER as Q, CLEAR_S_QUAKE, SCHOOLS } from './config.js';
+import { QUAKE_EXPLORER as Q, CLEAR_S_QUAKE, SCHOOLS, sensorNotes } from './config.js';
 import { WAVE_RACE } from '../config.js';
 import { filteredData } from '../data/filters.js';
 import { destination, distanceKm } from '../lib/geo.js';
@@ -181,7 +181,8 @@ export function createC(ctx) {
       <div><span>Station</span><b>${esc(ctx.label(st.item.station.sta))}${ctx.preset?.hidePlace && stage < 2 ? '' : `, ${Math.round(st.item.distKm).toLocaleString('en-US')} km`}</b></div>
       <div><span>Your guess</span><b>${Number.isFinite(g) ? `${Math.round(g)}°` : '–'}</b></div>
       ${stage >= 1 && est ? `<div><span>Computer (from the P motion)</span><b>${Math.round(est.bazDeg)}°</b></div>` : ''}
-      ${stage >= 2 ? `<div><span>True direction</span><b>${Math.round(st.bazDeg)}°</b></div>` : ''}`;
+      ${stage >= 2 ? `<div><span>True direction</span><b>${Math.round(st.bazDeg)}°</b></div>` : ''}
+      ${sensorNotes(st.item.station.sta, ctx.event.timeMs).map((n) => `<p class="hint">${esc(st.item.station.sta)}: ${esc(n)}.</p>`).join('')}`;
   }
 
   function showComputer() {

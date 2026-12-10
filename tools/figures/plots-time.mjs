@@ -65,6 +65,11 @@ function peakBetween(rec, fromMs, toMs) {
 
 // ---------------------------------------------------------------------------------------------
 // V1. Helicorder: SUU (stands in for Juab High School, Nephi), Monday, October 26, 2026.
+// SUU's up-down sensor (EHZ) records low notes far too weakly (science review 2026-12-04, S1;
+// Reading a seismogram, "A faulty channel"), so its day/night ratio (1.72 at 1–10 Hz) is not
+// the ground's: the same measure on SUU's sideways sensors gives 6.9 (EHN) and 4.0 (EHE), and
+// on NLU's healthy HHZ, 25 km west, 1.4. The page says so. The bursts and the quakes' times
+// don't depend on it.
 async function helicorder() {
   const sta = 'SUU';
   const startMs = Date.parse('2026-10-26T06:00:00Z'); // midnight MDT

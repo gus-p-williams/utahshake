@@ -11,7 +11,7 @@ import { QuakeAudio } from './audio.js';
 import { loadStation, trimToData } from './data.js';
 import { fillStationSelect } from './station-select.js';
 import { renderSteps } from './steps.js';
-import { QUAKE_EXPLORER as Q, EXPLORER_PRESETS } from './config.js';
+import { QUAKE_EXPLORER as Q, EXPLORER_PRESETS, sensorNotes } from './config.js';
 import { filteredData } from '../data/filters.js';
 import { stft, suggestStft, fMinReaching, amplitudeSpectrum } from '../lib/spectral.js';
 import { decimate, snr, peakAbs } from '../lib/signal.js';
@@ -162,11 +162,14 @@ export function createB(ctx) {
     band = bandOnPlot(band, sv.freqRange(), spec.df, isDistant() ? DISTANT_BAND : Q.frequencies.filter);
     sv.setBand(band.lo, band.hi);
     redraw(false);
-    const school = ctx.isSchool(key.split('.')[1]) ? ' A school stand-in.' : '';
+    const sta = key.split('.')[1];
+    const school = ctx.isSchool(sta) ? ' A school stand-in.' : '';
+    // A faulty sensor (SUU's up-down one since 2025) changes the notes this record shows.
+    const faults = sensorNotes(sta, ctx.event.timeMs).map((n) => ` ${sta}: ${n}.`).join('');
     $('b-note').textContent = `${Math.round(st.distKm).toLocaleString('en-US')} km from the quake.${school}` +
       (!st.arr.P ? '' : st.arr.P.who.startsWith('Earth')
         ? ` P expected about ${Math.round(st.arr.P.tSec)} s after the quake (Earth model iasp91).`
-        : ` P picked at ${st.arr.P.tSec.toFixed(1)} s (${st.arr.P.who}).`);
+        : ` P picked at ${st.arr.P.tSec.toFixed(1)} s (${st.arr.P.who}).`) + faults;
   }
 
   /** The record filtered to the chosen band, and the readouts. */
@@ -191,7 +194,7 @@ export function createB(ctx) {
       <div><span>Band</span><b>${bandText(band)}</b></div>
       <div><span>Quake ÷ noise in this band</span><b>${stands ? `×${stands >= 10 ? Math.round(stands) : stands.toFixed(1)}` : '–'}</b></div>
       <div><span>At ${speed}×, 1 Hz sounds like</span><b>${ar.oneHzHeardAs} Hz</b></div>
-      <div><span>The sensor's top note (${ar.nyquistHz} Hz) becomes</span><b>${Math.round(ar.nyquistHeardHz).toLocaleString('en-US')} Hz</b></div>`;
+      <div><span>The record's top note (${ar.nyquistHz} Hz) becomes</span><b>${Math.round(ar.nyquistHeardHz).toLocaleString('en-US')} Hz</b></div>`;
     lastStands = stands;
   }
   let lastStands = null;

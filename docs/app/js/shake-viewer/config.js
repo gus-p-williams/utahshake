@@ -9,8 +9,14 @@
 export const STAND_INS = Object.freeze([
   { key: 'UU.HEB', net: 'UU', sta: 'HEB', loc: '01', cha: 'EHZ', lat: 40.5015, lon: -111.3358,
     label: 'HEB near Heber City: a town’s daily rhythm' },
+  // SUU's up-down sensor has recorded low notes far too weakly since at least January 2025
+  // (science review 2026-12-04, S1; Reading a seismogram, "A faulty channel").
   { key: 'UU.SUU', net: 'UU', sta: 'SUU', loc: '01', cha: 'EHZ', lat: 39.8882, lon: -111.7908,
-    label: 'SUU: stand-in for Juab High School' },
+    label: 'SUU: stand-in for Juab High School (faulty up-down sensor)',
+    note: { fromMs: Date.UTC(2025, 0, 1),
+      text: "SUU's up-down sensor has recorded low notes (1–5 Hz) far too weakly since at least " +
+        'January 2025, so on this day its quakes and its noise below about 10 Hz look smaller than ' +
+        'the ground really moved (see "A faulty channel" on Reading a seismogram).' } },
   { key: 'UU.ELU', net: 'UU', sta: 'ELU', loc: '01', cha: 'EHZ', lat: 39.6402, lon: -111.2038,
     label: 'ELU: stand-in for North Sanpete High School' },
   { key: 'UU.TMU', net: 'UU', sta: 'TMU', loc: '01', cha: 'HHZ', lat: 39.2965, lon: -111.2082,

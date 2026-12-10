@@ -17,7 +17,9 @@ export const REGION = {
  * UHSN Phase I schools. Coordinates are approximate (town level) and are only
  * used to draw the schools on the map and to flag quakes "near our schools".
  * standIn: the UU station that plays the school's sensor (nearest active
- * velocity sensor, checked 2026-11-23 with the EarthScope station service).
+ * velocity sensor, checked 2026-11-23 with the EarthScope station service), except Wasatch
+ * Academy: ELU (24 km) already serves North Sanpete in the same town, and TMU (35 km, broadband,
+ * three sensors) stands in rather than LEVU (31 km, up-down only); rechecked 2026-12-10.
  */
 export const SCHOOLS = [
   { id: 'juab', name: 'Juab High School', town: 'Nephi',
@@ -45,8 +47,10 @@ export const WAVE_RACE = {
   maxHelperKm: 150,
   maxStations: 10,
   // Physics defaults (typical Utah crust).
-  // Calibrated on UUSS analyst picks (decision D9): about 7.7 km of distance
-  // per second of S-minus-P. The textbook 6.0 / 3.5 (8.4 km/s) runs ~10% long.
+  // Calibrated on UUSS analysts' P and S picks (decision D9; checked again 2026-12-10, science
+  // review L6): 7.66 km of distance per second of S-minus-P is the median over 28 Utah quakes
+  // (tools/quake-explorer/sp-constant.mjs, table in tools/quake-explorer/data/sp-constant.json).
+  // The textbook 6.0 / 3.5 (8.4 km/s) runs ~10% long.
   vp: 5.8,            // km/s
   vs: 3.3,            // km/s
   depthKm: 8,         // assumed focal depth for the map circles and the fit

@@ -10,7 +10,7 @@ globalThis.customElements ??= { define() {}, get() {} };
 
 const { SampleSource } = await import('../docs/app/js/data/sample-source.js');
 const { loadRecordSection } = await import('../docs/app/js/quake-explorer/data.js');
-const { stationNotes, ATTRIBUTION } = await import('../docs/app/js/quake-explorer/config.js');
+const { stationNotes, sensorNotes, ATTRIBUTION } = await import('../docs/app/js/quake-explorer/config.js');
 
 const fileFetch = async (url) => {
   try {
@@ -41,6 +41,22 @@ test("Magna's record section (as inv-a.js loads it) includes SGU, so its note sh
 
 test('inv-a.js shows the station notes', () => {
   assert.match(read('../docs/app/js/quake-explorer/inv-a.js'), /\bstationNotes\(/);
+});
+
+test("SUU's faulty up-down sensor: noted for quakes from 2025 on, in A, B and C", () => {
+  const before = Date.UTC(2024, 11, 31);
+  const after = Date.UTC(2025, 5, 1);
+  assert.deepEqual(sensorNotes('SUU', before), []);
+  assert.equal(sensorNotes('SUU', after).length, 1);
+  assert.match(sensorNotes('SUU', after)[0], /up-down sensor/);
+  assert.deepEqual(sensorNotes('NLU', after), []);
+  // stationNotes adds it (as "SUU: …") when given the quake's time, and not without it.
+  assert.deepEqual(stationNotes('not-a-preset', ['SUU'], after).map((n) => n.slice(0, 5)), ['SUU: ']);
+  assert.deepEqual(stationNotes('not-a-preset', ['SUU']), []);
+  for (const inv of ['inv-a.js', 'inv-b.js', 'inv-c.js']) {
+    const src = read(`../docs/app/js/quake-explorer/${inv}`);
+    assert.ok(/\b(stationNotes|sensorNotes)\([^\n]*ctx\.event\.timeMs\)/.test(src), `${inv} passes the quake's time`);
+  }
 });
 
 test('the iasp91 travel-time credit exists and Quake Explorer shows it', () => {

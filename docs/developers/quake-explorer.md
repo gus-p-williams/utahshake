@@ -98,7 +98,11 @@ quake and investigation.
   EarthScope travel-time web service has been retired. `lib/teleseism.js` keeps each wave
   apart: direct P stops at about 98° and direct S at about 99° (the core's shadow), PKP/PKIKP
   appears from about 114°, and S − P is turned into a distance only up to about 83°, where SKS
-  starts to arrive before S (`spLimitDeg`).
+  starts to arrive before S (`spLimitDeg`). The table's `reach` gives each wave's first and
+  last distance at each depth (to 0.01°); the reader carries a wave on from its last whole
+  degree up to there, also between depth rows, so no wave stops early. D's chart draws SKS
+  (dashed) from where it overtakes S, and the wave through the core dashed while it is the weak
+  PKIKP (114–145°), solid beyond (PKP), labeled as the science page's whole-Earth figure.
 
 The checks behind these numbers are in section 9 of
 [planning/quake-explorer.md](https://github.com/gus-p-williams/utahshake/blob/main/planning/quake-explorer.md)

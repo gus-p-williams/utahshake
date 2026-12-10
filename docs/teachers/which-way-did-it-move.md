@@ -214,9 +214,13 @@ are from many recent quakes, the waves have bent and scattered too much.
   three circles, and compare with the one-station answers above. When is one station good
   enough, and when is it risky?
 - **A quake 4,000 km away.** Load the 2025 Sand Point, Alaska earthquake in C (station SGU). Far
-  away, P comes up steeply from below (about 27° from straight up). Does the motion still point toward Alaska? (With
-  the default window, the computer says 334° against the true 312°: about 20° off, but the
-  right way.)
+  away, P comes up steeply from below (about 27° from straight up). Does the motion still point
+  toward Alaska? With the default window the computer says 334° against the true 312°: about
+  20° off, but the right way. The answer depends on where the window sits. For a quake this far
+  away the window is set by the Earth model's P time, and at SGU the real P arrives about 3 s
+  later: drag the window onto it and the computer says between about 305° and 325°. Drag it
+  3 s earlier, so it holds only the noise before P, and it points almost exactly the wrong way
+  (about 125°). Check that the window holds the wave before trusting the direction.
 - **S and the liquid outer core** (ESS.2.2). S shears the rock, and a liquid cannot be sheared,
   so S cannot cross a liquid. The sideways motion students saw on T is that shearing. Waves that
   cross Earth's outer core always cross it as P waves, never as S waves: one of the clues that

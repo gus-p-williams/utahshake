@@ -219,7 +219,7 @@ export function createA(ctx) {
         notes.push(`Clipped (the sensor maxed out, so its true size is unknown): ${clipped.join(', ')}.` +
           ' That is why "true ground speed" is off for this quake.');
       }
-      const special = stationNotes(ctx.event.id, [...data.traces.map((t) => t.label), ...data.missing]);
+      const special = stationNotes(ctx.event.id, [...data.traces.map((t) => t.label), ...data.missing], ctx.event.timeMs);
       if (special.length) notes.push(`${special.join('. ')}.`);
       if (data.missing.length) notes.push(`No usable data from ${data.missing.join(', ')}.`);
       $('a-note').textContent = notes.join(' ');

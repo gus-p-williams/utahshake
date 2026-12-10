@@ -23,6 +23,15 @@ POINTS = [
     (33, 113), (33, 114), (33, 120), (33, 140), (33, 150), (33, 170),
     (0, 36), (10, 75), (300, 60), (300, 95), (700, 80), (700, 82),
     (38.0, 35.8), (20.0, 36.4), (100.0, 55.5), (400.0, 72.3),
+    # under 30 degrees: Pg and Pn near the quake, and the 15-30 degree zone where the first P
+    # switches between branches as the rays reach the mantle's jumps in speed
+    (10, 1), (10, 2), (10, 5), (10, 10), (10, 15), (10, 18), (10, 21), (10, 25),
+    (33, 16), (33, 22), (100, 12), (100, 24), (20.0, 17.5), (50.0, 22.5),
+    # where a wave ends between two whole degrees, on a depth row and between rows (code
+    # review of phase 1, item a: a 100 km deep quake's direct waves used to stop a degree early)
+    (33, 98.2), (33, 98.6), (33, 99.1), (33, 113.5), (33, 113.9),
+    (100.0, 97.5), (100.0, 98.0), (100.0, 98.5), (100.0, 98.8), (100.0, 99.5),
+    (100.0, 113.0), (100.0, 114.0), (600.0, 95.5), (600.0, 96.5),
 ]
 
 
