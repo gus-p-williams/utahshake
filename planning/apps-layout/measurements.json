@@ -1,0 +1,621 @@
+[
+  {
+    "page": "current",
+    "label": "Current page",
+    "width": 1366,
+    "height": 768,
+    "header": 48,
+    "titlesSeen": 2,
+    "screensToSeeAll": 5.17,
+    "screensToOpenAll": 5.52,
+    "pageScreens": 5.88,
+    "pageHeight": 4517,
+    "rows": [
+      {
+        "name": "Quake Locator",
+        "title": 378,
+        "open": 766
+      },
+      {
+        "name": "Quake Explorer",
+        "title": 378,
+        "open": 766
+      },
+      {
+        "name": "Quake Waves",
+        "title": 863,
+        "open": 1200
+      },
+      {
+        "name": "Build a Wiggle",
+        "title": 863,
+        "open": 1277
+      },
+      {
+        "name": "School Pulse",
+        "title": 1400,
+        "open": null
+      },
+      {
+        "name": "Phone Bench",
+        "title": 1919,
+        "open": 2758
+      },
+      {
+        "name": "School Shake Viewer",
+        "title": 1919,
+        "open": 2655
+      },
+      {
+        "name": "Quake Explorer E",
+        "title": 2855,
+        "open": 3720
+      },
+      {
+        "name": "P/S motion animation",
+        "title": 3968,
+        "open": 4237
+      }
+    ],
+    "noToc": {
+      "titlesSeen": 2,
+      "screensToSeeAll": 4.51,
+      "pageScreens": 5.16
+    }
+  },
+  {
+    "page": "a",
+    "label": "A. Index strip",
+    "width": 1366,
+    "height": 768,
+    "header": 48,
+    "titlesSeen": 9,
+    "screensToSeeAll": 0.64,
+    "screensToOpenAll": 5.78,
+    "pageScreens": 6.28,
+    "pageHeight": 4820,
+    "rows": [
+      {
+        "name": "Quake Locator",
+        "title": 370,
+        "open": 967
+      },
+      {
+        "name": "Quake Explorer",
+        "title": 370,
+        "open": 967
+      },
+      {
+        "name": "Quake Waves",
+        "title": 370,
+        "open": 1401
+      },
+      {
+        "name": "Build a Wiggle",
+        "title": 370,
+        "open": 1478
+      },
+      {
+        "name": "School Pulse",
+        "title": 370,
+        "open": null
+      },
+      {
+        "name": "Phone Bench",
+        "title": 370,
+        "open": 2959
+      },
+      {
+        "name": "School Shake Viewer",
+        "title": 477,
+        "open": 2857
+      },
+      {
+        "name": "Quake Explorer E",
+        "title": 477,
+        "open": 3921
+      },
+      {
+        "name": "P/S motion animation",
+        "title": 493,
+        "open": 4438
+      }
+    ],
+    "noToc": {
+      "titlesSeen": 9,
+      "screensToSeeAll": 0.63,
+      "pageScreens": 5.54
+    }
+  },
+  {
+    "page": "b",
+    "label": "B. Compact cards, More",
+    "width": 1366,
+    "height": 768,
+    "header": 48,
+    "titlesSeen": 4,
+    "screensToSeeAll": 3.14,
+    "screensToOpenAll": 3.4,
+    "pageScreens": 3.91,
+    "pageHeight": 3001,
+    "rows": [
+      {
+        "name": "Quake Locator",
+        "title": 386,
+        "open": 597
+      },
+      {
+        "name": "Quake Explorer",
+        "title": 386,
+        "open": 623
+      },
+      {
+        "name": "Quake Waves",
+        "title": 735,
+        "open": 972
+      },
+      {
+        "name": "Build a Wiggle",
+        "title": 735,
+        "open": 972
+      },
+      {
+        "name": "School Pulse",
+        "title": 1085,
+        "open": null
+      },
+      {
+        "name": "Phone Bench",
+        "title": 1561,
+        "open": 1798
+      },
+      {
+        "name": "School Shake Viewer",
+        "title": 1561,
+        "open": 1798
+      },
+      {
+        "name": "Quake Explorer E",
+        "title": 1910,
+        "open": 2147
+      },
+      {
+        "name": "P/S motion animation",
+        "title": 2410,
+        "open": 2613
+      }
+    ],
+    "pageScreensAllOpen": 6.45,
+    "noToc": {
+      "titlesSeen": 4,
+      "screensToSeeAll": 3.05,
+      "pageScreens": 3.75
+    }
+  },
+  {
+    "page": "c",
+    "label": "C. Compact list",
+    "width": 1366,
+    "height": 768,
+    "header": 48,
+    "titlesSeen": 4,
+    "screensToSeeAll": 2.29,
+    "screensToOpenAll": 2.31,
+    "pageScreens": 2.87,
+    "pageHeight": 2207,
+    "rows": [
+      {
+        "name": "Quake Locator",
+        "title": 383,
+        "open": 395
+      },
+      {
+        "name": "Quake Explorer",
+        "title": 488,
+        "open": 501
+      },
+      {
+        "name": "Quake Waves",
+        "title": 620,
+        "open": 632
+      },
+      {
+        "name": "Build a Wiggle",
+        "title": 726,
+        "open": 738
+      },
+      {
+        "name": "School Pulse",
+        "title": 857,
+        "open": null
+      },
+      {
+        "name": "Phone Bench",
+        "title": 1202,
+        "open": 1215
+      },
+      {
+        "name": "School Shake Viewer",
+        "title": 1333,
+        "open": 1346
+      },
+      {
+        "name": "Quake Explorer E",
+        "title": 1465,
+        "open": 1477
+      },
+      {
+        "name": "P/S motion animation",
+        "title": 1758,
+        "open": 1771
+      }
+    ],
+    "noToc": {
+      "titlesSeen": 5,
+      "screensToSeeAll": 1.99,
+      "pageScreens": 2.47
+    }
+  },
+  {
+    "page": "d",
+    "label": "D. Rows with More",
+    "width": 1366,
+    "height": 768,
+    "header": 48,
+    "titlesSeen": 3,
+    "screensToSeeAll": 2.55,
+    "screensToOpenAll": 2.57,
+    "pageScreens": 3.17,
+    "pageHeight": 2434,
+    "rows": [
+      {
+        "name": "Quake Locator",
+        "title": 383,
+        "open": 395
+      },
+      {
+        "name": "Quake Explorer",
+        "title": 517,
+        "open": 530
+      },
+      {
+        "name": "Quake Waves",
+        "title": 677,
+        "open": 689
+      },
+      {
+        "name": "Build a Wiggle",
+        "title": 811,
+        "open": 823
+      },
+      {
+        "name": "School Pulse",
+        "title": 970,
+        "open": null
+      },
+      {
+        "name": "Phone Bench",
+        "title": 1315,
+        "open": 1328
+      },
+      {
+        "name": "School Shake Viewer",
+        "title": 1475,
+        "open": 1488
+      },
+      {
+        "name": "Quake Explorer E",
+        "title": 1635,
+        "open": 1648
+      },
+      {
+        "name": "P/S motion animation",
+        "title": 1957,
+        "open": 1970
+      }
+    ],
+    "pageScreensAllOpen": 5.71,
+    "noToc": {
+      "titlesSeen": 4,
+      "screensToSeeAll": 2.25,
+      "pageScreens": 2.77
+    }
+  },
+  {
+    "page": "current",
+    "label": "Current page",
+    "width": 390,
+    "height": 844,
+    "header": 48,
+    "titlesSeen": 1,
+    "screensToSeeAll": 6.8,
+    "screensToOpenAll": 7.17,
+    "pageScreens": 7.53,
+    "pageHeight": 6357,
+    "rows": [
+      {
+        "name": "Quake Locator",
+        "title": 455,
+        "open": 823
+      },
+      {
+        "name": "Quake Explorer",
+        "title": 920,
+        "open": 1288
+      },
+      {
+        "name": "Quake Waves",
+        "title": 1386,
+        "open": 1703
+      },
+      {
+        "name": "Build a Wiggle",
+        "title": 1826,
+        "open": 2220
+      },
+      {
+        "name": "School Pulse",
+        "title": 2343,
+        "open": null
+      },
+      {
+        "name": "Phone Bench",
+        "title": 2919,
+        "open": 3738
+      },
+      {
+        "name": "School Shake Viewer",
+        "title": 3835,
+        "open": 4526
+      },
+      {
+        "name": "Quake Explorer E",
+        "title": 4624,
+        "open": 5469
+      },
+      {
+        "name": "P/S motion animation",
+        "title": 5742,
+        "open": 6051
+      }
+    ]
+  },
+  {
+    "page": "a",
+    "label": "A. Index strip",
+    "width": 390,
+    "height": 844,
+    "header": 48,
+    "titlesSeen": 9,
+    "screensToSeeAll": 0.75,
+    "screensToOpenAll": 7.48,
+    "pageScreens": 8,
+    "pageHeight": 6750,
+    "rows": [
+      {
+        "name": "Quake Locator",
+        "title": 449,
+        "open": 1089
+      },
+      {
+        "name": "Quake Explorer",
+        "title": 449,
+        "open": 1554
+      },
+      {
+        "name": "Quake Waves",
+        "title": 449,
+        "open": 1969
+      },
+      {
+        "name": "Build a Wiggle",
+        "title": 526,
+        "open": 2486
+      },
+      {
+        "name": "School Pulse",
+        "title": 526,
+        "open": null
+      },
+      {
+        "name": "Phone Bench",
+        "title": 526,
+        "open": 4004
+      },
+      {
+        "name": "School Shake Viewer",
+        "title": 634,
+        "open": 4792
+      },
+      {
+        "name": "Quake Explorer E",
+        "title": 618,
+        "open": 5735
+      },
+      {
+        "name": "P/S motion animation",
+        "title": 634,
+        "open": 6317
+      }
+    ]
+  },
+  {
+    "page": "b",
+    "label": "B. Compact cards, More",
+    "width": 390,
+    "height": 844,
+    "header": 48,
+    "titlesSeen": 2,
+    "screensToSeeAll": 4.33,
+    "screensToOpenAll": 4.59,
+    "pageScreens": 5.11,
+    "pageHeight": 4314,
+    "rows": [
+      {
+        "name": "Quake Locator",
+        "title": 463,
+        "open": 680
+      },
+      {
+        "name": "Quake Explorer",
+        "title": 792,
+        "open": 1035
+      },
+      {
+        "name": "Quake Waves",
+        "title": 1148,
+        "open": 1390
+      },
+      {
+        "name": "Build a Wiggle",
+        "title": 1503,
+        "open": 1746
+      },
+      {
+        "name": "School Pulse",
+        "title": 1858,
+        "open": null
+      },
+      {
+        "name": "Phone Bench",
+        "title": 2416,
+        "open": 2659
+      },
+      {
+        "name": "School Shake Viewer",
+        "title": 2771,
+        "open": 3014
+      },
+      {
+        "name": "Quake Explorer E",
+        "title": 3127,
+        "open": 3369
+      },
+      {
+        "name": "P/S motion animation",
+        "title": 3658,
+        "open": 3875
+      }
+    ],
+    "pageScreensAllOpen": 8.42
+  },
+  {
+    "page": "c",
+    "label": "C. Compact list",
+    "width": 390,
+    "height": 844,
+    "header": 48,
+    "titlesSeen": 3,
+    "screensToSeeAll": 2.81,
+    "screensToOpenAll": 2.94,
+    "pageScreens": 3.43,
+    "pageHeight": 2898,
+    "rows": [
+      {
+        "name": "Quake Locator",
+        "title": 466,
+        "open": 574
+      },
+      {
+        "name": "Quake Explorer",
+        "title": 629,
+        "open": 763
+      },
+      {
+        "name": "Quake Waves",
+        "title": 818,
+        "open": 926
+      },
+      {
+        "name": "Build a Wiggle",
+        "title": 981,
+        "open": 1115
+      },
+      {
+        "name": "School Pulse",
+        "title": 1170,
+        "open": null
+      },
+      {
+        "name": "Phone Bench",
+        "title": 1605,
+        "open": 1738
+      },
+      {
+        "name": "School Shake Viewer",
+        "title": 1794,
+        "open": 1927
+      },
+      {
+        "name": "Quake Explorer E",
+        "title": 2002,
+        "open": 2129
+      },
+      {
+        "name": "P/S motion animation",
+        "title": 2372,
+        "open": 2480
+      }
+    ]
+  },
+  {
+    "page": "d",
+    "label": "D. Rows with More",
+    "width": 390,
+    "height": 844,
+    "header": 48,
+    "titlesSeen": 2,
+    "screensToSeeAll": 3.07,
+    "screensToOpenAll": 3.19,
+    "pageScreens": 3.73,
+    "pageHeight": 3147,
+    "rows": [
+      {
+        "name": "Quake Locator",
+        "title": 466,
+        "open": 574
+      },
+      {
+        "name": "Quake Explorer",
+        "title": 663,
+        "open": 797
+      },
+      {
+        "name": "Quake Waves",
+        "title": 887,
+        "open": 995
+      },
+      {
+        "name": "Build a Wiggle",
+        "title": 1085,
+        "open": 1218
+      },
+      {
+        "name": "School Pulse",
+        "title": 1308,
+        "open": null
+      },
+      {
+        "name": "Phone Bench",
+        "title": 1742,
+        "open": 1850
+      },
+      {
+        "name": "School Shake Viewer",
+        "title": 1940,
+        "open": 2074
+      },
+      {
+        "name": "Quake Explorer E",
+        "title": 2183,
+        "open": 2284
+      },
+      {
+        "name": "P/S motion animation",
+        "title": 2588,
+        "open": 2695
+      }
+    ],
+    "pageScreensAllOpen": 6.86
+  }
+]
