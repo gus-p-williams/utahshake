@@ -1,7 +1,8 @@
 // Reference test (science review 2026-12-04, L6): Quake Locator's km per second of S − P against
 // the University of Utah analysts' own S − P. The data are the committed table
 // tools/quake-explorer/data/sp-constant.json (made live by tools/quake-explorer/sp-constant.mjs:
-// 34 quakes, every station where the analysts picked both P and S); the fits are recomputed
+// 34 events listed, 33 quakes and a blast left out; 30 quakes have a station where the analysts
+// picked both P and S, 132 records, and 28 have at least two); the fits are recomputed
 // here, so the test does not trust the numbers stored beside the pairs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

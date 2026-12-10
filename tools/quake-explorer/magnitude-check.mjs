@@ -129,12 +129,12 @@ function measureOne(tr, info, distKm, event, bigQuake) {
   for (let i = 0; i < raw.length; i++) if (Number.isNaN(raw[i])) nan++;
   if (nan === raw.length) return { gate: 'nodata' };
   if (isFlat(raw)) return { gate: 'flat' };
-  const clipped = isClipped(raw);
+  const clipped = isClipped(raw, info.cha);
   if (!clipped && nan > GAP_FRACTION * raw.length) return { gate: 'gap' };
   const v = toVelocity(raw, info);
   if (!v) return { gate: clipped ? 'clipped' : 'units' };
   const startSec = (tr.startMs - event.timeMs) / 1000;
-  const sensor = geophoneModel(info); // short-period (EH) channels: the geophone divided out, as in E
+  const sensor = geophoneModel({ ...info, net: tr.net }); // UU short-period (EH) channels: the geophone divided out, as in E
   const m = measureChannel({ velocity: v.data, sampleRate: tr.sampleRate, startSec, distKm, clipped, sensor });
   const out = { gate: m.gate };
   if (m.ml != null) out.ml = m.ml;

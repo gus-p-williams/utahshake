@@ -127,9 +127,13 @@ detail is here. Kept in `planning/`, so it is in git but not on the website. Acc
 - **Recheck (ours,** scratch script, the figure's day: SUU 2026-10-26, EarthScope dataselect,
   median of the 1-minute RMS values, 9 am–5 pm against midnight–5 am MDT, as the figure script computes it**).** SUU EHZ (the figure's channel)
   1.72 at 1–10 Hz (1.33 at 1–5 Hz, 1.73 at 5–10 Hz); SUU EHN 6.88, EHE 4.01; NLU (healthy, for
-  comparison) HHZ 1.39, HHN 1.45, HHE 1.64. The figure is unchanged; the page now says the
-  faulty up-down sensor understates the day's extra shaking, and that SUU's sideways sensors
-  saw 4 to 7 times as much by day. The note is also in `tools/figures/plots-time.mjs`.
+  comparison) HHZ 1.39, HHN 1.45, HHE 1.64. The figure is unchanged. The fault does not change
+  the ratio: a weak gain scales day and night alike, and the ratio is the same at 5–10 Hz, where
+  the sensor works (1.73), as at 1–10 Hz (1.72), and close to healthy NLU's. So the page gives
+  the numbers without a cause: this sensor 1.7, NLU 1.4–1.6, SUU's own sideways sensors 4–7
+  (something near SUU shakes them more by day; we don't know what). The same note is in
+  `tools/figures/plots-time.mjs`. (An earlier draft said the fault made the real difference
+  bigger; M1's review, 2026-12-10, found the numbers don't support it.)
 
 ## S2: Sand Point at SGU, and the window
 

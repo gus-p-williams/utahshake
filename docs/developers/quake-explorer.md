@@ -175,18 +175,25 @@ against UUSS's 5.61. Every left-out station is listed under the table with its r
 "(left out)".
 
 **Short-period (EH) sensors** (science review 2026-12-04, M2). Where a station has both, E
-takes the broadband (HH) sensors (`lib/fdsn.js` `chooseChannels`). An EH channel is a 1 Hz
+takes the broadband (HH) sensors (`lib/fdsn.js` `chooseChannels`). A UU EH channel is a 1 Hz
 geophone whose one-number sensitivity is given at 5 Hz, so it reads 29% low at 1 Hz.
-`measureRecord` passes `geophoneModel(info)` (`lib/units.js`: natural frequency from the
-sensor's description, else 1 Hz; damping 0.707) to `measureChannel`, and `woodAnderson`
-divides that response out, raising no frequency by more than `MAX_SENSOR_BOOST` (2) so the
-sensor's own low-frequency noise isn't blown up. The filter some analog-telemetry EH channels
+`measureRecord` passes `geophoneModel` (`lib/units.js`: natural frequency from the sensor's
+description, else 1 Hz; damping 0.707) to `measureChannel`, and `woodAnderson` divides that
+response out: its size, raising no frequency by more than `MAX_SENSOR_BOOST` (2) so the
+sensor's own low-frequency noise isn't blown up, and its phase shift. Removing the phase shift
+can make a swing smaller (for Junction, WCU's up-down swing 1.30 → 1.16 mm, ML 2.99 → 2.94;
+ELU, HEB, NMU's north–south and WTU's east–west a little). The model applies only to networks
+in `GEOPHONE_NETWORKS` (UU), whose sensors we checked; any other short-period channel, such as
+a school's Raspberry Shake (a 4.5 Hz geophone), gets none. The filter some analog-telemetry EH channels
 have above about 6 Hz (NMU, WTU, HEB, DBD, ELU) is not modeled: up to about 0.05 in magnitude.
 
-**Clipped records** (M3). `isClipped` (`lib/signal.js` `flatTopInfo`) also catches a record
-that sits within 0.1% of a known full scale (`FULL_SCALES`, the 16-bit 32,767) with a few counts
-of jitter or a spike past it, not only exact repeats of the extreme. On the bundled samples the
-clipped set is unchanged (14 channels).
+**Clipped records** (M3). For a channel that may be 16-bit (`mayBe16Bit`: short-period EH?
+and SH?), `isClipped(data, cha)` (`lib/signal.js` `flatTopInfo`) also catches a record that sits
+within 0.1% of a known full scale (`FULL_SCALES`, the 16-bit 32,767) with a few counts of jitter
+or a spike past it, not only exact repeats of the extreme. Broadband channels are 24-bit, so a
+healthy wave of theirs passing 32,767 doesn't count, and a run that holds a value past the full
+scale is a crest, not a flat top. On the bundled samples the clipped set is unchanged
+(14 channels).
 
 ### The Check and its fallback
 

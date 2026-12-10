@@ -77,7 +77,7 @@ export async function loadRecordSection(source, eventId, opt = {}) {
       role: s.role, schools: s.schools, chanInfo: s.chanInfo,
       sampleRate: tr.sampleRate, startMs: tr.startMs, raw: tr.data, data,
       velocity: v ? v.data : null, velocityApprox: v ? v.approx : false,
-      clipped: isClipped(tr.data),
+      clipped: isClipped(tr.data, tr.cha),
     });
   }
 
@@ -182,7 +182,7 @@ export async function loadStation(source, event, station, win = {}) {
     bazDeg: azimuthDeg(station.lat, station.lon, event.lat, event.lon),
     sampleRate: tz.sampleRate, startMs: tz.startMs, chanInfo: info, traces,
     z: verticalUp(tz.data, info[0].dip ?? -90), n: null, e: null,
-    clipped: traces.some((t) => isClipped(t.data)),
+    clipped: traces.some((t) => isClipped(t.data, t.cha)),
   };
   if (t1 && t2 && t1.sampleRate === tz.sampleRate && t2.sampleRate === tz.sampleRate) {
     const { n, e } = rotateHorizontals(t1.data, t2.data, info[1].azimuth ?? 0, info[2].azimuth ?? 90);

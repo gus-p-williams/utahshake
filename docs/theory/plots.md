@@ -29,10 +29,11 @@ record the same way.
 What to look for:
 
 - **Quiet nights, busier days.** Between 9 am and 5 pm this sensor shook about 1.7 times as
-  much as between midnight and 5 am. The real difference is bigger: this up-down sensor records
-  low notes too weakly ([a faulty channel](seismograms.md#a-faulty-channel)), and most of the
-  daytime shaking is in low notes. SUU's sideways sensors, which work, shook 4 to 7 times as
-  much by day.
+  much as between midnight and 5 am, close to a healthy station 25 km away (NLU: about 1.4 to
+  1.6 times). SUU's own sideways sensors shook 4 to 7 times as much by day: something near SUU
+  shakes them more in the daytime, and we don't know what. (This up-down sensor records low
+  notes too weakly, [a faulty channel](seismograms.md#a-faulty-channel), but that weakens day
+  and night alike, so it doesn't change the 1.7.)
 - **Quakes and blasts are short bursts that spill over their neighbors.** This helicorder cuts off
   big swings, the way ink ran off the edge of a paper drum, so the burst's size tells you
   little. To measure it, zoom in on the seismogram.

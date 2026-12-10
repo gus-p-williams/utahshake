@@ -87,16 +87,22 @@ export function toVelocity(data, ch) {
  */
 export const GEOPHONE = Object.freeze({ f0: 1, damping: 0.707 });
 
+/** Networks whose short-period sensors we have checked are about 1 Hz geophones (UU: S-13, L-4C, 18300). */
+export const GEOPHONE_NETWORKS = Object.freeze(['UU']);
+
 /**
  * The geophone model for a short-period channel (band code E or S with instrument code H:
- * "EH?", "SH?"), or null for any other channel (broadband HH and BH sensors are flat where
- * local quakes are). The natural frequency is the one the sensor's description names, if any
- * ("Geotech S-13, 1.25 Hz seismometer"), else GEOPHONE.f0; refHz is where the sensitivity
- * is given (UU: 5 Hz).
- * @param {{cha?:string, sensor?:string, sensitivityFreq?:number}} ch channel metadata
+ * "EH?", "SH?") of a network in GEOPHONE_NETWORKS, or null for any other channel: broadband
+ * HH and BH sensors are flat where local quakes are, and other networks' short-period sensors
+ * (a school's Raspberry Shake has a 4.5 Hz geophone) are not known to be these. The natural
+ * frequency is the one the sensor's description names, if any ("Geotech S-13, 1.25 Hz
+ * seismometer"), else GEOPHONE.f0; refHz is where the sensitivity is given (UU: 5 Hz).
+ * @param {{net?:string, cha?:string, sensor?:string, sensitivityFreq?:number}} ch channel metadata
+ *   (net: the station's network code)
  * @returns {{f0:number, damping:number, refHz:number}|null}
  */
 export function geophoneModel(ch) {
+  if (!GEOPHONE_NETWORKS.includes(ch?.net)) return null;
   if (!/^[ES]H/.test(String(ch?.cha || ''))) return null;
   const named = Number((/(\d+(?:\.\d+)?)\s*Hz\b/i.exec(ch?.sensor || '') || [])[1]);
   const ref = Number(ch?.sensitivityFreq);

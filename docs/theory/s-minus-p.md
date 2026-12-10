@@ -56,8 +56,9 @@ $$
 \(V_S = 3.3\) km/s instead, which gives
 \(k \approx 7.66\) km/s. We checked these speeds on 30 Utah earthquakes from 2020 to 2026. At
 every station where University of Utah analysts picked both P and S (132 records in all, every
-one within about 100 km of its quake), we divided the distance from the quake by S − P. Quake by quake,
-the answer was typically 7.7 km per second, and for half of the quakes between 7.3 and 7.8.
+one within about 100 km of its quake), we divided the distance from the quake by S − P. Quake by quake (the 28 quakes with at least two
+such records), the answer was typically 7.7 km per second, and for half of them between 7.3 and
+7.8.
 It is smaller close to the quake (about 6.8 within 20 km) and larger farther out (about 7.9 at
 50–100 km). Short paths spend most of their time in the slow rock of the top few kilometers,
 and longer paths dive into faster rock. The textbook value of 8.4 made most distances roughly

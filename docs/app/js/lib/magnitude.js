@@ -106,10 +106,10 @@ function rampUp(f, f1, f2) {
 }
 
 /**
- * The most a short-period sensor's record is raised when its geophone response is divided out
- * (woodAnderson's `sensor` option): 2 times. A 1 Hz geophone is corrected exactly from about
- * 0.76 Hz up (where it reads half its 5 Hz value); below that the raise stays at 2, so the
- * sensor's own low-frequency noise isn't blown up.
+ * The most any one frequency of a short-period sensor's record is raised when its geophone
+ * response is divided out (woodAnderson's `sensor` option): 2 times. A 1 Hz geophone is
+ * corrected exactly from about 0.76 Hz up (where it reads half its 5 Hz value); below that the
+ * raise stays at 2, so the sensor's own low-frequency noise isn't blown up.
  */
 export const MAX_SENSOR_BOOST = 2;
 
@@ -124,8 +124,10 @@ export const MAX_SENSOR_BOOST = 2;
  *
  * `sensor` (lib/units.js geophoneModel(), for a short-period EH channel): its counts were
  * divided by one sensitivity given at 5 Hz, but a 1 Hz geophone reads 29% low at 1 Hz, so its
- * response is divided out too, raising the record by at most MAX_SENSOR_BOOST (science review
- * 2026-12-04, M2).
+ * response is divided out too: its size (raising no frequency more than MAX_SENSOR_BOOST times)
+ * and its phase shift, which moves the low notes in time against the high ones. So a swing can
+ * come out bigger or smaller: for the Junction quake WCU's up-down swing goes from 1.30 to
+ * 1.16 mm (science review 2026-12-04, M2).
  * @param {ArrayLike<number>} velocity ground velocity, m/s
  * @param {number} sampleRate samples per second
  * @param {{highpassHz?:[number,number], taperSec?:number, wa?:object,
@@ -169,7 +171,8 @@ export function woodAnderson(velocity, sampleRate, opt = {}) {
     const t = rampUp(af, h1, h2) * (1 - rampUp(af, 0.85 * nyq, 0.95 * nyq));
     let g = woodAndersonGain(f, wa);
     if (sensor && t > 0) {
-      // divide by the geophone's response, raising by at most MAX_SENSOR_BOOST (phase kept)
+      // divide by the geophone's response (size and phase); its size is held to at least
+      // 1 / MAX_SENSOR_BOOST, so no frequency is raised more than that
       const s = geophoneGain(f, sensor);
       const size = Math.hypot(s.re, s.im);
       const lift = size > 0 ? Math.max(size, 1 / MAX_SENSOR_BOOST) / size : 0;

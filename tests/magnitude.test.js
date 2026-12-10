@@ -210,7 +210,7 @@ test("our Wood-Anderson reproduces UUSS's stored amplitudes on the samples' own 
       const st = stations.find((s) => s.sta === a.sta);
       const ch = st?.channels.find((c) => c.cha === a.cha && c.loc === a.loc);
       const tr = traces.find((t) => t.sta === a.sta && t.cha === a.cha && t.loc === a.loc);
-      if (!ch || !tr || isClipped(tr.data)) continue;
+      if (!ch || !tr || isClipped(tr.data, tr.cha)) continue;
       const v = toVelocity(tr.data, ch);
       if (!v || v.approx) continue;
       // the sample window (to 110 s after the origin, 140 s for Magna) holds the swing within 250 km

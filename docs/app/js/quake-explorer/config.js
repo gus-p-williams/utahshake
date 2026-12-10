@@ -93,7 +93,7 @@ export const CLEAR_S_QUAKE = {
  */
 export const SENSOR_NOTES = [
   { sta: 'SUU', fromMs: Date.UTC(2025, 0, 1), toMs: Infinity,
-    text: 'its up-down sensor has recorded low notes (1–5 Hz) far too weakly since at least ' +
+    text: 'its up-down sensor has recorded low notes (below about 8 Hz) far too weakly since at least ' +
       "January 2025, so its up-and-down motion and its balance of high and low notes are not the " +
       "ground's. Its sideways sensors are fine" },
 ];

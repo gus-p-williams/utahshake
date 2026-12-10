@@ -332,6 +332,17 @@ export function clipInfo(data, opt = {}) {
 export const FULL_SCALES = Object.freeze([32767]);
 
 /**
+ * Whether a channel may come from a 16-bit digitizer, so isClipped also tests
+ * near FULL_SCALES: the short-period channels (band code E or S, instrument H:
+ * EH?, SH?), as on UU's older analog-telemetry stations. Broadband (HH, BH)
+ * channels are 24-bit, and a healthy wave of theirs can pass through 32 767.
+ * @param {string} [cha] SEED channel code
+ */
+export function mayBe16Bit(cha) {
+  return /^[ES]H/.test(String(cha || ''));
+}
+
+/**
  * Clipping at any digitizer size. Older stations count with 16 bits and top
  * out at 32 767, so the 24-bit test above misses them (many Utah short-period
  * stations clipped this way in the 2020 Magna quake). A clipped record has
@@ -346,7 +357,10 @@ export const FULL_SCALES = Object.freeze([32767]);
  *    with a few counts of jitter on its limit, or with a glitch or two past it,
  *    fails test 1 but not this one (science review 2026-12-04, M3). A record
  *    that goes past the full scale at more than maxSpikes samples came from a
- *    bigger digitizer and is not held to it.
+ *    bigger digitizer and is not held to it, and a run that includes a value
+ *    past the full scale is a wave cresting there, not a flat top (a 16-bit
+ *    digitizer can't record that value; a lone glitch past it stands apart).
+ *    isClipped runs test 2 only on channels that may be 16-bit (mayBe16Bit).
  * @param {ArrayLike<number>} data raw counts
  * @param {{minRun?: number, minCounts?: number, fullScales?: number[],
  *   railTol?: number, maxSpikes?: number}} [opt] minRun: samples in a row that
@@ -390,23 +404,41 @@ export function flatTopInfo(data, opt = {}) {
     let beyond = 0;
     for (let i = 0; i < data.length; i++) if (Math.abs(data[i]) > hi) beyond++;
     if (beyond > maxSpikes) continue;
-    let run = 0;
+    // Runs of samples near the limit, each on one side; a run holding a value past the full
+    // scale (fs up, fs + 1 down) is a wave cresting there and doesn't count.
+    let start = -1;
     let sign = 0;
+    let past = false;
+    const close = (end) => { // the run is data[start .. end - 1]
+      const run = end - start;
+      if (start >= 0 && !past) {
+        if (run > longestRun) { longestRun = run; level = sign > 0 ? fs : -(fs + 1); }
+        if (run >= minRun) firstRun(start + minRun - 1);
+      }
+      start = -1;
+      past = false;
+    };
     for (let i = 0; i < data.length; i++) {
       const a = Math.abs(data[i]);
       const s = Math.sign(data[i]);
       const atLimit = a >= lo && a <= hi;
-      run = !atLimit ? 0 : run > 0 && s === sign ? run + 1 : 1; // a run stays on one side
-      sign = s;
-      if (run > longestRun) { longestRun = run; level = s > 0 ? fs : -(fs + 1); }
-      if (run === minRun) firstRun(i);
+      if (!atLimit || (start >= 0 && s !== sign)) close(i);
+      if (!atLimit) continue;
+      if (start < 0) { start = i; sign = s; }
+      if (a > (s > 0 ? fs : fs + 1)) past = true;
     }
+    close(data.length);
   }
   const clipped = longestRun >= minRun;
   return { clipped, level: clipped ? level : NaN, longestRun, firstIndex: clipped ? firstIndex : -1 };
 }
 
-/** True if a raw-count record clipped: at the 24-bit limit, or flat-topped at any size. */
-export function isClipped(data) {
-  return clipInfo(data).clipped || flatTopInfo(data).clipped;
+/**
+ * True if a raw-count record clipped: at the 24-bit limit, or flat-topped at any size; for a
+ * channel that may be 16-bit (mayBe16Bit), also a jittered flat top near 32 767.
+ * @param {ArrayLike<number>} data raw counts
+ * @param {string} [cha] the SEED channel code; without it only the exact tests run
+ */
+export function isClipped(data, cha) {
+  return clipInfo(data).clipped || flatTopInfo(data, mayBe16Bit(cha) ? {} : { fullScales: [] }).clipped;
 }

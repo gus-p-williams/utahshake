@@ -66,12 +66,12 @@ export function measureRecord(tr, info, distKm, event, { bigQuake = false } = {}
   let nan = 0;
   for (let i = 0; i < raw.length; i++) if (Number.isNaN(raw[i])) nan++;
   if (isFlat(raw)) return out({ gate: 'flat' });
-  const clipped = isClipped(raw);
+  const clipped = isClipped(raw, cha);
   if (!clipped && nan > STATION_RULE.maxMissing * raw.length) return out({ gate: 'gap' });
   const v = toVelocity(raw, info);
   if (!v) return out({ gate: clipped ? 'clipped' : 'units' });
   const startSec = (tr.startMs - event.timeMs) / 1000;
-  const sensor = geophoneModel({ ...info, cha });
+  const sensor = geophoneModel({ ...info, cha, net: tr.net });
   const m = measureChannel({ velocity: v.data, sampleRate: tr.sampleRate, startSec, distKm, clipped, sensor });
   return out({ ...m, startSec, sampleRate: tr.sampleRate, autoI: m.i, autoJ: m.j, geophone: !!sensor });
 }

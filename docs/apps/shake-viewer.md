@@ -110,9 +110,11 @@ lines at 1 and 10 Hz mark the band the trace above uses.*
 - **Drag** the trace to slide it, and zoom further with the mouse wheel or **＋ −**: the yellow
   box follows, so it always shows what is on screen here.
 - **The spectrogram** (as in [Quake Explorer](quake-explorer.md#b)): time across, pitch up, color
-  for strength. It always shows **every frequency** from 0.4 Hz up, even when the trace above it
-  is filtered. (Lower notes, such as the ocean hum near 0.2 Hz, are left off: each column of the
-  spectrogram uses only a few seconds of record, too short for such slow notes.)
+  for strength. It always shows **every frequency** from just below 1 Hz up, even when the trace
+  above it is filtered: its lowest row is 0.8 Hz for zooms up to 10 minutes, 0.6 Hz up to 30
+  minutes and 0.5 Hz beyond. (Lower notes, such as the ocean hum near 0.2 Hz, are left off:
+  each column of the spectrogram uses only a few seconds of record, too short for such slow
+  notes.)
   The band the trace uses is marked by two dashed lines, and the label on the plot says which
   ("Trace above: 1–10 Hz"; with **Raw**, no lines and "unfiltered").
 - **Frequency axis: linear | log**, under the spectrogram. Linear (the default) spaces the notes

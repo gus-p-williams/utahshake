@@ -11,7 +11,7 @@ import fs from 'node:fs';
 globalThis.HTMLElement ??= class {};
 globalThis.customElements ??= { define() {}, get() {} };
 
-const { flatTopInfo, isClipped, FULL_SCALES } = await import('../docs/app/js/lib/signal.js');
+const { flatTopInfo, isClipped, mayBe16Bit, FULL_SCALES } = await import('../docs/app/js/lib/signal.js');
 const { parseMiniseed } = await import('../docs/app/js/data/mseed.js');
 
 const RAIL = 32767;
@@ -44,7 +44,7 @@ test('a 16-bit clip is caught when clean, with 0-7 counts of jitter, or with a g
     assert.ok(f.level === RAIL || f.level === -RAIL - 1, `${mode}: level ${f.level}`);
     assert.ok(f.longestRun >= 10, `${mode}: longest flat top ${f.longestRun}`);
     assert.ok(f.firstIndex > 0 && f.firstIndex < 1500, `${mode}: first flat top at ${f.firstIndex}`);
-    assert.equal(isClipped(x), true, mode);
+    assert.equal(isClipped(x, 'EHZ'), true, mode);
   }
 });
 
@@ -58,18 +58,42 @@ test('the jittered clip is missed by the exact-repeat test alone (why the tolera
 test('healthy records near 32 767 are not clipped', () => {
   // A 24-bit record with a big wave passes through the 16-bit level on every swing.
   const big = Float32Array.from({ length: 2000 }, (_, i) => Math.round(100000 * Math.sin((2 * Math.PI * 3 * i) / 100)));
-  assert.equal(isClipped(big), false);
+  assert.equal(isClipped(big, 'HHZ'), false);
+  assert.equal(isClipped(big, 'EHZ'), false);
   // A 3 Hz peak just past the limit (like SZCU's north-south sensor for the Junction quake, 33 086).
   const near = Float32Array.from({ length: 2000 }, (_, i) =>
     Math.round(33086 * Math.sin((2 * Math.PI * 3 * i) / 100 + 0.3) * Math.exp(-(((i - 1000) / 300) ** 2))));
-  assert.equal(isClipped(near), false);
+  assert.equal(isClipped(near, 'HHN'), false);
+  assert.equal(isClipped(near, 'EHN'), false);
   // A peak just inside it.
   const inside = Float32Array.from({ length: 2000 }, (_, i) => Math.round(32700 * Math.sin((2 * Math.PI * 2 * i) / 100 + 0.1)));
-  assert.equal(isClipped(inside), false);
+  assert.equal(isClipped(inside, 'HHZ'), false);
+  assert.equal(isClipped(inside, 'EHZ'), false);
   // A gap (NaN) ends a run: two samples at the limit either side of it are not a flat top.
   assert.equal(flatTopInfo(Float32Array.from([0, 32767, 32767, NaN, 32767, 32767, 0])).clipped, false);
   // A run must stay on one side: +limit, -limit, +limit is not a flat top.
   assert.equal(flatTopInfo(Float32Array.from([0, 32767, -32768, 32767, 0])).clipped, false);
+});
+
+test('only short-period channels are held to the 16-bit limit', () => {
+  for (const cha of ['EHZ', 'EHN', 'SHZ']) assert.equal(mayBe16Bit(cha), true, cha);
+  for (const cha of ['HHZ', 'HHE', 'BHZ', 'ENZ', '', undefined]) assert.equal(mayBe16Bit(cha), false, String(cha));
+  // The jittered 16-bit clip is caught on a short-period channel, not on a broadband one
+  // (a 24-bit digitizer doesn't stop at 32 767), nor with no channel given.
+  assert.equal(isClipped(burst('jitter'), 'EHZ'), true);
+  assert.equal(isClipped(burst('jitter'), 'HHZ'), false);
+  assert.equal(isClipped(burst('jitter')), false);
+});
+
+test('a healthy slow wave cresting just past 32 767 is not clipped (code review, 2026-12-10)', () => {
+  // 0.5 Hz at 100 samples per second, peak 32 780: three samples sit within 33 counts of 32 767.
+  const wave = Float32Array.from({ length: 1000 }, (_, i) => Math.round(32780 * Math.sin((2 * Math.PI * 0.5 * i) / 100)));
+  assert.equal(isClipped(wave, 'HHZ'), false, 'a broadband channel');
+  assert.equal(isClipped(wave, 'EHZ'), false, 'a short-period one: its crest is past what 16 bits can record');
+  assert.equal(flatTopInfo(wave).clipped, false);
+  // The same wave cut at 32 767 by a 16-bit digitizer is clipped.
+  const cut = wave.map((x) => Math.max(-32768, Math.min(32767, x)));
+  assert.equal(isClipped(cut, 'EHZ'), true);
 });
 
 /** Each channel of a bundled sample, read from its waveforms.mseed. */
@@ -77,7 +101,7 @@ function sampleTraces(dir) {
   const buf = fs.readFileSync(new URL(`../docs/app/data/samples/${dir}/waveforms.mseed`, import.meta.url));
   return parseMiniseed(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
 }
-const clippedSet = (dir) => sampleTraces(dir).filter((t) => isClipped(t.data)).map((t) => `${t.sta}.${t.cha}`).sort();
+const clippedSet = (dir) => sampleTraces(dir).filter((t) => isClipped(t.data, t.cha)).map((t) => `${t.sta}.${t.cha}`).sort();
 
 test('bundled samples: the same channels are clipped as before the tolerance', () => {
   // Magna 2020: nine 16-bit short-period channels cut flat, and NOQ at the 24-bit limit.

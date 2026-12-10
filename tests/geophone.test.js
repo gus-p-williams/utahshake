@@ -21,14 +21,19 @@ const E = await import('../docs/app/js/quake-explorer/magnitude-data.js');
 const close = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg ?? ''} ${a} vs ${b}`);
 const size = (z) => Math.hypot(z.re, z.im);
 
-test('geophoneModel: short-period channels only, natural frequency from the sensor name', () => {
-  assert.deepEqual(U.geophoneModel({ cha: 'EHZ', sensor: 'Mark Products L-4c seismometer', sensitivityFreq: 5 }),
+test('geophoneModel: UU short-period channels only, natural frequency from the sensor name', () => {
+  assert.deepEqual(U.geophoneModel({ net: 'UU', cha: 'EHZ', sensor: 'Mark Products L-4c seismometer', sensitivityFreq: 5 }),
     { f0: 1, damping: 0.707, refHz: 5 });
-  assert.equal(U.geophoneModel({ cha: 'EHN', sensor: 'Geotech S-13, 1.25 Hz seismometer', sensitivityFreq: 5 }).f0, 1.25);
-  assert.equal(U.geophoneModel({ cha: 'SHZ', sensor: 'S-13, 1 Hz, 629 V/m/s' }).refHz, 5);
-  assert.equal(U.geophoneModel({ cha: 'HHZ', sensor: 'Trillium 120P, 120 s' }), null);
-  assert.equal(U.geophoneModel({ cha: 'BHE' }), null);
-  assert.equal(U.geophoneModel({ cha: 'ENZ' }), null, 'an accelerometer is not a geophone');
+  assert.equal(U.geophoneModel({ net: 'UU', cha: 'EHN', sensor: 'Geotech S-13, 1.25 Hz seismometer', sensitivityFreq: 5 }).f0, 1.25);
+  assert.equal(U.geophoneModel({ net: 'UU', cha: 'SHZ', sensor: 'S-13, 1 Hz, 629 V/m/s' }).refHz, 5);
+  assert.equal(U.geophoneModel({ net: 'UU', cha: 'HHZ', sensor: 'Trillium 120P, 120 s' }), null);
+  assert.equal(U.geophoneModel({ net: 'UU', cha: 'BHE' }), null);
+  assert.equal(U.geophoneModel({ net: 'UU', cha: 'ENZ' }), null, 'an accelerometer is not a geophone');
+  // Another network's short-period sensor is not assumed to be UU's 1 Hz geophone: a school's
+  // Raspberry Shake (network AM) has a 4.5 Hz one. No network given: no model either.
+  assert.equal(U.geophoneModel({ net: 'AM', cha: 'EHZ', sensor: 'Raspberry Shake' }), null);
+  assert.equal(U.geophoneModel({ net: 'AM', cha: 'EHZ', sensor: '4.5 Hz geophone' }), null);
+  assert.equal(U.geophoneModel({ cha: 'EHZ' }), null);
 });
 
 test("geophoneGain: a 1 Hz geophone against its 5 Hz sensitivity (the review's numbers)", () => {
