@@ -553,6 +553,9 @@ out of the menus:
   then Animations, then In development last. Every app in view within 2.5 screens on a laptop
   (was 5.2), 3.0 on a phone (was 6.8). `adding-an-app.md` step 3 describes a row; tests check
   the pictures and the order. Comparison in `planning/apps-layout.md`. `npm test` = 442.
+  Follow-up (Gus): School Pulse moved to a last section, "Coming next" (no buttons; every
+  "coming soon" mention links there), and the P/S animation got an Apps menu entry.
+  `npm test` = 444.
 
 ## Next steps
 

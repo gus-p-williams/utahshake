@@ -14,7 +14,12 @@ rule for new apps (`developers/adding-an-app.md`, step 3); `tests/site-graphics.
 requires a picture in every row and `tests/app-list.test.js` checks that In development comes
 last. Older browsers without `:has()` or container queries get the narrow (phone) layout. The
 prototypes stay in git at `c11d0d6`; the comparison and measurements are in
-`planning/apps-layout.md` and `planning/apps-layout/`.
+`planning/apps-layout.md` and `planning/apps-layout/`. Later the same day (Gus): an app that is
+planned but not built goes in a last section, **Coming next** (picture and one line, no
+buttons), and moves up when it has a guide; School Pulse is the first, with a line on how it
+differs from the School Shake Viewer (weeks at a glance against one day in detail), and every
+"School Pulse (coming soon)" links there. The P/S motion animation has its own entry in the
+Apps menu, above In development.
 
 **D45. Science fixes, phase 1: each wave keeps its own name; S − P stops at 83°; SUU's
 vertical is faulty.** Gus, 2026-12-10 (session D17-science-fixes, from the independent science
