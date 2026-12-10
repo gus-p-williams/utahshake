@@ -95,7 +95,7 @@ tests/                     node --test, including real-data checks on the sample
   day-view.test.js         School Shake Viewer logic; the example notes against their times
   mseed-index.test.js, uhsn-source.test.js, uhsn-demo-tree.test.js   the UHSN data layout and its reader
   site-graphics.test.js    the small site graphics: every snippet points to a file, no orphans, one line, aria-hidden;
-                           every All apps card has a thumb; the home banner has its credit
+                           every All apps row has a thumb; the home banner has its credit
   uhsn-check.test.js, uhsn-check-tree.test.js   the checker for DRI's server
   teacher-cards.test.js    activity cards and app hubs link both ways (D19); the Teachers catalog
                            and standards tables match each card's "At a glance" box

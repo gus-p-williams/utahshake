@@ -1,10 +1,10 @@
-# All apps: layout options (session D18-apps-layout, Phase 0)
+# All apps: layout options (session D18-apps-layout)
 
 The question (Gus): the All apps page (`docs/apps/index.md`) gives every app a card with a
-picture, title, data line and a long description, so you have to scroll to see every app. Four
-prototype layouts are built as pages on the `apps-layout` branch, under a temporary "Layout
-options (prototype)" menu group (`docs/layouts/`). The live page is unchanged; nothing merges
-until Gus picks.
+picture, title, data line and a long description, so you have to scroll to see every app. In
+Phase 0, four prototype layouts were built as pages on the `apps-layout` branch, under a
+temporary "Layout options (prototype)" menu group (`docs/layouts/`). Phase 1 made Gus's choice
+the All apps page and removed the prototypes. They are still in git at commit `c11d0d6`.
 
 ## Gus's choice (2026-12-10)
 
@@ -13,14 +13,43 @@ until Gus picks.
 - **The table of contents stays.** My suggestion to hide it is dropped.
 - **In development goes last,** after the animation. D now runs: apps, then Animations, then
   In development.
-- **Maybe the animation first.** Built as **D2**: the animation, then the apps (under a new
-  "Apps" heading), then In development. Gus picks D or D2.
+- **Apps first, not the animation.** I built the animation-first order as **D2** (the animation,
+  then the apps under a new "Apps" heading, then In development). Gus chose D: apps first.
 
 Both pages also drop the note under "Animations" ("A short cartoon of one idea, shown on the
 science page it belongs to. It has no guide of its own and uses no real data."). The row already
 says *Made-up waves: a cartoon.*, and its second button goes to Seismic waves. Without the note,
-D2's first laptop screen shows Quake Locator as well as the animation. D and D2 now differ only
-in order.
+D2's first laptop screen shows Quake Locator as well as the animation. D and D2 differ only in
+order.
+
+## Phase 1 (2026-12-10): D is the All apps page
+
+- `docs/apps/index.md` is D. The links point within `docs/apps/` again, and the prototype
+  footer is gone.
+- School Pulse's line keeps "noise records from stations near the schools", which D's short
+  line had lost. It has no More, because it has no guide yet.
+- The CSS in `docs/stylesheets/extra.css` keeps only D's rules, renamed from the prototype
+  prefix `al-`:
+    - `app-rows` for the lists;
+    - `app-more` for the More box;
+    - `app-sr` for the words only screen readers hear.
+- `docs/layouts/` and the "Layout options (prototype)" menu group are gone.
+- **Tests:**
+    - `site-graphics.test.js` reads the rows in `<div class="app-rows">` (and still any grid
+      cards), with "row" in its messages.
+    - `app-list.test.js` has a new case for the real page's order: In development last runs
+      to the end of the page, and links inside a More count.
+    - The parser is unchanged.
+- **`adding-an-app.md`:**
+    - Step 3 gives a row's anatomy: name, picture, one line with its data tag, Open and Guide
+      with `aria-label`, then More.
+    - It also gives the order: apps, Animations, In development last.
+    - Prototypes, prototype tabs, graduating, dropping and "What the tests check" follow suit.
+    - "card" becomes "row" wherever it meant All apps. Activity cards keep their name.
+- **"card" becomes "row"** in `developers/index.md`, `architecture.md` (the test list) and two
+  comments in `tools/figures/site-graphics.mjs`. No graphic changed.
+- **`tools/figures/apps-layout-screens.mjs`** now measures only the All apps page, writing to
+  a temp folder by default. The record below (`apps-layout/`) stays as Phase 0 left it.
 
 | Option | What it does | Long text |
 | --- | --- | --- |
@@ -72,8 +101,9 @@ The phone layouts got one pass only (Gus: phones are low priority for now).
 - Whole pages, light and dark, at both widths, for the live page and every option, plus B and D
   with every More open: `apps-layout/<page>-<width>-<light|dark>.jpg`. They are in the
   worktree folder `G:\GIT_Repo\2026_11_Shake-appslayout\planning\apps-layout\`, kept out of git
-  (9 MB). To remake them: `mkdocs build --strict -d site`, then
-  `node tools/figures/apps-layout-screens.mjs`.
+  (10 MB). They were made by the script as it was at `c11d0d6`. Since Phase 1 the script
+  measures only the All apps page (`mkdocs build --strict -d site`, then
+  `node tools/figures/apps-layout-screens.mjs`; pictures go to a temp folder).
 
 ## What the reader gains and loses
 
@@ -175,19 +205,16 @@ page.
 
 ## See them live
 
+The All apps page, as adopted:
+
 ```
 cd G:\GIT_Repo\2026_11_Shake-appslayout
 C:\Users\williagp\anaconda3\Scripts\mkdocs.exe serve -a 127.0.0.1:8001
 ```
 
-Then open (port 8001, so it doesn't clash with a `mkdocs serve` already running on main):
+Then open http://127.0.0.1:8001/utahshake/apps/ (port 8001, so it doesn't clash with a
+`mkdocs serve` already running on main). The dark-mode switch is the sun icon in the header.
 
-- http://127.0.0.1:8001/utahshake/apps/ (the live page, for comparison)
-- http://127.0.0.1:8001/utahshake/layouts/ (the options, with the table of measures)
-- http://127.0.0.1:8001/utahshake/layouts/a-index-strip/
-- http://127.0.0.1:8001/utahshake/layouts/b-more/
-- http://127.0.0.1:8001/utahshake/layouts/c-list/
-- http://127.0.0.1:8001/utahshake/layouts/d-rows-more/
-- http://127.0.0.1:8001/utahshake/layouts/d2-animation-first/
-
-The dark-mode switch is the sun icon in the header.
+The option pages (A, B, C, D, D2 and their index) are at commit `c11d0d6`. To see them again,
+check that commit out in a separate worktree and serve it the same way
+(`/utahshake/layouts/`).

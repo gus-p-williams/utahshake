@@ -39,22 +39,34 @@ app has no notes page.
 
 - Add the hub to `nav:` under **Apps** in `mkdocs.yml` (a prototype: under
   **Apps › In development**).
-- Add a card for it on [apps/index.md](../apps/index.md), the All apps page and the one list
+- Add a row for it on [apps/index.md](../apps/index.md), the All apps page and the one list
   of apps, with a link to the app itself (`../app/<slug>/index.html`).
-- One rule sorts that page: **every app with a hub goes in the top grid, except
-  prototypes**, in the same order as the Apps menu, even if it uses no real data. Under the
-  card's title and its picture (next point) comes a line in italics that says whether it does (*Real data: seismograms from Utah
-  stations.* or *No real data: a cartoon.*), then a short description, the **Open** button,
-  and the guide link on its own line under the button. Only an animation with no hub (the
-  P/S motion cartoon) goes under **Animations**.
-- **Every card gets a picture**, prototypes included. Add a draw function for the app to
+- One rule sorts that page: **every app with a hub goes in the list at the top, except
+  prototypes**, in the same order as the Apps menu, even if it uses no real data. Under
+  **Animations** comes only an animation with no hub (the P/S motion cartoon). **In
+  development** comes last.
+- **A row**, in this order (copy one from the page). The rows sit inside
+  `<div class="app-rows" markdown>`; their style is in `docs/stylesheets/extra.css`.
+    - The name in bold: `- **<App>**`.
+    - Its picture (next point).
+    - One line: a tag in italics that says whether it uses real data (*Real data.* or
+      *Made-up waves: a cartoon.*), then what students do, in one sentence.
+    - The **Open** and **Guide** buttons on one line. Each has an `aria-label` that names the
+      app, so a screen reader hears more than "Open":
+      `[Open](../app/<slug>/index.html){ .md-button .md-button--primary aria-label="Open <App>" } [Guide](<slug>.md){ .md-button aria-label="<App> guide" }`.
+    - A closed **More** with the rest: `??? app-more "More<span class='app-sr'> about <App></span>"`
+      (the hidden words name the app for screen readers). Inside, indented, the full data line
+      in italics (*Real data: seismograms from Utah stations.* or *No real data: a cartoon.*),
+      then a short description with links to its warm-up or its science page.
+- **Every row gets a picture**, prototypes included. Add a draw function for the app to
   `tools/figures/site-graphics.mjs` (drawn from what the app shows, with its own `lib/` code;
   real data only from records stored with the site, never from Raspberry Shake servers), run
   `node tools/figures/site-graphics.mjs`, and put `--8<-- "img/graphics/thumb-<slug>.svg"` on its
-  own paragraph right under the card's bold title. A home-page `icon-<slug>.svg` is needed only
+  own paragraph right under the row's bold title. A home-page `icon-<slug>.svg` is needed only
   for apps listed on the home page's Apps card. Keep each file one line with no trailing newline.
 - An app that is still being tested by adults goes under **In development: please test**
-  instead. See [Prototypes](#in-development) for what it needs and how it moves up.
+  instead, the last section of the page. See [Prototypes](#in-development) for what it needs
+  and how it moves up.
 - **Every app folder must be on that page.** Each folder in `docs/app/` that holds an
   `index.html` needs a Markdown link containing `../app/<slug>/` on `apps/index.md`. That
   includes animations embedded in a science page, which have no hub of their own (the P/S
@@ -161,7 +173,7 @@ controller:
   device's, and redraws when it changes;
 - give `body.embed` page styles that fill the frame.
 
-The embedded app still needs its card on the All apps page ([step 3](#app-list)).
+The embedded app still needs its row on the All apps page ([step 3](#app-list)).
 More in [Animations in a docs page](architecture.md#animations-in-a-docs-page).
 
 ## 11. Checks
@@ -169,7 +181,7 @@ More in [Animations in a docs page](architecture.md#animations-in-a-docs-page).
 From the repository root, both must pass:
 
 ```bash
-npm test                      # unit tests, sample checks, links from the apps into the docs, the app list, card pictures
+npm test                      # unit tests, sample checks, links from the apps into the docs, the app list, row pictures
 mkdocs build --strict         # the site, including links and #anchors between pages
 ```
 
@@ -196,13 +208,18 @@ An app enters when it runs end to end on the deployed site and Gus wants it trie
   `docs/app/phone-bench/index.html`.
 - **A hub page** (the guide, as in step 2) with the "At a glance" box. Its "For teachers"
   line says there is no card yet, for example "none yet: a prototype, being tested".
-- **A card** in the In development section of All apps. The name in bold, then a line in
-  italics that marks it a prototype and says what data it uses (*Prototype, for adult
-  testers. No station data: it reads this device's own sensors.*). Then a short description,
-  a **Test:** line (what to try, on which devices) and a **Send:** line (how to send results
-  to Gus; the site collects nothing). Then the **Open** button, and the guide link on its own
-  line under it. Link only this app and its own guide in that section: the tests read every
-  `<slug>.md` link there (with no `#section`) as a prototype's hub.
+- **A row** in the In development section of All apps, like any other ([step 3](#app-list)),
+  with three differences:
+    - its line's tag starts with *Prototype.* (*Prototype. Real data.*);
+    - its More reads `"More, and what to test<span class='app-sr'> on <App></span>"`;
+    - inside the More: the full prototype line in italics (*Prototype, being tested. No
+      station data: it reads this device's own sensors.*), a short description, then a
+      **Test:** line (what to try, on which devices) and a **Send:** line (how to send results
+      to Gus; the site collects nothing).
+
+    Link only this app and its own guide in that section: the tests read every `<slug>.md`
+    link there (with no `#section`) as a prototype's hub. The section is the last on the page
+    and runs to its end, so the same goes for anything after it.
 - **A menu entry** under **Apps › In development** in `mkdocs.yml`.
 
 It does not need yet: an activity card, a section in the standards crosswalk, rows on the
@@ -212,9 +229,9 @@ Teachers page, or "Used in" lines on science pages (steps 4 and 5).
 
 Gus decides, after the testers' feedback and the trials the app serves. Then:
 
-1. Move its card from In development into the top grid, in Apps-menu order. Replace the
-   prototype line with the real data or no real data line, and drop the **Test:** and
-   **Send:** lines.
+1. Move its row from In development up into the list at the top, in Apps-menu order. Give it
+   the real data or made-up waves tag and plain "More", put the real data or no real data
+   line inside its More, and drop the **Test:** and **Send:** lines.
 2. Remove the Prototype badge from its top bar.
 3. Move its `nav:` entry out of **Apps › In development**, up into **Apps**.
 4. Do steps 4 to 6: at least one activity card (and the hub's "For teachers" line), its
@@ -224,7 +241,7 @@ The tests then hold it to the full rules.
 
 ### Dropping
 
-Delete the app folder, its code, its hub, its `nav:` entry and its card. Add a redirect stub
+Delete the app folder, its code, its hub, its `nav:` entry and its row on All apps. Add a redirect stub
 ([Renaming an app](#renaming-an-app)) only if its address was shared widely.
 
 ### Prototype tabs { #prototype-tabs }
@@ -252,19 +269,18 @@ A prototype tab needs:
   steps, and its teacher notes in a subsection (`{ #e-teachers }`) until it has an activity
   card. The hub's "At a glance" box mentions it, and its "For teachers" line says there is no
   card yet ("E: none yet, a prototype; its teacher notes").
-- **A card** in the In development section of All apps, like a prototype app's (the prototype
-  line in italics, a description, **Test:** and **Send:**). Its **Open** button goes to the app
-  page with the tab in the query, and its guide link to the hub section:
+- **A row** in the In development section of All apps, like a prototype app's (*Prototype.*
+  tag; in its More the prototype line, a description, **Test:** and **Send:**). Its **Open**
+  button goes to the app page with the tab in the query, and its **Guide** button to the hub
+  section:
 
     ```markdown
-    [Open investigation E](../app/quake-explorer/index.html?event=uu80162166&inv=E){ .md-button .md-button--primary }
-
-    [Investigation E in the Quake Explorer guide](quake-explorer.md#e)
+    [Open](../app/quake-explorer/index.html?event=uu80162166&inv=E){ .md-button .md-button--primary aria-label="Open investigation E" } [Guide](quake-explorer.md#e){ .md-button aria-label="Investigation E in the Quake Explorer guide" }
     ```
 
     `inv=<tab>` makes the first link a tab, not a prototype app; `<hub>.md#<anchor>` makes the
-    second a hub section, not a prototype hub. The app keeps its own card in the top grid, which
-    may say that one more investigation is in development.
+    second a hub section, not a prototype hub. The app keeps its own row in the list at the
+    top, whose More may say that one more investigation is in development.
 - **No menu entry** of its own: the hub is already in the Apps menu.
 
 Like a prototype app, it needs no activity card, crosswalk section or Teachers rows yet. A
@@ -274,19 +290,21 @@ E", marked as a prototype).
 **Graduating a tab:**
 
 1. Remove its badges (every one marked `data-prototype-tab="<tab>"`).
-2. Remove its card from In development; the app's card in the top grid covers it (update its
-   description).
+2. Remove its row from In development; the app's row at the top covers it (update its line
+   and its More).
 3. Add its activity card (step 5 and [Adding an activity card](adding-a-card.md)), its
    standards in the app's crosswalk section and its Teachers rows. In the hub, drop
    "(prototype)" and the warning box, move the teacher notes into the card and update the
    "For teachers" line; update the science page's "Used in" line.
 
-**Dropping a tab:** remove its tab button and panel, its code, its hub section and its card.
+**Dropping a tab:** remove its tab button and panel, its code, its hub section and its row on
+All apps.
 
 ### What the tests check
 
 The tests read the prototypes from the In development section of All apps (from its heading to
-the next `## ` heading; the parser is `tests/helpers/prototypes.js`). There, a link to an app
+the next `## ` heading or, as now, the end of the page; the parser is
+`tests/helpers/prototypes.js`). Links inside a closed More count too. There, a link to an app
 page names a prototype app, unless it has `inv=<tab>` in its query: then it names a prototype
 tab of that app. A link to `<slug>.md` names a prototype hub, and a link to
 `<slug>.md#<anchor>` a tab's guide section.
@@ -297,12 +315,13 @@ tab of that app. A link to `<slug>.md` names a prototype hub, and a link to
   prototype must be on the All apps page.
 - `tests/app-list.test.js`, for each prototype tab: the app page exists and is not also listed
   as a whole prototype app; it has a `<button id="tab-<tab>">` with a badge marked
-  `data-prototype-tab="<tab>"` inside; the card links the hub section `<app>.md#<tab in lower
+  `data-prototype-tab="<tab>"` inside; the row links the hub section `<app>.md#<tab in lower
   case>`, and the hub has a heading with that anchor. In a finished app, a Prototype badge
   without `data-prototype-tab`, or naming a tab that is not listed, fails (after graduating,
   drop the badge).
-- `tests/site-graphics.test.js`: every card on All apps, prototypes too, has a `thumb-*.svg`
-  right under its title; every graphic in `docs/img/graphics/` is used and is one line.
+- `tests/site-graphics.test.js`: every row on All apps (in a `<div class="app-rows">`),
+  prototypes too, has a `thumb-*.svg` right under its title; every graphic in
+  `docs/img/graphics/` is used and is one line.
 - `tests/teacher-cards.test.js`: prototypes need no activity card. Their hubs still need the
   "At a glance" box with a "For teachers" line, and any card that line lists must name the
   app.
@@ -323,7 +342,7 @@ Quake Waves was renamed this way (its old folder was `wave-animation`):
       `?embed=1` and the `#hash`, so old iframes keep working;
     - a `<noscript>` meta refresh, a canonical link and a visible link, for browsers without
       JavaScript.
-3. Update every link to the old address: the card on `apps/index.md`, iframes in docs pages,
+3. Update every link to the old address: the row on `apps/index.md`, iframes in docs pages,
    the hub's **Open** button, the hub's `nav:` entry if the hub is renamed too, and the code
    tree in [Architecture](architecture.md). The checks in step 11 find most of them.
 

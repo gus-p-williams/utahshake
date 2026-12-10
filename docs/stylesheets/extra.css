@@ -78,94 +78,66 @@
   color: var(--md-default-fg-color--light);
 }
 
-/* ---- Prototype layouts for the All apps page (session D18-apps-layout, Phase 0) -------------
-   Used only by the option pages in docs/layouts/ (class names start with "al-", for "apps
-   layout"). Phase 1 keeps the chosen option's rules and deletes the rest. */
+/* ---- The All apps page (docs/apps/index.md): one row per app ---------------------------------
+   Chosen by Gus from four prototype layouts (session D18-apps-layout). Each row: the picture,
+   the name, one line, Open and Guide buttons, and a closed "More" with the rest. The rows sit
+   in <div class="app-rows" markdown>; see docs/developers/adding-an-app.md#app-list. */
 
-/* Text for screen readers only. */
-.md-typeset .al-sr {
+/* Text for screen readers only (the app's name after "More"). */
+.md-typeset .app-sr {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-/* A small data tag at the start of a one-line description ("Real data.", "Prototype."). */
-.md-typeset .al-cards em:first-child,
-.md-typeset .al-list em:first-child { color: var(--md-default-fg-color--light); }
+/* The data tag at the start of a row's line ("Real data.", "Prototype."), muted. */
+.md-typeset .app-rows em:first-child { color: var(--md-default-fg-color--light); }
 
-/* Compact buttons in the B, C and D layouts. */
-.md-typeset .al-cards .md-button,
-.md-typeset .al-list .md-button {
+/* Compact Open and Guide buttons. */
+.md-typeset .app-rows .md-button {
   padding: .3em 1.1em;
   margin: 0 .3rem .2rem 0;
   font-size: .7rem;
 }
 /* The outlined Guide button takes the link color, which Material lightens in dark mode (its
    default, the primary indigo, is too dark on the dark background). */
-.md-typeset .al-cards .md-button:not(.md-button--primary),
-.md-typeset .al-list .md-button:not(.md-button--primary) { color: var(--md-typeset-a-color); }
+.md-typeset .app-rows .md-button:not(.md-button--primary) { color: var(--md-typeset-a-color); }
 
-/* The "More" toggle of options B and D (pymdownx.details:  ??? al-more "More").
+/* The "More" toggle (pymdownx.details:  ??? app-more "More<span class='app-sr'> about X</span>").
    A plain link-colored line with Material's chevron on the left; no box, no icon. */
-.md-typeset details.al-more {
+.md-typeset details.app-more {
   border: 0; box-shadow: none; background: none;
   margin: .1rem 0 0; padding: 0;
   font-size: inherit;
 }
-.md-typeset details.al-more > summary {
+.md-typeset details.app-more > summary {
   background: none; border: 0; min-height: 0;
   margin: 0; padding: .15rem 0 .15rem 1.1rem;
   font-weight: normal; font-size: .7rem;
   color: var(--md-typeset-a-color);
 }
-.md-typeset details.al-more > summary::before { display: none; }
-.md-typeset details.al-more > summary::after { left: 0; right: auto; top: .25rem; width: .9rem; height: .9rem; }
-.md-typeset details.al-more > summary:hover { color: var(--md-accent-fg-color); }
-.md-typeset details.al-more > :last-child { margin-bottom: .3rem; }
-.md-typeset details.al-more > p { margin: .4em 0; }
+.md-typeset details.app-more > summary::before { display: none; }
+.md-typeset details.app-more > summary::after { left: 0; right: auto; top: .25rem; width: .9rem; height: .9rem; }
+.md-typeset details.app-more > summary:hover { color: var(--md-accent-fg-color); }
+.md-typeset details.app-more > :last-child { margin-bottom: .3rem; }
+.md-typeset details.app-more > p { margin: .4em 0; }
 
-/* A. Index strip: one small tile per app (picture over title) at the top of the page; the
-   whole tile is the link to the app's full card below. */
-.md-typeset .al-strip > ul {
-  list-style: none; margin: 1em 0 1.4em; padding: 0;
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr)); gap: .45rem;
-}
-.md-typeset .al-strip > ul > li {
-  position: relative; margin: 0; padding: .3rem .3rem .35rem;
-  display: flex; flex-direction: column; gap: .25rem;
-  border: .05rem solid var(--md-default-fg-color--lightest); border-radius: .2rem;
-  font-size: .64rem; line-height: 1.25;
-}
-.md-typeset .al-strip > ul > li:hover,
-.md-typeset .al-strip > ul > li:focus-within { border-color: var(--md-accent-fg-color); }
-.md-typeset .al-strip > ul > li > p { margin: 0; }
-.md-typeset .al-strip > ul > li > p:has(> svg) { order: -1; }
-.md-typeset .al-strip a { font-weight: 700; }
-.md-typeset .al-strip a::after { content: ""; position: absolute; inset: 0; } /* whole tile clicks */
-.md-typeset .al-strip .al-tag { display: block; color: var(--md-default-fg-color--light); font-weight: normal; }
-/* The card a tile jumps to gets an outline. */
-.md-typeset .grid.cards > ul > li:has(strong[id]:target) { border-color: var(--md-accent-fg-color); }
-
-/* B. Compact cards: the grid cards as they are, with less text and the buttons side by side. */
-.md-typeset .grid.cards.al-cards > ul > li > p { margin: .5em 0; }
-
-/* C and D. Compact list: one row per app. Narrow (phones): the picture beside the title, then
-   the line and the buttons at full width. Wide: the picture on the left, the buttons on the
-   right. */
-.md-typeset .al-list { container-type: inline-size; }
-.md-typeset .al-list > ul { list-style: none; margin: .6em 0 1.2em; padding: 0; }
-.md-typeset .al-list > ul > li {
+/* The rows. Narrow (phones): the picture beside the name, then the line, the buttons and More
+   at full width. Wide: the picture on the left, the buttons on the right. */
+.md-typeset .app-rows { container-type: inline-size; }
+.md-typeset .app-rows > ul { list-style: none; margin: .6em 0 1.2em; padding: 0; }
+.md-typeset .app-rows > ul > li {
   margin: 0; padding: .55rem 0;
   border-bottom: .05rem solid var(--md-default-fg-color--lightest);
   display: grid; grid-template-columns: 6rem 1fr; column-gap: .8rem; row-gap: .3rem; align-items: center;
 }
-.md-typeset .al-list > ul > li:first-child { border-top: .05rem solid var(--md-default-fg-color--lightest); }
-.md-typeset .al-list > ul > li > * { grid-column: 1 / -1; margin: 0; }
-.md-typeset .al-list > ul > li > p:first-child { grid-column: 2; grid-row: 1; }
-.md-typeset .al-list > ul > li > p:has(> svg) { grid-column: 1; grid-row: 1; }
+.md-typeset .app-rows > ul > li:first-child { border-top: .05rem solid var(--md-default-fg-color--lightest); }
+.md-typeset .app-rows > ul > li > * { grid-column: 1 / -1; margin: 0; }
+.md-typeset .app-rows > ul > li > p:first-child { grid-column: 2; grid-row: 1; }
+.md-typeset .app-rows > ul > li > p:has(> svg) { grid-column: 1; grid-row: 1; }
 @container (min-width: 34rem) {
-  .md-typeset .al-list > ul > li { grid-template-columns: 8rem 1fr auto; row-gap: .15rem; align-items: start; }
-  .md-typeset .al-list > ul > li > * { grid-column: 2; }
-  .md-typeset .al-list > ul > li > p:has(> svg) { grid-column: 1; grid-row: 1 / span 3; margin-top: .15rem; }
-  .md-typeset .al-list > ul > li > p:has(> .md-button) { grid-column: 3; grid-row: 1 / span 2; white-space: nowrap; }
-  .md-typeset .al-list > ul > li > details { grid-column: 2 / -1; }
+  .md-typeset .app-rows > ul > li { grid-template-columns: 8rem 1fr auto; row-gap: .15rem; align-items: start; }
+  .md-typeset .app-rows > ul > li > * { grid-column: 2; }
+  .md-typeset .app-rows > ul > li > p:has(> svg) { grid-column: 1; grid-row: 1 / span 3; margin-top: .15rem; }
+  .md-typeset .app-rows > ul > li > p:has(> .md-button) { grid-column: 3; grid-row: 1 / span 2; white-space: nowrap; }
+  .md-typeset .app-rows > ul > li > details { grid-column: 2 / -1; }
 }

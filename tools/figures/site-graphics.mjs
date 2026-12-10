@@ -1,5 +1,5 @@
 // Small graphics for the site's index pages (session D15-web-design): a picture of each app
-// for the All apps cards (and square versions for the home page), and a quiet graphic for
+// for the All apps rows (and square versions for the home page), and a quiet graphic for
 // the top of the home page.
 //
 //   node tools/figures/site-graphics.mjs
@@ -516,7 +516,7 @@ function homeBanner(w, h, { tSec = 20, sta = 'WCU' } = {}) {
 }
 
 // ---------------------------------------------------------------------------------------
-const THUMB = { w: 300, h: 96 };   // a picture on each All apps card
+const THUMB = { w: 300, h: 96 };   // a picture on each All apps row
 const ICON = { w: 64, h: 64 };     // small square ones beside the apps on the home page
 const BANNER = { w: 760, h: 132 }; // under the home page's first paragraph
 // [file name, draw, also an icon for the home page?]

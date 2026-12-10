@@ -166,6 +166,38 @@ test('prototype check: links in the In development section are prototypes; the t
   assert.deepEqual(prototypes(md.slice(0, md.indexOf('</div>')).join('\n')), { apps: [], hubs: [], tabs: [], guides: [] });
 });
 
+test('prototype check: In development as the last section runs to the end of the page, More boxes included', () => {
+  // The real page's order (D18-apps-layout): the apps, Animations, then In development last.
+  const md = [
+    '# All apps', '',
+    '<div class="app-rows" markdown>', '',
+    '- **Top app**', '',
+    '    [Open](../app/top-app/index.html){ .md-button } [Guide](top-app.md){ .md-button }', '',
+    '    ??? app-more "More<span class=\'app-sr\'> about Top app</span>"', '',
+    '        A warm-up for [Proto app](proto-app.md).', '',
+    '</div>', '',
+    '## Animations', '',
+    '<div class="app-rows" markdown>', '',
+    '- **Cartoon**', '',
+    '    [Open](../app/cartoon/index.html){ .md-button } [Seismic waves](../theory/waves.md#two-body-waves){ .md-button }', '',
+    '</div>', '',
+    '## In development: please test { #in-development }', '',
+    '<div class="app-rows" markdown>', '',
+    '- **Proto app**', '',
+    '    [Open](../app/proto-app/index.html){ .md-button } [Guide](proto-app.md){ .md-button }', '',
+    '    ??? app-more "More, and what to test<span class=\'app-sr\'> on Proto app</span>"', '',
+    '        **Test:** on a laptop. [Its science](../theory/waves.md)', '',
+    '- **Big App E: How big?**', '',
+    '    [Open](../app/big-app/index.html?event=x1&inv=E){ .md-button } [Guide](big-app.md#e){ .md-button }', '',
+    '</div>', '',
+    '*Data: see [Our stations and data](../theory/stations.md).*',
+  ].join('\n');
+  assert.deepEqual(prototypes(md), {
+    apps: ['proto-app'], hubs: ['proto-app'], tabs: [{ app: 'big-app', tab: 'E' }], guides: ['big-app#e'],
+  });
+  assert.deepEqual(unlisted(['top-app', 'cartoon', 'proto-app', 'big-app'], markdownLinks(md)), []);
+});
+
 test('prototype tab check: an app link with inv=<tab> names a tab, and <hub>.md#<anchor> its guide, not a hub', () => {
   const md = [
     '## In development: please test { #in-development }', '',
