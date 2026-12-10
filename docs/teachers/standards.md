@@ -93,6 +93,30 @@ investigation E uses it as a prototype, being tested; its
 | [CS 9/10.DA.3](https://Schools.Utah.gov/cte/_cte/computer/612ComputerScienceStandards.pdf) | "Make it": students plot each station's swing against distance from a CSV |
 | [CS 11/12.DA.1](https://Schools.Utah.gov/cte/_cte/computer/612ComputerScienceStandards.pdf) | "Make it": students fit their own fading curve to the data and compare it with Richter's |
 
+## Aftershock Lab (Python notebook, prototype) { #aftershock-lab }
+
+Notebook: [Aftershock Lab](../apps/aftershock-lab.md), the aftershocks of the 2020 Magna M5.7
+quake from the USGS catalog. A prototype, being tested, with no activity card yet; these are the
+standards it is meant to serve.
+
+| Standard | Where it shows up |
+| --- | --- |
+| [ESS.4.1](https://www.uen.org/core/core.do?courseNum=3601) | What an aftershock forecast says and doesn't: next-day forecasts scored against what happened, the chance of another M4 or M5 in the next week, and a two-sentence answer to a town council |
+| [CS 9/10.DA.3](https://Schools.Utah.gov/cte/_cte/computer/612ComputerScienceStandards.pdf) | The map, magnitude against log time, the frequency–magnitude chart and the forecast chart are all made from one list of quakes |
+| [CS 11/12.DA.1](https://Schools.Utah.gov/cte/_cte/computer/612ComputerScienceStandards.pdf) | Students fit two models to data (Gutenberg–Richter and Omori), test how their choices change the answer, and score a forecast against a simple baseline ("tomorrow like today") |
+
+## Find the school day in the noise (Python notebook, prototype) { #school-day-noise }
+
+Notebook: [Find the school day in the noise](../apps/school-day-noise.md), a practice week of
+ground motion at HEB near Heber City. A prototype, being tested, with no activity card yet;
+these are the standards it is meant to serve.
+
+| Standard | Where it shows up |
+| --- | --- |
+| [PHYS.4.1](https://www.uen.org/core/core.do?courseNum=3642) | Which frequencies people make; a filter as a choice of frequencies; the instrument's response depends on frequency; spectra of night and day hours |
+| [CS 9/10.DA.3](https://Schools.Utah.gov/cte/_cte/computer/612ComputerScienceStandards.pdf) | The week as a line and as a small carpet; the spectra against reference curves |
+| [CS 11/12.DA.1](https://Schools.Utah.gov/cte/_cte/computer/612ComputerScienceStandards.pdf) | A rule ("the day starts at the first hour at least 3 times the quiet level") is a model: students test it on weekends, other weeks and other thresholds, keeping track of units |
+
 ## Science and engineering practices
 
 Quake Locator is built around the practices that SEEd standards share:

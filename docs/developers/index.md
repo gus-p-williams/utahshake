@@ -14,6 +14,7 @@ Students and teachers who only want to use the apps can skip this section: start
 | [Adding an app](adding-an-app.md) | A checklist so a new app fits the site: hub page, All apps row, top bar, shared page helpers, renaming an app |
 | [Adding an activity card](adding-a-card.md) | The card template ("At a glance" box and sections) and the checklist that links a new card into the hubs, the Teachers catalog and the standards |
 | App notes: [Quake Locator](wave-race.md) · [Quake Explorer](quake-explorer.md) | How one app works inside, for apps with internals worth explaining |
+| [Python notebooks](notebooks.md) | How the notebooks, their checks, JupyterLite (Python in the browser), Colab and Binder fit together; updating the pinned versions; where the saved data came from |
 
 ## Preview locally
 

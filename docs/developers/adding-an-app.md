@@ -231,6 +231,10 @@ An app enters when it runs end to end on the deployed site and Gus wants it trie
     heading (Coming next), or to the end of the page if there is none.
 - **A menu entry** under **Apps › In development** in `mkdocs.yml`.
 
+A **Python notebook** enters the same way, but it has no app page or top bar: the row's Open
+button opens it in JupyterLite (`../lab/…`) or Colab, and its hub carries the run buttons. Its
+files, checks and links are in [Python notebooks](notebooks.md#adding-a-notebook).
+
 It does not need yet: an activity card, a section in the standards crosswalk, rows on the
 Teachers page, or "Used in" lines on science pages (steps 4 and 5).
 

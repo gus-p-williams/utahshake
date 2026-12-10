@@ -85,6 +85,10 @@ docs/app/
   data/traveltimes-iasp91.json  Earth-model travel times for distant quakes
   data/notes/heb-example.json   the School Shake Viewer's example notes (bell times in Heber City)
   data/uhsn-demo/v1/       a test folder in the UHSN data layout (tools/uhsn-test/make-tree.mjs --demo)
+docs/notebooks/            the Python notebooks (prototypes; notebooks.md): aftershock-lab.ipynb, school-day-noise.ipynb,
+                           data/ (their saved copies), requirements.txt (pinned versions)
+docs/lab/notebooks/index.html  a placeholder so links to JupyterLite resolve; the build puts JupyterLite at site/lab/
+binder/                    requirements.txt and runtime.txt for Binder (mybinder.org)
 tests/                     node --test, including real-data checks on the sample
   doc-links.test.js        links in the app pages and raw HTML reach real pages of the site
   app-list.test.js         every app folder is listed on the All apps page (docs/apps/index.md); prototypes
@@ -103,6 +107,8 @@ tests/                     node --test, including real-data checks on the sample
   qe-notes-credits.test.js Quake Explorer's per-quake station notes and the iasp91 credit
   magnitude.test.js        the Wood-Anderson module, Richter's table, our swings against UUSS's stored amplitudes
   qe-magnitude.test.js     Quake Explorer E on the offline samples: stations, marks, the curve, the Check, the Kanosh pair
+  notebooks.test.js        the notebooks without Python: no outputs, credits, pins, saved copies, figures,
+                           key numbers on the hub pages, links to JupyterLite, Colab and Binder
 tools/
   vendor/                  esbuild script that regenerates docs/app/vendor/
   samples/fetch-sample.mjs bundles a quake for offline use
@@ -115,6 +121,8 @@ tools/
   serve.mjs                tiny local server for docs/ (apps only, no MkDocs build; Range and CORS)
   site-check.mjs           every page of the built site in headless Chrome at three widths
   phone-bench-check.mjs    Phone Bench in headless Chrome: made-up phone, emulated sensors, fake microphone
+  notebooks/               the notebooks' checks (check.py), their pictures (figures.py), the JupyterLite build
+                           (build_lite.py) and its browser check (lite-check.mjs); see notebooks.md
 ```
 
 The list of apps students see is the **All apps** page, `docs/apps/index.md`, built by MkDocs

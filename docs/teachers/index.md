@@ -111,6 +111,7 @@ doesn't load, the network is blocking them. You have two options:
     | `earthquake.usgs.gov` | Quake list, official locations and analyst picks |
     | `tile.openstreetmap.org` | The background map |
     | `gus-p-williams.github.io` | This site and the apps themselves |
+    | `cdn.jsdelivr.net`, `pypi.org`, `files.pythonhosted.org` | Python in the browser, for the [Aftershock Lab](../apps/aftershock-lab.md) notebook (a prototype) |
 
 ### Send everyone to the same quake
 

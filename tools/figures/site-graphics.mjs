@@ -9,7 +9,8 @@
 // lib/wiggle.js, lib/wave-motion.js, lib/bench.js and Quake Explorer E's magnitude-data.js.
 // Real records are University of Utah stations (network UU) stored with the site: the
 // Junction M3.3 offline samples (docs/app/data/samples/) and the HEB test day
-// (docs/app/data/uhsn-demo/). Nothing comes from Raspberry Shake. The pages that show a
+// (docs/app/data/uhsn-demo/). The two notebooks' pictures come from the notebooks' own run on
+// their saved data (USGS ComCat; UU through EarthScope). Nothing comes from Raspberry Shake. The pages that show a
 // real-data graphic credit it in a caption.
 //
 // Output: docs/img/graphics/*.svg, one line each, with no colors of their own beyond fallbacks:
@@ -446,6 +447,49 @@ function schoolPulse(w, h) {
 }
 
 // ---------------------------------------------------------------------------------------
+// The two Python notebooks. What they draw comes from the notebooks' own run on their saved
+// data (tools/figures/data/notebook-thumbs.json, written by tools/notebooks/figures.py).
+const NB = JSON.parse(fs.readFileSync(new URL('data/notebook-thumbs.json', import.meta.url)));
+
+// Aftershock Lab: Magna 2020's aftershocks per day against days after the main quake, both on
+// log scales (dots), with the notebook's fitted Omori curve (red line).
+function aftershockLab(w, h) {
+  const { rate, omori } = NB['aftershock-lab'];
+  const pad = 8;
+  const lt = (t) => Math.log10(t);
+  const all = [...rate, ...omori];
+  const [t0, t1] = [Math.min(...all.map((r) => lt(r[0]))), Math.max(...all.map((r) => lt(r[0])))];
+  const [r0, rTop] = [Math.min(...all.map((r) => lt(r[1]))), Math.max(...all.map((r) => lt(r[1])))];
+  const X = (t) => pad + ((lt(t) - t0) / (t1 - t0)) * (w - 2 * pad);
+  const Y = (r) => h - pad - ((lt(r) - r0) / (rTop - r0)) * (h - 2 * pad);
+  const b = [rect(0, 0, w, h, 'pa')];
+  for (let d = Math.ceil(t0); d <= Math.floor(t1); d++) {     // one faint line per factor of 10 in time
+    b.push(line([[X(10 ** d), pad / 2], [X(10 ** d), h - pad / 2]], 'gr', 0.5));
+  }
+  b.push(line(omori.map(([t, r]) => [X(t), Y(r)]), 's', 1.6, 'stroke-linejoin="round"'));
+  for (const [t, r] of rate) b.push(dot(X(t), Y(r), w < 100 ? 1.6 : 2.2, 'tf'));
+  return b.join('');
+}
+
+// Find the school day in the noise: the week at HEB as a 7-day by 24-hour grid; the darker a
+// cell, the more times the night-time quiet level that hour was (2–8 Hz).
+function schoolDayNoise(w, h) {
+  const rows = NB['school-day-noise'].times_quiet;
+  const pad = 6;
+  const gap = 1;
+  const cw = (w - 2 * pad) / 24;
+  const ch = (h - 2 * pad) / rows.length;
+  const lo = Math.log10(1);
+  const hi = Math.log10(15);
+  const b = [rect(0, 0, w, h, 'pa')];
+  rows.forEach((row, d) => row.forEach((v, hr) => {
+    const f = Math.min(1, Math.max(0, (Math.log10(v) - lo) / (hi - lo)));
+    b.push(`<rect class="sf" x="${r1(pad + hr * cw + gap / 2)}" y="${r1(pad + d * ch + gap / 2)}" width="${r1(cw - gap)}" height="${r1(ch - gap)}" fill="${F.s}" fill-opacity="${(0.06 + 0.94 * f).toFixed(2)}"/>`);
+  }));
+  return b.join('');
+}
+
+// ---------------------------------------------------------------------------------------
 // The seismogram in the home banner: the Junction M3.3 at WCU, the Millard stand-in, 77 km
 // away, 1–10 Hz (the apps' filter), with the analysts' P (blue) and S (red) picks.
 function homeSeismogram(w, h, { sta = 'WCU' } = {}) {
@@ -530,6 +574,8 @@ const apps = [
   ['phone-bench', phoneBench, false],
   ['shake-viewer', shakeViewer, false],
   ['wave-motion', waveMotion, false],
+  ['aftershock-lab', aftershockLab, false],
+  ['school-day-noise', schoolDayNoise, false],
 ];
 for (const [name, draw, icon] of apps) {
   write(`thumb-${name}.svg`, svg(THUMB.w, THUMB.h, draw(THUMB.w, THUMB.h), { kind: 'thumb' }));

@@ -103,8 +103,8 @@ waves that show one idea clearly; **More** under it tells the rest. After the ap
 
 ## In development: please test { #in-development }
 
-These apps, and one investigation inside Quake Explorer, are prototypes. They are here for Gus,
-Dale and Cleat to try before they are ready for classrooms. Each one's **More** says what to
+These apps, two Python notebooks and one investigation inside Quake Explorer are prototypes.
+They are here for Gus, Dale and Cleat to try before they are ready for classrooms. Each one's **More** says what to
 test. Send what you find to Gus by email. The site collects nothing: your results stay on your
 device until you send them.
 
@@ -193,6 +193,59 @@ device until you send them.
 
         **Send:** an email to Gus: what was clear, what was confusing, how long it took, and
         your curve's magnitude against the University of Utah's.
+
+- **Aftershock Lab**
+
+    --8<-- "img/graphics/thumb-aftershock-lab.svg"
+
+    *Prototype. Real data. A Python notebook that runs in your browser.* How fast the 2020
+    Magna aftershocks died away, and forecasts to score.
+
+    [Open](../lab/notebooks/index.html?path=aftershock-lab.ipynb){ .md-button .md-button--primary aria-label="Open Aftershock Lab in your browser" } [Guide](aftershock-lab.md){ .md-button aria-label="Aftershock Lab guide" }
+
+    ??? app-more "More, and what to test<span class='app-sr'> on Aftershock Lab</span>"
+
+        *Prototype, being tested. Real data: 2,533 quakes from the USGS catalog. A Python
+        notebook: it runs in the browser, with no account and nothing to install.*
+
+        Students use the real list of quakes after the 2020 Magna earthquake to find which
+        quakes the network caught, measure how many small quakes come for each big one (the
+        b-value), fit Omori's law for how fast aftershocks die away, then forecast each next
+        day and score their forecasts. Two class periods. Its guide also offers Colab and a
+        download.
+
+        **Test:** on a Chromebook or laptop, on a school network if you can. Press Open and
+        time how long Python takes to load (up to a minute the first time). Run every cell
+        (Run › Run All Cells): do all the plots appear? Try one Try this box.
+
+        **Send:** an email to Gus: the device and network, the load time, and anything that was
+        confusing or broke.
+
+- **Find the school day in the noise**
+
+    --8<-- "img/graphics/thumb-school-day-noise.svg"
+
+    *Prototype. Real data. A Python notebook that needs Colab or Binder.* A week of shaking
+    near Heber City, in real units: when does the working day start?
+
+    [Open in Colab](https://colab.research.google.com/github/gus-p-williams/utahshake/blob/main/docs/notebooks/school-day-noise.ipynb){ .md-button .md-button--primary aria-label="Open Find the school day in the noise in Colab" } [Guide](school-day-noise.md){ .md-button aria-label="Find the school day in the noise guide" }
+
+    ??? app-more "More, and what to test<span class='app-sr'> on Find the school day in the noise</span>"
+
+        *Prototype, being tested. Real data: a week of University of Utah station HEB. A
+        Python notebook with ObsPy: it runs in Google Colab, in Binder, or on a computer with
+        Python, not in the browser alone.*
+
+        Students download a week of ground shaking, remove the instrument's response to get
+        the ground's speed in nanometers per second, and find when the working day starts and
+        ends with a rule they can test. Practice for School Pulse and, later, for each school's
+        own Shake. One or two class periods. Its guide has the Binder button and a download.
+
+        **Test:** in Colab if you have a Google account, or in Binder from the guide. Time the
+        start and the whole run (about 3 minutes). Do the numbers match the guide?
+
+        **Send:** an email to Gus: which route you used, the times, any warning text, and
+        anything that was confusing or broke.
 
 </div>
 
