@@ -21,7 +21,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { APP_LIST as APP_LIST_URL, lf, markdownLinks, prototypes, sitePrototypes } from './helpers/prototypes.js';
+import { APP_LIST as APP_LIST_URL, lf, markdownLinks, prototypes, sitePrototypes, stripCode } from './helpers/prototypes.js';
 
 const APP_DIR = fileURLToPath(new URL('../docs/app/', import.meta.url));
 const APP_LIST = fileURLToPath(APP_LIST_URL);
@@ -46,6 +46,40 @@ function appFolders(dir) {
 
 /** Folders in `folders` that no link in `links` points to. */
 const unlisted = (folders, links) => folders.filter((name) => !links.some((l) => l.includes(`../app/${name}/`)));
+
+/**
+ * The order of the All apps page (docs/developers/adding-an-app.md#app-list): the apps, then
+ * Animations, then In development, the last section of apps you can open. Only "## Coming next"
+ * (planned apps with no guide yet) may follow In development; it comes last, and it has nothing
+ * to open: no Open buttons (.md-button) and no links to app pages (../app/). Returns the
+ * problems found ([] if none). Comments and code are ignored.
+ */
+function orderProblems(md) {
+  const lines = stripCode(md).split('\n');
+  const heads = [];
+  lines.forEach((line, i) => {
+    const m = /^##\s+(.*?)\s*(?:\{[^}]*\})?\s*$/.exec(line);
+    if (m) heads.push({ i, name: m[1] });
+  });
+  const isNext = (h) => /^Coming next$/i.test(h.name);
+  const problems = [];
+  const dev = heads.findIndex((h) => /^In development\b/i.test(h.name));
+  if (dev >= 0) {
+    for (const h of heads.slice(dev + 1).filter((x) => !isNext(x))) {
+      problems.push(`"## ${h.name}" comes after In development: only "## Coming next" may follow it`);
+    }
+  }
+  const next = heads.findIndex(isNext);
+  if (next >= 0) {
+    if (next < heads.length - 1) problems.push('"## Coming next" must be the last section of the page');
+    const body = lines.slice(heads[next].i, heads[next + 1]?.i ?? lines.length).join('\n');
+    if (/\bmd-button\b/.test(body) || markdownLinks(body).some((l) => l.includes('../app/'))) {
+      problems.push('"## Coming next" has an Open button or a link to an app page: a planned app has nothing to open yet ' +
+        '(when it does, move it up to In development or the list at the top)');
+    }
+  }
+  return problems;
+}
 
 /** Does `html` show the Prototype badge (an element with classes "badge" and "prototype")?
  *  With `topbarOnly`, only inside <header class="topbar">…</header>. HTML comments don't count. */
@@ -167,7 +201,7 @@ test('prototype check: links in the In development section are prototypes; the t
 });
 
 test('prototype check: In development as the last section runs to the end of the page, More boxes included', () => {
-  // The real page's order (D18-apps-layout): the apps, Animations, then In development last.
+  // A page with no Coming next: the apps, Animations, then In development last.
   const md = [
     '# All apps', '',
     '<div class="app-rows" markdown>', '',
@@ -196,6 +230,45 @@ test('prototype check: In development as the last section runs to the end of the
     apps: ['proto-app'], hubs: ['proto-app'], tabs: [{ app: 'big-app', tab: 'E' }], guides: ['big-app#e'],
   });
   assert.deepEqual(unlisted(['top-app', 'cartoon', 'proto-app', 'big-app'], markdownLinks(md)), []);
+  assert.deepEqual(orderProblems(md), []);
+});
+
+test('order check: only Coming next may follow In development; it comes last and has nothing to open', () => {
+  const page = (...sections) => ['# All apps', '', '- **Top app**', '', '    [Open](../app/top-app/index.html){ .md-button }', '',
+    ...sections.flat()].join('\n');
+  const animations = ['## Animations', '', '- **Cartoon**', '', '    [Open](../app/cartoon/index.html){ .md-button }', ''];
+  const dev = ['## In development: please test { #in-development }', '', '- **Proto app**', '',
+    '    [Open](../app/proto-app/index.html){ .md-button } [Guide](proto-app.md){ .md-button }', ''];
+  const next = ['## Coming next { #coming-next }', '', '<div class="app-rows" markdown>', '', '- **Planned**', '',
+    '    --8<-- "img/graphics/thumb-planned.svg"', '',
+    '    *Real data.* What it will do. Unlike [Proto app](proto-app.md); a preview on [Plots](../theory/plots.md#carpet).', '',
+    '</div>', '', '*Data: see [Our stations and data](../theory/stations.md).*'];
+
+  // The real page's order: apps, Animations, In development, Coming next.
+  const good = page(animations, dev, next);
+  assert.deepEqual(orderProblems(good), []);
+  // In development stops at Coming next: links there are not prototypes.
+  assert.deepEqual(prototypes(good), { apps: ['proto-app'], hubs: ['proto-app'], tabs: [], guides: [] });
+  // Coming next with no In development, or nothing after In development, is fine too.
+  assert.deepEqual(orderProblems(page(animations, next)), []);
+  assert.deepEqual(orderProblems(page(animations, dev)), []);
+  // A subheading inside Coming next is not a section; code is ignored.
+  assert.deepEqual(orderProblems(page(animations, dev, next, ['', '### More plans', '', '```', '## Animations', '```'])), []);
+
+  // Animations after In development.
+  assert.equal(orderProblems(page(dev, animations, next)).length, 1);
+  assert.match(orderProblems(page(dev, animations, next))[0], /"## Animations" comes after In development/);
+  // Coming next not last.
+  assert.match(orderProblems(page(animations, next, dev)).join('\n'), /must be the last section/);
+  // Something to open under Coming next: a button, or a link to an app page.
+  const withButton = page(animations, dev, [...next, '', '[Open](../app/planned/index.html){ .md-button }']);
+  assert.match(orderProblems(withButton).join('\n'), /has an Open button or a link to an app page/);
+  const withLink = page(animations, dev, [...next, '', 'Try the [demo](../app/planned/).']);
+  assert.match(orderProblems(withLink).join('\n'), /has an Open button or a link to an app page/);
+});
+
+test('the All apps page keeps its order: only Coming next follows In development, with nothing to open', () => {
+  assert.deepEqual(orderProblems(fs.readFileSync(APP_LIST, 'utf8')), []);
 });
 
 test('prototype tab check: an app link with inv=<tab> names a tab, and <hub>.md#<anchor> its guide, not a hub', () => {

@@ -20,7 +20,7 @@ to its investigation's section), [Quake Waves](../apps/quake-waves.md) and
 [Build a Wiggle](../apps/build-a-wiggle.md). Quake Waves, Build a Wiggle and the animation of
 how P and S waves move rock also sit on the science pages, next to the ideas they show.
 
-**Coming soon:** School Pulse, which looks at the daily rhythm of campus noise. Its activity
+**Coming soon:** [School Pulse](../apps/index.md#coming-next), which looks at the daily rhythm of campus noise. Its activity
 cards will be added here when it is released.
 
 ### Browser only { #browser-only }

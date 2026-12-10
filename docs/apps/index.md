@@ -2,9 +2,9 @@
 
 Every classroom app runs in any browser, including Chromebooks. No install, no accounts. Each
 line says whether the app uses real data (records from seismic stations in Utah) or made-up
-waves that show one idea clearly; **More** under it tells the rest. After the apps comes a
-short [animation](#animations), and apps that are still being tested come last, under
-[In development](#in-development).
+waves that show one idea clearly; **More** under it tells the rest. After the apps come a short
+[animation](#animations), the apps that are still being tested
+([In development](#in-development)), and the apps [coming next](#coming-next).
 
 <div class="app-rows" markdown>
 
@@ -78,13 +78,6 @@ short [animation](#animations), and apps that are still being tested come last, 
         filter out notes, and see why a far quake sounds lower than a near one. A good
         warm-up for the notes in Quake Explorer.
         [Use it on Frequencies, fading and sound](../theory/frequencies.md#any-wiggle-is-a-sum-of-sine-waves).
-
-- **School Pulse** (coming soon)
-
-    --8<-- "img/graphics/thumb-school-pulse.svg"
-
-    *Real data: noise records from stations near the schools.* See the daily rhythm of a school
-    in its seismic noise: class changes, weekends, holidays.
 
 </div>
 
@@ -200,6 +193,26 @@ device until you send them.
 
         **Send:** an email to Gus: what was clear, what was confusing, how long it took, and
         your curve's magnitude against the University of Utah's.
+
+</div>
+
+## Coming next { #coming-next }
+
+Apps we plan to build. There is nothing to open or test yet.
+
+<div class="app-rows" markdown>
+
+- **School Pulse**
+
+    --8<-- "img/graphics/thumb-school-pulse.svg"
+
+    *Real data: noise records from stations near the schools.* See the daily rhythm of a school
+    in its seismic noise: class changes, weekends, holidays.
+
+    School Pulse will show weeks of a school's noise at a glance, so weekends, holidays and the
+    clock change stand out; the [School Shake Viewer](shake-viewer.md) shows one day in detail.
+    Preview it on Beyond one seismogram:
+    [Months at a glance: the seismic carpet](../theory/plots.md#months-at-a-glance-the-seismic-carpet).
 
 </div>
 

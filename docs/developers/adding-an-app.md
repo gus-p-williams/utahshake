@@ -38,13 +38,16 @@ app has no notes page.
 ## 3. Navigation and the All apps page { #app-list }
 
 - Add the hub to `nav:` under **Apps** in `mkdocs.yml` (a prototype: under
-  **Apps › In development**).
+  **Apps › In development**). An animation with no hub gets an entry that opens the app page
+  itself, after the apps and above In development:
+  `- How P and S waves move rock: app/wave-motion/index.html` (MkDocs makes it a link).
 - Add a row for it on [apps/index.md](../apps/index.md), the All apps page and the one list
   of apps, with a link to the app itself (`../app/<slug>/index.html`).
 - One rule sorts that page: **every app with a hub goes in the list at the top, except
-  prototypes**, in the same order as the Apps menu, even if it uses no real data. Under
-  **Animations** comes only an animation with no hub (the P/S motion cartoon). **In
-  development** comes last.
+  prototypes**, in the same order as the Apps menu, even if it uses no real data. Then come
+  three sections, in this order: **Animations** (only an animation with no hub, like the P/S
+  motion cartoon); **In development** (prototypes, the last apps you can open); **Coming
+  next** (planned apps, nothing to open yet).
 - **A row**, in this order (copy one from the page). The rows sit inside
   `<div class="app-rows" markdown>`; their style is in `docs/stylesheets/extra.css`.
     - The name in bold: `- **<App>**`.
@@ -65,8 +68,14 @@ app has no notes page.
   own paragraph right under the row's bold title. A home-page `icon-<slug>.svg` is needed only
   for apps listed on the home page's Apps card. Keep each file one line with no trailing newline.
 - An app that is still being tested by adults goes under **In development: please test**
-  instead, the last section of the page. See [Prototypes](#in-development) for what it needs
-  and how it moves up.
+  instead. See [Prototypes](#in-development) for what it needs and how it moves up.
+- A planned app with no guide yet goes under **Coming next** (`{ #coming-next }`), the last
+  section (School Pulse, roadmap Stage 2). Its row has the name, the picture, its one line and
+  a sentence on what it will show (with a link to a preview, if a science page has one). It
+  has no buttons and no More, since there is nothing to open or test yet. Pages that mention
+  the app link to `../apps/index.md#coming-next`. When it gets a guide, its row moves up:
+  under In development as a prototype, or into the list at the top. If nothing is planned,
+  drop the section and those links.
 - **Every app folder must be on that page.** Each folder in `docs/app/` that holds an
   `index.html` needs a Markdown link containing `../app/<slug>/` on `apps/index.md`. That
   includes animations embedded in a science page, which have no hub of their own (the P/S
@@ -218,8 +227,8 @@ An app enters when it runs end to end on the deployed site and Gus wants it trie
       to Gus; the site collects nothing).
 
     Link only this app and its own guide in that section: the tests read every `<slug>.md`
-    link there (with no `#section`) as a prototype's hub. The section is the last on the page
-    and runs to its end, so the same goes for anything after it.
+    link there (with no `#section`) as a prototype's hub. The section runs to the next `## `
+    heading (Coming next), or to the end of the page if there is none.
 - **A menu entry** under **Apps › In development** in `mkdocs.yml`.
 
 It does not need yet: an activity card, a section in the standards crosswalk, rows on the
@@ -303,7 +312,7 @@ All apps.
 ### What the tests check
 
 The tests read the prototypes from the In development section of All apps (from its heading to
-the next `## ` heading or, as now, the end of the page; the parser is
+the next `## ` heading, now Coming next, or the end of the page; the parser is
 `tests/helpers/prototypes.js`). Links inside a closed More count too. There, a link to an app
 page names a prototype app, unless it has `inv=<tab>` in its query: then it names a prototype
 tab of that app. A link to `<slug>.md` names a prototype hub, and a link to
@@ -313,6 +322,8 @@ tab of that app. A link to `<slug>.md` names a prototype hub, and a link to
   no other app shows it, except for its listed prototype tabs; every prototype hub is in
   `mkdocs.yml` under **Apps › In development**, and no other hub is there. Like every app, a
   prototype must be on the All apps page.
+- `tests/app-list.test.js`, the page's order: only Coming next may follow In development;
+  Coming next is the last section and has no Open buttons and no links to app pages.
 - `tests/app-list.test.js`, for each prototype tab: the app page exists and is not also listed
   as a whole prototype app; it has a `<button id="tab-<tab>">` with a badge marked
   `data-prototype-tab="<tab>"` inside; the row links the hub section `<app>.md#<tab in lower

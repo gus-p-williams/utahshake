@@ -59,6 +59,7 @@ nav:
       - Quake Explorer: apps/quake-explorer.md
       - Quake Waves: apps/quake-waves.md
       - Build a Wiggle: apps/build-a-wiggle.md
+      - How P and S waves move rock: app/wave-motion/index.html
       - In development:
           - Phone Bench: apps/phone-bench.md
           - School Shake Viewer: apps/shake-viewer.md
