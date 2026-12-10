@@ -2,6 +2,39 @@
 
 Newest first. Each entry: date, decision, why, consequences.
 
+## 2026-12-10
+
+**D45. Science fixes, phase 1: each wave keeps its own name; S − P stops at 83°; SUU's
+vertical is faulty.** Gus, 2026-12-10 (session D17-science-fixes, from the independent science
+review of 2026-12-04, findings L1–L5 and S1).
+
+- **Distant quakes.** The iasp91 table keeps each wave in its own column (direct P, Pdiff,
+  PKP/PKIKP, direct S, Sdiff, SKS), made with ObsPy TauP and checked against a TauP fixture in
+  the tests. S − P gives a distance from direct S only, so it stops at about 83° (33 km deep;
+  about 80° at 700 km). Quake Explorer D draws direct P and S to the core's edge and PKP beyond
+  the shadow, names any wave that went through the core, and asks for a quake 25–80° away. D's
+  quake list still offers every M6.5+ quake at any distance, with hints (Gus).
+- **SUU's vertical (EHZ) is treated as faulty** for amplitudes and frequencies: during the
+  Junction quake, at 1–5 Hz it read a twentieth of its own sideways sensors, where a healthy
+  vertical reads a third to two thirds. Its arrival times are still used (record sections,
+  travel times, Quake Locator's sample). Frequencies Figure 4 and the "What notes" card use
+  NLU's HHZ; the Leamington pair opens at NLU; Reading a seismogram shows it as "A faulty
+  channel". Quake Explorer B and C and the School Shake Viewer get an SUU note (Gus, phase 2).
+- **The outer core is liquid:** the evidence is that waves cross it only as P (SKS), and the
+  tides (Jeffreys 1926). Direct P and S share one shadow, so the shadows alone don't show it.
+- **Crust from the Pn intercept** (6.2 s → 37 km for the 2020 Magna quake). The intercept is a
+  late start: the extra time the slanted legs through slow crust cost, compared with covering
+  the same ground at mantle speed. If the near line's 1.2 s late start is a delay every wave
+  shares, the crust comes out about 31 km, close to what the crossing gives on its own
+  (travel-times.md, "How sure are we?"). A's model curves cross where the data do (about
+  149 km).
+- **Far S − P.** Far waves dive into faster rock, and Pn arrives first only beyond about 200 km
+  (at Junction, Pg holds to about 230 km). This answers the question for UUSS in the old next
+  steps.
+- Sources in `planning/science-fixes-sources.md`. Still open: phase 2 (the review's other
+  misleading points and nits; D's text for quakes whose surface waves arrive after the record
+  ends; the SUU notes), and the S − P constant (L6), which is Gus's call.
+
 ## 2026-11-30
 
 **D44. School Shake Viewer: every mark explains itself; the spectrogram shows every

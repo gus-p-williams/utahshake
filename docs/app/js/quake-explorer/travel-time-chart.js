@@ -4,7 +4,12 @@
 //
 // Why the curves bend: rock gets faster with depth, so waves going far dive deep and
 // travel faster on average. Twice the distance takes less than twice the time.
-import { bodyWaveTimes } from '../lib/teleseism.js';
+//
+// Each curve is one kind of wave (lib/teleseism.js): direct P, which stops at the ray that
+// grazes the core (about 98°); direct S, which stops just beyond (about 99°); and PKP, P that
+// crossed the core (PKIKP from about 114°). The shaded band is the P shadow zone, about
+// 100–145° in this model. The weak waves bent around the core (Pdiff) are left off.
+import { bodyWaveTimes, SHADOW_DEG } from '../lib/teleseism.js';
 
 const FONT = '11px system-ui, sans-serif';
 const M = { l: 44, r: 10, t: 22, b: 30 };
@@ -33,7 +38,12 @@ export class TravelTimeChart {
    * @param {number|null} [m.estDeg] distance the student's S − P gives (picks are drawn there)
    * @param {number|null} [m.trueDeg] the real distance (after the reveal)
    */
-  setMarks(m) { this.marks = { ...this.marks, ...m }; this.draw(); }
+  setMarks(m) {
+    this.marks = { ...this.marks, ...m };
+    // Show the whole Earth when the quake is beyond the usual 120°.
+    this.maxDeg = Number.isFinite(this.marks.trueDeg) && this.marks.trueDeg > 118 ? 180 : 120;
+    this.draw();
+  }
 
   draw() {
     const c = this.canvas;
@@ -53,7 +63,16 @@ export class TravelTimeChart {
     g.fillRect(0, 0, w, h);
     if (!this.table) return;
 
-    const maxMin = Math.ceil(bodyWaveTimes(this.table, this.maxDeg, this.depthKm).S / 60 / 5) * 5;
+    // The model curves, one point a degree (NaN where that wave doesn't reach).
+    const PHASES = [['P', C.p], ['PKP', C.p], ['S', C.s]];
+    const curve = {};
+    for (const [phase] of PHASES) curve[phase] = [];
+    for (let d = 0; d <= this.maxDeg; d += 1) {
+      const t = bodyWaveTimes(this.table, d, this.depthKm);
+      for (const [phase] of PHASES) curve[phase].push(t[phase] / 60);
+    }
+    const latest = Math.max(...Object.values(curve).flat().filter(Number.isFinite));
+    const maxMin = Math.ceil(latest / 5) * 5;
     const X = (deg) => M.l + (deg / this.maxDeg) * (w - M.l - M.r);
     const Y = (min) => h - M.b - (min / maxMin) * (h - M.t - M.b);
 
@@ -80,29 +99,45 @@ export class TravelTimeChart {
     g.fillText('minutes after the quake', 0, 0);
     g.restore();
 
-    // The core's shadow for P (about 103–142°): only waves bent round or through the core arrive.
-    if (this.maxDeg > 103) {
+    // The P shadow zone (about 100–145° in iasp91): direct P stops at the core's edge, and only
+    // weak waves arrive until the waves through the core (PKP) get strong.
+    const [sh0, sh1] = SHADOW_DEG;
+    if (this.maxDeg > sh0) {
+      const x1 = X(Math.min(sh1, this.maxDeg));
       g.fillStyle = `${C.muted}22`;
-      g.fillRect(X(103), M.t, X(Math.min(142, this.maxDeg)) - X(103), h - M.t - M.b);
+      g.fillRect(X(sh0), M.t, x1 - X(sh0), h - M.t - M.b);
       g.fillStyle = C.muted;
       g.textAlign = 'center';
-      g.fillText('core shadow', (X(103) + X(Math.min(142, this.maxDeg))) / 2, M.t + 12);
+      g.fillText('core shadow', (X(sh0) + x1) / 2, M.t + 12);
     }
 
-    // Model curves.
-    for (const [phase, colour] of [['P', C.p], ['S', C.s]]) {
+    // Model curves, broken where a wave stops.
+    for (const [phase, colour] of PHASES) {
+      const ys = curve[phase];
       g.strokeStyle = colour;
       g.lineWidth = 2;
       g.beginPath();
-      for (let d = 0; d <= this.maxDeg; d += 1) {
-        const t = bodyWaveTimes(this.table, d, this.depthKm)[phase] / 60;
-        if (d === 0) g.moveTo(X(d), Y(t)); else g.lineTo(X(d), Y(t));
-      }
+      let on = false;
+      ys.forEach((t, d) => {
+        if (!Number.isFinite(t)) { on = false; return; }
+        if (on) g.lineTo(X(d), Y(t)); else g.moveTo(X(d), Y(t));
+        on = true;
+      });
       g.stroke();
-      const lab = bodyWaveTimes(this.table, this.maxDeg * 0.82, this.depthKm)[phase] / 60;
-      g.fillStyle = colour;
-      g.textAlign = 'left';
-      g.fillText(`${phase} (Earth model)`, X(this.maxDeg * 0.82) + 6, Y(lab) + (phase === 'P' ? 14 : -6));
+    }
+    g.fillStyle = C.p;
+    g.textAlign = 'left';
+    g.fillText('P (Earth model)', X(62) + 6, Y(curve.P[62]) + 14);
+    g.fillStyle = C.s;
+    g.fillText('S (Earth model)', X(62) - 40, Y(curve.S[62]) - 8);
+    const kAt = this.maxDeg - 2;
+    if (Number.isFinite(curve.PKP[kAt])) {
+      g.fillStyle = C.p;
+      g.textAlign = 'right';
+      // the long label only where it fits inside the shaded shadow (on a phone it would run into S's)
+      const long = 'PKP: through the core';
+      const fits = X(kAt) - g.measureText(long).width > X(sh0) + 2;
+      g.fillText(fits ? long : 'PKP', X(kAt), Y(curve.PKP[kAt]) - 8);
     }
 
     // The real distance (after the reveal).
@@ -114,8 +149,11 @@ export class TravelTimeChart {
       g.beginPath(); g.moveTo(X(trueDeg), M.t); g.lineTo(X(trueDeg), h - M.b); g.stroke();
       g.setLineDash([]);
       g.fillStyle = C.ok;
-      g.textAlign = 'left';
-      g.fillText(`real distance ${trueDeg.toFixed(1)}°`, X(trueDeg) + 4, M.t + 26);
+      // right of the line, or left of it where it would run off the chart (far quakes, phones)
+      const label = `real distance ${trueDeg.toFixed(1)}°`;
+      const right = X(trueDeg) + 4 + g.measureText(label).width <= w - M.r;
+      g.textAlign = right ? 'left' : 'right';
+      g.fillText(label, X(trueDeg) + (right ? 4 : -4), M.t + 26);
     }
     // The student's picks, drawn at the distance their S − P gives (or the real one if no S yet).
     const at = Number.isFinite(estDeg) ? estDeg : trueDeg;
@@ -132,8 +170,10 @@ export class TravelTimeChart {
       }
       if (Number.isFinite(estDeg)) {
         g.fillStyle = C.text;
-        g.textAlign = 'left';
-        g.fillText(`your picks: ${estDeg.toFixed(1)}° from S − P`, X(at) + 9, Y((picks?.[0]?.tSec ?? 0) / 60) + 4);
+        const label = `your picks: ${estDeg.toFixed(1)}° from S − P`;
+        const right = X(at) + 9 + g.measureText(label).width <= w - M.r;
+        g.textAlign = right ? 'left' : 'right';
+        g.fillText(label, X(at) + (right ? 9 : -9), Y((picks?.[0]?.tSec ?? 0) / 60) + 4);
       }
     }
   }

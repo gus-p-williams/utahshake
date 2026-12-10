@@ -230,7 +230,7 @@ $$
 
 A wave at exactly 8 km/s then arrives at the same \(\tau\) everywhere: a line straight down.
 Slower waves lean to the right, by \(1/v - 1/8\) seconds for every kilometer. Pg at 6.17 km/s
-leans 3.7 s per 100 km; Pn at 7.78 km/s only 0.36 s per 100 km. In Quake Explorer, tick
+leans 3.7 s per 100 km; Pn at 7.78 km/s only 0.35 s per 100 km. In Quake Explorer, tick
 **Reduced time (advanced)**.
 
 !!! example "Worked example: how thick is the crust under central Utah?"
@@ -285,7 +285,7 @@ travel any distance in **iasp91**, a standard model of the whole Earth
 ([Kennett and Engdahl, 1991](https://doi.org/10.1111/j.1365-246X.1991.tb06724.x)).
 
 <figure markdown="span">
-  ![Travel-time curves through the whole Earth: distance from 0 to 180 degrees runs down and minutes after the quake, 0 to 30, across. A blue P curve and a red S curve start at the top left and bend, getting steeper with distance. A gray dashed straight line, a steady 8 km/s for comparison, falls behind the P curve. A dotted line at 35.8 degrees marks station SGU, with a blue dot on the P curve near 7 minutes and a red dot on the S curve near 12.5 minutes. A note reads: Sand Point, Alaska M7.3 recorded at SGU (35.8 degrees): P model 6:56, picked 6:59; S model 12:32, picked about 12:45. The P curve stops at 98 degrees and continues only as a faint dashed line labeled Pdiff: weak, bent around the core. A gray band from 103 to 142 degrees is labeled P shadow zone: the core is in the way. Beyond it a blue curve labeled PKP: through the core reaches 180 degrees at about 20 minutes. The S curve stops near 100 degrees, labeled direct S stops near 100 degrees: it can't cross the liquid core. An inset, Inside the Earth, to scale, shows P rays curving down through the mantle and back up to the surface, a thick one to SGU, one grazing the core and a dashed one through the core, with the shadow zone marked on the surface.](img/tt-global.svg){ loading=lazy }
+  ![Travel-time curves through the whole Earth: distance from 0 to 180 degrees runs down and minutes after the quake, 0 to 30, across. A blue P curve and a red S curve start at the top left and bend, getting steeper with distance. A gray dashed straight line, a steady 8 km/s for comparison, falls behind the P curve. A dotted line at 35.8 degrees marks station SGU, with a blue dot on the P curve near 7 minutes and a red dot on the S curve near 12.5 minutes. A note reads: Sand Point, Alaska M7.3 recorded at SGU (35.8 degrees): P model 6:56, picked 6:59; S model 12:32, picked about 12:45. The P curve stops at 98 degrees and continues only as a faint dashed line labeled Pdiff: weak, bent around the core. A gray band from about 100 to 145 degrees is labeled P shadow zone, about 100 to 145 degrees: the core is in the way. Inside the band a faint dashed blue curve starts at 114 degrees, labeled PKIKP: weak, through the inner core; beyond the band it becomes a solid curve labeled PKP: through the core, which reaches 180 degrees at about 20 minutes. The S curve stops near 100 degrees, labeled direct S stops near 100 degrees: the core is in the way, as for P. An inset, Inside the Earth, to scale, shows P rays curving down through the mantle and back up to the surface, a thick one to SGU, one grazing the core and a dashed one through the core, with the shadow zone marked on the surface.](img/tt-global.svg){ loading=lazy }
   <figcaption>Figure 4. Travel times in the iasp91 Earth model for a quake 38 km deep, computed
   with ObsPy TauP (Quake Explorer reads its times from a table made the same way). The SGU
   picks were made by the same computer picker Quake Explorer uses. Data: University of Utah
@@ -300,18 +300,33 @@ the P curve's slope is about 13 km/s, faster than any rock near the surface.
 **Why?** Rock gets faster with depth: deep in the mantle, P travels up to 13.7 km/s. As a wave
 goes deeper into faster rock, Snell's law tips it more and more sideways, until it turns and
 comes back up (the inset in Figure 4). The farther the station, the deeper the wave dives. The
-P wave to SGU went down about 860 km; the one to 97° skims the core, 2,889 km down. It is the
+P wave to SGU went down about 860 km; the one to 97° dives to 2,855 km, just above the core
+(2,889 km down). It is the
 same idea as Pn, smoothed out: a longer path through faster rock wins. A curved travel-time
 graph is evidence that Earth is faster inside.
 
-**The shadow zone.** At the core, P suddenly slows from 13.7 to 8.0 km/s. Waves that enter the
-core bend sharply and come out much farther away, so direct P stops at about 98°. Between about
-103° and 142° the core casts a **shadow**: only weak waves arrive, such as Pdiff, which bends
-around the core. Beyond 142°, waves that crossed the core (PKP) arrive.
+**The shadow zone.** Direct P stops at about 98°, where its deepest ray just grazes the core.
+Rays that dive a little deeper enter the core, where P suddenly slows from 13.7 to 8.0 km/s:
+they bend sharply and come out much farther away. So between about 100° and 145° (in this
+model) the core casts a **shadow**: only weak P waves arrive there. One is Pdiff, which bends
+around the core. Another, from about 114°, is PKIKP, which crossed the solid inner core: in
+1936 Inge Lehmann found the inner core from these faint waves in the shadow. Beyond about 145°,
+strong waves that crossed the core (PKP) arrive.
 
-**No S through the core.** S waves cannot travel through liquid ([Seismic waves](waves.md)).
-Direct S stops near 100°, and no S wave crosses the outer core. That is how seismologists found
-that the outer core is liquid.
+**What crosses the core, and how we know it is liquid.** Direct S stops near 99°, for the same
+reason as direct P: the core is in the way. So the end of direct S does not by itself show that
+the core is liquid. The evidence is in the waves that *do* cross the core: their times show that
+they always cross the outer core as P waves, never as S waves. SKS, for example, leaves the quake
+as an S wave, crosses the outer core as a P wave and comes out as an S wave again. S waves cannot
+travel through liquid ([Seismic waves](waves.md)), so this fits a liquid outer core. The first
+evidence was older: in 1926 Harold Jeffreys showed that the whole Earth stretches under the pull
+of the Moon and Sun (the tides) more than it could if its core were as stiff as the rock above
+it.
+
+**How far S − P works.** From about 83°, SKS arrives before direct S, so the first S-type wave
+is no longer the direct S, and S − P no longer gives the distance. Quake Explorer's distance
+from S − P stops there. For a class chart, choose quakes 25–80° away: closer than about 25°,
+layers in the upper mantle make the first arrivals harder to read.
 
 !!! question "A little late in Utah? (for discussion)"
     For the magnitude 7.3 Sand Point, Alaska, quake of July 16, 2025, the model says P should
@@ -370,6 +385,7 @@ that the outer core is liquid.
 6. Why can't a head wave reach a station 50 km from the Magna quake? Use Figure 2.
 7. SGU is 2,357 m above sea level. Roughly how much later does P arrive because it has to climb
    that extra rock at about 6 km/s? Is that enough to explain why P was 3 s late?
-8. Why does no direct S wave arrive more than about 100° from a quake?
+8. Direct P stops at about 98° from a quake and direct S at about 99°. Why do both stop there?
+   What evidence, then, shows that the outer core is liquid?
 
 Using these records in your own work? [Credit the data](stations.md#how-to-credit-the-data).

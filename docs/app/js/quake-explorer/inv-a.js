@@ -8,7 +8,7 @@ import { RecordSectionView } from './record-section-view.js';
 import { loadRecordSection, sectionFits } from './data.js';
 import { renderSteps } from './steps.js';
 import { QUAKE_EXPLORER as Q, CLEAR_S_QUAKE, stationNotes } from './config.js';
-import { curves } from '../lib/traveltime.js';
+import { curves, directTime } from '../lib/traveltime.js';
 import { esc } from '../ui/page.js';
 
 const $ = (id) => document.getElementById(id);
@@ -129,8 +129,12 @@ export function createA(ctx) {
         ${f2(fits.bend.near.speedKms)} km/s line and follow a faster one: <b>${f2(fits.bend.far.speedKms)} km/s</b>.
         That wave went down to the top of the mantle (the Moho), raced along it in faster rock and
         came back up: Pn.</p>
-      <p>Where the two lines cross tells how thick the crust is: about <b>${Math.round(fits.bend.crustKm)} km</b>
-        here. Tick <b>Reduced time</b> to make an 8 km/s wave run straight down the page.</p>
+      <p>Follow the faster line back to 0 km: it starts about <b>${f1(fits.bend.far.interceptSec)} s</b> after
+        the quake, not at 0. That late start is what the trip down to the Moho and back up costs: those
+        two slanted legs cross slow crust, so they take longer than covering the same ground at mantle
+        speed would. A thicker crust costs more, so the delay tells how thick the crust is: about
+        <b>${Math.round(fits.bend.crustKm)} km</b> here.
+        Tick <b>Reduced time</b> to make an 8 km/s wave run straight down the page.</p>
       <p><a href="../../theory/travel-times/" target="_blank" rel="noopener">How the crust's thickness comes from the bend ↗</a></p>
     </div>` : `<div class="qe-result">
       <p><b>Look at the farthest stations.</b> Do their first wiggles still sit on your P ruler, or a
@@ -138,11 +142,29 @@ export function createA(ctx) {
         beyond about 150 km follow a faster line: a wave that raced along the top of the mantle.</p>
     </div>`;
     if (fits.bend || fits.pg) {
-      const v1 = (fits.bend ? fits.bend.near : fits.pg).speedKms;
+      const near = fits.bend ? fits.bend.near : fits.pg;
+      const v1 = near.speedKms;
       const m = { ...Q.model, vp1: v1, depthKm: Math.min(ctx.event.depthKm, Q.model.crustKm - 1) };
       if (fits.bend) { m.vp2 = fits.bend.far.speedKms; m.crustKm = fits.bend.crustKm; }
       if (fits.sg) m.vs1 = fits.sg.speedKms;
-      view.setModel(curves(m, Math.ceil(maxD), 2), { phases: fits.bend ? ['Pg', 'Pn', 'Sg'] : ['Pg', 'Sg'] });
+      const c = curves(m, Math.ceil(maxD), 2);
+      // The model's curves start at the quake, but the straight lines fitted to the picks
+      // don't quite: Magna's Pg line reads 1.17 s at 0 km. Rock that gets faster with depth
+      // bends the direct wave's curve; slow rock near the surface and small errors in the
+      // quake's time add to it. So the direct-wave curves (Pg, Sg) are moved onto their fitted
+      // lines, matched at the bend (or 100 km). The Pn curve already lies on its line (the
+      // crust comes from that line's start), so the model's Pg and Pn now cross where the
+      // fitted lines do: past 149 km for Magna, not 182 km. (If the 1.17 s were a delay every
+      // wave shares, the crust would be about 31 km: travel-times.md, "How sure are we?")
+      const gap = (line, v, atKm) => line.interceptSec + atKm / line.speedKms - directTime(atKm, m.depthKm, v);
+      const atKm = fits.bend ? fits.bend.crossoverKm : 100;
+      const dP = gap(near, v1, atKm);
+      c.Pg = c.Pg.map((t) => t + dP);
+      if (fits.sg) {
+        const dS = gap(fits.sg, m.vs1, 100);
+        c.Sg = c.Sg.map((t) => t + dS);
+      }
+      view.setModel(c, { phases: fits.bend ? ['Pg', 'Pn', 'Sg'] : ['Pg', 'Sg'] });
     }
   }
 

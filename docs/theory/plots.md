@@ -22,7 +22,7 @@ record the same way.
   ![A helicorder: 48 lines, each 30 minutes long, from midnight at the top to 11:30 pm at the bottom, alternating dark gray and blue, with the hours marked down the left side. The night lines from 2 am to 8 am are thin and even. The lines get a little thicker during the day and the evening. Six numbered markers point to events, listed under the plot: 1, bursts between 12:47 and 1:09 am; 2, a short break in the 10 am line where data are missing; 3, five tall bursts between 11:33 and 11:48 am, the last the biggest; 4, a quarry blast at 5:33 pm, a tall spike spilling over the lines above and below; 5, a quake at 6:17 pm, another tall spike; 6, a small quake at 7:17 pm. Other small bursts and a few longer rumbles, such as one at about 2:20 pm and one just before 8 pm, are not marked.](img/plots-helicorder.svg){ loading=lazy }
   <figcaption>Figure 1. One day at station SUU, the stand-in for Juab High School in Nephi:
   Monday, October 26, 2026, filtered 1–10 Hz, Utah time. Marker 4 is the quarry blast in
-  Figure 8 on Reading a seismogram. Data: University of Utah Seismograph Stations (network UU,
+  Figure 9 on Reading a seismogram. Data: University of Utah Seismograph Stations (network UU,
   doi:10.7914/SN/UU) via EarthScope; events from USGS ComCat.</figcaption>
 </figure>
 

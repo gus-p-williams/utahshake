@@ -173,7 +173,7 @@ computation.
 
 ## Choosing the figures' examples
 
-- **Gaps panel (Reading a seismogram, Figure 9).** EarthScope MUSTANG `num_gaps` / `max_gap`
+- **Gaps panel (Reading a seismogram, Figure 10).** EarthScope MUSTANG `num_gaps` / `max_gap`
   listed the days with gaps at SGU (Sep–Nov 2026); November 13, 2026, 9:26 am has steady
   noise on both sides of one 15 s gap. The window used before (October 26, 10:10 am) had a
   real high-frequency burst (about ±200 counts for 0.3 s) 5 s after its gap.

@@ -31,7 +31,7 @@ notes at a near and a far station and explain why high notes fade first; weigh t
 | Quake | Use it for | Live data | Offline sample |
 | --- | --- | --- | --- |
 | 2026 Junction quake (M3.3) | Notes, sound, near and far (opens at MTPU, 29 km away) | [Open](../app/quake-explorer/index.html?event=uu80162166&inv=B) | [Open](../app/quake-explorer/index.html?event=uu80162166&inv=B&source=sample) |
-| 2026 quarry blast near Leamington (M2.1) | Quake or blast? (opens at SUU, Juab's stand-in) | [Open](../app/quake-explorer/index.html?event=uu80161881&inv=B) | [Open](../app/quake-explorer/index.html?event=uu80161881&inv=B&source=sample) |
+| 2026 quarry blast near Leamington (M2.1) | Quake or blast? (opens at NLU) | [Open](../app/quake-explorer/index.html?event=uu80161881&inv=B) | [Open](../app/quake-explorer/index.html?event=uu80161881&inv=B&source=sample) |
 | 2025 earthquake near Leamington (M2.1) | The quake to compare with the blast | [Open](../app/quake-explorer/index.html?event=uu80120191&inv=B) | [Open](../app/quake-explorer/index.html?event=uu80120191&inv=B&source=sample) |
 | 2025 Sand Point, Alaska earthquake (M7.3), optional | The notes of a quake 4,000 km away | [Open](../app/quake-explorer/index.html?event=us7000qd1y&inv=B) | [Open](../app/quake-explorer/index.html?event=us7000qd1y&inv=B&source=sample) |
 
@@ -72,7 +72,7 @@ No accounts or logins. Student names are never entered or stored.
 | Engage | 5 min | [Build a Wiggle](../app/build-a-wiggle/index.html): add two or three waves with the **Frequency** and **Size** sliders. The bold sum looks messy, but the spectrum below finds each wave again. "A seismogram is a mix of notes too. Which notes does a quake play?" Then play the Junction quake at MTPU once. |
 | Explore | 15 min | Pairs, with headphones, on the Junction quake. (1) At a far station such as TMU (Wasatch Academy) or BGU, drag bands on the spectrogram and find the one where **Quake ÷ noise in this band** is largest. (2) Listen at each **Speed-up** (50×, 100×, 200×, 400×) and record the two sound readouts: what 1 Hz sounds like, and what the sensor's top note becomes. (3) Choose the prediction, then use **Nearest**, **Farthest** and **Compare the nearest and farthest stations**. |
 | Explain | 10 min | Discuss with [Frequencies, fading and sound](../theory/frequencies.md). Speeding a record up by k multiplies every frequency by k. At 400× the sensor's top note (50 Hz, half its 100 samples per second) becomes 20,000 Hz, the top of human hearing: a sensor cannot record notes higher than half its sampling rate. High notes fade first because each back-and-forth turns a little energy into heat, and high notes make more of them on the same trip (PHYS.2.1). All notes also weaken as the wave's energy spreads over a bigger and bigger area. |
-| Elaborate | 10–15 min | **Quake or blast?** Open the Leamington quarry blast (station SUU). Choose a prediction and press **Compare the nearest and farthest stations**. Under the result, a "Quake or blast?" box compares the blast with an earthquake of the same size 13 km away, at the same station: high ÷ low notes, and P ÷ S. Press **Open the earthquake in B** and listen to both. Add the clues the catalog gives: the time (blast 5:33 pm on a Monday; quake 8:30 pm on a Friday) and the depth (blast at the surface; quake 2.6 km down). Is it proof? Pairs switch **Station** and press the button again to compare at another station. |
+| Elaborate | 10–15 min | **Quake or blast?** Open the Leamington quarry blast (station NLU). Choose a prediction and press **Compare the nearest and farthest stations**. Under the result, a "Quake or blast?" box compares the blast with an earthquake of the same size 13 km away, at the same station: high ÷ low notes, and P ÷ S. Press **Open the earthquake in B** and listen to both. Add the clues the catalog gives: the time (blast 5:33 pm on a Monday; quake 8:30 pm on a Friday) and the depth (blast at the surface; quake 2.6 km down). Is it proof? Pairs switch **Station** and press the button again to compare at another station. |
 | Evaluate | 5 min | Exit ticket (below). Optional: **Download my answers (CSV)**. |
 
 ## Exit ticket
@@ -138,22 +138,26 @@ So at a far station the quake stands out best in the low notes, roughly 1–8 Hz
 | When | Monday, October 26, 2026, 5:33 pm MDT (23:33 UTC) | Friday, October 24, 2025, 8:30 pm MDT (02:30 UTC on October 25) |
 | Catalog depth | −2 km: at the surface (depths are measured from sea level) | 2.6 km |
 
-The "Quake or blast?" box at each station (high ÷ low notes · P ÷ S). The app opens at SUU;
+The "Quake or blast?" box at each station (high ÷ low notes · P ÷ S). The app opens at NLU;
 the others appear when students switch **Station** and press the button again:
 
 | Station | Quarry blast | Earthquake | Fewer high notes in the blast? | Stronger P (compared with S) in the blast? |
 | --- | --- | --- | --- | --- |
 | FLU | 0.38 · 0.66 | 1.27 · 1.38 | yes | no |
 | LEVU | 0.31 · 2.38 | 0.61 · 2.55 | yes | about the same |
-| NLU | 0.27 · 0.55 | 0.76 · 0.22 | yes | yes |
-| SUU (Juab stand-in) | **1.89 · 2.44** | **3.04 · 0.66** | yes | yes |
+| NLU | **0.27 · 0.55** | **0.76 · 0.22** | yes | yes |
 | WCU (Millard stand-in) | 0.31 · 0.57 | 0.86 · 0.52 | yes | about the same |
+| SUU (Juab stand-in): faulty, don't use | 1.89 · 2.44 | 3.04 · 0.66 | – | – |
 
-The blast has fewer high notes at all five stations, but a clearly stronger P at only two. A
-check with 13 stations found the same pattern: fewer high notes in the blast at all 13, a
-stronger P at 9 of them. That is why the app calls it "evidence, not proof". Seismologists add
+The blast has fewer high notes at all four working stations, but a clearly stronger P at only
+one (NLU). A check with 12 stations found the same pattern: fewer high notes in the blast at
+all 12, a stronger P at 8 of them. That is why the app calls it "evidence, not proof". Seismologists add
 the place (a known quarry), the time (almost all of Utah's blasts happen between 8 am and 6 pm
 on weekdays: see [Blasts and mines](../theory/seismograms.md#blasts-and-mines)) and the depth.
+
+SUU's up-down sensor records the low notes far too weakly, which makes both of its numbers too
+high. If students switch to SUU, that is a chance to talk about
+[a faulty channel](../theory/seismograms.md#a-faulty-channel).
 
 Why might a blast differ? An explosion pushes outward in every direction, which makes P; it
 does little shearing, so its S is weak. A quake is rock sliding along a fault, a shearing
@@ -185,11 +189,12 @@ distant quake the **Nearest** and **Farthest** buttons are hidden, and the speed
   speakers play very low notes badly: use 100× or more, or headphones. Sand Point's strongest
   notes (0.05 Hz) become only 20 Hz even at 400×, the very bottom of hearing.
 - **A station that breaks the rule.** Some stations always have more high notes than their
-  distance suggests. For the Junction quake, SUU (Juab, 183 km) has more high notes than MTPU
-  at 29 km (1.99 against 0.22, measured the app's way). The ground under a station and its
-  local noise matter too; when a far station keeps as many high notes, the app says so. That is
-  why the blast and the quake are compared at the *same* station: a fair test changes one thing
-  at a time.
+  distance suggests. For the Junction quake, FOR1 (71 km) has three times as many as MTPU at
+  29 km (0.67 against 0.22, measured the app's way). The ground under a station and its local
+  noise matter too, and a faulty sensor can break the rule outright (SUU, 1.99 at 183 km: see
+  [A faulty channel](../theory/seismograms.md#a-faulty-channel)). When a far station keeps as
+  many high notes, the app says so. That is why the blast and the quake are compared at the
+  *same* station: a fair test changes one thing at a time.
 - **Computer picks and missing picks.** Discussion prompt: *At BGU the app's P time is a computer
   pick, and nobody picked S there, so the app estimates where S should be. Would a P pick one
   second off change high ÷ low much?* (Hardly: the measurement uses the whole quake, about 50 s

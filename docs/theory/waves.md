@@ -19,8 +19,9 @@ first, and they are often clearest on the **vertical (Z)** sensor.
 side or up and down), like flicking a rope. Rock resists shearing less than squeezing, so S waves are
 **slower**: about 3.3–3.5 km/s in the upper crust. They usually shake harder than P, and
 they are often clearest on the **horizontal (N and E)** sensors. S waves cannot travel through
-liquid, because a liquid does not spring back when sheared. That fact is how seismologists
-discovered that Earth's outer core is liquid.
+liquid, because a liquid does not spring back when sheared. Waves that cross Earth's outer core
+always cross it as P waves, never as S waves: one of the clues that the outer core is liquid
+([Travel times and Earth's layers](travel-times.md#far-away-travel-times-through-the-whole-earth)).
 
 <iframe src="../../app/wave-motion/?embed=1" title="Animation: how P and S waves move rock. A P wave squeezes and stretches a grid of rock particles back and forth along its path; a slower S wave shakes them up and down into a bump that falls behind." loading="lazy" style="width:100%;height:400px;border:1px solid var(--md-default-fg-color--lightest);border-radius:8px"></iframe>
 

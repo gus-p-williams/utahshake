@@ -209,7 +209,7 @@ the same bytes every time it runs.
 | `seismogram-diagrams.mjs` | `theory/img/frequency-ruler.svg`, `seismometer-inside.svg` | Node only |
 | `phone-steps-figure.mjs` | `theory/img/phone-steps.svg` (How small a shake can it see?: made-up waves rounded as Chrome does) | Node only |
 | `science-travel-times.mjs` | `theory/img/tt-*.svg` (Travel times and Earth's layers) | Node only |
-| `science-frequencies.mjs` | `theory/img/freq-*.svg` (Frequencies, fading and sound) | Node only |
+| `science-frequencies.mjs` | `theory/img/freq-*.svg` (Frequencies, fading and sound) and `theory/img/bad-channel.svg` (Reading a seismogram, A faulty channel) | Node only |
 | `science-ground-motion.mjs` | `theory/img/gm-*.svg` (Which way the ground moves) | Node only |
 | `magnitude-figures.mjs` | `theory/img/mag-two-sizes.svg`, `mag-wood-anderson.svg`, `mag-junction-stations.svg`, `mag-duration.svg`, `mag-several-numbers.svg`, and `theory/data/junction-swings.csv` (How big was it?) | Node only; downloads data the first time |
 | `magnitude-check-figures.mjs` | `theory/img/mag-stations-high.svg` (How big was it?) and `theory/img/mag-how-many.svg`, now used in the Quake Explorer guide's E teacher notes (the file stays in `theory/img/`) | Node only; reads `tools/figures/data/magnitude-check.json`, written by `tools/quake-explorer/magnitude-check.mjs` |

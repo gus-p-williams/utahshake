@@ -13,7 +13,7 @@
 //
 // Pure functions (no page, no network); tests in tests/day-view.test.js.
 import { distanceKm } from './geo.js';
-import { distanceDeg, bodyWaveTimes } from './teleseism.js';
+import { distanceDeg, expectedArrivals } from './teleseism.js';
 import { stepLevels } from './carpet.js';
 
 /** One CSV line (the same rule as csvRow in ui/page.js; lib modules don't import the UI). */
@@ -479,11 +479,13 @@ export const LOCAL_KM = 150;
 /**
  * When a quake's P and S waves should reach a station. Near quakes (within LOCAL_KM): straight
  * lines from the focus at vp and vs (Quake Locator's calibrated 5.8 and 3.3 km/s). Farther: the
- * iasp91 table (Quake Explorer's distant quakes), if given.
+ * iasp91 table (Quake Explorer's distant quakes), if given: direct P and S, or past the core's
+ * edge (about 98°) the waves through it (expectedArrivals; pPhase and sPhase say which).
  * @param {{timeMs:number, lat:number, lon:number, depthKm:number}} ev
  * @param {{lat:number, lon:number}} st
  * @param {{vp:number, vs:number, table?:object}} opt
- * @returns {{distKm:number, pMs:number, sMs:number, model:string}|null} null if no model applies
+ * @returns {{distKm:number, pMs:number, sMs:number, model:string, pPhase?:string, sPhase?:string}|null}
+ *   null if no model applies
  */
 export function predictedArrivals(ev, st, { vp, vs, table } = {}) {
   if (![ev?.lat, ev?.lon, st?.lat, st?.lon].every(Number.isFinite)) return null;
@@ -494,8 +496,8 @@ export function predictedArrivals(ev, st, { vp, vs, table } = {}) {
     return { distKm, pMs: ev.timeMs + (hyp / vp) * 1000, sMs: ev.timeMs + (hyp / vs) * 1000, model: 'straight' };
   }
   if (!table) return null;
-  const t = bodyWaveTimes(table, distanceDeg(st.lat, st.lon, ev.lat, ev.lon), depth);
-  return { distKm, pMs: ev.timeMs + t.P * 1000, sMs: ev.timeMs + t.S * 1000, model: 'iasp91' };
+  const t = expectedArrivals(table, distanceDeg(st.lat, st.lon, ev.lat, ev.lon), depth);
+  return { distKm, pMs: ev.timeMs + t.P * 1000, sMs: ev.timeMs + t.S * 1000, model: 'iasp91', pPhase: t.Pphase, sPhase: t.Sphase };
 }
 
 /** A quake as a note: at the origin time, with predicted P and S when the station is known. */

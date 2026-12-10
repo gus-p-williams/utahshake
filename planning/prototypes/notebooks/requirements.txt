@@ -1,0 +1,11 @@
+# Pinned versions for the two prototype notebooks (session P7-notebooks, 2026-12-10).
+# Tested together on Python 3.12.16 (a clean conda env): both notebooks, live and offline.
+# Used for local runs, CI and Binder. Colab keeps its own preinstalled numpy, scipy and
+# matplotlib (notebook 2 installs only obspy==1.5.2); JupyterLite uses the versions fixed by
+# its Pyodide release (jupyterlite-pyodide-kernel 0.8.8 = Pyodide 314.0.8).
+#   aftershock-lab.ipynb    needs numpy and matplotlib only
+#   school-day-noise.ipynb  needs obspy (which brings scipy, lxml, requests, sqlalchemy, ...)
+numpy==2.5.5
+matplotlib==3.11.2
+scipy==1.18.1
+obspy==1.5.2
