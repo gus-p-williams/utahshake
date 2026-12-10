@@ -16,6 +16,12 @@ skips reversals smaller than a tenth of the biggest). They move by about a point
 12.1 → 13.1, 1.90 mm). Current numbers: `tools/figures/data/magnitude-check.json` and
 `planning/magnitude-sources.md`, finding (a).*
 
+*Note, 2026-12-10 (M1): the science fixes (D45, phase 2) correct short-period (EH) records for
+the geophone's response. Groups of 10 held-out stations within 0.3: 97% → 94%; the vertical
+fit's slope −0.213 → −0.215; the 1-, 3- and 5-station results and the training set are
+unchanged. The swing match with UUSS (96 of 100) is unchanged, because UUSS stores swings only
+for broadband sensors.*
+
 Cleat asked, through Gus: **is a magnitude app, or magnitude added to an existing app, worth
 building, and what would it take?**
 

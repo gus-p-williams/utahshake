@@ -23,7 +23,10 @@ computation.
   at 1/8-octave steps, the PPSD as a histogram of hourly spectra. Our `lib/psd.js` follows it.
   Check: our hourly spectra at TMU (HHZ, 2026-01-15, 09:30–10:30 UTC) match EarthScope MUSTANG's
   `noise-psd` for the same hour, median difference 0.8 dB over 88 frequencies (max 4 dB at
-  0.026 Hz).
+  0.026 Hz). *Rechecked 2026-12-10 (session D17): median absolute difference 1.23 dB (median
+  signed +0.32 dB). Our octave averages are taken in power; averaging in dB, as ObsPy's PPSD
+  does, gives −1.40 dB, and ObsPy's PPSD itself −2.06 dB. Details in
+  `planning/science-fixes-sources.md`.*
 
 ## Station metadata used in claims
 

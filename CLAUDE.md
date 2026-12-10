@@ -195,7 +195,7 @@ sequences the work and integrates it.
   | D14-spec-sync | Bring the demo-tree generator and comments in line with data spec 1.1; a conformance checker for DRI's server (`tools/uhsn-test/check-tree.mjs`) | `-specsync`, branch `spec-sync` | merged 2026-11-25 |
   | D15-web-design | A little visual interest without losing the minimal design: options first (app-card thumbnails, a home graphic, index icons), then build what Gus picks | `-design`, branch `web-design` | merged 2026-11-25 (D42) |
   | D16-viewer-fixes | School Shake Viewer: Gus's four usability problems (the pale red selection, the band filter not shown on the spectrogram, what notes are, the two zoom-length controls) | `-viewerfix`, branch `viewer-fixes` | merged 2026-11-30 (D44), then `viewer-axis`: the log/linear axis toggle, merged 2026-11-30 |
-  | D17-science-fixes | Fix the science review's findings (`planning/science-review-2026-12-04.md`): the three errors first (distant-quake table L1/L2, SUU's faulty vertical S1), then the misleading points, reference tests and nits; the S − P constant (L6) goes to Gus | `-science`, branch `science-fixes` | phase 1 merged 2026-12-10 (D45); phase 2 active |
+  | D17-science-fixes | Fix the science review's findings (`planning/science-review-2026-12-04.md`): the three errors first (distant-quake table L1/L2, SUU's faulty vertical S1), then the misleading points, reference tests and nits; the S − P constant (L6) goes to Gus | `-science`, branch `science-fixes` | phases 1 and 2 merged 2026-12-10 (D45) |
   | P6-ideas | A document for Dale and Cleat: ideas for new apps, activities and Python notebooks (`planning/ideas.md` + Word copy) | main folder, `planning/` | done, committed 2026-12-10; for Gus to send |
   | D18-apps-layout | Phase 0: four prototype layouts for the All apps page (shorter, see every app at once); Gus chose D. Phase 1: D became the All apps page (one row per app with More; In development last) | `-appslayout`, branch `apps-layout` | merged 2026-12-10 (D46); worktree and branch removed |
   | P7-notebooks | Plan for a working notebook activity (a page showing a notebook that opens to run: Colab, JupyterLite, Binder), with two prototype notebooks, one without ObsPy and one with (`planning/plan-notebooks.md`) | main folder, `planning/` | done, committed 2026-12-10; Gus approved, no critiques (a science check at D19's merge) |
@@ -252,7 +252,9 @@ out of the menus:
   Docs: student guide, 3 theory pages, teacher card with answer key, standards
   crosswalk, developer architecture + data sources. Decisions D9–D13 logged.
   - Stand-ins: Juab=SUU, North Sanpete=ELU, Wasatch Academy=TMU, Gunnison Valley=SGU,
-    Millard=WCU (nearest active UU velocity sensors). SUU was dead (flat) in 2020.
+    Millard=WCU (nearest active UU velocity sensors, except Wasatch Academy: ELU is nearer
+    but serves North Sanpete, so TMU, a three-component broadband 35 km away, stands in).
+    SUU was dead (flat) in 2020; its up-down sensor is faulty from 2025 on (D45).
   - Default speeds 5.8/3.3 km/s (7.66 km per s of S−P), calibrated on UUSS analyst
     picks (D9); the textbook 6.0/3.5 runs ~10% long.
   - Verified in headless Chrome (puppeteer-core + system Chrome with a separate
@@ -558,6 +560,24 @@ out of the menus:
   Follow-up (Gus): School Pulse moved to a last section, "Coming next" (no buttons; every
   "coming soon" mention links there), and the P/S animation got an Apps menu entry.
   `npm test` = 444.
+- 2026-12-10: **Science fixes, phase 2 merged** (D45, session D17-science-fixes).
+  - The S − P constant stays 5.8/3.3 (Gus, option A): 132 analyst S − P records from 30
+    quakes give typically 7.7; the S − P page and the Quake Locator card explain it, and a
+    test ties their numbers to `tools/quake-explorer/data/sp-constant.json`.
+  - Distant quakes: each wave's reach interpolated between depth rows; D draws SKS and labels
+    "PKIKP: weak"; D says when the record ends before the surface waves (Gus).
+  - SUU notes in Quake Explorer A–C and the School Shake Viewer for quakes from 2025 on (Gus);
+    the helicorder's day/night numbers given plainly (this sensor 1.7×, healthy NLU about
+    1.5×, SUU's sideways sensors 4–7×).
+  - Magnitude: E corrects short-period records for the geophone (at most 2×); 10 held-out
+    stations within 0.3: 97% → 94%; Junction's middle value still 3.40.
+  - Signal wording and numbers (filter edges, octave averages, aliasing, Q), the Sand Point
+    window note, and reference tests against scipy, TauP and analyst S − P. Quake Explorer C
+    no longer scrolls sideways on phones (an old bug).
+  - M1's independent code read found, and D17 fixed: an unsupported cause for the
+    helicorder's day/night ratio; a clip test that called healthy 24-bit waves near 32,767
+    counts clipped; the geophone model applied to any EH channel (now only known sensors);
+    wording. `npm test` = 479; site check 43.
 
 ## Next steps
 
@@ -595,13 +615,12 @@ out of the menus:
       graduates with an activity card, and D22, D23 and E11 change.
    k. School Shake Viewer usability (Gus, 2026-11-30, testing with HEB): merged (D44),
       with a log/linear frequency-axis toggle. Open: tapping marks on a real phone or tablet.
-   l. Science review (2026-12-04, committed 2026-12-10): phase 1 merged (D45). Phase 2
-      (D17): SUU notes in Quake Explorer B and C and the School Shake Viewer (Gus); D's text
-      when the record ends before the surface waves (Gus); depth-aware wave ranges, the chart's
-      SKS and PKIKP labels, more TauP checks; the helicorder's day/night ratio (SUU); the
-      review's other misleading points and nits. Gus decides the S − P constant (L6) from
-      D17's options table. The review's 17 ideas are in P6's ideas document for Dale and
-      Cleat.
+   l. Science review (2026-12-04, committed 2026-12-10): both phases merged (D45); the S − P
+      constant stays 5.8/3.3 (Gus, option A; note under D9). Left open: UU's short-period
+      sideways sensors read about 0.16 lower than broadband against UUSS (cause unknown);
+      particle-motion directions use counts (at most 1.4°); B doesn't show each preset's own
+      notes. E keeps the geophone correction (Gus). The review's
+      17 ideas are in P6's ideas document for Dale and Cleat.
    j. Data spec 1.2, when next revised: say whether a filling day's sidecar is rewritten
       when no new data arrive (its coverage depends on publicUntil, which moves every run),
       and that the publish step switches a day to "closed" once publicUntil passes its end

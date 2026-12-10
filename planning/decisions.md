@@ -48,9 +48,20 @@ review of 2026-12-04, findings L1–L5 and S1).
 - **Far S − P.** Far waves dive into faster rock, and Pn arrives first only beyond about 200 km
   (at Junction, Pg holds to about 230 km). This answers the question for UUSS in the old next
   steps.
-- Sources in `planning/science-fixes-sources.md`. Still open: phase 2 (the review's other
-  misleading points and nits; D's text for quakes whose surface waves arrive after the record
-  ends; the SUU notes), and the S − P constant (L6), which is Gus's call.
+- Sources in `planning/science-fixes-sources.md`.
+- **Phase 2** (merged the same day). The S − P constant stays 5.8/3.3 (Gus, option A; note
+  under D9). Each wave's reach is interpolated between depth rows, and D's chart draws SKS
+  and labels the 114–145° line "PKIKP: weak"; D says when the record ends before the surface
+  waves. SUU notes in Quake Explorer A–C and the School Shake Viewer for quakes from 2025 on
+  (Gus). Quake Explorer E corrects short-period (EH) records for the geophone's weak low
+  notes (at most 2×; broadband HH still preferred; only for UU's known sensors). Gus kept it
+  over the review's other fix, "broadband only in E", because several school stand-ins are
+  short-period. The clip test checks the 16-bit full scale only on short-period channels, so
+  a healthy broadband wave near 32,767 counts is not called clipped. New reference tests: the band-pass
+  against scipy, travel times against TauP near every wave's limits, k against analyst
+  S − P, clipping with jitter. Left open: UU's EH sideways sensors read about 0.16 lower
+  than HH against UUSS (cause unknown); particle-motion directions use counts (NMU and WTU
+  tilt by at most 1.4°); B shows sensor notes but not each preset's own notes.
 
 ## 2026-11-30
 
@@ -497,6 +508,12 @@ uu80156586). Stations 20–80 km away needed mostly 7.3–8.2 km per s of S − 
 distances about 10% too long. With only three stations (the offline sample), the error was
 17 km at 6.0/3.5 and 5.5 km at 5.8/3.3. With 9–13 stations around a quake, every choice
 landed within 2–4 km. Students can still edit the speeds; the theory page explains both values.
+*Checked again 2026-12-10 (session D17, science review L6; Gus kept 5.8/3.3, option A): 132
+analyst S − P records from 30 Utah quakes give typically 7.7 km per s, the middle half
+7.3–7.8, smaller near the quake (6.8 within 20 km) and larger farther out (7.9 at 50–100 km).
+Smaller k (7.4–7.5) would help only the offline sample, whose three stations need about 7.4,
+and makes most live quakes worse. Script and table: `tools/quake-explorer/sp-constant.mjs`,
+`tools/quake-explorer/data/sp-constant.json`.*
 
 ## 2026-11-23
 
