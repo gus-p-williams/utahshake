@@ -188,3 +188,16 @@ detail is here. Kept in `planning/`, so it is in git but not on the website. Acc
 - **Sensor balance (S12, motion.js comment).** In the Junction sample NMU's north sensor gives
   4.8% fewer counts per m/s than its east one (direction error at most 1.41°), WTU's 3.0%
   (0.88°); the apps leave it uncorrected.
+
+## M1–M4, N1–N6: magnitude
+
+- **Sources:** `planning/magnitude-sources.md`, section "Science review fixes (session
+  D17-science-fixes, 2026-12-10)": Uhrhammer and Collins (1990) on 2,800 against 2,080; the UU
+  short-period sensors' responses (EarthScope station service); our own runs behind the page's
+  numbers; the clip test.
+- **The swing match against UUSS after the geophone correction (ours, scratch script on the
+  magnitude check's cache, the reading E does).** UUSS stores no swing amplitude (AML) for any
+  short-period (EH) sideways sensor in the 33 quakes (HH 2,291, BH 118, EN 30), so every channel
+  compared is broadband and none moved: held out 191 of 198 within 10% (96.5%), training 655 of
+  674 (97.2%), all 33 quakes 846 of 872 (97.0%); within 2%, 76% held out and 87% over all 33.
+  The pages now say "sideways broadband sensors".

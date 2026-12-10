@@ -5,10 +5,17 @@
 // sensitivity: how many counts one unit of ground motion makes, at one
 // reference frequency. Dividing by it gives physical units.
 //
-// That single number is exact only inside the sensor's flat band (for a
-// broadband sensor, roughly 0.01–40 Hz; for a 1 Hz geophone, about 1–40 Hz),
-// which covers local quakes. Outside it, the full instrument response would be
-// needed, which these apps don't use.
+// That single number is exact only inside the sensor's flat band. A broadband
+// sensor (HH, BH channels) is flat from roughly 0.01 to 40 Hz. A 1 Hz geophone
+// (the short-period EH channels; damping about 0.7) with its sensitivity given
+// at 5 Hz is within 3% from about 2 to 40 Hz, but reads 9% low at 1.5 Hz, 16%
+// at 1.25 Hz and 29% at 1 Hz (science review 2026-12-04, M2). Some of UU's
+// older short-period channels (analog telemetry: NMU, WTU, HEB, DBD, ELU in
+// their StationXML) also have a filter that fades them above about 6 Hz: 15%
+// low at 7 Hz, about half at 10 Hz. Local quakes mostly fall inside these
+// bands. Outside them the full instrument response is needed (lib/response.js
+// reads it from StationXML, which the apps don't load); for magnitudes,
+// lib/magnitude.js divides out a geophone model instead (geophoneModel below).
 
 /** Canonical units string: "M/S", "M", "M/S**2" (or the input upper-cased). */
 function canon(units) {
@@ -71,6 +78,58 @@ export function toVelocity(data, ch) {
   const out = new Float32Array(data.length);
   for (let i = 0; i < data.length; i++) out[i] = data[i] / v.countsPerMps;
   return { data: out, approx: v.approx };
+}
+
+/**
+ * A short-period seismometer ("geophone": a mass on a spring, with a coil), the sensor on
+ * UU's EH channels: natural frequency about 1 Hz, damping 0.707 (UU's StationXML for NMU,
+ * SUU, HEB, WCU, BCE, DBD and ELU). Below its natural frequency its output falls fast.
+ */
+export const GEOPHONE = Object.freeze({ f0: 1, damping: 0.707 });
+
+/**
+ * The geophone model for a short-period channel (band code E or S with instrument code H:
+ * "EH?", "SH?"), or null for any other channel (broadband HH and BH sensors are flat where
+ * local quakes are). The natural frequency is the one the sensor's description names, if any
+ * ("Geotech S-13, 1.25 Hz seismometer"), else GEOPHONE.f0; refHz is where the sensitivity
+ * is given (UU: 5 Hz).
+ * @param {{cha?:string, sensor?:string, sensitivityFreq?:number}} ch channel metadata
+ * @returns {{f0:number, damping:number, refHz:number}|null}
+ */
+export function geophoneModel(ch) {
+  if (!/^[ES]H/.test(String(ch?.cha || ''))) return null;
+  const named = Number((/(\d+(?:\.\d+)?)\s*Hz\b/i.exec(ch?.sensor || '') || [])[1]);
+  const ref = Number(ch?.sensitivityFreq);
+  return {
+    f0: named >= 0.5 && named <= 5 ? named : GEOPHONE.f0,
+    damping: GEOPHONE.damping,
+    refHz: ref > 0 ? ref : 5,
+  };
+}
+
+/**
+ * How a geophone scales ground velocity at frequency f (Hz), once its counts are divided by
+ * the one-number sensitivity (given at refHz): s^2 / (s^2 + 2 h w0 s + w0^2) with s = i w,
+ * divided by its size at refHz. Complex; negative f gives the complex conjugate. A 1 Hz
+ * geophone with damping 0.707 gives 0.71 at 1 Hz and 0.97 at 2 Hz against 5 Hz.
+ * @param {number} f
+ * @param {{f0:number, damping:number, refHz:number}} g geophoneModel()
+ * @returns {{re:number, im:number}}
+ */
+export function geophoneGain(f, { f0, damping, refHz }) {
+  const raw = (x) => {
+    const w = 2 * Math.PI * x;
+    const w0 = 2 * Math.PI * f0;
+    // -w^2 / (w0^2 - w^2 + 2i h w0 w)
+    const a = w0 * w0 - w * w;
+    const b = 2 * damping * w0 * w;
+    const d = a * a + b * b;
+    return d ? { re: (-w * w * a) / d, im: (w * w * b) / d } : { re: 0, im: 0 };
+  };
+  const g = raw(f);
+  const ref = raw(refHz);
+  const m = Math.hypot(ref.re, ref.im);
+  return m ? { re: g.re / m, im: g.im / m } : { re: 0, im: 0 };
 }
 
 /**

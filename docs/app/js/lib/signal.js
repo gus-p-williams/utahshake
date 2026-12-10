@@ -326,20 +326,39 @@ export function clipInfo(data, opt = {}) {
 }
 
 /**
+ * Full scales of digitizers smaller than 24 bits, tested by flatTopInfo with a
+ * tolerance: 16 bits top out at 32 767 (and bottom out at -32 768).
+ */
+export const FULL_SCALES = Object.freeze([32767]);
+
+/**
  * Clipping at any digitizer size. Older stations count with 16 bits and top
  * out at 32 767, so the 24-bit test above misses them (many Utah short-period
  * stations clipped this way in the 2020 Magna quake). A clipped record has
  * flat tops: its highest (or lowest) value repeats for several samples in a
  * row, which a real wave almost never does at 100 samples per second.
+ *
+ * Two tests:
+ * 1. any size: the record's extreme value repeats exactly for minRun samples
+ *    in a row;
+ * 2. near a known full scale (FULL_SCALES): minRun samples in a row sit within
+ *    railTol (0.1%, 33 counts for 16 bits) of +-full scale. A clipped record
+ *    with a few counts of jitter on its limit, or with a glitch or two past it,
+ *    fails test 1 but not this one (science review 2026-12-04, M3). A record
+ *    that goes past the full scale at more than maxSpikes samples came from a
+ *    bigger digitizer and is not held to it.
  * @param {ArrayLike<number>} data raw counts
- * @param {{minRun?: number, minCounts?: number}} [opt] minRun: samples in a row
- *   at the extreme value that count as a flat top; minCounts: ignore extremes
- *   smaller than this (quiet records repeat small whole numbers by chance)
+ * @param {{minRun?: number, minCounts?: number, fullScales?: number[],
+ *   railTol?: number, maxSpikes?: number}} [opt] minRun: samples in a row that
+ *   count as a flat top; minCounts: ignore extremes smaller than this in test 1
+ *   (quiet records repeat small whole numbers by chance); fullScales, railTol
+ *   (a fraction of the full scale), maxSpikes: test 2
  * @returns {{clipped: boolean, level: number, longestRun: number, firstIndex: number}}
- *   level = the count value where the record is cut (NaN if not clipped)
+ *   level = the count value where the record is cut (NaN if not clipped);
+ *   longestRun = the longest flat top found by either test
  */
 export function flatTopInfo(data, opt = {}) {
-  const { minRun = 3, minCounts = 1000 } = opt;
+  const { minRun = 3, minCounts = 1000, fullScales = FULL_SCALES, railTol = 0.001, maxSpikes = 2 } = opt;
   let max = -Infinity;
   let min = Infinity;
   for (let i = 0; i < data.length; i++) {
@@ -350,13 +369,37 @@ export function flatTopInfo(data, opt = {}) {
   let longestRun = 0;
   let level = NaN;
   let firstIndex = -1;
+  const firstRun = (i) => {
+    if (firstIndex < 0 || i - minRun + 1 < firstIndex) firstIndex = i - minRun + 1;
+  };
+  // 1. the exact extreme repeats
   for (const ext of [max, min]) {
     if (!(Math.abs(ext) >= minCounts)) continue;
     let run = 0;
     for (let i = 0; i < data.length; i++) {
       run = data[i] === ext ? run + 1 : 0;
       if (run > longestRun) { longestRun = run; level = ext; }
-      if (run === minRun && (firstIndex < 0 || i - minRun + 1 < firstIndex)) firstIndex = i - minRun + 1;
+      if (run === minRun) firstRun(i);
+    }
+  }
+  // 2. near a known full scale, with a tolerance (NaN gaps end a run)
+  for (const fs of fullScales) {
+    const tol = Math.max(1, Math.round(railTol * fs));
+    const lo = fs - tol;
+    const hi = fs + 1 + tol; // the negative limit is one count further out
+    let beyond = 0;
+    for (let i = 0; i < data.length; i++) if (Math.abs(data[i]) > hi) beyond++;
+    if (beyond > maxSpikes) continue;
+    let run = 0;
+    let sign = 0;
+    for (let i = 0; i < data.length; i++) {
+      const a = Math.abs(data[i]);
+      const s = Math.sign(data[i]);
+      const atLimit = a >= lo && a <= hi;
+      run = !atLimit ? 0 : run > 0 && s === sign ? run + 1 : 1; // a run stays on one side
+      sign = s;
+      if (run > longestRun) { longestRun = run; level = s > 0 ? fs : -(fs + 1); }
+      if (run === minRun) firstRun(i);
     }
   }
   const clipped = longestRun >= minRun;

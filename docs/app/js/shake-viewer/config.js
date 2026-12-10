@@ -15,7 +15,7 @@ export const STAND_INS = Object.freeze([
     label: 'SUU: stand-in for Juab High School (faulty up-down sensor)',
     note: { fromMs: Date.UTC(2025, 0, 1),
       text: "SUU's up-down sensor has recorded low notes (1–5 Hz) far too weakly since at least " +
-        'January 2025, so on this day its quakes and its noise below about 10 Hz look smaller than ' +
+        'January 2025, so on this day its quakes and its noise below about 8 Hz look smaller than ' +
         'the ground really moved (see "A faulty channel" on Reading a seismogram).' } },
   { key: 'UU.ELU', net: 'UU', sta: 'ELU', loc: '01', cha: 'EHZ', lat: 39.6402, lon: -111.2038,
     label: 'ELU: stand-in for North Sanpete High School' },

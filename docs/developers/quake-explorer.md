@@ -174,6 +174,20 @@ against UUSS's 5.61. Every left-out station is listed under the table with its r
 `DROP_REASONS` in `lib/magnitude.js` plus E's own `updown`); the Station menu marks it
 "(left out)".
 
+**Short-period (EH) sensors** (science review 2026-12-04, M2). Where a station has both, E
+takes the broadband (HH) sensors (`lib/fdsn.js` `chooseChannels`). An EH channel is a 1 Hz
+geophone whose one-number sensitivity is given at 5 Hz, so it reads 29% low at 1 Hz.
+`measureRecord` passes `geophoneModel(info)` (`lib/units.js`: natural frequency from the
+sensor's description, else 1 Hz; damping 0.707) to `measureChannel`, and `woodAnderson`
+divides that response out, raising no frequency by more than `MAX_SENSOR_BOOST` (2) so the
+sensor's own low-frequency noise isn't blown up. The filter some analog-telemetry EH channels
+have above about 6 Hz (NMU, WTU, HEB, DBD, ELU) is not modeled: up to about 0.05 in magnitude.
+
+**Clipped records** (M3). `isClipped` (`lib/signal.js` `flatTopInfo`) also catches a record
+that sits within 0.1% of a known full scale (`FULL_SCALES`, the 16-bit 32,767) with a few counts
+of jitter or a spike past it, not only exact repeats of the extreme. On the bundled samples the
+clipped set is unchanged (14 channels).
+
 ### The Check and its fallback
 
 `checkTarget(uuss, event)` decides what the Check compares with:
@@ -251,8 +265,8 @@ catalog magnitude after the Check.
   stations beyond about 187 km; live records end at +150 s, cut beyond about 256 km. For
   Junction the far stations (LIUT, PNSU, HLJ, BSUT, BGU) still match UUSS within 1%, because
   the biggest swing comes early in the window.
-- **WTU, Junction.** Its east–west sensor (EHE) reads about 11 times less than its north–south
-  one (0.019 mm against 0.216 mm), so WTU's value, 2.53, is the lowest. UUSS did not use WTU.
+- **WTU, Junction.** Its east–west sensor (EHE) reads about 15 times less than its north–south
+  one (0.018 mm against 0.270 mm), so WTU's value, 2.57, is the lowest. UUSS did not use WTU.
   E keeps it: the teacher notes use it as a sensor problem to discuss.
 - **How a swing is read (`MIN_REVERSAL`, adopted 2026-11-30, Gus).** A swing runs from one big
   turn to the next: `halfPeakToPeak` first finds every turning point, then keeps only those
@@ -296,6 +310,12 @@ catalog magnitude after the Check.
 - `tests/magnitude.test.js` checks our Wood-Anderson against UUSS's stored amplitudes on every
   horizontal channel of the samples within 250 km (median ratio 1.00), and the small-reversal
   rule on made-up records.
+- `tests/geophone.test.js` checks the geophone model against `lib/response.js`, its cap, that
+  Junction's answer doesn't move, and that the table shows an up-down station's measured
+  swing; `tests/clip-tolerance.test.js`
+  the clip test on clean, jittered and spiked records; `tests/magnitude-page-numbers.test.js`
+  the science page's numbers that come from the samples (Kanosh speeds, the worked example,
+  five-station groups on Junction).
 - `tests/app-list.test.js` checks the prototype tab (see
   [What the tests check](adding-an-app.md#what-the-tests-check)).
 

@@ -10,7 +10,7 @@
 // uses for the review's numbers.
 import { picksByStation, pickRanks } from '../lib/fdsn.js';
 import { selectRecordSection } from '../lib/stations.js';
-import { toVelocity } from '../lib/units.js';
+import { toVelocity, geophoneModel } from '../lib/units.js';
 import { isFlat, isClipped } from '../lib/signal.js';
 import {
   STATION_RULE, VERTICAL_CORRECTION, DROP_REASONS, measureChannel, stationValue, eventML,
@@ -48,9 +48,11 @@ export function trimEnds(tr) {
 /**
  * Measure one channel the way the review's check does: the distance and big-quake gates, then
  * no data, flat, too many missing samples, no sensitivity, and lib/magnitude.js measureChannel
- * (clipped, short, noise).
+ * (clipped, short, noise). A short-period (EH) channel's geophone response is divided out
+ * (lib/units.js geophoneModel; `geophone: true` in the result). Where a station has both, E
+ * already takes its broadband (HH) sensors (lib/fdsn.js chooseChannels).
  * @returns {{gate:string, cha:string, ampMm?:number, ml?:number, snr?:number, wa?:Float64Array,
- *   i?:number, j?:number, startSec?:number, sampleRate?:number}}
+ *   i?:number, j?:number, startSec?:number, sampleRate?:number, geophone?:boolean}}
  */
 export function measureRecord(tr, info, distKm, event, { bigQuake = false } = {}) {
   const cha = info?.cha ?? tr?.cha ?? '';
@@ -69,8 +71,9 @@ export function measureRecord(tr, info, distKm, event, { bigQuake = false } = {}
   const v = toVelocity(raw, info);
   if (!v) return out({ gate: clipped ? 'clipped' : 'units' });
   const startSec = (tr.startMs - event.timeMs) / 1000;
-  const m = measureChannel({ velocity: v.data, sampleRate: tr.sampleRate, startSec, distKm, clipped });
-  return out({ ...m, startSec, sampleRate: tr.sampleRate, autoI: m.i, autoJ: m.j });
+  const sensor = geophoneModel({ ...info, cha });
+  const m = measureChannel({ velocity: v.data, sampleRate: tr.sampleRate, startSec, distKm, clipped, sensor });
+  return out({ ...m, startSec, sampleRate: tr.sampleRate, autoI: m.i, autoJ: m.j, geophone: !!sensor });
 }
 
 /**
@@ -78,8 +81,10 @@ export function measureRecord(tr, info, distKm, event, { bigQuake = false } = {}
  * for a station with an up-down sensor only, that one plus VERTICAL_CORRECTION (review 3.4).
  * `swingMm` is the swing the chart plots: the channels' geometric mean, so that
  * log(swing) + Richter's table = the station's magnitude (for an up-down sensor, raised to
- * match a sideways one).
- * @returns {{gate:string, ml?:number, swingMm?:number}}
+ * match a sideways one, 10^0.21 = 1.62 times its measured swing). `measuredMm` is the swing
+ * as measured, for the table and the CSV: the same as `swingMm` for two sideways sensors, the
+ * up-down sensor's own swing otherwise (science review 2026-12-04, N5).
+ * @returns {{gate:string, ml?:number, swingMm?:number, measuredMm?:number}}
  */
 export function stationResult(st) {
   if (st.gate === 'updown') return { gate: 'updown' };
@@ -94,7 +99,8 @@ export function stationResult(st) {
   }
   const ml = v.ml + corr;
   const lc = richterLogA0(st.distKm);
-  return { gate: 'ok', ml, swingMm: 10 ** (ml - lc) };
+  const swingMm = 10 ** (ml - lc);
+  return { gate: 'ok', ml, swingMm, measuredMm: st.vertical ? st.channels[0].ampMm : swingMm };
 }
 
 /**
@@ -136,7 +142,7 @@ export async function loadMagnitudeSection(source, eventId, opt = {}) {
   const nH = out.filter((st) => !st.vertical && st.gate === 'ok').length;
   const verticalFallback = nH < cfg.minHorizontal && out.some((st) => st.vertical && st.gate === 'ok');
   for (const st of out) {
-    if (st.vertical && st.gate === 'ok' && !verticalFallback) { st.updownMl = st.ml; st.gate = 'updown'; delete st.ml; delete st.swingMm; }
+    if (st.vertical && st.gate === 'ok' && !verticalFallback) { st.updownMl = st.ml; st.gate = 'updown'; delete st.ml; delete st.swingMm; delete st.measuredMm; }
   }
   return { event, bigQuake, verticalFallback, stations: out, window: { startMs, endMs } };
 }
