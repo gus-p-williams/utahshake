@@ -1,0 +1,38 @@
+(a) k for configured speeds:
+   Vp  5.80  Vs 3.300  Vp/Vs 1.758  k =  7.656 km/s  (0.1 s -> 0.77 km)
+   Vp  6.00  Vs 3.500  Vp/Vs 1.714  k =  8.400 km/s  (0.1 s -> 0.84 km)
+   Vp  6.10  Vs 3.500  Vp/Vs 1.743  k =  8.212 km/s  (0.1 s -> 0.82 km)
+   Vp  6.14  Vs 3.410  Vp/Vs 1.801  k =  7.669 km/s  (0.1 s -> 0.77 km)
+   Vp  6.14  Vs 3.670  Vp/Vs 1.673  k =  9.123 km/s  (0.1 s -> 0.91 km)
+   Vp  6.00  Vs 3.464  Vp/Vs 1.732  k =  8.196 km/s  (0.1 s -> 0.82 km)
+
+(b) analyst S-P pairs in the offline samples (P and S both by UUSS analysts):
+sample                 sta    S-P s  epi km  z km hypo km  k_epi  k_hyp k_hyp+elev unc(P,S)
+qe-magna               NOQ     2.36   11.50  11.9   16.55   4.87   7.01       7.52 (0.06, 0.3)
+qe-leamington-quake    LEVU    3.53   23.13   2.6   23.28   6.55   6.59       6.68 (0.12, 0.12)
+qe-junction            MTPU    4.14   29.05   4.0   29.32   7.02   7.08       7.22 (0.12, 0.12)
+qe-junction            TCRU    5.07   38.07   4.0   38.28   7.51   7.55       7.61 (0.06, 0.12)
+qe-leamington-quake    NLU     5.97   46.41   2.6   46.48   7.77   7.79       7.81 (0.12, 0.12)
+qe-leamington-blast    NLU     6.68   47.18  -2.0   47.22   7.06   7.07       7.06 (0.06, 0.3)
+qe-junction            WCU    10.40   76.91   4.0   77.01   7.40   7.40       7.42 (0.12, 0.3)
+
+   Fits (distance = k * (S-P)):
+   analyst, earthquakes, epi                n= 6  k(origin LSQ)= 7.32  rms resid= 2.92 km  k range 4.87-7.77, median 7.21  | free intercept: slope 8.04, intercept -4.7 km
+   analyst, earthquakes, hyp                n= 6  k(origin LSQ)= 7.40  rms resid= 1.66 km  k range 6.59-7.79, median 7.24  | free intercept: slope 7.67, intercept -1.8 km
+   analyst, earthquakes, hyp_elev           n= 6  k(origin LSQ)= 7.45  rms resid= 1.51 km  k range 6.68-7.81, median 7.47  | free intercept: slope 7.58, intercept -0.8 km
+   analyst, earthquakes 20-80 km, epi       n= 5  k(origin LSQ)= 7.39  rms resid= 1.83 km  k range 6.55-7.77, median 7.40  | free intercept: slope 7.71, intercept -2.2 km
+   analyst, earthquakes 20-80 km, hyp       n= 5  k(origin LSQ)= 7.41  rms resid= 1.77 km  k range 6.59-7.79, median 7.40  | free intercept: slope 7.69, intercept -1.9 km
+   analyst, Junction only (3 stations), hyp n= 3  k(origin LSQ)= 7.39  rms resid= 0.88 km  k range 7.08-7.55, median 7.40  | free intercept: slope 7.50, intercept -0.8 km
+
+(c) computer S picks (vertical channel) paired with analyst P, Junction:
+   PKCU  S-P  11.16  epi   93.89  k_hyp  8.42
+   SZCU  S-P  12.63  epi  104.19  k_hyp  8.26
+   SGU   S-P  15.21  epi  113.86  k_hyp  7.49
+   CVRU  S-P  14.10  epi  119.77  k_hyp  8.50
+   ZNPU  S-P  15.95  epi  127.09  k_hyp  7.97
+   TMU   S-P  17.33  epi  146.01  k_hyp  8.43
+   DBD   S-P  17.83  epi  154.07  k_hyp  8.64
+   VRUT  S-P  19.88  epi  165.69  k_hyp  8.34
+   ELU   S-P  22.12  epi  177.01  k_hyp  8.00
+   SRU   S-P  21.03  epi  178.62  k_hyp  8.50
+   computer S, Junction, >80 km             n=10  k(origin LSQ)= 8.26  rms resid= 5.36 km  k range 7.49-8.64, median 8.38  | free intercept: slope 8.33, intercept -1.2 km

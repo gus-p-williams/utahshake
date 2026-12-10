@@ -1,0 +1,6 @@
+qe-junction n 19 median 3.397 mean 3.454 vFallback false
+qe-kenilworth n 3 median 2.696 mean 2.735 vFallback false
+qe-magna n 14 median 5.700 mean 5.767 vFallback false
+qe-leamington-quake n 4 median 2.018 mean 2.045 vFallback true
+qe-leamington-blast n 5 median 1.997 mean 2.027 vFallback true
+pair [[3.63,{"HHN":1.9007774816201977,"HHE":2.2414370394643948}],[2.52,{"HHN":0.14899026808141552,"HHE":0.1659144161269685}]]

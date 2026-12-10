@@ -1,0 +1,104 @@
+== transfer function: app vs independent (mm per m/s of ground velocity)
+f=  0.05 Hz |app|= 1.42539e+04 |ind|= 1.42539e+04 rel.diff=1.28e-16 phase app=  86.33 ind=  86.33  disp.gain=    4.5
+f=  0.10 Hz |app|= 2.84690e+04 |ind|= 2.84690e+04 rel.diff=1.29e-16 phase app=  82.66 ind=  82.66  disp.gain=   17.9
+f=  0.20 Hz |app|= 5.66183e+04 |ind|= 5.66183e+04 rel.diff=1.32e-16 phase app=  75.28 ind=  75.28  disp.gain=   71.1
+f=  0.50 Hz |app|= 1.35037e+05 |ind|= 1.35037e+05 rel.diff=1.08e-16 phase app=  52.70 ind=  52.70  disp.gain=  424.2
+f=  0.80 Hz |app|= 1.93031e+05 |ind|= 1.93031e+05 rel.diff=7.54e-17 phase app=  29.97 ind=  29.97  disp.gain=  970.3
+f=  1.00 Hz |app|= 2.14495e+05 |ind|= 2.14495e+05 rel.diff=3.39e-17 phase app=  15.71 ind=  15.71  disp.gain= 1347.7
+f=  1.25 Hz |app|= 2.22817e+05 |ind|= 2.22817e+05 rel.diff=1.31e-16 phase app=   0.00 ind=   0.00  disp.gain= 1750.0
+f=  1.50 Hz |app|= 2.17187e+05 |ind|= 2.17187e+05 rel.diff=3.35e-17 phase app= -12.91 ind= -12.91  disp.gain= 2046.9
+f=  2.00 Hz |app|= 1.90272e+05 |ind|= 1.90272e+05 rel.diff=1.71e-16 phase app= -31.36 ind= -31.36  disp.gain= 2391.0
+f=  3.00 Hz |app|= 1.39902e+05 |ind|= 1.39902e+05 rel.diff=1.47e-16 phase app= -51.11 ind= -51.11  disp.gain= 2637.1
+f=  4.00 Hz |app|= 1.07994e+05 |ind|= 1.07994e+05 rel.diff=1.51e-16 phase app= -61.01 ind= -61.01  disp.gain= 2714.2
+f=  5.00 Hz |app|= 8.74420e+04 |ind|= 8.74420e+04 rel.diff=1.86e-16 phase app= -66.89 ind= -66.89  disp.gain= 2747.1
+f=  8.00 Hz |app|= 5.53110e+04 |ind|= 5.53110e+04 rel.diff=6.58e-17 phase app= -75.63 ind= -75.63  disp.gain= 2780.2
+f= 10.00 Hz |app|= 4.43643e+04 |ind|= 4.43643e+04 rel.diff=1.64e-16 phase app= -78.52 ind= -78.52  disp.gain= 2787.5
+f= 15.00 Hz |app|= 2.96506e+04 |ind|= 2.96506e+04 rel.diff=1.23e-16 phase app= -82.35 ind= -82.35  disp.gain= 2794.5
+f= 20.00 Hz |app|= 2.22572e+04 |ind|= 2.22572e+04 rel.diff=0.00e+00 phase app= -84.27 ind= -84.27  disp.gain= 2796.9
+max relative difference 1.8606092830716523e-16
+
+== sinusoids through the app's woodAnderson() (1e-6 m/s), steady-state peak vs |H|
+sr=  20 f=  0.15  app peak/|H|=0.5000  app halfPP/|H|=0.5000 (in the app's high-pass ramp)
+sr=  20 f=  0.30  app peak/|H|=1.0000  app halfPP/|H|=0.9999 
+sr=  20 f=  0.50  app peak/|H|=0.9993  app halfPP/|H|=0.9993 
+sr=  20 f=  1.00  app peak/|H|=0.9985  app halfPP/|H|=0.9985 
+sr=  20 f=  1.25  app peak/|H|=0.9957  app halfPP/|H|=0.9957 
+sr=  20 f=  2.00  app peak/|H|=0.9978  app halfPP/|H|=0.9978 
+sr=  20 f=  3.00  app peak/|H|=0.9993  app halfPP/|H|=0.9805 
+sr=  20 f=  5.00  app peak/|H|=0.7627  app halfPP/|H|=0.7627 
+sr=  20 f=  8.00  app peak/|H|=0.9970  app halfPP/|H|=0.9245 
+sr=  20 f=  9.50  app peak/|H|=0.0000  app halfPP/|H|=0.0000 (in the app's Nyquist taper)
+sr=  40 f=  0.15  app peak/|H|=0.5000  app halfPP/|H|=0.5000 (in the app's high-pass ramp)
+sr=  40 f=  0.30  app peak/|H|=1.0000  app halfPP/|H|=1.0000 
+sr=  40 f=  0.50  app peak/|H|=0.9993  app halfPP/|H|=0.9993 
+sr=  40 f=  1.00  app peak/|H|=0.9985  app halfPP/|H|=0.9985 
+sr=  40 f=  1.25  app peak/|H|=0.9957  app halfPP/|H|=0.9957 
+sr=  40 f=  2.00  app peak/|H|=0.9978  app halfPP/|H|=0.9978 
+sr=  40 f=  3.00  app peak/|H|=0.9993  app halfPP/|H|=0.9960 
+sr=  40 f=  5.00  app peak/|H|=0.9966  app halfPP/|H|=0.9966 
+sr=  40 f=  8.00  app peak/|H|=0.9970  app halfPP/|H|=0.9245 
+sr=  40 f=  9.50  app peak/|H|=0.9993  app halfPP/|H|=0.9962 
+sr=  40 f= 15.00  app peak/|H|=0.9387  app halfPP/|H|=0.9231 
+sr=  50 f=  0.15  app peak/|H|=0.5000  app halfPP/|H|=0.5000 (in the app's high-pass ramp)
+sr=  50 f=  0.30  app peak/|H|=1.0000  app halfPP/|H|=1.0000 
+sr=  50 f=  0.50  app peak/|H|=0.9997  app halfPP/|H|=0.9997 
+sr=  50 f=  1.00  app peak/|H|=1.0000  app halfPP/|H|=1.0000 
+sr=  50 f=  1.25  app peak/|H|=0.9999  app halfPP/|H|=0.9999 
+sr=  50 f=  2.00  app peak/|H|=0.9983  app halfPP/|H|=0.9980 
+sr=  50 f=  3.00  app peak/|H|=0.9996  app halfPP/|H|=0.9974 
+sr=  50 f=  5.00  app peak/|H|=0.9972  app halfPP/|H|=0.9972 
+sr=  50 f=  8.00  app peak/|H|=0.9988  app halfPP/|H|=0.9979 
+sr=  50 f=  9.50  app peak/|H|=1.0000  app halfPP/|H|=0.9757 
+sr=  50 f= 15.00  app peak/|H|=0.9811  app halfPP/|H|=0.9443 
+sr= 100 f=  0.15  app peak/|H|=0.5000  app halfPP/|H|=0.5000 (in the app's high-pass ramp)
+sr= 100 f=  0.30  app peak/|H|=1.0000  app halfPP/|H|=1.0000 
+sr= 100 f=  0.50  app peak/|H|=1.0000  app halfPP/|H|=1.0000 
+sr= 100 f=  1.00  app peak/|H|=1.0000  app halfPP/|H|=1.0000 
+sr= 100 f=  1.25  app peak/|H|=0.9999  app halfPP/|H|=0.9999 
+sr= 100 f=  2.00  app peak/|H|=0.9983  app halfPP/|H|=0.9983 
+sr= 100 f=  3.00  app peak/|H|=0.9996  app halfPP/|H|=0.9995 
+sr= 100 f=  5.00  app peak/|H|=0.9972  app halfPP/|H|=0.9972 
+sr= 100 f=  8.00  app peak/|H|=0.9988  app halfPP/|H|=0.9979 
+sr= 100 f=  9.50  app peak/|H|=1.0000  app halfPP/|H|=0.9969 
+sr= 100 f= 15.00  app peak/|H|=0.9929  app halfPP/|H|=0.9870 
+sr= 100 f= 25.00  app peak/|H|=0.9287  app halfPP/|H|=0.9287 
+sr= 100 f= 40.00  app peak/|H|=0.9615  app halfPP/|H|=0.9504 
+sr= 200 f=  0.15  app peak/|H|=0.5000  app halfPP/|H|=0.5000 (in the app's high-pass ramp)
+sr= 200 f=  0.30  app peak/|H|=1.0000  app halfPP/|H|=1.0000 
+sr= 200 f=  0.50  app peak/|H|=1.0000  app halfPP/|H|=1.0000 
+sr= 200 f=  1.00  app peak/|H|=1.0000  app halfPP/|H|=1.0000 
+sr= 200 f=  1.25  app peak/|H|=0.9999  app halfPP/|H|=0.9999 
+sr= 200 f=  2.00  app peak/|H|=1.0000  app halfPP/|H|=1.0000 
+sr= 200 f=  3.00  app peak/|H|=1.0000  app halfPP/|H|=0.9998 
+sr= 200 f=  5.00  app peak/|H|=0.9972  app halfPP/|H|=0.9972 
+sr= 200 f=  8.00  app peak/|H|=0.9988  app halfPP/|H|=0.9979 
+sr= 200 f=  9.50  app peak/|H|=1.0000  app halfPP/|H|=0.9975 
+sr= 200 f= 15.00  app peak/|H|=0.9993  app halfPP/|H|=0.9961 
+sr= 200 f= 25.00  app peak/|H|=0.9287  app halfPP/|H|=0.9287 
+sr= 200 f= 40.00  app peak/|H|=0.9615  app halfPP/|H|=0.9504 
+sr= 200 f= 80.00  app peak/|H|=0.9544  app halfPP/|H|=0.9510 
+max |ratio-1| outside the tapers: 0.2372758432662816
+
+== time-domain bilinear simulation (the common alternative), 1e-6 m/s sinusoid
+sr=  20 f= 1.0  bilinear/|H| = 1.0015
+sr=  20 f= 3.0  bilinear/|H| = 0.9341
+sr=  20 f= 5.0  bilinear/|H| = 0.7523
+sr=  20 f= 8.0  bilinear/|H| = 0.4086
+sr=  40 f= 1.0  bilinear/|H| = 0.9998
+sr=  40 f= 3.0  bilinear/|H| = 0.9832
+sr=  40 f= 5.0  bilinear/|H| = 0.8815
+sr=  40 f= 8.0  bilinear/|H| = 0.8461
+sr= 100 f= 1.0  bilinear/|H| = 0.9999
+sr= 100 f= 3.0  bilinear/|H| = 0.9973
+sr= 100 f= 5.0  bilinear/|H| = 0.9885
+sr= 100 f= 8.0  bilinear/|H| = 0.9791
+
+== nominal (2800, h 0.8) vs measured (2080, h 0.7) Wood-Anderson: log10 amplitude ratio by frequency
+f= 0.50  log10(2800/0.8 / 2080/0.7) = +0.110   log10(2800/0.8 / 2080/0.8) = +0.129
+f= 1.00  log10(2800/0.8 / 2080/0.7) = +0.076   log10(2800/0.8 / 2080/0.8) = +0.129
+f= 1.25  log10(2800/0.8 / 2080/0.7) = +0.071   log10(2800/0.8 / 2080/0.8) = +0.129
+f= 2.00  log10(2800/0.8 / 2080/0.7) = +0.088   log10(2800/0.8 / 2080/0.8) = +0.129
+f= 3.00  log10(2800/0.8 / 2080/0.7) = +0.108   log10(2800/0.8 / 2080/0.8) = +0.129
+f= 5.00  log10(2800/0.8 / 2080/0.7) = +0.121   log10(2800/0.8 / 2080/0.8) = +0.129
+f=10.00  log10(2800/0.8 / 2080/0.7) = +0.127   log10(2800/0.8 / 2080/0.8) = +0.129
+log10(2800/2080) = 0.1291

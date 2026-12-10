@@ -1,0 +1,14 @@
+Two notes: 2 Hz: bar 0.8000 (size 0.8), neighbours 1.0e-15/1.1e-15 | 8 Hz: bar 0.3000 (size 0.3), neighbours 1.5e-15/1.6e-15
+Beats 5/5.5: 5 Hz: bar 0.5000 (size 0.5), neighbours 2.0e-15/1.4e-15 | 5.5 Hz: bar 0.5000 (size 0.5), neighbours 6.0e-15/6.3e-15
+df = 0.0625 Hz; 0.5 Hz / df = 8
+fadeAfter(2 Hz, 60 s) = 0.337 -> size 0.6 x = 0.202; Q = 346
+fadeAfter(6 Hz, 60 s) = 0.171 -> size 0.6 x = 0.103; Q = 641
+fadeAfter(14 Hz, 60 s) = 0.077 -> size 0.6 x = 0.046; Q = 1030
+fadeAfter(1 Hz, 30 s) = 0.670; with Q=235: 0.670
+fadeAfter(5 Hz, 30 s) = 0.443; with Q=235: 0.135
+fadeAfter(10 Hz, 30 s) = 0.331; with Q=235: 0.018
+energy lost per cycle with Q = 235: 2*pi/Q = 2.67 %; amplitude per cycle exp(-pi/Q) = 0.9867 -> energy 2.64 %
+Square-ish sizes 0.8, 0.25, 0.15 vs ideal 0.8, 0.267, 0.16
+pulse: min -0.4463 at s = 1.225; value just inside the cut-off (s = 3.9999): -3.49e-6 (comment: "below one millionth")
+VP/VS = 1.758 (Poisson solid sqrt(3) = 1.732); Poisson ratio 0.261
+P pulse most squeezed at s = 0.525 widths ahead of the peak (app labels it at 0.62)

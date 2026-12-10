@@ -1,0 +1,15 @@
+A:  22.67 km  P  3.91 (3.9)  S  6.87 (6.9)  S-P  2.96 (3.0)  ->  22.7 km
+C:  51.66 km  P  8.91 (8.9)  S 15.66 (15.7)  S-P  6.75 (6.7)  ->  51.7 km
+D:  66.85 km  P 11.53 (11.5)  S 20.26 (20.3)  S-P  8.73 (8.7)  ->  66.9 km
+B:  93.96 km  P 16.20 (16.2)  S 28.47 (28.5)  S-P 12.27 (12.3)  ->  94.0 km
+60 km block: P 10.34 s, S 18.18 s, S late by 7.84 s; lead per km 0.1306 s
+exit ticket: 5 s -> 38.3 km, 10 s -> 76.6 km (7.7: 38.5, 77.0); 58 km: P 10.00, S 17.58, S-P 7.58
+wave-race card exit ticket: 4.0 s * 7.66 = 30.64 km
+depth triangle: sqrt(10^2-8^2) = 6.0; sqrt(80^2-8^2) = 79.60
+residual figure: sqrt((7.2^2+6.8^2+3.3^2)/3) = 6.03, sum 109.0
+grid: (2*150+1)^2 = 90601 points; sigma = 0.2 s * k = 1.53 km
+travel-times table: d=0 1.64 s; d=10 14.1 km 2.32 s; d=100 100.5 km 16.48 s; try-it d=20: 3.67 s
+amplitude: (300/30)^1.7 = 50.1
+k(6.14,3.41) = 7.67; k(6.14,3.67) = 9.12
+rulers: P MTPU->WCU 6.09; S 3.39; P MTPU->BSUT(282, 43.8 s) 6.53; exit (150-30)/(25-5) = 6.0
+Magna rulers: NMU->VRUT 7.69 km/s; PNSU->NMU 9.8 km/s; VRUT ti 57.0-397/7.8 = 6.10

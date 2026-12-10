@@ -1,0 +1,40 @@
+interpolation error, all random points (0-700 km, 2-179 deg): P max 5.14 s, 95% 0.40 s, mean 0.13 s; S max 1.43 s, 95% 0.76 s, mean 0.21 s
+interpolation error, 0-70 km & 20-100 deg: P max 0.11 s, 95% 0.09 s, mean 0.03 s; S max 0.40 s, 95% 0.16 s, mean 0.06 s
+worst P point: z 330.0 d 156.29 exact 1037.5 (Pdiff) table-interp 1042.6
+  z 38 d 35.841: P exact 415.8 app 415.9; S exact 751.6 app 751.7; S-P app 335.8
+  z 33 d 35.841: P exact 416.4 app 416.4; S exact 752.6 app 752.6; S-P app 336.2
+  z 10 d 35.841: P exact 419.7 app 419.7; S exact 758.2 app 758.2; S-P app 338.5
+  z 20 d 35.7: P exact 416.9 app 417.0; S exact 753.4 app 753.6; S-P app 336.6
+Sand Point -> SGU distanceDeg = 35.841; app S-P 336 s -> 35.87 deg; 346 s -> 37.36 deg; 360 s at 33 km -> 39.39 deg
+surface-wave window at SGU: 15:49-22:08, peak (3.7 km/s) 17:57
+depth 0: S-P decreasing steps in 0.5-100 deg: 0; smallest d(S-P)/dDelta in 20-99 deg: 0.52 s/deg at 99.0 deg
+depth 10: S-P decreasing steps in 0.5-100 deg: 0; smallest d(S-P)/dDelta in 20-99 deg: 0.52 s/deg at 99.0 deg
+depth 33: S-P decreasing steps in 0.5-100 deg: 0; smallest d(S-P)/dDelta in 20-99 deg: 0.52 s/deg at 99.0 deg
+depth 70: S-P decreasing steps in 0.5-100 deg: 0; smallest d(S-P)/dDelta in 20-99 deg: 0.51 s/deg at 99.0 deg
+depth 150: S-P decreasing steps in 0.5-100 deg: 0; smallest d(S-P)/dDelta in 20-99 deg: 0.50 s/deg at 99.0 deg
+depth 300: S-P decreasing steps in 0.5-100 deg: 0; smallest d(S-P)/dDelta in 20-99 deg: 0.48 s/deg at 99.0 deg
+depth 500: S-P decreasing steps in 0.5-100 deg: 0; smallest d(S-P)/dDelta in 20-99 deg: 0.44 s/deg at 99.0 deg
+depth 700: S-P decreasing steps in 0.5-100 deg: 0; smallest d(S-P)/dDelta in 20-99 deg: 0.39 s/deg at 99.0 deg
+depth 38: S-P decreasing steps in 0.5-100 deg: 0; smallest d(S-P)/dDelta in 20-99 deg: 0.52 s/deg at 99.0 deg
+depth 250: S-P decreasing steps in 0.5-100 deg: 0; smallest d(S-P)/dDelta in 20-99 deg: 0.49 s/deg at 99.0 deg
+depth 33: distance, table S phase, direct-S minus P, table (SKS) S-P, app distance from the direct-S S-P:
+  80 deg: table S S P P; direct S-P 602.2 s, table S-P 602.2 s -> distanceFromSP(direct) = 80.0 deg
+  82 deg: table S S P P; direct S-P 612.3 s, table S-P 612.3 s -> distanceFromSP(direct) = 82.0 deg
+  84 deg: table S SKS P P; direct S-P 622.2 s, table S-P 619.6 s -> distanceFromSP(direct) = 85.9 deg
+  86 deg: table S SKS P P; direct S-P 631.9 s, table S-P 622.4 s -> distanceFromSP(direct) = 94.1 deg
+  88 deg: table S SKS P P; direct S-P 641.4 s, table S-P 625.1 s -> distanceFromSP(direct) = NaN deg
+  90 deg: table S SKS P P; direct S-P 650.7 s, table S-P 627.6 s -> distanceFromSP(direct) = NaN deg
+  92 deg: table S SKS P P; direct S-P 659.5 s, table S-P 629.9 s -> distanceFromSP(direct) = NaN deg
+  94 deg: table S SKS P P; direct S-P 667.9 s, table S-P 631.8 s -> distanceFromSP(direct) = NaN deg
+  96 deg: table S SKS P P; direct S-P 676.1 s, table S-P 633.5 s -> distanceFromSP(direct) = NaN deg
+  98 deg: table S SKS P P; direct S-P 684.1 s, table S-P 634.9 s -> distanceFromSP(direct) = NaN deg
+  100 deg: table S SKS P Pdiff; direct S-P 692.0 s, table S-P 636.0 s -> distanceFromSP(direct) = NaN deg
+  100 deg: model P 13:41 (Pdiff), model S 24:17 (SKS); inPShadow=false
+  110 deg: model P 14:26 (Pdiff), model S 25:03 (SKS); inPShadow=true
+  120 deg: model P 15:10 (Pdiff), model S 25:40 (SKS); inPShadow=true
+  130 deg: model P 15:55 (Pdiff), model S 26:12 (SKS); inPShadow=true
+  140 deg: model P 16:39 (Pdiff), model S 26:32 (SKIKS); inPShadow=true
+  145 deg: model P 17:01 (Pdiff), model S 26:40 (SKIKS); inPShadow=false
+  150 deg: model P 17:23 (Pdiff), model S 26:47 (SKIKS); inPShadow=false
+  158 deg: model P 17:59 (Pdiff), model S 26:56 (SKIKS); inPShadow=false
+  160 deg: model P 19:55 (PKIKP), model S 26:58 (SKIKS); inPShadow=false

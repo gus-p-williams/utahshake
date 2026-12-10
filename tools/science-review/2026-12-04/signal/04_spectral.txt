@@ -1,0 +1,8 @@
+amplitudeSpectrum: on-bin peak 2.9999999972104874 (true 3); half-bin peak 2.5467 => 15.1% low (Hann scalloping, theory 15.1%)
+  zero-padded 3000->4096, 12.34 Hz amp 2: peak 1.866 at 12.3291015625 Hz
+  theory half-bin: 0.8488954346202573
+stft vs scipy.signal.spectrogram: shapes (129, 90) (129, 90)  max |dB diff| 1.9057549494050363e-06
+  times js [1.275, 1.915, 2.555]  scipy [1.28 1.92 2.56]
+  white noise var 4 at 100 Hz -> expected one-sided PSD 0.08; app mean (all windows, bins 1..127): 0.07904371780291783
+  scipy welch mean (bins 1..127) on 6000 samples: 0.07883096306571985 ; bins 3..127: 0.07895033592939572
+stft of a 10.15625 Hz (on-bin) sine, amplitude 5: peak PSD (dB) 13.273579597473145 -> peak*ENBW*df should be A^2/2 = 12.5: 12.451143932245044 (Hann ENBW 1.5 bins)

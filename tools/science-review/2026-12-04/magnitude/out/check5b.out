@@ -1,0 +1,4 @@
+TCMU EHZ max 139992 samples >=95% of max: 3 >=90%: 5 >=80%: 9 pos max 139992 neg max -115254
+RRCU EHZ max 2557815 samples >=95% of max: 8 >=90%: 22 >=80%: 60 pos max 2366645 neg max -2557815
+SPU HHE max 3797624 samples >=95% of max: 3 >=90%: 5 >=80%: 9 pos max 2537162 neg max -3797624
+HRU EHZ max 32773 samples >=95% of max: 2782 >=90%: 3121 >=80%: 3671 pos max 32773 neg max -32762

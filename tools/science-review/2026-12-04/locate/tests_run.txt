@@ -1,0 +1,58 @@
+ok 1 - sOverCoda: S four times the coda gives about 4
+ok 2 - sOverCoda: NaN when S comes too soon after P to see the coda
+ok 3 - sOverCoda: missing data (NaN) is skipped; a window with no data gives NaN
+ok 4 - spPlausible: real S − P times fit the crust model; wrong-wiggle picks do not
+ok 5 - stationS: best component wins, and the AIC picker finds a missing S
+ok 6 - stationS: a big step at the wrong time is not a clear S; a faint S is not clear
+ok 7 - countClearS: counts the clear stations
+ok 8 - Quake Locator: every classic quake has a note; Junction's count matches its offline sample
+ok 9 - Quake Explorer A: Junction's record section count matches the note and A's tip
+ok 10 - Quake Explorer C: Junction's three-component count matches C's tip
+ok 11 - Quake Explorer: "S is hard to see" (Magna) and "S is faint" (Kenilworth) are true
+ok 12 - the suggested quake is a ready-made quake in both apps, with an offline sample
+ok 13 - Quake Locator and Quake Explorer samples are listed separately
+ok 14 - qe-junction: explorer sample is complete and every channel has data and metadata
+ok 15 - qe-magna: explorer sample is complete and every channel has data and metadata
+ok 16 - qe-leamington-blast: explorer sample is complete and every channel has data and metadata
+ok 17 - qe-leamington-quake: explorer sample is complete and every channel has data and metadata
+ok 18 - qe-kenilworth: explorer sample is complete and every channel has data and metadata
+ok 19 - qe-sand-point: explorer sample is complete and every channel has data and metadata
+ok 20 - qe-junction: P speed near the quake is about 6.1 km/s (answer key A)
+ok 21 - qe-magna: first arrivals bend from Pg to Pn; crust about 30–42 km (answer key A, Moho)
+ok 22 - qe-kenilworth: P motion at TMU (Wasatch Academy stand-in) points to the quake (answer key C)
+ok 23 - qe-junction: P motion at nearby broadband stations points to the quake
+ok 24 - qe-sand-point: at SGU, P arrives at the iasp91 time and surface waves peak in their window (answer key D)
+ok 25 - Leamington blast vs quake of the same size at SUU: the blast has fewer high notes (answer key B)
+ok 26 - one degree of latitude is about 111.2 km
+ok 27 - distance is symmetric and zero to itself
+ok 28 - azimuth: due north, east, south, west
+ok 29 - destination then distance/azimuth round trip
+ok 30 - local projection round trip and scale
+ok 31 - centroid
+ok 32 - fitLine recovers an exact line
+ok 33 - speed from arrivals: P at 6 km/s with 0.05 s pick noise
+ok 34 - two lines: finds the Pg/Pn bend and both speeds in synthetic first arrivals
+ok 35 - two lines: points on one straight line give no clear bend
+ok 36 - Utah crust: about 8.4 km per second of S-minus-P
+ok 37 - bad speeds are rejected
+ok 38 - hypocentral to epicentral distance
+ok 39 - misfit is zero at the true epicenter
+ok 40 - grid search finds a synthetic quake from 4 stations around it
+ok 41 - picks off by 0.2 s still land within a few km
+ok 42 - fewer than 3 stations is an error
+ok 43 - stations all on one side: warned as poorly constrained
+ok 44 - station text keeps direction, sensitivity and units
+ok 45 - channelInfo returns metadata in chooseChannels order; accelerometers on request
+ok 46 - record section: one station per distance band, sorted by distance
+ok 47 - record section: analyst-picked, then 3-component, wins in a band; schools always in
+ok 48 - a quarter of the way round the Earth is 90 degrees
+ok 49 - table rows and columns are complete and times grow with distance
+ok 50 - textbook values: P about 6 min at 30°, 13 min at 90°; S − P grows with distance
+ok 51 - the core shadow: beyond ~100° the first P is bent round or through the core
+ok 52 - distance from S − P inverts the table (and is NaN beyond 100°)
+ok 53 - Sand Point, Alaska (36°): P at about minute 7, surface waves around minutes 15–20
+ok 54 - direct wave: hypotenuse over speed
+ok 55 - surface quake: crossover matches the textbook formula 2H√((v2+v1)/(v2−v1))
+ok 56 - head wave: no arrival before the critical distance; line with slope 1/v2
+ok 57 - crust thickness from the intercept time inverts headIntercept
+ok 58 - first arrival switches from Pg to Pn at the crossover, deeper quakes cross sooner

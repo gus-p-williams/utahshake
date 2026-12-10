@@ -1,0 +1,5 @@
+  qe-junction MTPU 1-10 Hz P 4.8-6.3 s: RMS Z 1421, R 2020, T 600; T/R 0.30
+  qe-junction MTPU 1-10 Hz S 8.9-11.4 s: RMS Z 6930, R 11427, T 14774; T/R 1.29
+  MTPU: T during S / T during P = 24.6
+  qe-kenilworth TMU 1-5 Hz P 11.69-12.24 s: RMS Z 245, R 104, T 9; T/R 0.09
+  qe-kenilworth TMU 1-5 Hz S 21.85-22.95 s: RMS Z 679, R 784, T 1270; T/R 1.62

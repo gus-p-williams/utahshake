@@ -1,0 +1,190 @@
+TAP version 13
+# Subtest: Richter's 1958 table: rows, interpolation, range
+ok 1 - Richter's 1958 table: rows, interpolation, range
+  ---
+  duration_ms: 0.902252
+  type: 'test'
+  ...
+# Subtest: Richter's definition: 1 mm at 100 km is magnitude 3; ten times the swing is one more
+ok 2 - Richter's definition: 1 mm at 100 km is magnitude 3; ten times the swing is one more
+  ---
+  duration_ms: 0.184456
+  type: 'test'
+  ...
+# Subtest: Wood-Anderson constants are the ones UUSS uses (D41)
+ok 3 - Wood-Anderson constants are the ones UUSS uses (D41)
+  ---
+  duration_ms: 0.679812
+  type: 'test'
+  ...
+# Subtest: Wood-Anderson gain: flat 2,800 × displacement at high frequency, 1/(2h) at its own period
+ok 4 - Wood-Anderson gain: flat 2,800 × displacement at high frequency, 1/(2h) at its own period
+  ---
+  duration_ms: 0.266751
+  type: 'test'
+  ...
+# Subtest: woodAnderson() on a sine reproduces the gain, and leaves NaN gaps as NaN
+ok 5 - woodAnderson() on a sine reproduces the gain, and leaves NaN gaps as NaN
+  ---
+  duration_ms: 32.335591
+  type: 'test'
+  ...
+# Subtest: halfPeakToPeak reads half the biggest swing between neighboring turning points
+ok 6 - halfPeakToPeak reads half the biggest swing between neighboring turning points
+  ---
+  duration_ms: 0.589101
+  type: 'test'
+  ...
+# Subtest: a reversal smaller than a tenth of the biggest swing does not end the swing (MIN_REVERSAL)
+ok 7 - a reversal smaller than a tenth of the biggest swing does not end the swing (MIN_REVERSAL)
+  ---
+  duration_ms: 0.144183
+  type: 'test'
+  ...
+# Subtest: swing window, station rule and values
+ok 8 - swing window, station rule and values
+  ---
+  duration_ms: 0.390777
+  type: 'test'
+  ...
+# Subtest: measureChannel finds a synthetic quake's swing and drops one buried in noise
+ok 9 - measureChannel finds a synthetic quake's swing and drops one buried in noise
+  ---
+  duration_ms: 15.695997
+  type: 'test'
+  ...
+# Subtest: duration magnitude pieces: envelope and UUSS's Utah equation
+ok 10 - duration magnitude pieces: envelope and UUSS's Utah equation
+  ---
+  duration_ms: 0.485862
+  type: 'test'
+  ...
+# Subtest: reading UUSS phase-data QuakeML: amplitudes, network and station magnitudes
+ok 11 - reading UUSS phase-data QuakeML: amplitudes, network and station magnitudes
+  ---
+  duration_ms: 1.048267
+  type: 'test'
+  ...
+# Subtest: every UUSS sample has its uuss-magnitudes.json, with the preferred ML
+ok 12 - every UUSS sample has its uuss-magnitudes.json, with the preferred ML
+  ---
+  duration_ms: 0.543782
+  type: 'test'
+  ...
+# Subtest: our Wood-Anderson reproduces UUSS's stored amplitudes on the samples' own horizontal records
+ok 13 - our Wood-Anderson reproduces UUSS's stored amplitudes on the samples' own horizontal records
+  ---
+  duration_ms: 513.004556
+  type: 'test'
+  ...
+# Subtest: Junction worked example: UUSS's swings give the page's station magnitudes
+ok 14 - Junction worked example: UUSS's swings give the page's station magnitudes
+  ---
+  duration_ms: 0.414343
+  type: 'test'
+  ...
+# Subtest: Junction offline: the stations with both sideways sensors give a middle value near UUSS's ML
+ok 15 - Junction offline: the stations with both sideways sensors give a middle value near UUSS's ML
+  ---
+  duration_ms: 478.819093
+  type: 'test'
+  ...
+# Subtest: E's swing at FOR1 east-west is UUSS's (the science page's Figure 2: 2.39 mm)
+ok 16 - E's swing at FOR1 east-west is UUSS's (the science page's Figure 2: 2.39 mm)
+  ---
+  duration_ms: 0.156562
+  type: 'test'
+  ...
+# Subtest: moving a mark changes the station, and "Put back" restores it
+ok 17 - moving a mark changes the station, and "Put back" restores it
+  ---
+  duration_ms: 320.32923
+  type: 'test'
+  ...
+# Subtest: Richter's curve: its height at 100 km is the magnitude, and the middle value balances the stations
+ok 18 - Richter's curve: its height at 100 km is the magnitude, and the middle value balances the stations
+  ---
+  duration_ms: 0.263169
+  type: 'test'
+  ...
+# Subtest: few stations with both sideways sensors: up-down-only stations stand in, raised by 0.21
+ok 19 - few stations with both sideways sensors: up-down-only stations stand in, raised by 0.21
+  ---
+  duration_ms: 20.321477
+  type: 'test'
+  ...
+# Subtest: a big quake (Magna 2020, ML 5.6) uses broadband sensors only
+ok 20 - a big quake (Magna 2020, ML 5.6) uses broadband sensors only
+  ---
+  duration_ms: 224.541618
+  type: 'test'
+  ...
+# Subtest: trimEnds: an early end is a shorter record, not a gap
+ok 21 - trimEnds: an early end is a shorter record, not a gap
+  ---
+  duration_ms: 0.212882
+  type: 'test'
+  ...
+# Subtest: the Check: UUSS's ML with its station values, or the event's own magnitude
+ok 22 - the Check: UUSS's ML with its station values, or the event's own magnitude
+  ---
+  duration_ms: 2.430247
+  type: 'test'
+  ...
+# Subtest: uussMagnitudes reads ComCat's QuakeML into the samples' uuss-magnitudes.json shape
+ok 23 - uussMagnitudes reads ComCat's QuakeML into the samples' uuss-magnitudes.json shape
+  ---
+  duration_ms: 1.363238
+  type: 'test'
+  ...
+# Subtest: the Kanosh pair (the opener): 13.5 times on the east-west sensor, as the science page shows
+ok 24 - the Kanosh pair (the opener): 13.5 times on the east-west sensor, as the science page shows
+  ---
+  duration_ms: 30.57925
+  type: 'test'
+  ...
+# Subtest: latestLoader: a quake replaced while it downloads is dropped, never stored as the new one
+ok 25 - latestLoader: a quake replaced while it downloads is dropped, never stored as the new one
+  ---
+  duration_ms: 0.659628
+  type: 'test'
+  ...
+# Subtest: live source: one phase-data download serves picks and magnitudes; a failure is not cached; only UUSS counts
+ok 26 - live source: one phase-data download serves picks and magnitudes; a failure is not cached; only UUSS counts
+  ---
+  duration_ms: 3.14843
+  type: 'test'
+  ...
+# Subtest: velocity channels divide by the sensitivity
+ok 27 - velocity channels divide by the sensitivity
+  ---
+  duration_ms: 0.67014
+  type: 'test'
+  ...
+# Subtest: displacement sensitivity becomes velocity sensitivity / (2πf), flagged approximate
+ok 28 - displacement sensitivity becomes velocity sensitivity / (2πf), flagged approximate
+  ---
+  duration_ms: 0.148785
+  type: 'test'
+  ...
+# Subtest: accelerometers and missing metadata give no velocity
+ok 29 - accelerometers and missing metadata give no velocity
+  ---
+  duration_ms: 0.096657
+  type: 'test'
+  ...
+# Subtest: formatVelocity picks a readable unit
+ok 30 - formatVelocity picks a readable unit
+  ---
+  duration_ms: 0.130684
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1917.178626

@@ -1,0 +1,4 @@
+  baz 341.5: T/R in P 0.297, T/R in S 1.293, T(S)/T(P) 24.6
+  baz 341.6: T/R in P 0.296, T/R in S 1.292, T(S)/T(P) 24.7
+  baz 342.0: T/R in P 0.289, T/R in S 1.290, T(S)/T(P) 25.2
+  baz 343.0: T/R in P 0.274, T/R in S 1.284, T(S)/T(P) 26.5

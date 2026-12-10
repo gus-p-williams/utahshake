@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FDSNStationXML xmlns="http://www.fdsn.org/xml/station/1" schemaVersion="1.1"><Source>test</Source><Created>2026-01-01T00:00:00</Created>
+<Network code="XX"><Station code="SYN"><Latitude>40</Latitude><Longitude>-112</Longitude><Elevation>0</Elevation><Site><Name>synthetic</Name></Site>
+<Channel code="HHZ" locationCode="00" startDate="2020-01-01T00:00:00"><Latitude>40</Latitude><Longitude>-112</Longitude><Elevation>0</Elevation><Depth>0</Depth><Azimuth>0</Azimuth><Dip>-90</Dip><SampleRate>100</SampleRate>
+<Response><InstrumentSensitivity><Value>300000000.0</Value><Frequency>10.0</Frequency><InputUnits><Name>M/S</Name></InputUnits><OutputUnits><Name>COUNTS</Name></OutputUnits></InstrumentSensitivity>
+<Stage number="1"><PolesZeros><InputUnits><Name>M/S</Name></InputUnits><OutputUnits><Name>V</Name></OutputUnits><PzTransferFunctionType>LAPLACE (HERTZ)</PzTransferFunctionType><NormalizationFactor>1.0202471531467265</NormalizationFactor><NormalizationFrequency>10.0</NormalizationFrequency><Zero number="0"><Real>0</Real><Imaginary>0</Imaginary></Zero><Zero number="1"><Real>0</Real><Imaginary>0</Imaginary></Zero><Pole number="0"><Real>-3.18</Real><Imaginary>3.18</Imaginary></Pole><Pole number="1"><Real>-3.18</Real><Imaginary>-3.18</Imaginary></Pole></PolesZeros><StageGain><Value>300000000.0</Value><Frequency>10.0</Frequency></StageGain></Stage>
+</Response></Channel></Station></Network></FDSNStationXML>

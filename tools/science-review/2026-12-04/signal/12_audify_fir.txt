@@ -1,0 +1,12 @@
+allowedSpeedUps(100): { min: 30, max: 7680 }
+allowedSpeedUps(200): { min: 15, max: 3840 }
+allowedSpeedUps(40): { min: 75, max: 19200 }
+allowedSpeedUps(20): { min: 150, max: 38400 }
+100 sps x50: playback 5000/s, 1 Hz -> 50 Hz, ground heard 0.4-50 Hz, Nyquist -> 2500 Hz, 120 s lasts 2.40 s
+100 sps x100: playback 10000/s, 1 Hz -> 100 Hz, ground heard 0.2-50 Hz, Nyquist -> 5000 Hz, 120 s lasts 1.20 s
+100 sps x200: playback 20000/s, 1 Hz -> 200 Hz, ground heard 0.1-50 Hz, Nyquist -> 10000 Hz, 120 s lasts 0.60 s
+100 sps x400: playback 40000/s, 1 Hz -> 400 Hz, ground heard 0.05-50 Hz, Nyquist -> 20000 Hz, 120 s lasts 0.30 s
+200 sps x400: Nyquist heard at 40000 Hz; ground heard up to 50 Hz
+lowpassKernel(100, 8, 4) [the decimate-by-5 kernel]: taps 139, sum 1.000000, |H(fc)| 0.5000, max passband error (0-6 Hz) 2.01e-4, max stopband (10-50 Hz) -74.0 dB
+decimate x5: 3 Hz amplitude 1.0000 (1), alias of 13 Hz at 7 Hz: 4.38e-5
+30 kHz tone at 76.8 k/s -> 48 k/s via lowpassFIR+resampleLinear: residual RMS 2.34e-6 (input RMS 0.707; -110 dB)

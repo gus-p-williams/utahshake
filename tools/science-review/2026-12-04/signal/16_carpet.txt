@@ -1,0 +1,4 @@
+stepLevels (RMS 3 + offset 50, one loud minute in step 0): 3.000, 3.010, 3.011, 2.997
+backgroundLevel: 3.003 ; countsPerLine(3): 87.5 -> 3.5*bg is 0.120 of a line spacing
+typical ink half-height of background noise on a helicorder line: 0.100 of a line spacing
+crossingHour([1,1,3,5], level 2, 900 s): 0.5 h (column 1 mid 0.375 h, column 2 mid 0.625 h -> halfway 0.5 h)

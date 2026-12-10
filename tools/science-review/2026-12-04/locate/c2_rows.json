@@ -1,0 +1,418 @@
+[
+ {
+  "ev": "uu80158051",
+  "name": "qe-kenilworth",
+  "type": "earthquake",
+  "sta": "TMU",
+  "src": "computer",
+  "sp": 10.21,
+  "epi": 68.28199916359316,
+  "z": 3.21,
+  "hyp": 68.35741005755658,
+  "hyp_elev": 68.53996564616105,
+  "unc": [
+   0.06,
+   null
+  ]
+ },
+ {
+  "ev": "uu80158051",
+  "name": "qe-kenilworth",
+  "type": "earthquake",
+  "sta": "CVRU",
+  "src": "computer",
+  "sp": 15.2,
+  "epi": 100.04049572089161,
+  "z": 3.21,
+  "hyp": 100.09198211685955,
+  "hyp_elev": 100.17144431509277,
+  "unc": [
+   0.06,
+   null
+  ]
+ },
+ {
+  "ev": "uu80161881",
+  "name": "qe-leamington-blast",
+  "type": "quarry blast",
+  "sta": "NLU",
+  "src": "analyst",
+  "sp": 6.68,
+  "epi": 47.17534217797643,
+  "z": -2,
+  "hyp": 47.21771817452811,
+  "hyp_elev": 47.17535591396383,
+  "unc": [
+   0.06,
+   0.3
+  ]
+ },
+ {
+  "ev": "uu80161881",
+  "name": "qe-leamington-blast",
+  "type": "quarry blast",
+  "sta": "FLU",
+  "src": "computer",
+  "sp": 1.35,
+  "epi": 19.361220280429386,
+  "z": -2,
+  "hyp": 19.464245445105497,
+  "hyp_elev": 19.361282285719355,
+  "unc": [
+   0.06,
+   null
+  ]
+ },
+ {
+  "ev": "uu80120191",
+  "name": "qe-leamington-quake",
+  "type": "earthquake",
+  "sta": "LEVU",
+  "src": "analyst",
+  "sp": 3.53,
+  "epi": 23.132958063485354,
+  "z": 2.59,
+  "hyp": 23.27749661726905,
+  "hyp_elev": 23.583153834187915,
+  "unc": [
+   0.12,
+   0.12
+  ]
+ },
+ {
+  "ev": "uu80120191",
+  "name": "qe-leamington-quake",
+  "type": "earthquake",
+  "sta": "NLU",
+  "src": "analyst",
+  "sp": 5.97,
+  "epi": 46.4127596956906,
+  "z": 2.59,
+  "hyp": 46.48496921123991,
+  "hyp_elev": 46.642728678433066,
+  "unc": [
+   0.12,
+   0.12
+  ]
+ },
+ {
+  "ev": "uu60363602",
+  "name": "qe-magna",
+  "type": "earthquake",
+  "sta": "NOQ",
+  "src": "analyst",
+  "sp": 2.36,
+  "epi": 11.499674976483098,
+  "z": 11.9,
+  "hyp": 16.54849009924324,
+  "hyp_elev": 17.750690368680075,
+  "unc": [
+   0.06,
+   0.3
+  ]
+ },
+ {
+  "ev": "uu60363602",
+  "name": "qe-magna",
+  "type": "earthquake",
+  "sta": "TCMU",
+  "src": "computer",
+  "sp": 5.99,
+  "epi": 46.615860201534204,
+  "z": 11.9,
+  "hyp": 48.1107931999565,
+  "hyp_elev": 48.656977375593115,
+  "unc": [
+   0.06,
+   null
+  ]
+ },
+ {
+  "ev": "uu60363602",
+  "name": "qe-magna",
+  "type": "earthquake",
+  "sta": "SPU",
+  "src": "computer",
+  "sp": 8.17,
+  "epi": 69.34048997833588,
+  "z": 11.9,
+  "hyp": 70.35420065948941,
+  "hyp_elev": 70.7369192602823,
+  "unc": [
+   0.06,
+   null
+  ]
+ },
+ {
+  "ev": "uu60363602",
+  "name": "qe-magna",
+  "type": "earthquake",
+  "sta": "MPU",
+  "src": "computer",
+  "sp": 13.2,
+  "epi": 89.98904476610655,
+  "z": 11.9,
+  "hyp": 90.77245274815662,
+  "hyp_elev": 91.04238935197344,
+  "unc": [
+   0.06,
+   null
+  ]
+ },
+ {
+  "ev": "uu60363602",
+  "name": "qe-magna",
+  "type": "earthquake",
+  "sta": "HVU",
+  "src": "computer",
+  "sp": 17.08,
+  "epi": 128.29346956949766,
+  "z": 11.9,
+  "hyp": 128.8441862645716,
+  "hyp_elev": 129.00274189016147,
+  "unc": [
+   0.06,
+   null
+  ]
+ },
+ {
+  "ev": "uu60363602",
+  "name": "qe-magna",
+  "type": "earthquake",
+  "sta": "ELU",
+  "src": "computer",
+  "sp": 10.36,
+  "epi": 144.07702632275195,
+  "z": 11.9,
+  "hyp": 144.56762955104077,
+  "hyp_elev": 144.8423502087941,
+  "unc": [
+   0.06,
+   null
+  ]
+ },
+ {
+  "ev": "uu60363602",
+  "name": "qe-magna",
+  "type": "earthquake",
+  "sta": "BRPU",
+  "src": "computer",
+  "sp": 24.36,
+  "epi": 182.0812108157121,
+  "z": 11.9,
+  "hyp": 182.4696614018774,
+  "hyp_elev": 182.587441794653,
+  "unc": [
+   0.06,
+   null
+  ]
+ },
+ {
+  "ev": "uu80162166",
+  "name": "qe-junction",
+  "type": "earthquake",
+  "sta": "MTPU",
+  "src": "analyst",
+  "sp": 4.14,
+  "epi": 29.05282108172934,
+  "z": 3.96,
+  "hyp": 29.321459936486395,
+  "hyp_elev": 29.901163803554148,
+  "unc": [
+   0.12,
+   0.12
+  ]
+ },
+ {
+  "ev": "uu80162166",
+  "name": "qe-junction",
+  "type": "earthquake",
+  "sta": "WCU",
+  "src": "analyst",
+  "sp": 10.4,
+  "epi": 76.90854455401372,
+  "z": 3.96,
+  "hyp": 77.01042673181803,
+  "hyp_elev": 77.19404714365423,
+  "unc": [
+   0.12,
+   0.3
+  ]
+ },
+ {
+  "ev": "uu80162166",
+  "name": "qe-junction",
+  "type": "earthquake",
+  "sta": "TCRU",
+  "src": "analyst",
+  "sp": 5.07,
+  "epi": 38.07330143597434,
+  "z": 3.96,
+  "hyp": 38.278687049513145,
+  "hyp_elev": 38.58336806493914,
+  "unc": [
+   0.06,
+   0.12
+  ]
+ },
+ {
+  "ev": "uu80162166",
+  "name": "qe-junction",
+  "type": "earthquake",
+  "sta": "PKCU",
+  "src": "computer",
+  "sp": 11.16,
+  "epi": 93.89375865810429,
+  "z": 3.96,
+  "hyp": 93.97722870433206,
+  "hyp_elev": 94.139239167025,
+  "unc": [
+   0.12,
+   null
+  ]
+ },
+ {
+  "ev": "uu80162166",
+  "name": "qe-junction",
+  "type": "earthquake",
+  "sta": "SZCU",
+  "src": "computer",
+  "sp": 12.63,
+  "epi": 104.19061017545096,
+  "z": 3.96,
+  "hyp": 104.26583740004577,
+  "hyp_elev": 104.36209101380052,
+  "unc": [
+   0.12,
+   null
+  ]
+ },
+ {
+  "ev": "uu80162166",
+  "name": "qe-junction",
+  "type": "earthquake",
+  "sta": "SGU",
+  "src": "computer",
+  "sp": 15.21,
+  "epi": 113.86248508177769,
+  "z": 3.96,
+  "hyp": 113.93132628473192,
+  "hyp_elev": 114.037581515911,
+  "unc": [
+   0.3,
+   null
+  ]
+ },
+ {
+  "ev": "uu80162166",
+  "name": "qe-junction",
+  "type": "earthquake",
+  "sta": "CVRU",
+  "src": "computer",
+  "sp": 14.1,
+  "epi": 119.7652004858089,
+  "z": 3.96,
+  "hyp": 119.83065070092043,
+  "hyp_elev": 119.90898077081633,
+  "unc": [
+   0.12,
+   null
+  ]
+ },
+ {
+  "ev": "uu80162166",
+  "name": "qe-junction",
+  "type": "earthquake",
+  "sta": "ZNPU",
+  "src": "computer",
+  "sp": 15.95,
+  "epi": 127.08558741804364,
+  "z": 3.96,
+  "hyp": 127.14726945313932,
+  "hyp_elev": 127.22307219364424,
+  "unc": [
+   0.06,
+   null
+  ]
+ },
+ {
+  "ev": "uu80162166",
+  "name": "qe-junction",
+  "type": "earthquake",
+  "sta": "TMU",
+  "src": "computer",
+  "sp": 17.33,
+  "epi": 146.01360798730576,
+  "z": 3.96,
+  "hyp": 146.06729722107752,
+  "hyp_elev": 146.1668334420316,
+  "unc": [
+   0.06,
+   null
+  ]
+ },
+ {
+  "ev": "uu80162166",
+  "name": "qe-junction",
+  "type": "earthquake",
+  "sta": "DBD",
+  "src": "computer",
+  "sp": 17.83,
+  "epi": 154.0658994174506,
+  "z": 3.96,
+  "hyp": 154.1167835224574,
+  "hyp_elev": 154.1916080346398,
+  "unc": [
+   0.3,
+   null
+  ]
+ },
+ {
+  "ev": "uu80162166",
+  "name": "qe-junction",
+  "type": "earthquake",
+  "sta": "VRUT",
+  "src": "computer",
+  "sp": 19.88,
+  "epi": 165.69434119842097,
+  "z": 3.96,
+  "hyp": 165.74165531084438,
+  "hyp_elev": 165.79701523603717,
+  "unc": [
+   0.06,
+   null
+  ]
+ },
+ {
+  "ev": "uu80162166",
+  "name": "qe-junction",
+  "type": "earthquake",
+  "sta": "ELU",
+  "src": "computer",
+  "sp": 22.12,
+  "epi": 177.01093597592637,
+  "z": 3.96,
+  "hyp": 177.05522600328268,
+  "hyp_elev": 177.146539212804,
+  "unc": [
+   0.3,
+   null
+  ]
+ },
+ {
+  "ev": "uu80162166",
+  "name": "qe-junction",
+  "type": "earthquake",
+  "sta": "SRU",
+  "src": "computer",
+  "sp": 21.03,
+  "epi": 178.6175128617285,
+  "z": 3.96,
+  "hyp": 178.66140462033133,
+  "hyp_elev": 178.71049100964873,
+  "unc": [
+   0.6,
+   null
+  ]
+ }
+]

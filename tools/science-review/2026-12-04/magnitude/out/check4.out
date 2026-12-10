@@ -1,0 +1,43 @@
+== Kanosh pair at MMU (118 km), 10-75 s after each origin
+HHE: WA half-swing 2.2406 / 0.1659 mm = 13.50x   (predicted 10^1.11 = 12.88)
+      peak |velocity| ratio 8.84x; 1-10 Hz filtered peak ratio 8.82x; velocity half-pp ratio 9.17x
+      frequency of the biggest WA swing: big 1.06 Hz, small 1.92 Hz; velocity spectral centroid big 2.40 Hz, small 3.62 Hz
+HHN: WA half-swing 1.9080 / 0.1491 mm = 12.80x   (predicted 10^1.11 = 12.88)
+      peak |velocity| ratio 9.72x; 1-10 Hz filtered peak ratio 7.60x; velocity half-pp ratio 8.99x
+      frequency of the biggest WA swing: big 1.02 Hz, small 1.79 Hz; velocity spectral centroid big 2.80 Hz, small 4.20 Hz
+
+== Figure 2: FOR1 HHE, Junction
+half swing 2.393 mm, from +2.67 mm at 21.16 s to -2.12 mm at 21.40 s; peak |v| (1-10 Hz, 6-40 s) 18.1 um/s; P predicted 11.6 s
+ground displacement implied by 2.39 mm: at 2800x 0.85 um; at 2000x 1.20 um
+
+== vertical minus horizontal station ML at the same Junction stations (all three components loaded)
+  MTPU    29.1 km  Z 2.71  H 3.06  Z-H -0.34
+  TCRU    38.1 km  Z 3.39  H 3.56  Z-H -0.17
+  NMU     55.0 km  Z 3.19  H 3.11  Z-H +0.08
+  FOR1    70.7 km  Z 3.30  H 3.04  Z-H +0.25
+  PKCU    94.1 km  Z 3.18  H 3.66  Z-H -0.48
+  SZCU   104.2 km  Z 3.28  H 3.92  Z-H -0.63
+  SGU    113.9 km  Z 3.44  H 3.99  Z-H -0.55
+  CVRU   119.6 km  Z 2.93  H 3.40  Z-H -0.47
+  ZNPU   127.1 km  Z 3.43  H 3.58  Z-H -0.15
+  TMU    146.0 km  Z 3.32  H 3.81  Z-H -0.48
+  VRUT   165.5 km  Z 3.13  H 3.17  Z-H -0.04
+  SRU    178.4 km  Z 3.59  H 3.75  Z-H -0.16
+  SUU    182.9 km  Z 2.78  H 3.33  Z-H -0.55
+  LIUT   211.8 km  Z 3.87  H 4.25  Z-H -0.37
+  PNSU   231.0 km  Z 3.59  H 3.84  Z-H -0.25
+  WTU    242.5 km  Z 3.10  H 2.53  Z-H +0.57
+  HLJ    269.1 km  Z 3.32  H 3.30  Z-H +0.01
+  BSUT   282.2 km  Z 3.09  H 3.30  Z-H -0.21
+  BGU    299.4 km  Z 2.79  H 3.03  Z-H -0.25
+  median Z-H -0.248, mean -0.221, sd 0.305, n=19
+
+== random groups (seed 1), middle value within 0.3 of UUSS ML, app station values
+  qe-junction k= 1: 59% within 0.3
+  qe-junction k= 3: 70% within 0.3
+  qe-junction k= 5: 76% within 0.3
+  qe-junction k=10: 83% within 0.3
+  qe-magna k= 1: 71% within 0.3
+  qe-magna k= 3: 82% within 0.3
+  qe-magna k= 5: 90% within 0.3
+  qe-magna k=10: 100% within 0.3

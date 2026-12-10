@@ -1,0 +1,934 @@
+TAP version 13
+# Subtest: allowed speed-ups keep the sound rate between 3000 and 768000 per second
+ok 1 - allowed speed-ups keep the sound rate between 3000 and 768000 per second
+  ---
+  duration_ms: 0.898092
+  type: 'test'
+  ...
+# Subtest: a speed-up browsers cannot play gives a friendly error
+ok 2 - a speed-up browsers cannot play gives a friendly error
+  ---
+  duration_ms: 1.687934
+  type: 'test'
+  ...
+# Subtest: audioSamples: demeaned, peak-normalised, NaN silent, faded, right length
+ok 3 - audioSamples: demeaned, peak-normalised, NaN silent, faded, right length
+  ---
+  duration_ms: 4.434658
+  type: 'test'
+  ...
+# Subtest: silence stays silence (no divide by zero)
+ok 4 - silence stays silence (no divide by zero)
+  ---
+  duration_ms: 0.223547
+  type: 'test'
+  ...
+# Subtest: audibleRange: at 400x the 50 Hz Nyquist lands at 20 kHz
+ok 5 - audibleRange: at 400x the 50 Hz Nyquist lands at 20 kHz
+  ---
+  duration_ms: 0.125687
+  type: 'test'
+  ...
+# Subtest: resampleLinear keeps the duration and the tune
+ok 6 - resampleLinear keeps the duration and the tune
+  ---
+  duration_ms: 1.8345
+  type: 'test'
+  ...
+# Subtest: quantile interpolates between neighbors
+ok 7 - quantile interpolates between neighbors
+  ---
+  duration_ms: 0.76664
+  type: 'test'
+  ...
+# Subtest: timing: a perfect 60-per-second timer
+ok 8 - timing: a perfect 60-per-second timer
+  ---
+  duration_ms: 1.957967
+  type: 'test'
+  ...
+# Subtest: timing: jitter, dropped readings and repeated time stamps are measured
+ok 9 - timing: jitter, dropped readings and repeated time stamps are measured
+  ---
+  duration_ms: 4.736072
+  type: 'test'
+  ...
+# Subtest: timing: too few readings gives no rate
+ok 10 - timing: too few readings gives no rate
+  ---
+  duration_ms: 0.126783
+  type: 'test'
+  ...
+# Subtest: valueStep: Chrome-style rounding to 0.1 m/s² is recognized, float crumbs included
+ok 11 - valueStep: Chrome-style rounding to 0.1 m/s² is recognized, float crumbs included
+  ---
+  duration_ms: 1.04382
+  type: 'test'
+  ...
+# Subtest: valueStep: unrounded readings are not on the grid; the step is their own resolution
+ok 12 - valueStep: unrounded readings are not on the grid; the step is their own resolution
+  ---
+  duration_ms: 1.013461
+  type: 'test'
+  ...
+# Subtest: valueStep: readings that vary smoothly have no fixed step, only a closest pair
+ok 13 - valueStep: readings that vary smoothly have no fixed step, only a closest pair
+  ---
+  duration_ms: 0.931463
+  type: 'test'
+  ...
+# Subtest: valueStep: readings that never change have no step but can still sit on the grid
+ok 14 - valueStep: readings that never change have no step but can still sit on the grid
+  ---
+  duration_ms: 0.158836
+  type: 'test'
+  ...
+# Subtest: stepReport: combines the axes; needs ten readings to call a phone rounded
+ok 15 - stepReport: combines the axes; needs ten readings to call a phone rounded
+  ---
+  duration_ms: 1.229167
+  type: 'test'
+  ...
+# Subtest: noise: mean and rms about the mean
+ok 16 - noise: mean and rms about the mean
+  ---
+  duration_ms: 5.530215
+  type: 'test'
+  ...
+# Subtest: flicker: share of readings off the most common value
+ok 17 - flicker: share of readings off the most common value
+  ---
+  duration_ms: 2.321547
+  type: 'test'
+  ...
+# Subtest: repeats: consecutive readings identical on all three axes
+ok 18 - repeats: consecutive readings identical on all three axes
+  ---
+  duration_ms: 0.154944
+  type: 'test'
+  ...
+# Subtest: tapThreshold: six times the resting noise, never below half a 0.1 step
+ok 19 - tapThreshold: six times the resting noise, never below half a 0.1 step
+  ---
+  duration_ms: 0.070566
+  type: 'test'
+  ...
+# Subtest: detectTaps: finds each tap, its time and its size
+ok 20 - detectTaps: finds each tap, its time and its size
+  ---
+  duration_ms: 1.544271
+  type: 'test'
+  ...
+# Subtest: detectTaps: on a rounded phone, a burst too small to cross a step is not seen
+ok 21 - detectTaps: on a rounded phone, a burst too small to cross a step is not seen
+  ---
+  duration_ms: 0.498361
+  type: 'test'
+  ...
+# Subtest: tapRule: a rounding phone whose axes flicker between two steps at rest still sees every tap
+ok 22 - tapRule: a rounding phone whose axes flicker between two steps at rest still sees every tap
+  ---
+  duration_ms: 5.557378
+  type: 'test'
+  ...
+# Subtest: makeTake: the made-up phones behave as described, and the analysis recovers them
+ok 23 - makeTake: the made-up phones behave as described, and the analysis recovers them
+  ---
+  duration_ms: 19.073487
+  type: 'test'
+  ...
+# Subtest: audioRate and dbfs: the measured microphone rate and levels
+ok 24 - audioRate and dbfs: the measured microphone rate and levels
+  ---
+  duration_ms: 1.092615
+  type: 'test'
+  ...
+# Subtest: local days in Mountain time, including the days the clocks change
+ok 25 - local days in Mountain time, including the days the clocks change
+  ---
+  duration_ms: 2.221277
+  type: 'test'
+  ...
+# Subtest: helicorder geometry: a point to a moment and back, spans across lines
+ok 26 - helicorder geometry: a point to a moment and back, spans across lines
+  ---
+  duration_ms: 0.307219
+  type: 'test'
+  ...
+# Subtest: zoom window: centered, kept inside the day
+ok 27 - zoom window: centered, kept inside the day
+  ---
+  duration_ms: 0.191438
+  type: 'test'
+  ...
+# Subtest: background and hourly levels (the carpet measure), and the pen scale
+ok 28 - background and hourly levels (the carpet measure), and the pen scale
+  ---
+  duration_ms: 7.522321
+  type: 'test'
+  ...
+# Subtest: notes: checked when made, read and written as a file, no control characters
+ok 29 - notes: checked when made, read and written as a file, no control characters
+  ---
+  duration_ms: 0.928236
+  type: 'test'
+  ...
+# Subtest: notes in a window: spans that overlap, moments inside, quakes up to their S
+ok 30 - notes in a window: spans that overlap, moments inside, quakes up to their S
+  ---
+  duration_ms: 0.139997
+  type: 'test'
+  ...
+# Subtest: the HEB example notes: school bell times on Tuesday, November 17, 2026, each with its source
+ok 31 - the HEB example notes: school bell times on Tuesday, November 17, 2026, each with its source
+  ---
+  duration_ms: 0.714505
+  type: 'test'
+  ...
+# Subtest: expected P and S: straight lines near the station, the iasp91 table far away
+ok 32 - expected P and S: straight lines near the station, the iasp91 table far away
+  ---
+  duration_ms: 3.545292
+  type: 'test'
+  ...
+# Subtest: CSV of a window: one row per sample, missing samples empty, notes after the table
+ok 33 - CSV of a window: one row per sample, missing samples empty, notes after the table
+  ---
+  duration_ms: 0.765316
+  type: 'test'
+  ...
+# Subtest: bridgeGaps draws a straight line across each gap and remembers where it was
+ok 34 - bridgeGaps draws a straight line across each gap and remembers where it was
+  ---
+  duration_ms: 2.150557
+  type: 'test'
+  ...
+# Subtest: bridgeGaps holds the nearest value at the ends
+ok 35 - bridgeGaps holds the nearest value at the ends
+  ---
+  duration_ms: 0.195529
+  type: 'test'
+  ...
+# Subtest: helicorderRows: a day in 30-minute lines
+ok 36 - helicorderRows: a day in 30-minute lines
+  ---
+  duration_ms: 0.220951
+  type: 'test'
+  ...
+# Subtest: rowColumns: min and max per column, NaN outside the record
+ok 37 - rowColumns: min and max per column, NaN outside the record
+  ---
+  duration_ms: 0.223589
+  type: 'test'
+  ...
+# Subtest: penOffset clips big swings to a few lines
+ok 38 - penOffset clips big swings to a few lines
+  ---
+  duration_ms: 0.089637
+  type: 'test'
+  ...
+# Subtest: stepLevels: RMS per minute, then the median per step
+ok 39 - stepLevels: RMS per minute, then the median per step
+  ---
+  duration_ms: 1.880804
+  type: 'test'
+  ...
+# Subtest: stepLevels: windows that are mostly missing are NaN
+ok 40 - stepLevels: windows that are mostly missing are NaN
+  ---
+  duration_ms: 0.239266
+  type: 'test'
+  ...
+# Subtest: carpetGrid puts each value in its day and time-of-day cell
+ok 41 - carpetGrid puts each value in its day and time-of-day cell
+  ---
+  duration_ms: 0.163482
+  type: 'test'
+  ...
+# Subtest: crossingHour: when the morning rise passes a level
+ok 42 - crossingHour: when the morning rise passes a level
+  ---
+  duration_ms: 0.326044
+  type: 'test'
+  ...
+# Subtest: plotRadius: never negative, so a hidden (0 × 0) motion plot draws nothing instead of throwing
+ok 43 - plotRadius: never negative, so a hidden (0 × 0) motion plot draws nothing instead of throwing
+  ---
+  duration_ms: 0.70796
+  type: 'test'
+  ...
+# Subtest: norm360 and compass points
+ok 44 - norm360 and compass points
+  ---
+  duration_ms: 0.145767
+  type: 'test'
+  ...
+# Subtest: azimuthOf: right is east, up is north
+ok 45 - azimuthOf: right is east, up is north
+  ---
+  duration_ms: 1.915532
+  type: 'test'
+  ...
+# Subtest: alongAzimuth: motion toward 45° shows fully along 45°, none across it
+ok 46 - alongAzimuth: motion toward 45° shows fully along 45°, none across it
+  ---
+  duration_ms: 0.217487
+  type: 'test'
+  ...
+# Subtest: windowIndices: seconds after origin -> sample numbers, clamped to the record
+ok 47 - windowIndices: seconds after origin -> sample numbers, clamped to the record
+  ---
+  duration_ms: 2.369432
+  type: 'test'
+  ...
+# Subtest: clampWindow keeps the length when sliding back inside, and enforces min/max
+ok 48 - clampWindow keeps the length when sliding back inside, and enforces min/max
+  ---
+  duration_ms: 0.243551
+  type: 'test'
+  ...
+# Subtest: motionScale: largest of |up| and horizontal distance, gaps skipped
+ok 49 - motionScale: largest of |up| and horizontal distance, gaps skipped
+  ---
+  duration_ms: 0.167502
+  type: 'test'
+  ...
+# Subtest: trustReport: plain words from linearity and up/away
+ok 50 - trustReport: plain words from linearity and up/away
+  ---
+  duration_ms: 0.247041
+  type: 'test'
+  ...
+# Subtest: parseColour and mixColour
+ok 51 - parseColour and mixColour
+  ---
+  duration_ms: 1.909377
+  type: 'test'
+  ...
+# Subtest: logFreqs and tukeyWindow
+ok 52 - logFreqs and tukeyWindow
+  ---
+  duration_ms: 1.842571
+  type: 'test'
+  ...
+# Subtest: Konno–Ohmachi: weights sum to 1, a flat spectrum stays flat
+ok 53 - Konno–Ohmachi: weights sum to 1, a flat spectrum stays flat
+  ---
+  duration_ms: 11.130947
+  type: 'test'
+  ...
+# Subtest: Konno–Ohmachi: a narrow spike spreads evenly on a log scale
+ok 54 - Konno–Ohmachi: a narrow spike spreads evenly on a log scale
+  ---
+  duration_ms: 713.199139
+  type: 'test'
+  ...
+# Subtest: horizontal combines N and E as √((N² + E²) / 2)
+ok 55 - horizontal combines N and E as √((N² + E²) / 2)
+  ---
+  duration_ms: 0.252973
+  type: 'test'
+  ...
+# Subtest: hvWindows: the same record on all three sensors gives H/V = 1
+ok 56 - hvWindows: the same record on all three sensors gives H/V = 1
+  ---
+  duration_ms: 40.874462
+  type: 'test'
+  ...
+# Subtest: hvWindows: horizontals that ring at 2 Hz give a peak at 2 Hz; rock-like records do not
+ok 57 - hvWindows: horizontals that ring at 2 Hz give a peak at 2 Hz; rock-like records do not
+  ---
+  duration_ms: 203.424654
+  type: 'test'
+  ...
+# Subtest: hvWindows: skips windows with a missing sample
+ok 58 - hvWindows: skips windows with a missing sample
+  ---
+  duration_ms: 9.184328
+  type: 'test'
+  ...
+# Subtest: rejectWindows drops bursts and loud windows
+ok 59 - rejectWindows drops bursts and loud windows
+  ---
+  duration_ms: 0.964677
+  type: 'test'
+  ...
+# Subtest: combineCurves: geometric mean and spread factor
+ok 60 - combineCurves: geometric mean and spread factor
+  ---
+  duration_ms: 0.258558
+  type: 'test'
+  ...
+# Subtest: findPeak respects the range
+ok 61 - findPeak respects the range
+  ---
+  duration_ms: 0.347171
+  type: 'test'
+  ...
+# Subtest: f0 = Vs / (4H) and back; travel-time average speed
+ok 62 - f0 = Vs / (4H) and back; travel-time average speed
+  ---
+  duration_ms: 0.229745
+  type: 'test'
+  ...
+# Subtest: angleDiff wraps around north
+ok 63 - angleDiff wraps around north
+  ---
+  duration_ms: 0.730223
+  type: 'test'
+  ...
+# Subtest: 1/2 horizontals installed off-north rotate back to north/east
+ok 64 - 1/2 horizontals installed off-north rotate back to north/east
+  ---
+  duration_ms: 0.208768
+  type: 'test'
+  ...
+# Subtest: radial/transverse: P motion lands on radial, nothing on transverse
+ok 65 - radial/transverse: P motion lands on radial, nothing on transverse
+  ---
+  duration_ms: 1.173249
+  type: 'test'
+  ...
+# Subtest: horizontal axis: a line along 60° and a round blob
+ok 66 - horizontal axis: a line along 60° and a round blob
+  ---
+  duration_ms: 0.490244
+  type: 'test'
+  ...
+# Subtest: P-wave back-azimuth: right in every quadrant, for push and pull first motion
+ok 67 - P-wave back-azimuth: right in every quadrant, for push and pull first motion
+  ---
+  duration_ms: 2.510563
+  type: 'test'
+  ...
+# Subtest: Peterson models: table values from OFR 93-322
+ok 68 - Peterson models: table values from OFR 93-322
+  ---
+  duration_ms: 0.811875
+  type: 'test'
+  ...
+# Subtest: Peterson models: the line segments join up, and NHNM stays above NLNM
+ok 69 - Peterson models: the line segments join up, and NHNM stays above NLNM
+  ---
+  duration_ms: 1.50743
+  type: 'test'
+  ...
+# Subtest: acceleration dB to velocity dB divides by (2πf)²
+ok 70 - acceleration dB to velocity dB divides by (2πf)²
+  ---
+  duration_ms: 0.16983
+  type: 'test'
+  ...
+# Subtest: response: a 1 Hz geophone is flat above 1 Hz and falls as f² below it
+ok 71 - response: a 1 Hz geophone is flat above 1 Hz and falls as f² below it
+  ---
+  duration_ms: 0.86611
+  type: 'test'
+  ...
+# Subtest: response: poles and zeros in hertz give the same curve
+ok 72 - response: poles and zeros in hertz give the same curve
+  ---
+  duration_ms: 0.329149
+  type: 'test'
+  ...
+# Subtest: response: refuses a document with several channels
+ok 73 - response: refuses a document with several channels
+  ---
+  duration_ms: 0.28825
+  type: 'test'
+  ...
+# Subtest: welchPsd: white noise of variance 1 has a flat PSD of 2/sampleRate
+ok 74 - welchPsd: white noise of variance 1 has a flat PSD of 2/sampleRate
+  ---
+  duration_ms: 29.816585
+  type: 'test'
+  ...
+# Subtest: welchPsd: a sine of amplitude A carries power A²/2
+ok 75 - welchPsd: a sine of amplitude A carries power A²/2
+  ---
+  duration_ms: 2.046218
+  type: 'test'
+  ...
+# Subtest: welchPsd: skips pieces with missing samples
+ok 76 - welchPsd: skips pieces with missing samples
+  ---
+  duration_ms: 2.771559
+  type: 'test'
+  ...
+# Subtest: octaveFreqs: 8 per octave, lined up on 1 Hz
+ok 77 - octaveFreqs: 8 per octave, lined up on 1 Hz
+  ---
+  duration_ms: 0.339331
+  type: 'test'
+  ...
+# Subtest: octaveAverage: averages power across one octave
+ok 78 - octaveAverage: averages power across one octave
+  ---
+  duration_ms: 0.674892
+  type: 'test'
+  ...
+# Subtest: accelSpectrumDb: a flat 1 count per (m/s) response turns velocity into acceleration
+ok 79 - accelSpectrumDb: a flat 1 count per (m/s) response turns velocity into acceleration
+  ---
+  duration_ms: 66.900128
+  type: 'test'
+  ...
+# Subtest: ppsdHistogram and ppsdPercentile
+ok 80 - ppsdHistogram and ppsdPercentile
+  ---
+  duration_ms: 0.406097
+  type: 'test'
+  ...
+# Subtest: each preset marks its own edges on the spectrogram; raw marks none
+ok 81 - each preset marks its own edges on the spectrogram; raw marks none
+  ---
+  duration_ms: 1.18908
+  type: 'test'
+  ...
+# Subtest: a drag sets the band, the menu shows it "from the spectrogram", and its edges are the ones dragged
+ok 82 - a drag sets the band, the menu shows it "from the spectrogram", and its edges are the ones dragged
+  ---
+  duration_ms: 0.336586
+  type: 'test'
+  ...
+# Subtest: a preset chosen after a drag: its edges are drawn, and the dragged band stays in the menu
+ok 83 - a preset chosen after a drag: its edges are drawn, and the dragged band stays in the menu
+  ---
+  duration_ms: 0.211848
+  type: 'test'
+  ...
+# Subtest: clearing the band on the spectrogram (double-click, Escape) means raw: no edges
+ok 84 - clearing the band on the spectrogram (double-click, Escape) means raw: no edges
+  ---
+  duration_ms: 0.094366
+  type: 'test'
+  ...
+# Subtest: traceBandLabel: says which band the trace above uses and that the spectrogram shows every frequency
+ok 85 - traceBandLabel: says which band the trace above uses and that the spectrogram shows every frequency
+  ---
+  duration_ms: 0.277104
+  type: 'test'
+  ...
+# Subtest: traceBandLabel: raw says the trace is unfiltered and shows no band
+ok 86 - traceBandLabel: raw says the trace is unfiltered and shows no band
+  ---
+  duration_ms: 0.094574
+  type: 'test'
+  ...
+# Subtest: fmtHzPlain drops only a needless ".0"; Quake Explorer B keeps its own label
+ok 87 - fmtHzPlain drops only a needless ".0"; Quake Explorer B keeps its own label
+  ---
+  duration_ms: 0.284558
+  type: 'test'
+  ...
+# Subtest: Zoom length menu: the usual lengths; a note opened at its own length is listed, in order, and selected
+ok 88 - Zoom length menu: the usual lengths; a note opened at its own length is listed, in order, and selected
+  ---
+  duration_ms: 0.351374
+  type: 'test'
+  ...
+# Subtest: band styles, drawn: "dim" covers the plot outside the band; "edges" leaves the picture whole and dashes the edges
+ok 89 - band styles, drawn: "dim" covers the plot outside the band; "edges" leaves the picture whole and dashes the edges
+  ---
+  duration_ms: 0.630996
+  type: 'test'
+  ...
+# Subtest: the viewer marks only the band edges; Quake Explorer B still dims outside its band
+ok 90 - the viewer marks only the band edges; Quake Explorer B still dims outside its band
+  ---
+  duration_ms: 1.813587
+  type: 'test'
+  ...
+# Subtest: detrend removes a straight line and keeps gaps
+ok 91 - detrend removes a straight line and keeps gaps
+  ---
+  duration_ms: 2.00877
+  type: 'test'
+  ...
+# Subtest: rms ignores NaN
+ok 92 - rms ignores NaN
+  ---
+  duration_ms: 0.584277
+  type: 'test'
+  ...
+# Subtest: snr: 10x bigger signal than noise reads 10, whatever the offset
+ok 93 - snr: 10x bigger signal than noise reads 10, whatever the offset
+  ---
+  duration_ms: 1.632059
+  type: 'test'
+  ...
+# Subtest: lowpassKernel: symmetric, sums to 1, longer for sharper filters
+ok 94 - lowpassKernel: symmetric, sums to 1, longer for sharper filters
+  ---
+  duration_ms: 0.446565
+  type: 'test'
+  ...
+# Subtest: lowpassFIR keeps a steady level to the very ends, removes high notes, keeps gaps
+ok 95 - lowpassFIR keeps a steady level to the very ends, removes high notes, keeps gaps
+  ---
+  duration_ms: 6.020768
+  type: 'test'
+  ...
+# Subtest: decimate keeps a 2 Hz sine (100 -> 20 samples/s)
+ok 96 - decimate keeps a 2 Hz sine (100 -> 20 samples/s)
+  ---
+  duration_ms: 1.404626
+  type: 'test'
+  ...
+# Subtest: decimate removes notes above the new Nyquist instead of aliasing them
+ok 97 - decimate removes notes above the new Nyquist instead of aliasing them
+  ---
+  duration_ms: 4.26512
+  type: 'test'
+  ...
+# Subtest: decimate keeps gaps as gaps and rejects odd factors
+ok 98 - decimate keeps gaps as gaps and rejects odd factors
+  ---
+  duration_ms: 1.313562
+  type: 'test'
+  ...
+# Subtest: clipInfo finds samples at the 24-bit limit
+ok 99 - clipInfo finds samples at the 24-bit limit
+  ---
+  duration_ms: 0.302603
+  type: 'test'
+  ...
+# Subtest: flatTopInfo finds 16-bit clipping that the 24-bit test misses
+ok 100 - flatTopInfo finds 16-bit clipping that the 24-bit test misses
+  ---
+  duration_ms: 0.632376
+  type: 'test'
+  ...
+# Subtest: nextPow2 and hann
+ok 101 - nextPow2 and hann
+  ---
+  duration_ms: 2.265583
+  type: 'test'
+  ...
+# Subtest: fft matches the slow DFT on random data, and keeps energy (Parseval)
+ok 102 - fft matches the slow DFT on random data, and keeps energy (Parseval)
+  ---
+  duration_ms: 6.509064
+  type: 'test'
+  ...
+# Subtest: fft refuses lengths that are not a power of 2
+ok 103 - fft refuses lengths that are not a power of 2
+  ---
+  duration_ms: 0.385884
+  type: 'test'
+  ...
+# Subtest: toDb: 10x the power is +10 dB
+ok 104 - toDb: 10x the power is +10 dB
+  ---
+  duration_ms: 0.092838
+  type: 'test'
+  ...
+# Subtest: a 5 Hz sine peaks at 5 Hz with about its own amplitude
+ok 105 - a 5 Hz sine peaks at 5 Hz with about its own amplitude
+  ---
+  duration_ms: 8.72568
+  type: 'test'
+  ...
+# Subtest: amplitudeSpectrum: a few missing samples are fine, a lot is refused
+ok 106 - amplitudeSpectrum: a few missing samples are fine, a lot is refused
+  ---
+  duration_ms: 2.468496
+  type: 'test'
+  ...
+# Subtest: stft shows a switch from 2 Hz to 10 Hz at the right time
+ok 107 - stft shows a switch from 2 Hz to 10 Hz at the right time
+  ---
+  duration_ms: 5.077188
+  type: 'test'
+  ...
+# Subtest: stft power is per Hz: white noise reads 2*variance/sampleRate
+ok 108 - stft power is per Hz: white noise reads 2*variance/sampleRate
+  ---
+  duration_ms: 15.775762
+  type: 'test'
+  ...
+# Subtest: stft: gappy windows are NaN, fMin/fMax trim the band
+ok 109 - stft: gappy windows are NaN, fMin/fMax trim the band
+  ---
+  duration_ms: 3.509355
+  type: 'test'
+  ...
+# Subtest: stft window from windowSec, zero-padded to a power of 2
+ok 110 - stft window from windowSec, zero-padded to a power of 2
+  ---
+  duration_ms: 2.566695
+  type: 'test'
+  ...
+# Subtest: stftSize: the window, FFT length and frequency step stft() uses
+ok 111 - stftSize: the window, FFT length and frequency step stft() uses
+  ---
+  duration_ms: 2.691314
+  type: 'test'
+  ...
+# Subtest: fMinReaching: the step at or just below f, never 0 Hz
+ok 112 - fMinReaching: the step at or just below f, never 0 Hz
+  ---
+  duration_ms: 0.160444
+  type: 'test'
+  ...
+# Subtest: B: a distant quake's spectrogram reaches the 0.02 Hz band edge at every sample rate
+ok 113 - B: a distant quake's spectrogram reaches the 0.02 Hz band edge at every sample rate
+  ---
+  duration_ms: 55.816406
+  type: 'test'
+  ...
+# Subtest: presets and dbRange
+ok 114 - presets and dbRange
+  ---
+  duration_ms: 0.425214
+  type: 'test'
+  ...
+# Subtest: frequency to height and back, on both axes
+ok 115 - frequency to height and back, on both axes
+  ---
+  duration_ms: 0.939319
+  type: 'test'
+  ...
+# Subtest: 1–10 Hz: about a fifth of the plot on the linear axis, about half on the log axis
+ok 116 - 1–10 Hz: about a fifth of the plot on the linear axis, about half on the log axis
+  ---
+  duration_ms: 0.185164
+  type: 'test'
+  ...
+# Subtest: the view maps y to Hz and back on both axes (what a drag reads), and draws the band edges there
+ok 117 - the view maps y to Hz and back on both axes (what a drag reads), and draws the band edges there
+  ---
+  duration_ms: 0.713718
+  type: 'test'
+  ...
+# Subtest: Quake Explorer keeps its own axes; the toggle is the viewer's alone, linear by default
+ok 118 - Quake Explorer keeps its own axes; the toggle is the viewer's alone, linear by default
+  ---
+  duration_ms: 2.189882
+  type: 'test'
+  ...
+# Subtest: a finger gets a wider grab zone than a mouse; unknown pointers count as a mouse
+ok 119 - a finger gets a wider grab zone than a mouse; unknown pointers count as a mouse
+  ---
+  duration_ms: 0.735456
+  type: 'test'
+  ...
+# Subtest: bandEdgeAt: on or near an edge grabs it, elsewhere nothing
+ok 120 - bandEdgeAt: on or near an edge grabs it, elsewhere nothing
+  ---
+  duration_ms: 0.166717
+  type: 'test'
+  ...
+# Subtest: bandEdgeAt: 12 px off the line grabs it by touch but not by mouse
+ok 121 - bandEdgeAt: 12 px off the line grabs it by touch but not by mouse
+  ---
+  duration_ms: 0.074185
+  type: 'test'
+  ...
+# Subtest: bandEdgeAt: on a thin band the nearer edge wins; a tie goes by side
+ok 122 - bandEdgeAt: on a thin band the nearer edge wins; a tie goes by side
+  ---
+  duration_ms: 0.065809
+  type: 'test'
+  ...
+# Subtest: fmtBandHz matches the readouts in the panel
+ok 123 - fmtBandHz matches the readouts in the panel
+  ---
+  duration_ms: 0.122936
+  type: 'test'
+  ...
+# Subtest: bandLabel: the hint until the student first changes the band
+ok 124 - bandLabel: the hint until the student first changes the band
+  ---
+  duration_ms: 0.276834
+  type: 'test'
+  ...
+# Subtest: bandLabel: with no band (all notes kept) the hint comes back, even after a drag
+ok 125 - bandLabel: with no band (all notes kept) the hint comes back, even after a drag
+  ---
+  duration_ms: 0.222467
+  type: 'test'
+  ...
+# Subtest: bandLabel: after a change, the band and how to change it, longest first
+ok 126 - bandLabel: after a change, the band and how to change it, longest first
+  ---
+  duration_ms: 0.11562
+  type: 'test'
+  ...
+# Subtest: firstThatFits: the longest text that fits, or the shortest when none does
+ok 127 - firstThatFits: the longest text that fits, or the shortest when none does
+  ---
+  duration_ms: 0.215047
+  type: 'test'
+  ...
+# Subtest: B, distant quake: the band's bottom edge on the plot reads 0.020 Hz, as in the panel
+ok 128 - B, distant quake: the band's bottom edge on the plot reads 0.020 Hz, as in the panel
+  ---
+  duration_ms: 30.407045
+  type: 'test'
+  ...
+# Subtest: B: the band is kept on the plot, edges rounded to 3 figures
+ok 129 - B: the band is kept on the plot, edges rounded to 3 figures
+  ---
+  duration_ms: 0.21507
+  type: 'test'
+  ...
+# Subtest: B: a band the plot squashes to nothing goes back to the starting band
+ok 130 - B: a band the plot squashes to nothing goes back to the starting band
+  ---
+  duration_ms: 0.068255
+  type: 'test'
+  ...
+# Subtest: B: "all notes" (no band) stays as it is
+ok 131 - B: "all notes" (no band) stays as it is
+  ---
+  duration_ms: 0.043525
+  type: 'test'
+  ...
+# Subtest: windowAround: cuts around a moment, NaN outside the record
+ok 132 - windowAround: cuts around a moment, NaN outside the record
+  ---
+  duration_ms: 2.048425
+  type: 'test'
+  ...
+# Subtest: scaleToNoise: the noise part ends up with RMS 1
+ok 133 - scaleToNoise: the noise part ends up with RMS 1
+  ---
+  duration_ms: 0.638442
+  type: 'test'
+  ...
+# Subtest: stackMean: averages sample by sample and skips missing samples
+ok 134 - stackMean: averages sample by sample and skips missing samples
+  ---
+  duration_ms: 0.136318
+  type: 'test'
+  ...
+# Subtest: stacking keeps a repeated event and shrinks random noise by √N
+ok 135 - stacking keeps a repeated event and shrinks random noise by √N
+  ---
+  duration_ms: 14.187173
+  type: 'test'
+  ...
+# Subtest: stackNoiseByCount: follows 1/√N for independent noise, and repeats with the same seed
+ok 136 - stackNoiseByCount: follows 1/√N for independent noise, and repeats with the same seed
+  ---
+  duration_ms: 32.861683
+  type: 'test'
+  ...
+# Subtest: crossCorrelation: a shifted, scaled copy correlates 1 at the shift
+ok 137 - crossCorrelation: a shifted, scaled copy correlates 1 at the shift
+  ---
+  duration_ms: 0.499075
+  type: 'test'
+  ...
+# Subtest: crossCorrelation: a mirror image gives −1; unrelated noise stays small
+ok 138 - crossCorrelation: a mirror image gives −1; unrelated noise stays small
+  ---
+  duration_ms: 0.319564
+  type: 'test'
+  ...
+# Subtest: crossCorrelation: missing samples and the record edge give NaN
+ok 139 - crossCorrelation: missing samples and the record edge give NaN
+  ---
+  duration_ms: 0.388292
+  type: 'test'
+  ...
+# Subtest: the pulse peak sits at x = v t
+ok 140 - the pulse peak sits at x = v t
+  ---
+  duration_ms: 6.926534
+  type: 'test'
+  ...
+# Subtest: the rock ahead of the pulse is at rest, and goes back to rest after it
+ok 141 - the rock ahead of the pulse is at rest, and goes back to rest after it
+  ---
+  duration_ms: 0.320006
+  type: 'test'
+  ...
+# Subtest: after the quake, the S pulse is always behind the P pulse
+ok 142 - after the quake, the S pulse is always behind the P pulse
+  ---
+  duration_ms: 7.693121
+  type: 'test'
+  ...
+# Subtest: S - P from the animation turns back into the true distance
+ok 143 - S - P from the animation turns back into the true distance
+  ---
+  duration_ms: 0.613316
+  type: 'test'
+  ...
+# Subtest: cartoon seismogram: quiet before P, S bigger than P, waves smaller far away
+ok 144 - cartoon seismogram: quiet before P, S bigger than P, waves smaller far away
+  ---
+  duration_ms: 4.834168
+  type: 'test'
+  ...
+# Subtest: same seed, same noise
+ok 145 - same seed, same noise
+  ---
+  duration_ms: 0.975225
+  type: 'test'
+  ...
+# Subtest: record length covers the last S arrival plus a tail
+ok 146 - record length covers the last S arrival plus a tail
+  ---
+  duration_ms: 0.117618
+  type: 'test'
+  ...
+# Subtest: a wiggle is the sum of its waves
+ok 147 - a wiggle is the sum of its waves
+  ---
+  duration_ms: 2.018304
+  type: 'test'
+  ...
+# Subtest: the record has frequency steps of 0.0625 Hz, so every 0.5 Hz slider step is a whole bin
+ok 148 - the record has frequency steps of 0.0625 Hz, so every 0.5 Hz slider step is a whole bin
+  ---
+  duration_ms: 0.181743
+  type: 'test'
+  ...
+# Subtest: the FFT finds each wave as one bar, exactly as tall as its size
+ok 149 - the FFT finds each wave as one bar, exactly as tall as its size
+  ---
+  duration_ms: 5.33283
+  type: 'test'
+  ...
+# Subtest: two waves at the same frequency make one bar: their sizes add (same phase)
+ok 150 - two waves at the same frequency make one bar: their sizes add (same phase)
+  ---
+  duration_ms: 2.577317
+  type: 'test'
+  ...
+# Subtest: beats: two close notes make a wiggle that grows and shrinks, but the spectrum has two steady bars
+ok 151 - beats: two close notes make a wiggle that grows and shrinks, but the spectrum has two steady bars
+  ---
+  duration_ms: 3.166908
+  type: 'test'
+  ...
+# Subtest: noise: many tiny waves on the frequency grid, the same every time
+ok 152 - noise: many tiny waves on the frequency grid, the same every time
+  ---
+  duration_ms: 43.72739
+  type: 'test'
+  ...
+# Subtest: a filter keeps the notes inside its band
+ok 153 - a filter keeps the notes inside its band
+  ---
+  duration_ms: 0.325241
+  type: 'test'
+  ...
+# Subtest: fading: the worked example on the Frequencies page (30 s of travel through Utah crust)
+ok 154 - fading: the worked example on the Frequencies page (30 s of travel through Utah crust)
+  ---
+  duration_ms: 0.164669
+  type: 'test'
+  ...
+1..154
+# tests 154
+# suites 0
+# pass 154
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2337.778716

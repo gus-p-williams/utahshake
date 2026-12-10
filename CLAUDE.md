@@ -22,6 +22,10 @@ see, analyze and do research with seismic data from their own school and the reg
   "planning/UHSN questions - classroom activities by setup.docx". Both Word copies are built
   with `tools/planning-docx/md_to_docx.py`; images in `planning/img/`.
 - Outside review of these materials (Codex, input only): `planning/co-pi-review-2026-11-24.md`
+- Independent science review of the apps' code and pages (Claude Cowork, 2026-12-04):
+  `planning/science-review-2026-12-04.md`, with its check scripts and outputs in
+  `tools/science-review/2026-12-04/` (3 errors, 12 misleading points, 20 nits; ideas for new
+  apps at the end). Fixes: session D17-science-fixes.
 - For DRI IT (via Cleat): `planning/brief-dri-it.md` and the data spec
   `planning/spec-uhsn-data.md` (Word copies "UHSN brief - DRI IT.docx" and "UHSN data spec -
   DRI server.docx"). Feasibility reviews: `planning/review-shake-viewer.md` and
@@ -184,6 +188,7 @@ sequences the work and integrates it.
   | D14-spec-sync | Bring the demo-tree generator and comments in line with data spec 1.1; a conformance checker for DRI's server (`tools/uhsn-test/check-tree.mjs`) | `-specsync`, branch `spec-sync` | merged 2026-11-25 |
   | D15-web-design | A little visual interest without losing the minimal design: options first (app-card thumbnails, a home graphic, index icons), then build what Gus picks | `-design`, branch `web-design` | merged 2026-11-25 (D42) |
   | D16-viewer-fixes | School Shake Viewer: Gus's four usability problems (the pale red selection, the band filter not shown on the spectrogram, what notes are, the two zoom-length controls) | `-viewerfix`, branch `viewer-fixes` | merged 2026-11-30 (D44), then `viewer-axis`: the log/linear axis toggle, merged 2026-11-30 |
+  | D17-science-fixes | Fix the science review's findings (`planning/science-review-2026-12-04.md`): the three errors first (distant-quake table L1/L2, SUU's faulty vertical S1), then the misleading points, reference tests and nits; the S − P constant (L6) goes to Gus | `-science`, branch `science-fixes` | prompt ready (Gus starts it) |
 
   Review process for planning studies (Gus, 2026-11-25): authors (P) write; two independent
   critics (R, one in Claude and one in Codex) review without seeing each other's critique;
@@ -493,6 +498,17 @@ out of the menus:
   - Later the same day: a "Frequency axis: linear | log" toggle under the viewer's spectrogram
     (linear by default; it uses the shared view's existing `setLogFreq`; the mapping is
     exported as `freqToFrac`/`fracToFreq`; `tests/spectrogram-axis.test.js`). `npm test` = 437.
+- 2026-12-10: **Independent science review committed** (made 2026-12-04 in a Claude Cowork
+  session; reviewed by M1).
+  - The science is sound: the core routines match scipy and ObsPy.
+  - Three errors, confirmed by M1:
+    - the distant-quake table stores Pdiff (99–158°) as "P" and SKS (from 84°) as "S", so
+      Quake Explorer D's chart crosses the core shadow and S − P distances beyond about 83°
+      are wrong;
+    - SUU's vertical (EHZ) is about 20 times weak at 1–5 Hz, yet Frequencies and the "What
+      notes" card present it as the ground's physics.
+  - Fix prompt for D17-science-fixes written. Worktrees D16 `-viewerfix` and its branches
+    were removed (Gus).
 
 ## Next steps
 
@@ -530,6 +546,9 @@ out of the menus:
       graduates with an activity card, and D22, D23 and E11 change.
    k. School Shake Viewer usability (Gus, 2026-11-30, testing with HEB): merged (D44),
       with a log/linear frequency-axis toggle. Open: tapping marks on a real phone or tablet.
+   l. Science review (2026-12-04, committed 2026-12-10): session D17-science-fixes fixes its
+      findings in two merges (the errors and physics wording first). Gus decides the S − P
+      constant (L6). The review's 17 ideas for new apps wait for Dale and Cleat's answers.
    j. Data spec 1.2, when next revised: say whether a filling day's sidecar is rewritten
       when no new data arrive (its coverage depends on publicUntil, which moves every run),
       and that the publish step switches a day to "closed" once publicUntil passes its end

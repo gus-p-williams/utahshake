@@ -1,0 +1,7 @@
+(a) n=12: straight line, 0.1 s noise: fRatio>12 in 0.9%; real bend (6.1/7.9, H 35, h 10, 10-400 km): median F 362, 5th pct 37
+(a) n=20: straight line, 0.1 s noise: fRatio>12 in 0.5%; real bend (6.1/7.9, H 35, h 10, 10-400 km): median F 722, 5th pct 317
+(a) n=30: straight line, 0.1 s noise: fRatio>12 in 0.1%; real bend (6.1/7.9, H 35, h 10, 10-400 km): median F 1078, 5th pct 628
+(b) Magna: model Pg/Pn (no delay) cross at 182 km; fitted lines cross at 149 km. Model Pg at 100 km: 16.32 s vs fitted Pg line 1.17 + 100/6.17 = 17.38 s
+(c) straight line through exact sqrt(d^2+h^2)/6.17 at Magna's 11 stations <=130 km: intercept 0.62 s (speed 6.37); so the delay is ~0.55 s and the delay-corrected crust is 34.4 km (doc: about 31 km using 1.2 s)
+(d) Junction S lines at 240 km: analyst-only 71.2 s, all 67.3 s, gap 3.9 s
+(e) Sand Point -> TMU: 36.02 deg = 4005 km

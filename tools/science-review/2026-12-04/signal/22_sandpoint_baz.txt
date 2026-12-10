@@ -1,0 +1,4 @@
+P (iasp91 416.5 s) +0.00 s: estimate 341 deg, true 312 deg; linearity 0.62, up/away 0.57
+P (iasp91 416.5 s) -3.00 s: estimate 125 deg, true 312 deg; linearity 0.81, up/away 0.26
+P (iasp91 416.5 s) +3.00 s: estimate 304 deg, true 312 deg; linearity 0.94, up/away 0.06
+P (iasp91 416.5 s) -0.65 s: estimate 334 deg, true 312 deg; linearity 0.91, up/away 0.63

@@ -1,0 +1,56 @@
+(a) table vs fresh TauP (obspy 1.5.2): max |dt| P 0.005 s, S 0.005 s; phase-name mismatches 0; null mismatches []
+    null entries in table: 0
+(b) depth   0 km Pphase: start P; P->Pdiff at 99deg; Pdiff->PKIKP at 159deg
+(b) depth   0 km Sphase: start S; S->SKS at 84deg; SKS->SKIKS at 133deg
+(b) depth  33 km Pphase: start p; p->Pn at 1deg; Pn->P at 2deg; P->Pdiff at 99deg; Pdiff->PKIKP at 159deg
+(b) depth  33 km Sphase: start s; s->S at 1deg; S->SKS at 84deg; SKS->SKIKS at 133deg
+(b) depth 700 km Pphase: start p; p->P at 13deg; P->Pdiff at 96deg; Pdiff->PKIKP at 156deg
+(b) depth 700 km Sphase: start s; s->S at 12deg; S->SKS at 81deg; SKS->SKIKS at 133deg
+(b) depth 0: direct P exists to 98.3 deg; direct S to 99.2 deg; PKIKP from 113.7 deg; PKP (ab/bc) from 144.6 deg
+(b) depth 38: direct P exists to 98.3 deg; direct S to 99.1 deg; PKIKP from 113.7 deg; PKP (ab/bc) from 144.5 deg
+(b) depth 0, 100 deg: Pdiff   826.7s, PKiKP  1094.8s
+(b) depth 0, 110 deg: Pdiff   871.1s, PKiKP  1113.2s
+(b) depth 0, 120 deg: Pdiff   915.5s, PKIKP  1132.3s, PKiKP  1132.4s
+(b) depth 0, 130 deg: Pdiff   959.9s, PKIKP  1151.3s, PKiKP  1152.3s
+(b) depth 0, 140 deg: Pdiff  1004.3s, PKIKP  1169.8s, PKiKP  1172.7s
+(b) depth 0, 145 deg: Pdiff  1026.5s, PKP  1177.6s, PKIKP  1178.5s, PKiKP  1182.9s
+(b) depth 0, 150 deg: Pdiff  1048.7s, PKIKP  1186.7s, PKP  1191.9s, PKiKP  1193.3s
+(b) depth 0, 155 deg: Pdiff  1070.9s, PKIKP  1194.1s, PKP  1203.6s, PKiKP  1203.6s
+(b) depth 0, 160 deg: PKIKP  1200.4s, PKP  1240.2s
+(b) depth 0, 170 deg: PKIKP  1209.1s, PKP  1284.2s
+(b) depth 0: SKS arrives before S from 83.5 deg (first S-type in the table becomes SKS)
+(b) depth 33: SKS arrives before S from 83.5 deg (first S-type in the table becomes SKS)
+(c) P      415.8 s = 6:55.8  p= 8.556 s/deg  apparent speed 13.00 km/s  incidence  26.5 deg
+(c) pP     426.6 s = 7:06.6  p= 8.577 s/deg  apparent speed 12.96 km/s  incidence  26.6 deg
+(c) PcP    562.4 s = 9:22.4  p= 2.967 s/deg  apparent speed 37.48 km/s  incidence   8.9 deg
+(c) S      751.6 s = 12:31.6  p=15.292 s/deg  apparent speed  7.27 km/s  incidence  27.5 deg
+(c) sS     770.0 s = 12:50.0  p=15.321 s/deg  apparent speed  7.26 km/s  incidence  27.6 deg
+(c) ScS   1030.7 s = 17:10.7  p= 5.488 s/deg  apparent speed 20.26 km/s  incidence   9.5 deg
+(c) S-P at 35.841 deg, 38 km: 335.8 s; d(S-P)/dDelta = 6.74 s/deg -> 10 s of S-P = 1.48 deg = 165 km
+(c) exact TauP: S-P 336 s at 38 km -> 35.87 deg
+(c) exact TauP: S-P 346 s at 38 km -> 37.36 deg
+(c) exact TauP: S-P 347 s at 38 km -> 37.51 deg
+(c) 8 km/s straight line over 3985 km: 498 s = 8:18.1
+(d) P to 35.841 deg bottoms at 863 km depth
+(d) P to 35.841 deg: max depth 863 km
+(d) P to 95 deg: max depth 2809 km
+(d) P to 97 deg: max depth 2855 km
+(d) P to 98 deg: max depth 2881 km
+(d) P to 99 deg: none
+(d) iasp91 at 2888 km: Vp 13.691 / below 13.691, Vs below 7.301
+(d) iasp91 at 2889.5 km: Vp 8.010 / below 8.010, Vs below 0.000
+(d) iasp91 at 2891 km: Vp 8.012 / below 8.012, Vs below 0.000
+(d) iasp91 at 5153 km: Vp 10.258 / below 10.258, Vs below 0.000
+(d) iasp91 at 5154 km: Vp 11.091 / below 11.091, Vs below 3.439
+(d) iasp91 CMB depth: 2889.0 km, ICB 5153.9 km, Moho 35.0 km; Vp just below Moho 8.040
+(e) S-P (min) at 33 km, exact TauP first P / first S-type:
+     20 deg: P P      S S      S-P  3.73 min
+     30 deg: P P      S S      S-P  4.94 min
+     40 deg: P P      S S      S-P  6.07 min
+     50 deg: P P      S S      S-P  7.15 min
+     60 deg: P P      S S      S-P  8.18 min
+     70 deg: P P      S S      S-P  9.15 min
+     80 deg: P P      S S      S-P 10.04 min
+     90 deg: P P      S SKS    S-P 10.46 min
+    100 deg: P Pdiff  S SKS    S-P 10.60 min
+(e) S-P = 6 min at 33 km -> 39.4 deg = 4380 km

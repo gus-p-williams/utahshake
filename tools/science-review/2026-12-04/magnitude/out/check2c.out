@@ -1,0 +1,5 @@
+n = 52 channels
+2800/0.8: median ratio 1.001 (log10 +0.000); robust scatter (MAD log10) 0.001; median <2 Hz 1.014 (n=19), >=4 Hz 0.989 (n=1)
+2800/0.7: median ratio 1.097 (log10 +0.040); robust scatter (MAD log10) 0.014; median <2 Hz 1.131 (n=19), >=4 Hz 1.100 (n=1)
+2080/0.7: median ratio 0.815 (log10 -0.089); robust scatter (MAD log10) 0.014; median <2 Hz 0.840 (n=19), >=4 Hz 0.817 (n=1)
+2080/0.8: median ratio 0.744 (log10 -0.129); robust scatter (MAD log10) 0.001; median <2 Hz 0.754 (n=19), >=4 Hz 0.735 (n=1)

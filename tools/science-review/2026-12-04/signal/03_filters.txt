@@ -1,0 +1,27 @@
+case            | causal? max|h| before impulse | max |H_js|-|H_scipy| (dB, passband 0.5lo..2hi) | max phase diff (deg, |H|>-20dB) | |H| at lo, hi (js) | group delay at sqrt(lo*hi) (s)
+fs=100 1-10 Hz | 0.0e+00 | 0.000 | 0.000 | 0.707, 0.707 | 0.091
+      impulse response: 10% of peak after 0.010 s, peak after 0.100 s
+fs=100 5-20 Hz | 0.0e+00 | 0.000 | 0.000 | 0.707, 0.707 | 0.053
+      impulse response: 10% of peak after 0.010 s, peak after 0.050 s
+fs=100 1-5 Hz | 0.0e+00 | 0.000 | 0.000 | 0.707, 0.707 | 0.208
+      impulse response: 10% of peak after 0.030 s, peak after 0.200 s
+fs=100 1-20 Hz | 0.0e+00 | 0.000 | 0.000 | 0.707, 0.707 | 0.041
+      impulse response: 10% of peak after 0.000 s, peak after 0.020 s
+fs= 40 1-10 Hz | 0.0e+00 | 0.160 | 0.000 | 0.707, 0.707 | 0.084
+      impulse response: 10% of peak after 0.000 s, peak after 0.100 s
+fs= 40 5-18 Hz | 0.0e+00 | 0.000 | 0.000 | 0.707, 0.707 | 0.044
+      impulse response: 10% of peak after 0.000 s, peak after 0.075 s
+fs= 20 0.02-1 Hz | 0.0e+00 | 0.000 | 0.000 | 0.707, 0.707 | 0.845
+      impulse response: 10% of peak after 0.150 s, peak after 0.450 s
+fs=100 0.3-2 Hz | 0.0e+00 | 0.000 | 0.000 | 0.707, 0.707 | 0.489
+      impulse response: 10% of peak after 0.070 s, peak after 0.510 s
+fs=100 0.05-0.5 Hz | 0.0e+00 | 0.000 | 0.000 | 0.705, 0.707 | 1.836
+      impulse response: 10% of peak after 0.230 s, peak after 0.870 s
+filteredData vs scipy (same demean+taper+sosfilt): max abs diff 1.2503976524413929e-05 of max 11.105727552820621
+4 Hz amplitude (expected 10 * |H(4)|): 10.31794548034668  |H(0.2 Hz)| = 0.0010804132597436295
+   |H(0.2 Hz)| 1-10 Hz preset = 0.0011
+   |H(0.5 Hz)| 1-10 Hz preset = 0.0458
+   |H(1 Hz)| 1-10 Hz preset = 0.7071
+   |H(10 Hz)| 1-10 Hz preset = 0.7071
+   |H(15 Hz)| 1-10 Hz preset = 0.1282
+   |H(20 Hz)| 1-10 Hz preset = 0.0288

@@ -1,0 +1,6 @@
+crossCorrelation: best lag 37 (true +37), cc 0.955; inverted record best cc -0.955 (min)
+  all cc in [-0.845, 0.955]
+stackNoiseByCount (expected 1/sqrt(N)): N=1: 1.000 (1.000), N=4: 0.499 (0.500), N=16: 0.250 (0.250), N=64: 0.125 (0.125), N=144: 0.083 (0.083)
+stackMean with NaN: [ 2, 4, 3 ]
+crossCorrelation vs numpy Pearson (corrcoef) at every lag: max |diff| 4.0888892272050725e-10
+vs obspy correlate_template(normalize=full, demean=True): max |diff| 9.354905738945263e-10

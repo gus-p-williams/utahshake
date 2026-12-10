@@ -1,0 +1,3 @@
+random global pairs (20000): max |dist geo.js - indep| = 1.06e-10 km; max |az diff| = 2.27e-13 deg
+localProjection: max relative flat-vs-great-circle error out to 300 km = 0.70% (only used to lay out grid nodes; misfit uses great circles)
+wrote c1_geo_js.json

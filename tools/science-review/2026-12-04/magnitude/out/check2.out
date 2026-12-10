@@ -1,0 +1,110 @@
+
+===== qe-junction  UUSS ML [3.3]  app median 3.397 (n=19)
+MTPU  HHN   29.1 km  app 8.022  mine(zz10) 8.022 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.159  UUSS 8.015  app/UUSS 1.001
+MTPU  HHE   29.1 km  app 12.11  mine(zz10) 12.12 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.227  UUSS 12.09  app/UUSS 1.002
+TCRU  HHN   38.1 km  app 15.01  mine(zz10) 15.01 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.494  UUSS 15.18  app/UUSS 0.989
+TCRU  HHE   38.1 km  app 16.46  mine(zz10) 16.46 [mine/app 1.000]  every-rev 0.959  0-pk/app 1.166  UUSS 16.39  app/UUSS 1.004
+NMU   EHN   55.0 km  app 2.432  mine(zz10) 2.432 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.157  UUSS -
+NMU   EHE   55.0 km  app 2.68  mine(zz10) 2.68 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.154  UUSS -
+FOR1  HHN   70.7 km  app 1.231  mine(zz10) 1.231 [mine/app 1.000]  every-rev 0.930  0-pk/app 1.272  UUSS 1.228  app/UUSS 1.002
+FOR1  HHE   70.7 km  app 2.393  mine(zz10) 2.393 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.114  UUSS 2.39  app/UUSS 1.001
+WCU   EHZ   77.0 km  app 1.303  mine(zz10) 1.303 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.131  UUSS -
+PKCU  HHN   94.1 km  app 3.396  mine(zz10) 3.396 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.017  UUSS 3.392  app/UUSS 1.001
+PKCU  HHE   94.1 km  app 6.206  mine(zz10) 6.206 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.034  UUSS 6.189  app/UUSS 1.003
+SZCU  HHN  104.2 km  app 6.591  mine(zz10) 6.591 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.071  UUSS 6.603  app/UUSS 0.998
+SZCU  HHE  104.2 km  app 8.526  mine(zz10) 8.526 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.029  UUSS 8.543  app/UUSS 0.998
+SGU   HHN  113.9 km  app 5.262  mine(zz10) 5.262 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.007  UUSS 5.282  app/UUSS 0.996
+SGU   HHE  113.9 km  app 11.63  mine(zz10) 11.63 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.149  UUSS 11.65  app/UUSS 0.998
+CVRU  HHN  119.6 km  app 1.724  mine(zz10) 1.724 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.156  UUSS 1.735  app/UUSS 0.994
+CVRU  HHE  119.6 km  app 2.275  mine(zz10) 2.275 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.199  UUSS 2.283  app/UUSS 0.997
+ZNPU  HHN  127.1 km  app 2.546  mine(zz10) 2.547 [mine/app 1.000]  every-rev 0.872  0-pk/app 1.091  UUSS 2.545  app/UUSS 1.000
+ZNPU  HHE  127.1 km  app 2.597  mine(zz10) 2.598 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.090  UUSS 2.6  app/UUSS 0.999
+TMU   HHN  146.0 km  app 3.708  mine(zz10) 3.708 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.234  UUSS 3.701  app/UUSS 1.002
+TMU   HHE  146.0 km  app 3.35  mine(zz10) 3.35 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.182  UUSS 3.368  app/UUSS 0.995
+DBD   EHZ  154.0 km  app 2.417  mine(zz10) 2.417 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.078  UUSS -
+VRUT  HHN  165.5 km  app 0.4954  mine(zz10) 0.4951 [mine/app 0.999]  every-rev 0.999  0-pk/app 1.224  UUSS 0.4945  app/UUSS 1.002
+VRUT  HHE  165.5 km  app 0.849  mine(zz10) 0.849 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.228  UUSS 0.8442  app/UUSS 1.006
+ELU   EHZ  177.1 km  app 1.03  mine(zz10) 1.03 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.112  UUSS -
+SRU   HHN  178.4 km  app 2.432  mine(zz10) 2.433 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.039  UUSS 2.425  app/UUSS 1.003
+SRU   HHE  178.4 km  app 2.086  mine(zz10) 2.085 [mine/app 1.000]  every-rev 0.976  0-pk/app 1.193  UUSS 2.082  app/UUSS 1.002
+SUU   EHN  182.9 km  app 0.7463  mine(zz10) 0.7463 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.003  UUSS -
+SUU   EHE  182.9 km  app 0.8612  mine(zz10) 0.8612 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.041  UUSS -
+LIUT  HHN  211.8 km  app 3.687  mine(zz10) 3.687 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.185  UUSS 3.696  app/UUSS 0.998
+LIUT  HHE  211.8 km  app 5.126  mine(zz10) 5.126 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.144  UUSS 5.124  app/UUSS 1.000
+BCE   EHZ  219.4 km  app 0.8891  mine(zz10) 0.8891 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.069  UUSS -
+PNSU  HHN  231.0 km  app 0.9567  mine(zz10) 0.9568 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.226  UUSS 0.9393  app/UUSS 1.019
+PNSU  HHE  231.0 km  app 1.979  mine(zz10) 1.98 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.195  UUSS 1.981  app/UUSS 0.999
+WTU   EHN  242.5 km  app 0.2162  mine(zz10) 0.2162 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.153  UUSS -
+WTU   EHE  242.5 km  app 0.01882  mine(zz10) 0.01883 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.096  UUSS -
+HEB   EHZ  259.2 km  app 0.1538  mine(zz10) 0.1538 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.026  UUSS -
+HLJ   HHN  269.1 km  app 0.2353  mine(zz10) 0.2354 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.172  UUSS 0.2353  app/UUSS 1.000
+HLJ   HHE  269.1 km  app 0.2852  mine(zz10) 0.2849 [mine/app 0.999]  every-rev 0.999  0-pk/app 1.116  UUSS 0.2858  app/UUSS 0.998
+BSUT  HHN  282.2 km  app 0.2084  mine(zz10) 0.2084 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.248  UUSS 0.2083  app/UUSS 1.000
+BSUT  HHE  282.2 km  app 0.2738  mine(zz10) 0.274 [mine/app 1.001]  every-rev 1.001  0-pk/app 1.034  UUSS 0.274  app/UUSS 0.999
+BGU   HHN  299.4 km  app 0.08879  mine(zz10) 0.08879 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.076  UUSS 0.08889  app/UUSS 0.999
+BGU   HHE  299.4 km  app 0.1311  mine(zz10) 0.1308 [mine/app 0.998]  every-rev 0.998  0-pk/app 1.161  UUSS 0.1307  app/UUSS 1.003
+INDEPENDENT event ML: median 3.397  mean 3.454  sd 0.421  n=19   (Hutton-Boore -logA0, hypocentral: median 3.421)
+
+===== qe-kenilworth  UUSS ML [2.69]  app median 2.696 (n=3)
+TMU   HHN   68.2 km  app 1.895  mine(zz10) 1.895 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.167  UUSS 1.896  app/UUSS 1.000
+TMU   HHE   68.2 km  app 2.855  mine(zz10) 2.855 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.098  UUSS 2.856  app/UUSS 1.000
+MPU   HHN   92.7 km  app 0.2239  mine(zz10) 0.2242 [mine/app 1.002]  every-rev 1.002  0-pk/app 1.196  UUSS 0.2244  app/UUSS 0.998
+MPU   HHE   92.7 km  app 0.2145  mine(zz10) 0.2143 [mine/app 0.999]  every-rev 0.999  0-pk/app 1.048  UUSS 0.2146  app/UUSS 1.000
+CVRU  HHN  100.1 km  app 0.5984  mine(zz10) 0.5985 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.179  UUSS 0.5986  app/UUSS 1.000
+CVRU  HHE  100.1 km  app 0.4106  mine(zz10) 0.4107 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.086  UUSS 0.7801  app/UUSS 0.526
+INDEPENDENT event ML: median 2.696  mean 2.735  sd 0.414  n=3   (Hutton-Boore -logA0, hypocentral: median 2.696)
+
+===== qe-magna  UUSS ML [5.61]  app median 5.700 (n=14)
+SPU   HHN   69.4 km  app 406.7  mine(zz10) 406.7 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.017  UUSS 398.5  app/UUSS 1.020
+SPU   HHE   69.4 km  app 293.5  mine(zz10) 293.9 [mine/app 1.001]  every-rev 1.001  0-pk/app 1.345  UUSS 287.8  app/UUSS 1.020
+BGU   HHN   82.2 km  app 407  mine(zz10) 406.7 [mine/app 0.999]  every-rev 0.999  0-pk/app 1.109  UUSS 383.4  app/UUSS 1.062
+BGU   HHE   82.2 km  app 1007  mine(zz10) 1008 [mine/app 1.001]  every-rev 1.001  0-pk/app 1.440  UUSS 949.7  app/UUSS 1.061
+MPU   HHN   90.1 km  app 281  mine(zz10) 280.8 [mine/app 0.999]  every-rev 0.999  0-pk/app 1.240  UUSS 278.1  app/UUSS 1.011
+MPU   HHE   90.1 km  app 194.1  mine(zz10) 194.6 [mine/app 1.003]  every-rev 1.003  0-pk/app 1.150  UUSS 193  app/UUSS 1.005
+BSUT  HHN  113.7 km  app 1444  mine(zz10) 1446 [mine/app 1.001]  every-rev 1.001  0-pk/app 1.106  UUSS -
+BSUT  HHE  113.7 km  app 1739  mine(zz10) 1737 [mine/app 0.999]  every-rev 0.999  0-pk/app 1.014  UUSS -
+HVU   HHN  128.3 km  app 387.6  mine(zz10) 387.7 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.293  UUSS 365.9  app/UUSS 1.059
+HVU   HHE  128.3 km  app 466.3  mine(zz10) 466.1 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.227  UUSS 439.8  app/UUSS 1.060
+BRPU  HHN  182.1 km  app 151.8  mine(zz10) 151.7 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.091  UUSS 145.1  app/UUSS 1.046
+BRPU  HHE  182.1 km  app 136.9  mine(zz10) 137 [mine/app 1.000]  every-rev 0.962  0-pk/app 1.095  UUSS 131  app/UUSS 1.045
+PNSU  HHN  199.6 km  app 115.1  mine(zz10) 115.1 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.063  UUSS 80.67  app/UUSS 1.427
+PNSU  HHE  199.6 km  app 130.8  mine(zz10) 130.8 [mine/app 1.001]  every-rev 0.901  0-pk/app 1.108  UUSS 125.2  app/UUSS 1.045
+FMC   HHN  206.2 km  app 452.7  mine(zz10) 452.6 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.005  UUSS -
+FMC   HHE  206.2 km  app 454.2  mine(zz10) 454 [mine/app 0.999]  every-rev 0.999  0-pk/app 1.319  UUSS -
+CVRU  HHN  218.1 km  app 52.22  mine(zz10) 52.69 [mine/app 1.009]  every-rev 0.843  0-pk/app 1.188  UUSS 42.78  app/UUSS 1.221
+CVRU  HHE  218.1 km  app 44.68  mine(zz10) 44.74 [mine/app 1.001]  every-rev 0.971  0-pk/app 1.462  UUSS 55.03  app/UUSS 0.812
+BRWY  HHN  236.3 km  app 300.3  mine(zz10) 300.5 [mine/app 1.001]  every-rev 1.001  0-pk/app 1.274  UUSS -
+BRWY  HHE  236.3 km  app 468.3  mine(zz10) 468.2 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.198  UUSS -
+TCRU  HHN  240.2 km  app 151.3  mine(zz10) 151.5 [mine/app 1.001]  every-rev 1.001  0-pk/app 1.005  UUSS 149.3  app/UUSS 1.013
+TCRU  HHE  240.2 km  app 138.3  mine(zz10) 138.6 [mine/app 1.002]  every-rev 1.002  0-pk/app 1.066  UUSS 127.6  app/UUSS 1.084
+FORU  HHN  263.6 km  app 56.46  mine(zz10) 56.56 [mine/app 1.002]  every-rev 1.002  0-pk/app 1.188  UUSS 55.5  app/UUSS 1.017
+FORU  HHE  263.6 km  app 91.82  mine(zz10) 91.79 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.088  UUSS 91.2  app/UUSS 1.007
+FOR1  HHN  278.8 km  app 37.75  mine(zz10) 37.62 [mine/app 0.997]  every-rev 0.890  0-pk/app 1.134  UUSS 37.16  app/UUSS 1.016
+FOR1  HHE  278.8 km  app 63.83  mine(zz10) 63.83 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.016  UUSS 63.74  app/UUSS 1.001
+PSUT  HHN  289.7 km  app 103.2  mine(zz10) 103.1 [mine/app 0.999]  every-rev 0.999  0-pk/app 1.401  UUSS 101.4  app/UUSS 1.018
+PSUT  HHE  289.7 km  app 140.3  mine(zz10) 140.4 [mine/app 1.001]  every-rev 1.001  0-pk/app 1.046  UUSS 138.2  app/UUSS 1.015
+INDEPENDENT event ML: median 5.700  mean 5.767  sd 0.339  n=14   (Hutton-Boore -logA0, hypocentral: median 5.660)
+
+===== qe-leamington-quake  UUSS ML [2.11]  app median 2.018 (n=4)
+LEVU  EHZ   23.1 km  app 1.947  mine(zz10) 1.947 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.010  UUSS -
+SUU   EHN   46.3 km  app 0.3049  mine(zz10) 0.3049 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.002  UUSS -
+SUU   EHE   46.3 km  app 0.2625  mine(zz10) 0.2625 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.276  UUSS -
+NLU   HHN   46.5 km  app 0.2806  mine(zz10) 0.2804 [mine/app 0.999]  every-rev 0.924  0-pk/app 1.214  UUSS 0.2805  app/UUSS 1.000
+NLU   HHE   46.5 km  app 0.4088  mine(zz10) 0.4078 [mine/app 0.998]  every-rev 0.976  0-pk/app 1.076  UUSS 0.4076  app/UUSS 1.003
+WCU   EHZ   63.6 km  app 0.06454  mine(zz10) 0.06454 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.203  UUSS -
+INDEPENDENT event ML: median 2.018  mean 2.045  sd 0.210  n=4   (Hutton-Boore -logA0, hypocentral: median 2.020)
+
+===== qe-leamington-blast  UUSS ML [2.11]  app median 1.997 (n=5)
+FLU   EHZ   19.4 km  app 0.7364  mine(zz10) 0.7364 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.060  UUSS -
+LEVU  EHZ   35.8 km  app 0.7086  mine(zz10) 0.7086 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.064  UUSS -
+NLU   HHN   47.2 km  app 0.3004  mine(zz10) 0.3004 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.302  UUSS 0.3002  app/UUSS 1.000
+NLU   HHE   47.2 km  app 0.3456  mine(zz10) 0.3457 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.003  UUSS 0.3458  app/UUSS 0.999
+SUU   EHN   53.3 km  app 0.2062  mine(zz10) 0.2062 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.186  UUSS -
+SUU   EHE   53.3 km  app 0.2224  mine(zz10) 0.2224 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.025  UUSS -
+WCU   EHZ   65.8 km  app 0.08598  mine(zz10) 0.08598 [mine/app 1.000]  every-rev 1.000  0-pk/app 1.099  UUSS -
+INDEPENDENT event ML: median 1.997  mean 2.027  sd 0.223  n=5   (Hutton-Boore -logA0, hypocentral: median 2.047)
+
+Horizontal channels with a UUSS amplitude: 64
+  app                median 1.0014  within 2%: 80%  within 10%: 94%  min 0.526 max 1.427
+  mine zig-zag 10%   median 1.0011  within 2%: 78%  within 10%: 94%  min 0.526 max 1.427
+  every reversal     median 1.0004  within 2%: 69%  within 10%: 94%  min 0.526 max 1.427

@@ -1,0 +1,27 @@
+(a) two-layer model: independent vs traveltime.js
+  v1 6.17 v2 7.78 H 37.2 h 11.9: ic 52.47 deg; ti 6.170 (js 6.170); critical dist 81.4 (js 81.4); crossover 182.1 (js 182.1) km; H back from ti 37.20
+  v1 6.17 v2 7.78 H 37.2 h 4: ic 52.47 deg; ti 6.950 (js 6.950); critical dist 91.7 (js 91.7); crossover 207.0 (js 207.0) km; H back from ti 37.20
+  v1 6.1 v2 7.9 H 35 h 8: ic 50.55 deg; ti 6.459 (js 6.459); critical dist 75.3 (js 75.3); crossover 172.1 (js 172.1) km; H back from ti 35.00
+  v1 6 v2 8 H 40 h 0: ic 48.59 deg; ti 8.819 (js 8.819); critical dist 90.7 (js 90.7); crossover 211.7 (js 211.7) km; H back from ti 40.00
+  Fig.2: Pg 220.3 km / 6.17 = 35.71 s; Pn 102.6 km crust + 138.6 km mantle = 34.45 s
+  reduced-time lean (1/v - 1/8) per 100 km: 6.17 -> 3.707 s, 7.78 -> 0.353 s, 6.0 -> 4.167 s
+  worked example: H = 37.20 km; ti 6.17±0.4 -> 35.2..39.2 km; ti 7.0 -> 41.4 km; delay-corrected (ti 6.17-1.2) -> 31.1 km
+  teacher card: V1 6.2 V2 7.8 h 12 ti 6.1 -> 37.2 km
+  model crossover (no delays) for H 37.2, h 11.9: 182 km; for Junction depth 4 km: 207 km
+
+(b) qe-junction: 24 stations; P picks 21 (15 analyst); S picks 17 (3 analyst)
+   P near (analyst <=100 km, n=6): 6.13 ± 0.12 km/s, intercept 0.52 s
+   S (all <=240 km, n=17): 3.67 km/s, rms 0.75 s; analyst-only S (n=3): 3.41 km/s
+   two-line fit (n=21): Pg 6.18 ± 0.03 (n 17, intercept 0.60 s), Pn 8.43 ± 0.95 (n 4), ti 9.88 ± 3.35 s, crossover 215 km, F 39, crust 46.9 km
+   (c) crust from the crossover distance (215 km, model with no delays): 44.2 km  vs from the intercept: 46.9 km
+       surface-source textbook formula H = (xc/2)sqrt((v2-v1)/(v2+v1)) = 42.2 km
+   4 farthest P (BSUT 282, HLJ 269, PNSU 231, BCE 219): 8.43 ± 0.95 km/s
+   P residuals beyond 100 km vs the near P line / vs t=d/5.8: SZCU 104km -0.04s/-0.50s; SGU 114km 0.14s/-0.41s; CVRU 120km -0.14s/-0.75s; ZNPU 127km 0.18s/-0.50s; TMU 146km -0.30s/-1.15s; DBD 154km -0.44s/-1.37s; VRUT 166km 0.18s/-0.86s; ELU 177km -0.09s/-1.23s; SRU 178km -0.32s/-1.48s; SUU 183km 0.06s/-1.14s; LIUT 212km -0.27s/-1.74s; BCE 219km -0.59s/-2.14s; PNSU 231km -0.44s/-2.09s; HLJ 269km -3.28s/-5.29s; BSUT 282km -2.69s/-4.83s
+
+(b) qe-magna: 31 stations; P picks 30 (13 analyst); S picks 9 (1 analyst)
+   P near (analyst <=100 km, n=8): 6.07 ± 0.09 km/s, intercept 1.05 s
+   S (all <=240 km, n=9): 3.60 km/s, rms 2.45 s
+   two-line fit (n=30): Pg 6.17 ± 0.07 (n 11, intercept 1.17 s), Pn 7.78 ± 0.10 (n 19), ti 6.17 ± 0.44 s, crossover 149 km, F 60, crust 37.2 km
+   (c) crust from the crossover distance (149 km, model with no delays): 31.7 km  vs from the intercept: 37.2 km
+       surface-source textbook formula H = (xc/2)sqrt((v2-v1)/(v2+v1)) = 25.4 km
+   without PNSU: Pn 7.67, crossover 143 km, crust 35.7 km

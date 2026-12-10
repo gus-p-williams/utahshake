@@ -1,0 +1,21 @@
+Official: 38.2896666666667 -112.289666666667 depth 3.96
+P picks (s after origin): {'MTPU': 5.07, 'TCRU': 6.92, 'NMU': 9.64, 'FOR1': 11.96, 'WCU': 12.93, 'PKCU': 15.92, 'SZCU': 17.46, 'SGU': 19.23, 'CVRU': 19.88, 'ZNPU': 21.42, 'TMU': 24.02, 'DBD': 25.19, 'VRUT': 27.68, 'SRU': 29.27, 'ELU': 29.3}
+
+(i) S-P circles, scipy least squares, WGS84:
+   k=7.656 z= 8.0: 38.2798, -112.3538  error  5.72 km  rms 0.35 km
+   k=7.656 z= 4.0: 38.2773, -112.3686  error  7.04 km  rms 0.81 km
+   k=8.400 z= 8.0: 38.2380, -112.4769  error 17.36 km  rms 0.38 km
+   k=7.400 z= 8.0: 38.2954, -112.3021  error  1.26 km  rms 0.35 km
+
+(ii) P arrival times only (homogeneous Vp), unknowns lat, lon, t0 [, depth]:
+   Vp 6.1 depth 3.96 (<=100 km, n=6): 38.2878, -112.2826  error  0.65 km  t0 +0.41 s  depth 4.0 km  rms 0.13 s
+   Vp 6.1 depth free (<=100 km, n=6): 38.2878, -112.2824  error  0.67 km  t0 +0.39 s  depth 4.9 km  rms 0.13 s
+   Vp 5.8 depth 3.96 (<=100 km, n=6): 38.2864, -112.2853  error  0.52 km  t0 -0.10 s  depth 4.0 km  rms 0.24 s
+   Vp 6.1 depth 3.96 (all 15, n=15): 38.2892, -112.2735  error  1.42 km  t0 +0.34 s  depth 4.0 km  rms 0.16 s
+
+(iii) P + S arrival times jointly, unknowns lat, lon, t0 (depth fixed):
+   Vp 6.1 Vs 3.500: 38.2798, -112.3065 error  1.83 km t0 +0.64 s
+   Vp 5.8 Vs 3.300: 38.2884, -112.2896 error  0.14 km t0 +0.02 s
+   Vp 6.1 Vs 3.506: 38.2795, -112.3074 error  1.92 km t0 +0.65 s
+
+P line within 100 km (n=6): v = 6.127 +- 0.124 km/s, intercept 0.51 s; 100 km takes 16.32 s

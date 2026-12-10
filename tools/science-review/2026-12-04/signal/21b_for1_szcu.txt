@@ -1,0 +1,8 @@
+FOR1    71 km: HHE 0.35 (1-5 Hz 470.49 nm/s) | HHN 0.62 (1-5 Hz 302.51 nm/s) | HHZ 0.67 (1-5 Hz 267.68 nm/s)
+SZCU   104 km: HHE 0.14 (1-5 Hz 1873.18 nm/s) | HHN 0.17 (1-5 Hz 1542.72 nm/s) | HHZ 0.55 (1-5 Hz 459.23 nm/s)
+NMU     55 km: EHE 0.07 (1-5 Hz 23.29 nm/s) | EHN 0.08 (1-5 Hz 28.18 nm/s) | EHZ 0.16 (1-5 Hz 12.63 nm/s)
+PKCU    94 km: HHE 0.06 (1-5 Hz 1863.84 nm/s) | HHN 0.08 (1-5 Hz 1130.63 nm/s) | HHZ 0.19 (1-5 Hz 429.18 nm/s)
+SUU    183 km: EHE 0.09 (1-5 Hz 109.69 nm/s) | EHN 0.12 (1-5 Hz 100.82 nm/s) | EHZ 1.99 (1-5 Hz 5.32 nm/s)
+TMU    146 km: HHE 0.06 (1-5 Hz 564.46 nm/s) | HHN 0.05 (1-5 Hz 665.03 nm/s) | HHZ 0.09 (1-5 Hz 244.19 nm/s)
+CVRU   120 km: HHE 0.15 (1-5 Hz 495.41 nm/s) | HHN 0.17 (1-5 Hz 441.38 nm/s) | HHZ 0.35 (1-5 Hz 157.82 nm/s)
+ZNPU   127 km: HHE 0.09 (1-5 Hz 589.74 nm/s) | HHN 0.08 (1-5 Hz 577.01 nm/s) | HHZ 0.13 (1-5 Hz 388.12 nm/s)

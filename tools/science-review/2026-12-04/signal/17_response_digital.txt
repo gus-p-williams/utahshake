@@ -1,0 +1,5 @@
+f 0.01 Hz: without digital stage 8.217e+8, with it as read 8.267e+8, correct 8.217e+7
+f 0.05 Hz: without digital stage 9.996e+8, with it as read 1.005e+9, correct 4.493e+8
+f 0.1 Hz: without digital stage 1.000e+9, with it as read 1.004e+9, correct 7.106e+8
+f 1 Hz: without digital stage 1.000e+9, with it as read 1.000e+9, correct 1.000e+9
+f 10 Hz: without digital stage 1.000e+9, with it as read 9.998e+8, correct 1.005e+9

@@ -1,0 +1,8 @@
+pWaveBackAzimuth on synthetic P (baz 0..355 step 5, both polarities):
+  clean, 25 deg incidence: median |err| 0.00, max 0.00, wrong end 0/144, mean linearity 1.00, up/away 1.00, apparent incidence 25.0
+  noise 0.05, 25 deg: median |err| 1.62, max 6.82, wrong end 0/144, mean linearity 0.88, up/away 0.92, apparent incidence 26.1
+  noise 0.2, 25 deg: median |err| 10.22, max 82.57, wrong end 0/144, mean linearity 0.34, up/away 0.42, apparent incidence 34.7
+  noise 0.05, 5 deg (right above): median |err| 11.36, max 78.34, wrong end 0/144, mean linearity 0.28, up/away 0.45, apparent incidence 10.2
+SH from baz 30: |R| 8.46e-16, |T| 3.859
+rotateHorizontals(257/347) of unit motion toward 100 deg: N -0.1736 (exp -0.1736), E 0.9848 (exp 0.9848)
+toRadialTransverse vs obspy rotate_ne_rt: max |dR| 5.539844893931445e-08  max |dT| 8.241255144980641e-08

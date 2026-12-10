@@ -1,0 +1,11 @@
+SGU: 3995 km, 35.9 deg, back-azimuth 311.8
+  iasp91 P: 417 s (6:56.5), incidence 26.5 deg from vertical
+  iasp91 S: 753 s (12:32.9), incidence 27.5 deg from vertical
+  P (computer pick 6:59): first minute RMS Z 1.50e-05, R+T 1.13e-05 m/s; Z/(R+T) 1.33, (R+T)/Z 0.75
+  S (computer pick 12:47): first minute RMS Z 1.27e-05, R+T 3.78e-05 m/s; Z/(R+T) 0.34, (R+T)/Z 2.97
+  envelope peak of T (0.05-0.5 Hz): 18:08.6
+  envelope peak of Z (0.05-0.5 Hz): 19:38.0
+  envelope peak of R (0.05-0.5 Hz): 20:05.5
+  Rayleigh (19:00-20:30, 0.03-0.1 Hz displacement): dominant period 18.0 s; Z peaks +4.1 s after R (+83 deg)
+  signed area in (R=away, Z=up) plane: +1.141e-06 (counter-clockwise with away to the RIGHT)
+  mean R velocity at Z crests: -8.12e-07 (negative = toward the quake = retrograde)

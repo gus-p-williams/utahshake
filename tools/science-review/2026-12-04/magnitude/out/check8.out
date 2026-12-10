@@ -1,0 +1,5 @@
+UUSS stations without coordinates here: [('C0', 'MOFF'), ('US', 'AHID'), ('US', 'BW06'), ('US', 'ELK'), ('US', 'MVCO'), ('US', 'TPNV'), ('US', 'WUAZ'), ('UU', 'BEID'), ('UU', 'BMUT'), ('UU', 'CCUT'), ('UU', 'CTU'), ('UU', 'ECUT'), ('UU', 'FPU'), ('UU', 'GAWY'), ('UU', 'KNB'), ('UU', 'LCMT'), ('UU', 'MCU'), ('UU', 'MOUT'), ('UU', 'RDMU'), ('UU', 'SWUT'), ('UU', 'TCU'), ('UU', 'WPUT')]
+stations 10-300 km with coordinates: 23
+median ML (arith mean swings) 3.304, (geo) 3.302; within 0.3 of 3.30: 14/23
+fit log A = 3.88 -1.751 log d ; residual sd 0.406
+max swing 15.8 min 0.11 | high: [('LIUT', np.float64(4.25)), ('PNSU', np.float64(3.86)), ('SGU', np.float64(4.03)), ('SRU', np.float64(3.75)), ('SZCU', np.float64(3.92)), ('TMU', np.float64(3.81))]

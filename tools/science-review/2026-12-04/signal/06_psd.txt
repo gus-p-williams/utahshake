@@ -1,0 +1,23 @@
+[bb] responseAmplitude vs obspy evalresp: max relative difference 5.55e-16
+   welchPsd vs scipy.welch (periodic Hann, linear detrend, 50%): max |dB diff| (bins 1..3999) 5.59e-14
+   accelSpectrumDb (true -140 dB): min -140.07, max -139.27, median -139.99 dB over 88 centers 0.02-40 Hz
+   obspy PPSD (3 h segments) median: min -140.38, max -139.44; app - obspy: mean +0.29, max |diff| 0.74 dB
+        0.020 Hz: app  -139.66  obspy  -140.17
+        0.048 Hz: app  -139.53  obspy  -139.64
+        0.096 Hz: app  -139.70  obspy  -140.02
+        1.000 Hz: app  -140.03  obspy  -140.36
+       10.375 Hz: app  -140.05  obspy  -140.31
+       29.344 Hz: app  -140.00  obspy  -140.30
+       38.055 Hz: app  -140.00  obspy  -140.29
+[geo] responseAmplitude vs obspy evalresp: max relative difference 4.44e-16
+   welchPsd vs scipy.welch (periodic Hann, linear detrend, 50%): max |dB diff| (bins 1..3999) 1.25e-14
+   accelSpectrumDb (true -140 dB): min -140.07, max -139.34, median -139.99 dB over 88 centers 0.02-40 Hz
+   obspy PPSD (3 h segments) median: min -140.38, max -139.44; app - obspy: mean +0.28, max |diff| 0.71 dB
+        0.020 Hz: app  -139.78  obspy  -140.16
+        0.048 Hz: app  -139.59  obspy  -139.66
+        0.096 Hz: app  -139.72  obspy  -140.03
+        1.000 Hz: app  -140.03  obspy  -140.36
+       10.375 Hz: app  -140.05  obspy  -140.31
+       29.344 Hz: app  -140.00  obspy  -140.30
+       38.055 Hz: app  -140.00  obspy  -140.29
+octave average of a +20 dB/octave PSD: linear mean -> 4.157445917591661 dB; dB mean -> 1.145526102099878 dB

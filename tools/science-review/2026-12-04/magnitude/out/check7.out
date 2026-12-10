@@ -1,0 +1,13 @@
+(a) white    noise,  15 km: 0/300 pass the noise gate; largest snr 1.80
+(a) white    noise,  30 km: 0/300 pass the noise gate; largest snr 1.70
+(a) white    noise, 100 km: 0/300 pass the noise gate; largest snr 1.57
+(a) white    noise, 200 km: 0/300 pass the noise gate; largest snr 1.55
+(a) white    noise, 300 km: 0/300 pass the noise gate; largest snr 1.56
+(a) smoothed noise,  15 km: 4/300 pass the noise gate; largest snr 2.11
+(a) smoothed noise,  30 km: 0/300 pass the noise gate; largest snr 1.95
+(a) smoothed noise, 100 km: 0/300 pass the noise gate; largest snr 1.91
+(a) smoothed noise, 200 km: 0/300 pass the noise gate; largest snr 1.58
+(a) smoothed noise, 300 km: 0/300 pass the noise gate; largest snr 1.71
+(b) FOR1 HHE 71 km: 200 sps: 2.393 mm | 100 sps: 2.392 mm | 40 sps: 2.358 mm
+(b) MTPU HHE 29 km: 100 sps: 12.114 mm | 50 sps: 12.082 mm | 20 sps: 12.095 mm
+(b) HLJ HHN 269 km: 100 sps: 0.235 mm | 50 sps: 0.233 mm | 20 sps: 0.224 mm

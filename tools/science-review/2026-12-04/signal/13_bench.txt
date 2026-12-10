@@ -1,0 +1,10 @@
+60/s, whole-ms stamps: jitter (SD of gaps) 0.471 ms; rate 60.00
+flicker p=0.11: noise rms 0.0313 (0.1*sqrt(p(1-p)) = 0.0313), flicker() 0.110
+flicker p=0.5: noise rms 0.0500 (0.1*sqrt(p(1-p)) = 0.0500), flicker() 0.500
+mid-step sine, amplitude 0.04 m/s^2: distinct rounded values 1
+mid-step sine, amplitude 0.049 m/s^2: distinct rounded values 1
+mid-step sine, amplitude 0.051 m/s^2: distinct rounded values 1
+mid-step sine, amplitude 0.08 m/s^2: distinct rounded values 3
+0.1 m/s^2 at 10 Hz: velocity amplitude 1.59 mm/s, displacement 25.3 um; ratio to 0.08 um/s: 19894; 0.1/9.81 = 1.02%
+0.01 m/s^2 RMS white (0-50 Hz) -> 1-20 Hz velocity RMS 219 um/s = 2742 x 0.08 um/s
+simulated Android: rounded true taps found 5 ; rate 59.9

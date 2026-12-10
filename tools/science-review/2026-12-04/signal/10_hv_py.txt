@@ -1,0 +1,4 @@
+Konno-Ohmachi (b=40) app vs obspy window (normalize=True): max relative diff 8.640088248079714e-05
+H/V geometric-mean curve: app vs independent, max relative diff 0.00019089750367762282
+independent peak 1.0160436093826044 3.0208718976154665 | app {'f0': 1.0160436093826044, 'a0': 3.0212978523860414, 'index': 42}
+app windows used: 42 of 43 ; rejected start sample(s): [98304] (burst at sample 100000)

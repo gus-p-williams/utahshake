@@ -1,0 +1,10 @@
+periods compared: 1001 range 0.1 - 100000.0 s
+NLNM max |app - obspy| = 0.0005584883992924006 dB; NaN count 0
+NHNM max |app - obspy| = 0.0006398896623522887 dB; NaN count 0
+  worst NLNM at 1.49969 s: -159.3634415116007 -159.364
+  worst NHNM at 18.7932 s: -134.09663988966236 -134.096
+accelToVelocityDb(-160 dB, 1 Hz) = -175.9635973671623  expected -175.9635973671623
+accelToVelocityDb(-160 dB, 0.1 Hz) = -155.9635973671623  expected -155.9635973671623
+NLNM joins between segments: worst step -0.01 dB at 154 s
+NHNM joins between segments: worst step 0.01 dB at 354.8 s
+NLNM at 0.65 Hz: -158.78195118338846 dB

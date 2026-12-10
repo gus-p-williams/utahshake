@@ -1,0 +1,2409 @@
+{
+ "gain": [
+  {
+   "f": 0.05,
+   "re": 911.8387638265406,
+   "im": 14224.684715694033
+  },
+  {
+   "f": 0.1,
+   "re": 3637.446823427606,
+   "im": 28235.680966856788
+  },
+  {
+   "f": 0.2,
+   "re": 14386.85122468297,
+   "im": 54759.952473949554
+  },
+  {
+   "f": 0.5,
+   "re": 81838.06542917543,
+   "im": 107412.46087579276
+  },
+  {
+   "f": 0.8,
+   "re": 167226.69917164557,
+   "im": 96416.6437411519
+  },
+  {
+   "f": 1,
+   "re": 206483.73431361187,
+   "im": 58073.55027570334
+  },
+  {
+   "f": 1.25,
+   "re": 222816.92032865348,
+   "im": 0
+  },
+  {
+   "f": 1.5,
+   "re": 211699.04512874957,
+   "im": -48514.36450867178
+  },
+  {
+   "f": 2,
+   "re": 162481.4145747133,
+   "im": -99012.11200646592
+  },
+  {
+   "f": 3,
+   "re": 87841.92743931516,
+   "im": -108887.38922165107
+  },
+  {
+   "f": 4,
+   "re": 52342.56825098084,
+   "im": -94461.97864044197
+  },
+  {
+   "f": 5,
+   "re": 34315.6153431405,
+   "im": -80427.22346048553
+  },
+  {
+   "f": 8,
+   "re": 13730.156722952408,
+   "im": -53579.7912743338
+  },
+  {
+   "f": 10,
+   "re": 8833.229504807005,
+   "im": -43476.051468971986
+  },
+  {
+   "f": 15,
+   "re": 3945.6551996266066,
+   "im": -29386.911122218997
+  },
+  {
+   "f": 20,
+   "re": 2223.271871630824,
+   "im": -22145.872158822665
+  }
+ ],
+ "sins": [
+  {
+   "sr": 20,
+   "f": 0.15,
+   "peakMm": 0.02130307962919123,
+   "halfPPmm": 0.021302819419007586
+  },
+  {
+   "sr": 20,
+   "f": 0.3,
+   "peakMm": 0.08407926046283738,
+   "halfPPmm": 0.0840683823855927
+  },
+  {
+   "sr": 20,
+   "f": 0.5,
+   "peakMm": 0.13494575709896545,
+   "halfPPmm": 0.13494499030379764
+  },
+  {
+   "sr": 20,
+   "f": 1,
+   "peakMm": 0.2141805594373341,
+   "halfPPmm": 0.21418052474023963
+  },
+  {
+   "sr": 20,
+   "f": 1.25,
+   "peakMm": 0.22186029484082517,
+   "halfPPmm": 0.22186026726916175
+  },
+  {
+   "sr": 20,
+   "f": 2,
+   "peakMm": 0.18984716069115193,
+   "halfPPmm": 0.18984714627174154
+  },
+  {
+   "sr": 20,
+   "f": 3,
+   "peakMm": 0.13980994775764177,
+   "halfPPmm": 0.13717409546944045
+  },
+  {
+   "sr": 20,
+   "f": 5,
+   "peakMm": 0.06669410986383414,
+   "halfPPmm": 0.06669410393597089
+  },
+  {
+   "sr": 20,
+   "f": 8,
+   "peakMm": 0.05514519157792502,
+   "halfPPmm": 0.05113719230699049
+  },
+  {
+   "sr": 20,
+   "f": 9.5,
+   "peakMm": 2.2275674666434183e-7,
+   "halfPPmm": 2.2183509184330538e-7
+  },
+  {
+   "sr": 40,
+   "f": 0.15,
+   "peakMm": 0.021303334689229583,
+   "halfPPmm": 0.02130332867126236
+  },
+  {
+   "sr": 40,
+   "f": 0.3,
+   "peakMm": 0.08407926843665518,
+   "halfPPmm": 0.0840780065891106
+  },
+  {
+   "sr": 40,
+   "f": 0.5,
+   "peakMm": 0.13494575632880507,
+   "halfPPmm": 0.13494499311092048
+  },
+  {
+   "sr": 40,
+   "f": 1,
+   "peakMm": 0.2141805596519624,
+   "halfPPmm": 0.21418052511718583
+  },
+  {
+   "sr": 40,
+   "f": 1.25,
+   "peakMm": 0.221860294811637,
+   "halfPPmm": 0.2218602672145078
+  },
+  {
+   "sr": 40,
+   "f": 2,
+   "peakMm": 0.1898471611382142,
+   "halfPPmm": 0.18984714621432403
+  },
+  {
+   "sr": 40,
+   "f": 3,
+   "peakMm": 0.13980994715223327,
+   "halfPPmm": 0.13934696360615187
+  },
+  {
+   "sr": 40,
+   "f": 5,
+   "peakMm": 0.08714733431701124,
+   "halfPPmm": 0.08714732806194414
+  },
+  {
+   "sr": 40,
+   "f": 8,
+   "peakMm": 0.055145192074780566,
+   "halfPPmm": 0.05113718951628136
+  },
+  {
+   "sr": 40,
+   "f": 9.5,
+   "peakMm": 0.04664113445211366,
+   "halfPPmm": 0.04649735224464203
+  },
+  {
+   "sr": 40,
+   "f": 15,
+   "peakMm": 0.02783329608103007,
+   "halfPPmm": 0.027370830941119154
+  },
+  {
+   "sr": 50,
+   "f": 0.15,
+   "peakMm": 0.021304141897087653,
+   "halfPPmm": 0.021303912309391403
+  },
+  {
+   "sr": 50,
+   "f": 0.3,
+   "peakMm": 0.08408118201322942,
+   "halfPPmm": 0.08407779757724565
+  },
+  {
+   "sr": 50,
+   "f": 0.5,
+   "peakMm": 0.1349924242339445,
+   "halfPPmm": 0.13499165240452335
+  },
+  {
+   "sr": 50,
+   "f": 1,
+   "peakMm": 0.21448688709326175,
+   "halfPPmm": 0.21448685262633638
+  },
+  {
+   "sr": 50,
+   "f": 1.25,
+   "peakMm": 0.22279462031199881,
+   "halfPPmm": 0.2227945927308143
+  },
+  {
+   "sr": 50,
+   "f": 2,
+   "peakMm": 0.18994375921043613,
+   "halfPPmm": 0.18989544948823422
+  },
+  {
+   "sr": 50,
+   "f": 3,
+   "peakMm": 0.13985330220081682,
+   "halfPPmm": 0.13953405617733738
+  },
+  {
+   "sr": 50,
+   "f": 5,
+   "peakMm": 0.08719641321103398,
+   "halfPPmm": 0.08719640697205243
+  },
+  {
+   "sr": 50,
+   "f": 8,
+   "peakMm": 0.05524679797667169,
+   "halfPPmm": 0.05519599096165633
+  },
+  {
+   "sr": 50,
+   "f": 9.5,
+   "peakMm": 0.046674500550393086,
+   "halfPPmm": 0.04553995331466921
+  },
+  {
+   "sr": 50,
+   "f": 15,
+   "peakMm": 0.02908952071831214,
+   "halfPPmm": 0.027998943226333915
+  },
+  {
+   "sr": 100,
+   "f": 0.15,
+   "peakMm": 0.021304311096614344,
+   "halfPPmm": 0.021303996865386796
+  },
+  {
+   "sr": 100,
+   "f": 0.3,
+   "peakMm": 0.08408116555684761,
+   "halfPPmm": 0.08408003834785376
+  },
+  {
+   "sr": 100,
+   "f": 0.5,
+   "peakMm": 0.13503572021370547,
+   "halfPPmm": 0.13503495543838756
+  },
+  {
+   "sr": 100,
+   "f": 1,
+   "peakMm": 0.2144868867291853,
+   "halfPPmm": 0.21448685259603356
+  },
+  {
+   "sr": 100,
+   "f": 1.25,
+   "peakMm": 0.22279462029177605,
+   "halfPPmm": 0.2227945927047939
+  },
+  {
+   "sr": 100,
+   "f": 2,
+   "peakMm": 0.18994376747732633,
+   "halfPPmm": 0.18994375258726004
+  },
+  {
+   "sr": 100,
+   "f": 3,
+   "peakMm": 0.13985330197768087,
+   "halfPPmm": 0.1398316168783915
+  },
+  {
+   "sr": 100,
+   "f": 5,
+   "peakMm": 0.08719641304318164,
+   "halfPPmm": 0.08719640696236047
+  },
+  {
+   "sr": 100,
+   "f": 8,
+   "peakMm": 0.05524679799770495,
+   "halfPPmm": 0.05519599096344402
+  },
+  {
+   "sr": 100,
+   "f": 9.5,
+   "peakMm": 0.0466745005206023,
+   "halfPPmm": 0.04653100786116679
+  },
+  {
+   "sr": 100,
+   "f": 15,
+   "peakMm": 0.029439833488435,
+   "halfPPmm": 0.029264674922908657
+  },
+  {
+   "sr": 100,
+   "f": 25,
+   "peakMm": 0.01654195683289321,
+   "halfPPmm": 0.01654195543963636
+  },
+  {
+   "sr": 100,
+   "f": 40,
+   "peakMm": 0.010709222043909948,
+   "halfPPmm": 0.01058586767844975
+  },
+  {
+   "sr": 200,
+   "f": 0.15,
+   "peakMm": 0.021304460736326993,
+   "halfPPmm": 0.021304071663142684
+  },
+  {
+   "sr": 200,
+   "f": 0.3,
+   "peakMm": 0.08408136974604394,
+   "halfPPmm": 0.08408129441708172
+  },
+  {
+   "sr": 200,
+   "f": 0.5,
+   "peakMm": 0.1350357201116919,
+   "halfPPmm": 0.13503495605761318
+  },
+  {
+   "sr": 200,
+   "f": 1,
+   "peakMm": 0.2144868870046148,
+   "halfPPmm": 0.21448685255251015
+  },
+  {
+   "sr": 200,
+   "f": 1.25,
+   "peakMm": 0.22279462027955146,
+   "halfPPmm": 0.2227945926909812
+  },
+  {
+   "sr": 200,
+   "f": 2,
+   "peakMm": 0.19027092037561566,
+   "halfPPmm": 0.1902709055446963
+  },
+  {
+   "sr": 200,
+   "f": 3,
+   "peakMm": 0.1399006574967156,
+   "halfPPmm": 0.1398769719188516
+  },
+  {
+   "sr": 200,
+   "f": 5,
+   "peakMm": 0.08719641291968476,
+   "halfPPmm": 0.08719640695523748
+  },
+  {
+   "sr": 200,
+   "f": 8,
+   "peakMm": 0.055246797906202585,
+   "halfPPmm": 0.05519599097201623
+  },
+  {
+   "sr": 200,
+   "f": 9.5,
+   "peakMm": 0.04667489388794778,
+   "halfPPmm": 0.04655957415037003
+  },
+  {
+   "sr": 200,
+   "f": 15,
+   "peakMm": 0.029629465016157503,
+   "halfPPmm": 0.029534646948938408
+  },
+  {
+   "sr": 200,
+   "f": 25,
+   "peakMm": 0.016541956888365635,
+   "halfPPmm": 0.016541955440218834
+  },
+  {
+   "sr": 200,
+   "f": 40,
+   "peakMm": 0.010709222269576615,
+   "halfPPmm": 0.010585867682085526
+  },
+  {
+   "sr": 200,
+   "f": 80,
+   "peakMm": 0.00531577449748725,
+   "halfPPmm": 0.005297113498240682
+  }
+ ],
+ "events": {
+  "qe-junction": {
+   "id": "uu80162166",
+   "bigQuake": false,
+   "verticalFallback": false,
+   "median": 3.396697230385934,
+   "mean": 3.4540529096049575,
+   "n": 19,
+   "stations": [
+    {
+     "sta": "MTPU",
+     "net": "UU",
+     "distKm": 29.09176801229329,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 3.0574548532288373,
+     "updownMl": null,
+     "swingMm": 9.857893745245129,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 8.021993776940963,
+       "ml": 2.967953041233689,
+       "snr": 642.9073001899657,
+       "i": 2087,
+       "j": 2101,
+       "startSec": -9.99,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 12.113954684417626,
+       "ml": 3.1469566652239855,
+       "snr": 938.2932623465656,
+       "i": 1941,
+       "j": 1960,
+       "startSec": -9.99,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "TCRU",
+     "net": "UU",
+     "distKm": 38.11799858389545,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 3.5587543060031743,
+     "updownMl": null,
+     "swingMm": 15.717893229810473,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 15.009303477105895,
+       "ml": 3.538720510485593,
+       "snr": 1887.9069231674598,
+       "i": 2333,
+       "j": 2345,
+       "startSec": -10,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 16.459935530023607,
+       "ml": 3.578788101520756,
+       "snr": 1393.0261071756668,
+       "i": 2214,
+       "j": 2236,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "NMU",
+     "net": "UU",
+     "distKm": 54.95666452294049,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 3.106177790086698,
+     "updownMl": null,
+     "swingMm": 2.5529628765072916,
+     "channels": [
+      {
+       "cha": "EHN",
+       "gate": "ok",
+       "ampMm": 2.432102769686992,
+       "ml": 3.085115212772079,
+       "snr": 96.02519252476725,
+       "i": 2690,
+       "j": 2703,
+       "startSec": -10,
+       "sampleRate": 100
+      },
+      {
+       "cha": "EHE",
+       "gate": "ok",
+       "ampMm": 2.679828965312675,
+       "ml": 3.127240367401317,
+       "snr": 262.85792078937914,
+       "i": 2000,
+       "j": 2020,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "FOR1",
+     "net": "UU",
+     "distKm": 70.69378949260839,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 3.0415149567042032,
+     "updownMl": null,
+     "swingMm": 1.7162362142919967,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 1.2309337412497645,
+       "ml": 2.8971725712659593,
+       "snr": 200.64256984325505,
+       "i": 6231,
+       "j": 6282,
+       "startSec": -10,
+       "sampleRate": 200
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 2.3928718862290665,
+       "ml": 3.1858573421424476,
+       "snr": 294.0426012101006,
+       "i": 6232,
+       "j": 6280,
+       "startSec": -10,
+       "sampleRate": 200
+      }
+     ]
+    },
+    {
+     "sta": "WCU",
+     "net": "UU",
+     "distKm": 77.02179877488983,
+     "vertical": true,
+     "gate": "updown",
+     "ml": null,
+     "updownMl": 3.1951304073618374,
+     "swingMm": null,
+     "channels": [
+      {
+       "cha": "EHZ",
+       "gate": "ok",
+       "ampMm": 1.3029040066502109,
+       "ml": 2.9851304073618374,
+       "snr": 531.2290527741753,
+       "i": 3761,
+       "j": 3778,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "PKCU",
+     "net": "UU",
+     "distKm": 94.06360456378017,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 3.6618886123341063,
+     "updownMl": null,
+     "swingMm": 4.590802530259836,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 3.396085068406718,
+       "ml": 3.5309785603342543,
+       "snr": 99.67060306612478,
+       "i": 4277,
+       "j": 4293,
+       "startSec": -10,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 6.20581270707914,
+       "ml": 3.792798664333959,
+       "snr": 171.12990901272659,
+       "i": 3915,
+       "j": 3932,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "SZCU",
+     "net": "UU",
+     "distKm": 104.18076782189469,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 3.916651473397016,
+     "updownMl": null,
+     "swingMm": 7.496245397114823,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 6.590704953871452,
+       "ml": 3.8607395482305895,
+       "snr": 602.1162108117048,
+       "i": 4221,
+       "j": 4236,
+       "startSec": -10,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 8.526204017182767,
+       "ml": 3.9725633985634428,
+       "snr": 807.0711542299766,
+       "i": 4045,
+       "j": 4061,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "SGU",
+     "net": "UU",
+     "distKm": 113.93888928593766,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 3.9933081724621893,
+     "updownMl": null,
+     "swingMm": 7.8218263928545975,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 5.261690252828106,
+       "ml": 3.8211252782903546,
+       "snr": 227.64856115327083,
+       "i": 4560,
+       "j": 4578,
+       "startSec": -10,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 11.627626329214767,
+       "ml": 4.165491066634024,
+       "snr": 736.2210100451,
+       "i": 4586,
+       "j": 4600,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "CVRU",
+     "net": "UU",
+     "distKm": 119.64200647388128,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 3.396697230385934,
+     "updownMl": null,
+     "swingMm": 1.9801460801118704,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 1.7236430811515375,
+       "ml": 3.336447340413177,
+       "snr": 163.33826201154005,
+       "i": 4452,
+       "j": 4465,
+       "startSec": -9.99,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 2.2748204320600225,
+       "ml": 3.4569471203586914,
+       "snr": 217.98278804319753,
+       "i": 4444,
+       "j": 4459,
+       "startSec": -9.99,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "ZNPU",
+     "net": "UU",
+     "distKm": 127.13817934129946,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 3.5815755093889514,
+     "updownMl": null,
+     "swingMm": 2.571542557168288,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 2.5464535580961023,
+       "ml": 3.577317553388567,
+       "snr": 134.56892903969893,
+       "i": 4887,
+       "j": 4914,
+       "startSec": -9.99,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 2.5968787462481,
+       "ml": 3.585833465389336,
+       "snr": 122.78798087736915,
+       "i": 6186,
+       "j": 6211,
+       "startSec": -9.99,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "TMU",
+     "net": "UU",
+     "distKm": 146.00820127457715,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 3.8071782651146098,
+     "updownMl": null,
+     "swingMm": 3.52448975396069,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 3.7078547373895323,
+       "ml": 3.8292047241982976,
+       "snr": 27.055990951958357,
+       "i": 5390,
+       "j": 5409,
+       "startSec": -10,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 3.350192740970067,
+       "ml": 3.785151806030922,
+       "snr": 43.850598402973596,
+       "i": 5235,
+       "j": 5256,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "DBD",
+     "net": "UU",
+     "distKm": 154.0339028033457,
+     "vertical": true,
+     "gate": "updown",
+     "ml": null,
+     "updownMl": 3.893240192606719,
+     "swingMm": null,
+     "channels": [
+      {
+       "cha": "EHZ",
+       "gate": "ok",
+       "ampMm": 2.416797108160533,
+       "ml": 3.683240192606719,
+       "snr": 162.86456798639637,
+       "i": 5358,
+       "j": 5379,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "VRUT",
+     "net": "UU",
+     "distKm": 165.51376412103207,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 3.1670491372924716,
+     "updownMl": null,
+     "swingMm": 0.648502263230589,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 0.4953744714520736,
+       "ml": 3.050071263175185,
+       "snr": 52.376877944528275,
+       "i": 5751,
+       "j": 5767,
+       "startSec": -10,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 0.8489641869966319,
+       "ml": 3.284027011409758,
+       "snr": 103.73689877212135,
+       "i": 5859,
+       "j": 5873,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "ELU",
+     "net": "UU",
+     "distKm": 177.09508667880874,
+     "vertical": true,
+     "gate": "updown",
+     "ml": null,
+     "updownMl": 3.622864487403319,
+     "swingMm": null,
+     "channels": [
+      {
+       "cha": "EHZ",
+       "gate": "ok",
+       "ampMm": 1.0300646599523011,
+       "ml": 3.412864487403319,
+       "snr": 152.7679600898485,
+       "i": 6557,
+       "j": 6578,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "SRU",
+     "net": "UU",
+     "distKm": 178.37481695256707,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 3.752611960945318,
+     "updownMl": null,
+     "swingMm": 2.2522259648700205,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 2.4322302790121846,
+       "ml": 3.786004690736311,
+       "snr": 234.92730397407956,
+       "i": 6259,
+       "j": 6280,
+       "startSec": -10,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 2.085543396365755,
+       "ml": 3.7192192311543253,
+       "snr": 187.9423540457871,
+       "i": 6310,
+       "j": 6332,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "SUU",
+     "net": "UU",
+     "distKm": 182.88414762977644,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 3.332849351067531,
+     "updownMl": null,
+     "swingMm": 0.8016925998086439,
+     "channels": [
+      {
+       "cha": "EHN",
+       "gate": "ok",
+       "ampMm": 0.746299014443065,
+       "ml": 3.3017543443924713,
+       "snr": 119.55922077064943,
+       "i": 7167,
+       "j": 7199,
+       "startSec": -10,
+       "sampleRate": 100
+      },
+      {
+       "cha": "EHE",
+       "gate": "ok",
+       "ampMm": 0.8611977399803661,
+       "ml": 3.3639443577425907,
+       "snr": 92.54014316697437,
+       "i": 6766,
+       "j": 6785,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "LIUT",
+     "net": "UU",
+     "distKm": 211.768079488694,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 4.2470390112008864,
+     "updownMl": null,
+     "swingMm": 4.347089820383518,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 3.686568788165224,
+       "ml": 4.175462739315264,
+       "snr": 241.9635130027033,
+       "i": 6967,
+       "j": 6984,
+       "startSec": -10,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 5.125956137627624,
+       "ml": 4.318615283086508,
+       "snr": 302.5808585118184,
+       "i": 7038,
+       "j": 7061,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "BCE",
+     "net": "UU",
+     "distKm": 219.35447422606092,
+     "vertical": true,
+     "gate": "updown",
+     "ml": null,
+     "updownMl": 3.8057292219828236,
+     "swingMm": null,
+     "channels": [
+      {
+       "cha": "EHZ",
+       "gate": "ok",
+       "ampMm": 0.8891127760396551,
+       "ml": 3.5957292219828236,
+       "snr": 217.78807426508283,
+       "i": 7335,
+       "j": 7354,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "PNSU",
+     "net": "UU",
+     "distKm": 231.0219738564276,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 3.8385982042108804,
+     "updownMl": null,
+     "swingMm": 1.375935906615463,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 0.9567001612802948,
+       "ml": 3.6807758471758927,
+       "snr": 98.36916393634006,
+       "i": 7799,
+       "j": 7812,
+       "startSec": -9.99,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 1.978885021384505,
+       "ml": 3.996420561245868,
+       "snr": 133.0940290345529,
+       "i": 7625,
+       "j": 7648,
+       "startSec": -9.99,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "WTU",
+     "net": "UU",
+     "distKm": 242.48247419863588,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 2.529662195359893,
+     "updownMl": null,
+     "swingMm": 0.0638024643267066,
+     "channels": [
+      {
+       "cha": "EHN",
+       "gate": "ok",
+       "ampMm": 0.21624257786229784,
+       "ml": 3.05976595200175,
+       "snr": 5.1213467139644875,
+       "i": 8924,
+       "j": 8959,
+       "startSec": -10,
+       "sampleRate": 100
+      },
+      {
+       "cha": "EHE",
+       "gate": "ok",
+       "ampMm": 0.018824944164108598,
+       "ml": 1.9995584387180352,
+       "snr": 3.0606449112999483,
+       "i": 8623,
+       "j": 8637,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "HEB",
+     "net": "UU",
+     "distKm": 259.23747374765685,
+     "vertical": true,
+     "gate": "updown",
+     "ml": null,
+     "updownMl": 3.196946084083762,
+     "swingMm": null,
+     "channels": [
+      {
+       "cha": "EHZ",
+       "gate": "ok",
+       "ampMm": 0.1537963696432828,
+       "ml": 2.986946084083762,
+       "snr": 6.6510468379968914,
+       "i": 5938,
+       "j": 5967,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "HLJ",
+     "net": "UU",
+     "distKm": 269.12052145043856,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 3.304577120706632,
+     "updownMl": null,
+     "swingMm": 0.25904302693702197,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 0.23531335671519915,
+       "ml": 3.262851793542179,
+       "snr": 14.029605335753653,
+       "i": 5797,
+       "j": 5815,
+       "startSec": -10,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 0.2851656648029124,
+       "ml": 3.3463024478710848,
+       "snr": 19.03024348760746,
+       "i": 8989,
+       "j": 9008,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "BSUT",
+     "net": "UU",
+     "distKm": 282.22827413001596,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 3.300435531702516,
+     "updownMl": null,
+     "swingMm": 0.23886514935218028,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 0.2083934309801819,
+       "ml": 3.2411667662250423,
+       "snr": 18.019962077388097,
+       "i": 9106,
+       "j": 9132,
+       "startSec": -9.99,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 0.27379250539075517,
+       "ml": 3.35970429717999,
+       "snr": 16.343988621190718,
+       "i": 9169,
+       "j": 9194,
+       "startSec": -9.99,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "BGU",
+     "net": "UU",
+     "distKm": 299.3610981494971,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 3.0329816009023407,
+     "updownMl": null,
+     "swingMm": 0.10789010130936728,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 0.08879344129896741,
+       "ml": 2.948380887931048,
+       "snr": 5.98595157139967,
+       "i": 10447,
+       "j": 10474,
+       "startSec": -9.99,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 0.13109384871516278,
+       "ml": 3.117582313873633,
+       "snr": 10.619780906642468,
+       "i": 10100,
+       "j": 10116,
+       "startSec": -9.99,
+       "sampleRate": 100
+      }
+     ]
+    }
+   ]
+  },
+  "qe-kenilworth": {
+   "id": "uu80158051",
+   "bigQuake": false,
+   "verticalFallback": false,
+   "median": 2.696270696056424,
+   "mean": 2.73455548525196,
+   "n": 3,
+   "stations": [
+    {
+     "sta": "TMU",
+     "net": "UU",
+     "distKm": 68.23742091738625,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 3.1666434537393346,
+     "updownMl": null,
+     "swingMm": 2.3261807300745265,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 1.8950432622124662,
+       "ml": 3.077619128987829,
+       "snr": 67.61657101931557,
+       "i": 4136,
+       "j": 4186,
+       "startSec": -10,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 2.8554054130946707,
+       "ml": 3.25566777849084,
+       "snr": 82.6116545906293,
+       "i": 4058,
+       "j": 4097,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "MPU",
+     "net": "UU",
+     "distKm": 92.74660761445126,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 2.3407523059601205,
+     "updownMl": null,
+     "swingMm": 0.21915546550049297,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 0.22390209530409383,
+       "ml": 2.3500581577806736,
+       "snr": 18.45637262244833,
+       "i": 4263,
+       "j": 4287,
+       "startSec": -10,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 0.21450946224289172,
+       "ml": 2.331446454139568,
+       "snr": 8.49122163589433,
+       "i": 4891,
+       "j": 4924,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "CVRU",
+     "net": "UU",
+     "distKm": 100.10644367351834,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 2.696270696056424,
+     "updownMl": null,
+     "swingMm": 0.4956855506700083,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 0.5983756801347773,
+       "ml": 2.7780383708598038,
+       "snr": 17.886961051432007,
+       "i": 4709,
+       "j": 4743,
+       "startSec": -9.99,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 0.41061856840118816,
+       "ml": 2.614503021253045,
+       "snr": 19.05239039143641,
+       "i": 4694,
+       "j": 4726,
+       "startSec": -9.99,
+       "sampleRate": 100
+      }
+     ]
+    }
+   ]
+  },
+  "qe-magna": {
+   "id": "uu60363602",
+   "bigQuake": true,
+   "verticalFallback": false,
+   "median": 5.699676167881615,
+   "mean": 5.7666793883621565,
+   "n": 14,
+   "stations": [
+    {
+     "sta": "NOQ",
+     "net": "UU",
+     "distKm": 11.510649799759449,
+     "vertical": false,
+     "gate": "clipped",
+     "ml": null,
+     "updownMl": null,
+     "swingMm": null,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "clipped",
+       "ampMm": null,
+       "ml": null,
+       "snr": null,
+       "i": null,
+       "j": null,
+       "startSec": -9.99,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "clipped",
+       "ampMm": null,
+       "ml": null,
+       "snr": null,
+       "i": null,
+       "j": null,
+       "startSec": -9.99,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "HRU",
+     "net": "UU",
+     "distKm": 16.929592374446564,
+     "vertical": true,
+     "gate": "band",
+     "ml": null,
+     "updownMl": null,
+     "swingMm": null,
+     "channels": [
+      {
+       "cha": "EHZ",
+       "gate": "band",
+       "ampMm": null,
+       "ml": null,
+       "snr": null,
+       "i": null,
+       "j": null,
+       "startSec": null,
+       "sampleRate": null
+      }
+     ]
+    },
+    {
+     "sta": "GMU",
+     "net": "UU",
+     "distKm": 32.97703003207041,
+     "vertical": true,
+     "gate": "band",
+     "ml": null,
+     "updownMl": null,
+     "swingMm": null,
+     "channels": [
+      {
+       "cha": "EHZ",
+       "gate": "band",
+       "ampMm": null,
+       "ml": null,
+       "snr": null,
+       "i": null,
+       "j": null,
+       "startSec": null,
+       "sampleRate": null
+      }
+     ]
+    },
+    {
+     "sta": "TCMU",
+     "net": "UU",
+     "distKm": 46.59838958615145,
+     "vertical": true,
+     "gate": "band",
+     "ml": null,
+     "updownMl": null,
+     "swingMm": null,
+     "channels": [
+      {
+       "cha": "EHZ",
+       "gate": "band",
+       "ampMm": null,
+       "ml": null,
+       "snr": null,
+       "i": null,
+       "j": null,
+       "startSec": null,
+       "sampleRate": null
+      }
+     ]
+    },
+    {
+     "sta": "RRCU",
+     "net": "UU",
+     "distKm": 56.043744084510564,
+     "vertical": true,
+     "gate": "band",
+     "ml": null,
+     "updownMl": null,
+     "swingMm": null,
+     "channels": [
+      {
+       "cha": "EHZ",
+       "gate": "band",
+       "ampMm": null,
+       "ml": null,
+       "snr": null,
+       "i": null,
+       "j": null,
+       "startSec": null,
+       "sampleRate": null
+      }
+     ]
+    },
+    {
+     "sta": "SPU",
+     "net": "UU",
+     "distKm": 69.3746059773626,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 5.338431182462931,
+     "updownMl": null,
+     "swingMm": 345.4865800465186,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 406.6783780834935,
+       "ml": 5.409251082833283,
+       "snr": 3474.7139412475913,
+       "i": 3347,
+       "j": 3369,
+       "startSec": -9.99,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 293.5021467203108,
+       "ml": 5.267611282092579,
+       "snr": 5180.44537106037,
+       "i": 3666,
+       "j": 3683,
+       "startSec": -9.99,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "BGU",
+     "net": "UU",
+     "distKm": 82.2448120977726,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 5.7064238582751425,
+     "updownMl": null,
+     "swingMm": 640.3595021057472,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 407.007989562775,
+       "ml": 5.509602934505243,
+       "snr": 3266.793830173278,
+       "i": 3644,
+       "j": 3670,
+       "startSec": -9.99,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 1007.4993672178877,
+       "ml": 5.903244782045042,
+       "snr": 2461.5916639211096,
+       "i": 3743,
+       "j": 3774,
+       "startSec": -9.99,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "MPU",
+     "net": "UU",
+     "distKm": 90.0511815903374,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 5.368326519906441,
+     "updownMl": null,
+     "swingMm": 233.52131087594708,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 281.0020256456812,
+       "ml": 5.4487094505939435,
+       "snr": 801.2030295413623,
+       "i": 4127,
+       "j": 4155,
+       "startSec": -9.99,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 194.0633791088075,
+       "ml": 5.287943589218938,
+       "snr": 1111.0814684979332,
+       "i": 4057,
+       "j": 4086,
+       "startSec": -9.99,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "MTUT",
+     "net": "UU",
+     "distKm": 107.03324535276776,
+     "vertical": true,
+     "gate": "band",
+     "ml": null,
+     "updownMl": null,
+     "swingMm": null,
+     "channels": [
+      {
+       "cha": "EHZ",
+       "gate": "band",
+       "ampMm": null,
+       "ml": null,
+       "snr": null,
+       "i": null,
+       "j": null,
+       "startSec": null,
+       "sampleRate": null
+      }
+     ]
+    },
+    {
+     "sta": "BSUT",
+     "net": "UU",
+     "distKm": 113.65849348443416,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 6.299957184219339,
+     "updownMl": null,
+     "swingMm": 1584.7369503321956,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 1444.3664922450137,
+       "ml": 6.259677404705019,
+       "snr": 7356.412256323336,
+       "i": 4770,
+       "j": 4812,
+       "startSec": -9.99,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 1738.7492822854617,
+       "ml": 6.34023696373366,
+       "snr": 4075.9560899985677,
+       "i": 4779,
+       "j": 4814,
+       "startSec": -9.99,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "HVU",
+     "net": "UU",
+     "distKm": 128.34971082646496,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 5.8120367029224,
+     "updownMl": null,
+     "swingMm": 425.147465761421,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 387.6369343678433,
+       "ml": 5.771922258552438,
+       "snr": 3930.7038802364077,
+       "i": 5050,
+       "j": 5074,
+       "startSec": -9.99,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 466.2877853425538,
+       "ml": 5.852151147292362,
+       "snr": 9389.710156561498,
+       "i": 5072,
+       "j": 5116,
+       "startSec": -9.99,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "ELU",
+     "net": "UU",
+     "distKm": 144.12941175510113,
+     "vertical": true,
+     "gate": "band",
+     "ml": null,
+     "updownMl": null,
+     "swingMm": null,
+     "channels": [
+      {
+       "cha": "EHZ",
+       "gate": "band",
+       "ampMm": null,
+       "ml": null,
+       "snr": null,
+       "i": null,
+       "j": null,
+       "startSec": null,
+       "sampleRate": null
+      }
+     ]
+    },
+    {
+     "sta": "FSU",
+     "net": "UU",
+     "distKm": 159.685752463923,
+     "vertical": true,
+     "gate": "band",
+     "ml": null,
+     "updownMl": null,
+     "swingMm": null,
+     "channels": [
+      {
+       "cha": "EHZ",
+       "gate": "band",
+       "ampMm": null,
+       "ml": null,
+       "snr": null,
+       "i": null,
+       "j": null,
+       "startSec": null,
+       "sampleRate": null
+      }
+     ]
+    },
+    {
+     "sta": "ARGU",
+     "net": "UU",
+     "distKm": 166.11750747217116,
+     "vertical": true,
+     "gate": "band",
+     "ml": null,
+     "updownMl": null,
+     "swingMm": null,
+     "channels": [
+      {
+       "cha": "EHZ",
+       "gate": "band",
+       "ampMm": null,
+       "ml": null,
+       "snr": null,
+       "i": null,
+       "j": null,
+       "startSec": null,
+       "sampleRate": null
+      }
+     ]
+    },
+    {
+     "sta": "SGU",
+     "net": "UU",
+     "distKm": 178.29967117304966,
+     "vertical": true,
+     "gate": "band",
+     "ml": null,
+     "updownMl": null,
+     "swingMm": null,
+     "channels": [
+      {
+       "cha": "EHZ",
+       "gate": "band",
+       "ampMm": null,
+       "ml": null,
+       "snr": null,
+       "i": null,
+       "j": null,
+       "startSec": null,
+       "sampleRate": null
+      }
+     ]
+    },
+    {
+     "sta": "BRPU",
+     "net": "UU",
+     "distKm": 182.05977728874737,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 5.579441327020787,
+     "updownMl": null,
+     "swingMm": 144.15959519836935,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 151.76150056630482,
+       "ml": 5.601759384946019,
+       "snr": 733.1513783552697,
+       "i": 6550,
+       "j": 6579,
+       "startSec": -9.99,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 136.93847787619876,
+       "ml": 5.557123269095555,
+       "snr": 896.9296930529206,
+       "i": 6540,
+       "j": 6594,
+       "startSec": -9.99,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "WCU",
+     "net": "UU",
+     "distKm": 198.63362387241781,
+     "vertical": true,
+     "gate": "band",
+     "ml": null,
+     "updownMl": null,
+     "swingMm": null,
+     "channels": [
+      {
+       "cha": "EHZ",
+       "gate": "band",
+       "ampMm": null,
+       "ml": null,
+       "snr": null,
+       "i": null,
+       "j": null,
+       "startSec": null,
+       "sampleRate": null
+      }
+     ]
+    },
+    {
+     "sta": "PNSU",
+     "net": "UU",
+     "distKm": 199.55897411981343,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 5.58873709183148,
+     "updownMl": null,
+     "swingMm": 122.6696403063562,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 115.08036864815494,
+       "ml": 5.561001244438335,
+       "snr": 668.5285215229289,
+       "i": 8336,
+       "j": 8384,
+       "startSec": -9.99,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 130.75940605384957,
+       "ml": 5.616472939224625,
+       "snr": 966.7022907998579,
+       "i": 7032,
+       "j": 7079,
+       "startSec": -9.99,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "FMC",
+     "net": "UU",
+     "distKm": 206.1875858858151,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 6.21843602016433,
+     "updownMl": null,
+     "swingMm": 453.48211273018006,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 452.74698830607974,
+       "ml": 6.217731428906863,
+       "snr": 2783.3002505714394,
+       "i": 7202,
+       "j": 7242,
+       "startSec": -9.99,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 454.21843077440974,
+       "ml": 6.219140611421798,
+       "snr": 2300.137578305117,
+       "i": 7162,
+       "j": 7212,
+       "startSec": -9.99,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "CVRU",
+     "net": "UU",
+     "distKm": 218.06769426457862,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 5.324286481175418,
+     "updownMl": null,
+     "swingMm": 48.30009776919497,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 52.218768429600914,
+       "ml": 5.358165096172215,
+       "snr": 327.01571034224065,
+       "i": 8222,
+       "j": 8321,
+       "startSec": -9.99,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 44.67549723350722,
+       "ml": 5.2904078661786205,
+       "snr": 767.413984196945,
+       "i": 7776,
+       "j": 7823,
+       "startSec": -9.99,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "BRWY",
+     "net": "UU",
+     "distKm": 236.2503920075677,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 6.274004511662651,
+     "updownMl": null,
+     "swingMm": 374.97689766793775,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 300.2684146671253,
+       "ml": 6.177509651022769,
+       "snr": 3031.208996798432,
+       "i": 8034,
+       "j": 8074,
+       "startSec": -10,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 468.2732745651827,
+       "ml": 6.3704993723025325,
+       "snr": 1975.542821471384,
+       "i": 8503,
+       "j": 8555,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "TCRU",
+     "net": "UU",
+     "distKm": 240.2064001575828,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 5.86242549894517,
+     "updownMl": null,
+     "swingMm": 144.66434245456125,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 151.31365006809827,
+       "ml": 5.881942109254363,
+       "snr": 38.63375545636862,
+       "i": 8637,
+       "j": 8681,
+       "startSec": -10,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 138.30723116118128,
+       "ml": 5.842908888635975,
+       "snr": 777.7889258180359,
+       "i": 9516,
+       "j": 9576,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "NMU",
+     "net": "UU",
+     "distKm": 257.09919672968846,
+     "vertical": true,
+     "gate": "band",
+     "ml": null,
+     "updownMl": null,
+     "swingMm": null,
+     "channels": [
+      {
+       "cha": "EHZ",
+       "gate": "band",
+       "ampMm": null,
+       "ml": null,
+       "snr": null,
+       "i": null,
+       "j": null,
+       "startSec": null,
+       "sampleRate": null
+      }
+     ]
+    },
+    {
+     "sta": "FORU",
+     "net": "UU",
+     "distKm": 263.55838893319503,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 5.692928477488087,
+     "updownMl": null,
+     "swingMm": 72.00200466813803,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 56.4588591685879,
+       "ml": 5.587315987694875,
+       "snr": 25.091870899123073,
+       "i": 8944,
+       "j": 8967,
+       "startSec": -10,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 91.82418406206402,
+       "ml": 5.798540967281298,
+       "snr": 85.13102380872316,
+       "i": 8790,
+       "j": 8814,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "FOR1",
+     "net": "UU",
+     "distKm": 278.80961725549327,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 5.590948437250186,
+     "updownMl": null,
+     "swingMm": 49.084959528912506,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 37.7483604577011,
+       "ml": 5.476898093458285,
+       "snr": 24.208544742672693,
+       "i": 9409,
+       "j": 9471,
+       "startSec": -10,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 63.82616947442674,
+       "ml": 5.704998781042088,
+       "snr": 123.25846007198123,
+       "i": 9847,
+       "j": 9878,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "PSUT",
+     "net": "UU",
+     "distKm": 289.67784365245006,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 6.077128143745825,
+     "updownMl": null,
+     "swingMm": 120.3232924647809,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 103.2268139907302,
+       "ml": 6.0105709599360235,
+       "snr": 182.72746018353715,
+       "i": 9794,
+       "j": 9822,
+       "startSec": -9.99,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 140.25129857117673,
+       "ml": 6.143685327555627,
+       "snr": 324.7168906936955,
+       "i": 9675,
+       "j": 9719,
+       "startSec": -9.99,
+       "sampleRate": 100
+      }
+     ]
+    }
+   ]
+  },
+  "qe-leamington-quake": {
+   "id": "uu80120191",
+   "bigQuake": false,
+   "verticalFallback": true,
+   "median": 2.018300947119646,
+   "mean": 2.044706645589192,
+   "n": 4,
+   "stations": [
+    {
+     "sta": "LEVU",
+     "net": "UU",
+     "distKm": 23.07769503049642,
+     "vertical": true,
+     "gate": "ok",
+     "ml": 2.3223726223489503,
+     "updownMl": null,
+     "swingMm": 3.1569290472612748,
+     "channels": [
+      {
+       "cha": "EHZ",
+       "gate": "ok",
+       "ampMm": 1.9465466717726332,
+       "ml": 2.1123726223489503,
+       "snr": 740.9144450235126,
+       "i": 1798,
+       "j": 1811,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "SUU",
+     "net": "UU",
+     "distKm": 46.277024340837684,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 1.9771661245212502,
+     "updownMl": null,
+     "swingMm": 0.2828952384576273,
+     "channels": [
+      {
+       "cha": "EHN",
+       "gate": "ok",
+       "ampMm": 0.3049259674725916,
+       "ml": 2.0097348972426303,
+       "snr": 30.07032252795752,
+       "i": 2700,
+       "j": 2707,
+       "startSec": -10,
+       "sampleRate": 100
+      },
+      {
+       "cha": "EHE",
+       "gate": "ok",
+       "ampMm": 0.26245621717734263,
+       "ml": 1.9445973517998703,
+       "snr": 24.259768682500134,
+       "i": 2880,
+       "j": 2888,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "NLU",
+     "net": "UU",
+     "distKm": 46.481784304295026,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 2.059435769718041,
+     "updownMl": null,
+     "swingMm": 0.3386882137847004,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 0.2805959211519342,
+       "ml": 1.9777170397558521,
+       "snr": 33.0347304811269,
+       "i": 2561,
+       "j": 2582,
+       "startSec": -10,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 0.40880746122663353,
+       "ml": 2.1411544996802294,
+       "snr": 28.661505209112484,
+       "i": 2445,
+       "j": 2469,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "WCU",
+     "net": "UU",
+     "distKm": 63.6272977338238,
+     "vertical": true,
+     "gate": "ok",
+     "ml": 1.8198520657685269,
+     "updownMl": null,
+     "swingMm": 0.1046771924185005,
+     "channels": [
+      {
+       "cha": "EHZ",
+       "gate": "ok",
+       "ampMm": 0.06454343365414006,
+       "ml": 1.609852065768527,
+       "snr": 28.4828743198705,
+       "i": 3729,
+       "j": 3737,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    }
+   ]
+  },
+  "qe-leamington-blast": {
+   "id": "uu80161881",
+   "bigQuake": false,
+   "verticalFallback": true,
+   "median": 1.9970688158930032,
+   "mean": 2.027052233907461,
+   "n": 5,
+   "stations": [
+    {
+     "sta": "FLU",
+     "net": "UU",
+     "distKm": 19.38597154464861,
+     "vertical": true,
+     "gate": "ok",
+     "ml": 1.7648357067302187,
+     "updownMl": null,
+     "swingMm": 1.194307819678356,
+     "channels": [
+      {
+       "cha": "EHZ",
+       "gate": "ok",
+       "ampMm": 0.7364042322977588,
+       "ml": 1.5548357067302188,
+       "snr": 451.7170734002641,
+       "i": 2119,
+       "j": 2141,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "LEVU",
+     "net": "UU",
+     "distKm": 35.789668957023544,
+     "vertical": true,
+     "gate": "ok",
+     "ml": 2.3762142402201962,
+     "updownMl": null,
+     "swingMm": 1.1492668002314679,
+     "channels": [
+      {
+       "cha": "EHZ",
+       "gate": "ok",
+       "ampMm": 0.7086321648280615,
+       "ml": 2.1662142402201963,
+       "snr": 403.6391556209755,
+       "i": 1745,
+       "j": 1753,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "NLU",
+     "net": "UU",
+     "distKm": 47.230898797401935,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 2.052738934315964,
+     "updownMl": null,
+     "swingMm": 0.3221966038433612,
+     "channels": [
+      {
+       "cha": "HHN",
+       "gate": "ok",
+       "ampMm": 0.3003827298980162,
+       "ml": 2.022292935819452,
+       "snr": 31.063057533728372,
+       "i": 2594,
+       "j": 2615,
+       "startSec": -10,
+       "sampleRate": 100
+      },
+      {
+       "cha": "HHE",
+       "gate": "ok",
+       "ampMm": 0.34559460713151186,
+       "ml": 2.0831849328124763,
+       "snr": 35.31123491443477,
+       "i": 2719,
+       "j": 2744,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "SUU",
+     "net": "UU",
+     "distKm": 53.31958486624324,
+     "vertical": false,
+     "gate": "ok",
+     "ml": 1.9970688158930032,
+     "updownMl": null,
+     "swingMm": 0.21412980355277117,
+     "channels": [
+      {
+       "cha": "EHN",
+       "gate": "ok",
+       "ampMm": 0.20620219652636151,
+       "ml": 1.9806849845293817,
+       "snr": 19.60906455395817,
+       "i": 2489,
+       "j": 2499,
+       "startSec": -10,
+       "sampleRate": 100
+      },
+      {
+       "cha": "EHE",
+       "gate": "ok",
+       "ampMm": 0.2223621937203106,
+       "ml": 2.0134526472566248,
+       "snr": 16.634746910014268,
+       "i": 3040,
+       "j": 3053,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    },
+    {
+     "sta": "WCU",
+     "net": "UU",
+     "distKm": 65.81498044112756,
+     "vertical": true,
+     "gate": "ok",
+     "ml": 1.9444034723779218,
+     "updownMl": null,
+     "swingMm": 0.13944516880895594,
+     "channels": [
+      {
+       "cha": "EHZ",
+       "gate": "ok",
+       "ampMm": 0.0859811941213329,
+       "ml": 1.7344034723779218,
+       "snr": 32.281216323228655,
+       "i": 3578,
+       "j": 3594,
+       "startSec": -10,
+       "sampleRate": 100
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "pair": [
+  {
+   "id": "uu80137106",
+   "mag": 3.63,
+   "distKm": 117.58,
+   "rec": {
+    "HHN": {
+     "ampMm": 1.9007774816201977,
+     "i": 4430,
+     "j": 4479,
+     "startSec": -10
+    },
+    "HHE": {
+     "ampMm": 2.2414370394643948,
+     "i": 4893,
+     "j": 4940,
+     "startSec": -10
+    }
+   }
+  },
+  {
+   "id": "uu80137126",
+   "mag": 2.52,
+   "distKm": 117.96,
+   "rec": {
+    "HHN": {
+     "ampMm": 0.14899026808141552,
+     "i": 4377,
+     "j": 4405,
+     "startSec": -10
+    },
+    "HHE": {
+     "ampMm": 0.1659144161269685,
+     "i": 4361,
+     "j": 4387,
+     "startSec": -10
+    }
+   }
+  }
+ ]
+}

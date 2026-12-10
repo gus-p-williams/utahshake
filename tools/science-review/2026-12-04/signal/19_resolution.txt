@@ -1,0 +1,5 @@
+tones 1 x 1/T apart (0.39 Hz): two peaks with a >10% dip in 5/16 phase cases; worst mid/peak 1.13
+tones 1.5 x 1/T apart (0.59 Hz): two peaks with a >10% dip in 7/16 phase cases; worst mid/peak 1.17
+tones 2 x 1/T apart (0.78 Hz): two peaks with a >10% dip in 11/16 phase cases; worst mid/peak 1.00
+tones 2.5 x 1/T apart (0.98 Hz): two peaks with a >10% dip in 16/16 phase cases; worst mid/peak 0.66
+tones 3 x 1/T apart (1.17 Hz): two peaks with a >10% dip in 16/16 phase cases; worst mid/peak 0.35

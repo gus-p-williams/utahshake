@@ -1,0 +1,8 @@
+  MTPU 1-2 Hz: quake/noise 2422
+  MTPU 2-5 Hz: quake/noise 3151
+  MTPU 5-10 Hz: quake/noise 1747
+  MTPU 10-15 Hz: quake/noise 2969
+  MTPU 15-20 Hz: quake/noise 1447
+  MTPU 20-25 Hz: quake/noise 520
+  MTPU 15-25 Hz: quake/noise 1109
+  MTPU 18-25 Hz: quake/noise 667

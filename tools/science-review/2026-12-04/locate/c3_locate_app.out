@@ -1,0 +1,18 @@
+analyst S-P (s): { MTPU: 4.14, WCU: 10.4, TCRU: 5.07 }
+
+(2) Offline sample, 3 stations with analyst P and S:
+app defaults 5.8/3.3, z=8                    k=7.656 z=8: best 38.2805,-112.3517 err 5.51 km, rms 0.34 km (at official epicenter 1.54), unc ±6.7 km  resid 0.3,-0.2,0.5
+5.8/3.3, z=4 (official depth)                k=7.656 z=3.96: best 38.2782,-112.3666 err 6.84 km, rms 0.80 km (at official epicenter 2.00), unc ±8.1 km  resid 0.7,-0.5,1.1
+textbook 6.0/3.5, z=8                        k=8.400 z=8: best 38.2386,-112.4764 err 17.26 km, rms 0.39 km (at official epicenter 6.66), unc ±4.1 km  resid 0.2,-0.4,0.5
+k=7.40 (fit to analyst picks), z=8           k=7.400 z=8: best 38.2962,-112.2999 err 1.15 km, rms 0.38 km (at official epicenter 0.91), unc ±6.6 km  resid -0.5,0.0,-0.5
+k=7.40, z=4                                  k=7.400 z=3.96: best 38.2944,-112.3086 err 1.73 km, rms 0.20 km (at official epicenter 0.88), unc ±6.6 km  resid 0.2,-0.0,0.2
+defaults + SGU (key: S-P 14.8)               k=7.656 z=8: best 38.2903,-112.3037 err 1.23 km, rms 1.35 km (at official epicenter 1.41), unc ±7.5 km  resid 1.1,2.0,0.3,-1.5
+defaults + DWU (key: S-P 8.9)                k=7.656 z=8: best 38.2905,-112.2765 err 1.15 km, rms 1.68 km (at official epicenter 1.78), unc ±5.1 km  resid 1.8,2.5,-0.5,1.2
+defaults + SGU + TMU (key: 14.8, 17.4)       k=7.656 z=8: best 38.3027,-112.1909 err 8.74 km, rms 4.40 km (at official epicenter 5.95), unc ±10.3 km  resid 1.6,5.1,-2.7,4.3,-6.5
+
+(1) Exact synthetic S-P at MTPU, TCRU, WCU (homogeneous 5.8/3.3, z=8, quake at official epicenter):
+   error 0.050 km, rms 0.021, unc ±6.0827625302982185
+MC pick sigma 0.1s each (S-P sigma 0.14 s): error median 1.9 km, 90% 4.1 km; reported unc median 7.1 km
+MC pick sigma 0.2s each (S-P sigma 0.28 s): error median 3.6 km, 90% 7.9 km; reported unc median 7.6 km
+coverage of "rough uncertainty" circle, pick sigma 0.1 s: 100%
+coverage of "rough uncertainty" circle, pick sigma 0.2 s: 88%

@@ -1,0 +1,3 @@
+clean : isClipped true  longest run at extreme 18  samples at |x|>=32765: 678
+dither: isClipped false  longest run at extreme 2  samples at |x|>=32765: 267
+glitch: isClipped false  longest run at extreme 1  samples at |x|>=32765: 680
