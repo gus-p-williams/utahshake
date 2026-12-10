@@ -477,7 +477,7 @@ checklist passes, including `lite-check.mjs`.
 ## 12. Open questions
 
 1. **Decided (Gus, 2026-12-10):** the notebooks go in `docs/notebooks/`.
-2. **Open, for Gus:** check notebook 2 in its own workflow `notebooks.yml`, or inside
+2. **Decided (Gus, 2026-12-10): its own `notebooks.yml`.** The question was: check notebook 2 in its own workflow `notebooks.yml`, or inside
    `pages.yml`? Notebook 1's check stays in `pages.yml` either way: it is built into the site
    (JupyterLite), so if it breaks, the site should not deploy. Notebook 2 is only a download
    on the site; students run it in Colab or Binder. The choice, in plain terms:
@@ -498,7 +498,7 @@ checklist passes, including `lite-check.mjs`.
 3. **Decided (Gus, 2026-12-10):** the titles stay. Notebook 2 is "Find the school day in the
    noise", with the subtitle "a practice week near Heber City".
 4. Dale and Cleat: section 7.
-5. Critics: the science choices in 6.1 (one Mc after day 1; md and ml as one scale; the
+5. **Decided (Gus, 2026-12-10): no separate critiques (R5, R6).** Instead, M1's independent review at the build session's merge includes a science check of these points. For critics: the science choices in 6.1 (one Mc after day 1; md and ml as one scale; the
    Poisson range; the b-value correction's citation); the 3× rule and the 2–8 Hz band in 6.2.
 
 ## Appendix A. Steps for Gus: try both notebooks in Colab
