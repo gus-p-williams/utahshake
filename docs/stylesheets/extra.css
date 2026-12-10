@@ -77,3 +77,67 @@
   line-height: 1.5;
   color: var(--md-default-fg-color--light);
 }
+
+/* ---- The All apps page (docs/apps/index.md): one row per app ---------------------------------
+   Chosen by Gus from four prototype layouts (session D18-apps-layout). Each row: the picture,
+   the name, one line, Open and Guide buttons, and a closed "More" with the rest. The rows sit
+   in <div class="app-rows" markdown>; see docs/developers/adding-an-app.md#app-list. */
+
+/* Text for screen readers only (the app's name after "More"). */
+.md-typeset .app-sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* The data tag at the start of a row's line ("Real data.", "Prototype."), muted. */
+.md-typeset .app-rows em:first-child { color: var(--md-default-fg-color--light); }
+
+/* Compact Open and Guide buttons. */
+.md-typeset .app-rows .md-button {
+  padding: .3em 1.1em;
+  margin: 0 .3rem .2rem 0;
+  font-size: .7rem;
+}
+/* The outlined Guide button takes the link color, which Material lightens in dark mode (its
+   default, the primary indigo, is too dark on the dark background). */
+.md-typeset .app-rows .md-button:not(.md-button--primary) { color: var(--md-typeset-a-color); }
+
+/* The "More" toggle (pymdownx.details:  ??? app-more "More<span class='app-sr'> about X</span>").
+   A plain link-colored line with Material's chevron on the left; no box, no icon. */
+.md-typeset details.app-more {
+  border: 0; box-shadow: none; background: none;
+  margin: .1rem 0 0; padding: 0;
+  font-size: inherit;
+}
+.md-typeset details.app-more > summary {
+  background: none; border: 0; min-height: 0;
+  margin: 0; padding: .15rem 0 .15rem 1.1rem;
+  font-weight: normal; font-size: .7rem;
+  color: var(--md-typeset-a-color);
+}
+.md-typeset details.app-more > summary::before { display: none; }
+.md-typeset details.app-more > summary::after { left: 0; right: auto; top: .25rem; width: .9rem; height: .9rem; }
+.md-typeset details.app-more > summary:hover { color: var(--md-accent-fg-color); }
+.md-typeset details.app-more > :last-child { margin-bottom: .3rem; }
+.md-typeset details.app-more > p { margin: .4em 0; }
+
+/* The rows. Narrow (phones): the picture beside the name, then the line, the buttons and More
+   at full width. Wide: the picture on the left, the buttons on the right. */
+.md-typeset .app-rows { container-type: inline-size; }
+.md-typeset .app-rows > ul { list-style: none; margin: .6em 0 1.2em; padding: 0; }
+.md-typeset .app-rows > ul > li {
+  margin: 0; padding: .55rem 0;
+  border-bottom: .05rem solid var(--md-default-fg-color--lightest);
+  display: grid; grid-template-columns: 6rem 1fr; column-gap: .8rem; row-gap: .3rem; align-items: center;
+}
+.md-typeset .app-rows > ul > li:first-child { border-top: .05rem solid var(--md-default-fg-color--lightest); }
+.md-typeset .app-rows > ul > li > * { grid-column: 1 / -1; margin: 0; }
+.md-typeset .app-rows > ul > li > p:first-child { grid-column: 2; grid-row: 1; }
+.md-typeset .app-rows > ul > li > p:has(> svg) { grid-column: 1; grid-row: 1; }
+@container (min-width: 34rem) {
+  .md-typeset .app-rows > ul > li { grid-template-columns: 8rem 1fr auto; row-gap: .15rem; align-items: start; }
+  .md-typeset .app-rows > ul > li > * { grid-column: 2; }
+  .md-typeset .app-rows > ul > li > p:has(> svg) { grid-column: 1; grid-row: 1 / span 3; margin-top: .15rem; }
+  .md-typeset .app-rows > ul > li > p:has(> .md-button) { grid-column: 3; grid-row: 1 / span 2; white-space: nowrap; }
+  .md-typeset .app-rows > ul > li > details { grid-column: 2 / -1; }
+}

@@ -1,6 +1,6 @@
 # Beyond one seismogram
 
-**Used in:** School Pulse (coming soon)
+**Used in:** [School Pulse](../apps/index.md#coming-next) (coming soon)
 
 One seismogram shows a few minutes at one station. Seismologists also look at many records
 at once: a whole day, months of background noise, a month of spectra, the same kind of event

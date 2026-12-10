@@ -1,6 +1,6 @@
 # Reading a seismogram
 
-**Used in:** [Quake Locator](../apps/wave-race.md) · [Quake Explorer](../apps/quake-explorer.md) · [Build a Wiggle](../apps/build-a-wiggle.md) · School Pulse (coming soon)
+**Used in:** [Quake Locator](../apps/wave-race.md) · [Quake Explorer](../apps/quake-explorer.md) · [Build a Wiggle](../apps/build-a-wiggle.md) · [School Pulse](../apps/index.md#coming-next) (coming soon)
 
 A seismometer never stops recording. Most of what it records is not a nearby quake: it is the
 ocean, the wind, traffic, mines, and quakes on the other side of the world. This page shows
@@ -195,7 +195,7 @@ the [seismic carpet](plots.md#months-at-a-glance-the-seismic-carpet), even show 
 clocks changed.
 
 !!! note "Coming soon: School Pulse"
-    School Pulse will draw this kind of picture for each school's stand-in station, and later
+    [School Pulse](../apps/index.md#coming-next) will draw this kind of picture for each school's stand-in station, and later
     for the school's own Raspberry Shake. What rhythms will your school's seismometer hear?
 
 ## Other quakes

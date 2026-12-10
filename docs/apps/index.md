@@ -1,181 +1,218 @@
 # All apps
 
 Every classroom app runs in any browser, including Chromebooks. No install, no accounts. Each
-card says whether the app uses real data (records from seismic stations in Utah) or made-up
-waves that show one idea clearly. Apps that are still being tested are further down, under
-[In development](#in-development).
+line says whether the app uses real data (records from seismic stations in Utah) or made-up
+waves that show one idea clearly; **More** under it tells the rest. After the apps come a short
+[animation](#animations), the apps that are still being tested
+([In development](#in-development)), and the apps [coming next](#coming-next).
 
-<div class="grid cards" markdown>
+<div class="app-rows" markdown>
 
 - **Quake Locator**
 
     --8<-- "img/graphics/thumb-quake-locator.svg"
 
-    *Real data: seismograms from Utah stations.*
+    *Real data.* Pick P and S at several stations and find where a Utah quake happened.
 
-    Pick the P and S waves of a real Utah earthquake at several stations, turn the time
-    between them into distances, and find where the quake happened. Then compare with the
-    University of Utah's answer. New to P and S waves? Watch [Quake Waves](quake-waves.md)
-    first.
+    [Open](../app/wave-race/index.html){ .md-button .md-button--primary aria-label="Open Quake Locator" } [Guide](wave-race.md){ .md-button aria-label="Quake Locator guide" }
 
-    [Open Quake Locator](../app/wave-race/index.html){ .md-button .md-button--primary }
+    ??? app-more "More<span class='app-sr'> about Quake Locator</span>"
 
-    [Quake Locator guide](wave-race.md)
+        *Real data: seismograms from Utah stations.*
+
+        Pick the P and S waves of a real Utah earthquake at several stations, turn the time
+        between them into distances, and find where the quake happened. Then compare with the
+        University of Utah's answer. New to P and S waves? Watch
+        [Quake Waves](quake-waves.md) first.
 
 - **Quake Explorer**
 
     --8<-- "img/graphics/thumb-quake-explorer.svg"
 
-    *Real data: seismograms from Utah stations.*
+    *Real data.* Four investigations: how fast the rock is, a quake's notes, which way the
+    ground moved, a quake far away.
 
-    Four investigations with real seismograms: measure how fast the rock is, find the notes
-    in the shaking and hear them, see which way the ground moved, and read the message from
-    a big quake on the far side of the world. A fifth, on magnitude, is
-    [in development](#in-development).
+    [Open](../app/quake-explorer/index.html){ .md-button .md-button--primary aria-label="Open Quake Explorer" } [Guide](quake-explorer.md){ .md-button aria-label="Quake Explorer guide" }
 
-    [Open Quake Explorer](../app/quake-explorer/index.html){ .md-button .md-button--primary }
+    ??? app-more "More<span class='app-sr'> about Quake Explorer</span>"
 
-    [Quake Explorer guide](quake-explorer.md)
+        *Real data: seismograms from Utah stations.*
+
+        Four investigations with real seismograms: measure how fast the rock is, find the
+        notes in the shaking and hear them, see which way the ground moved, and read the
+        message from a big quake on the far side of the world. A fifth, on magnitude, is
+        [in development](#in-development).
 
 - **Quake Waves**
 
     --8<-- "img/graphics/thumb-quake-waves.svg"
 
-    *No real data: a cartoon.*
+    *Made-up waves: a cartoon.* P and S waves race to four stations. A warm-up for Quake
+    Locator.
 
-    P and S waves race out from a quake to four stations. See the seismograms appear, and
-    watch the S − P distances cross at the quake. A good warm-up for Quake Locator.
+    [Open](../app/quake-waves/index.html){ .md-button .md-button--primary aria-label="Open Quake Waves" } [Guide](quake-waves.md){ .md-button aria-label="Quake Waves guide" }
 
-    [Open Quake Waves](../app/quake-waves/index.html){ .md-button .md-button--primary }
+    ??? app-more "More<span class='app-sr'> about Quake Waves</span>"
 
-    [Quake Waves guide](quake-waves.md) ·
-    [Watch it on Locating a quake](../theory/locating.md#watch-it-happen)
+        *No real data: a cartoon.*
+
+        P and S waves race out from a quake to four stations. See the seismograms appear,
+        and watch the S − P distances cross at the quake. A good warm-up for Quake Locator.
+        [Watch it on Locating a quake](../theory/locating.md#watch-it-happen).
 
 - **Build a Wiggle**
 
     --8<-- "img/graphics/thumb-build-a-wiggle.svg"
 
-    *No real data: you make the waves.*
+    *Made-up waves: you make them.* Add sine waves and see their sum and its spectrum. A
+    warm-up for Quake Explorer's notes.
 
-    Add up to three sine waves with sliders and watch their sum, the wiggle a seismometer
-    would record, and its spectrum, which finds every wave again. Add noise, filter out notes,
-    and see why a far quake sounds lower than a near one. A good warm-up for the notes in
-    Quake Explorer.
+    [Open](../app/build-a-wiggle/index.html){ .md-button .md-button--primary aria-label="Open Build a Wiggle" } [Guide](build-a-wiggle.md){ .md-button aria-label="Build a Wiggle guide" }
 
-    [Open Build a Wiggle](../app/build-a-wiggle/index.html){ .md-button .md-button--primary }
+    ??? app-more "More<span class='app-sr'> about Build a Wiggle</span>"
 
-    [Build a Wiggle guide](build-a-wiggle.md) ·
-    [Use it on Frequencies, fading and sound](../theory/frequencies.md#any-wiggle-is-a-sum-of-sine-waves)
+        *No real data: you make the waves.*
 
-- **School Pulse** (coming soon)
+        Add up to three sine waves with sliders and watch their sum, the wiggle a
+        seismometer would record, and its spectrum, which finds every wave again. Add noise,
+        filter out notes, and see why a far quake sounds lower than a near one. A good
+        warm-up for the notes in Quake Explorer.
+        [Use it on Frequencies, fading and sound](../theory/frequencies.md#any-wiggle-is-a-sum-of-sine-waves).
 
-    --8<-- "img/graphics/thumb-school-pulse.svg"
+</div>
 
-    *Real data: noise records from stations near the schools.*
+## Animations
 
-    See the daily rhythm of a school in its seismic noise: class changes, weekends, holidays.
+<div class="app-rows" markdown>
+
+- **How P and S waves move rock**
+
+    --8<-- "img/graphics/thumb-wave-motion.svg"
+
+    *Made-up waves: a cartoon.* P squeezes and stretches the rock; S shakes it up and down.
+
+    [Open](../app/wave-motion/index.html){ .md-button .md-button--primary aria-label="Open the animation How P and S waves move rock" } [Seismic waves](../theory/waves.md#two-body-waves){ .md-button aria-label="Watch it on Seismic waves" }
+
+    ??? app-more "More<span class='app-sr'> about the animation</span>"
+
+        A P wave and an S wave cross a block of rock. P squeezes and stretches the rock along
+        its path; the slower S shakes it up and down. The wave travels on, but the rock comes
+        back to where it started.
 
 </div>
 
 ## In development: please test { #in-development }
 
 These apps, and one investigation inside Quake Explorer, are prototypes. They are here for Gus,
-Dale and Cleat to try before they are ready for classrooms. Each card says what to test. Send what you find to Gus by email. The site
-collects nothing: your results stay on your device until you send them.
+Dale and Cleat to try before they are ready for classrooms. Each one's **More** says what to
+test. Send what you find to Gus by email. The site collects nothing: your results stay on your
+device until you send them.
 
-<div class="grid cards" markdown>
+<div class="app-rows" markdown>
 
 - **Phone Bench**
 
     --8<-- "img/graphics/thumb-phone-bench.svg"
 
-    *Prototype, being tested. No station data: it reads this device's own sensors.*
+    *Prototype. Reads this device's own sensors.* How a phone's browser reads its motion
+    sensor: trial T1.
 
-    A one-page test for trial T1 of the phone activities. It measures how a phone's browser
-    reads the motion sensor: readings per second and their timing jitter, the rounding step
-    of the readings, the noise at rest, and taps on the table. It also shows how the
-    permission prompt behaves. An optional part checks the microphone's sample rate, also on
-    a Chromebook or laptop. Not ready for classrooms yet; phones in class need the district's
-    policy (Utah's phone law, SB 69, 2026).
+    [Open](../app/phone-bench/index.html){ .md-button .md-button--primary aria-label="Open Phone Bench" } [Guide](phone-bench.md){ .md-button aria-label="Phone Bench guide" }
 
-    **Test:** on an iPhone or iPad (Safari) and an Android phone (Chrome). Lay the phone
-    flat on a table and press Start. Hands off for 30 s, then tap the table 5 times. Did the
-    permission prompt appear (iPhones need a tap on Allow)? Do the results look sensible?
+    ??? app-more "More, and what to test<span class='app-sr'> on Phone Bench</span>"
 
-    **Send:** press Copy results and paste them into an email to Gus, with the phone's make
-    and model. Download CSV saves every reading, if he asks for it.
+        *Prototype, being tested. No station data: it reads this device's own sensors.*
 
-    [Open Phone Bench](../app/phone-bench/index.html){ .md-button .md-button--primary }
+        A one-page test for trial T1 of the phone activities. It measures how a phone's
+        browser reads the motion sensor: readings per second and their timing jitter, the
+        rounding step of the readings, the noise at rest, and taps on the table. It also shows
+        how the permission prompt behaves. An optional part checks the microphone's sample
+        rate, also on a Chromebook or laptop. Not ready for classrooms yet; phones in class
+        need the district's policy (Utah's phone law, SB 69, 2026).
 
-    [Phone Bench guide](phone-bench.md)
+        **Test:** on an iPhone or iPad (Safari) and an Android phone (Chrome). Lay the phone
+        flat on a table and press Start. Hands off for 30 s, then tap the table 5 times. Did
+        the permission prompt appear (iPhones need a tap on Allow)? Do the results look
+        sensible?
+
+        **Send:** press Copy results and paste them into an email to Gus, with the phone's
+        make and model. Download CSV saves every reading, if he asks for it.
 
 - **School Shake Viewer**
 
     --8<-- "img/graphics/thumb-shake-viewer.svg"
 
-    *Prototype, being tested. Real data: University of Utah stations, a Shake's day file,
-    or a test folder in the UHSN data layout.*
+    *Prototype. Real data.* A day of one seismometer: helicorder, spectrogram, hourly noise
+    and the class's notes.
 
-    A day of one seismometer on one page: a 24-hour helicorder, a zoom with its spectrogram,
-    the noise in each hour, the class's own notes drawn on the record (bells, buses, quakes),
-    and a CSV of any window. Its example, HEB near Heber City with the bell times of two
-    schools as notes, comes with the site. For choosing what the school version should do.
+    [Open](../app/shake-viewer/index.html){ .md-button .md-button--primary aria-label="Open the School Shake Viewer" } [Guide](shake-viewer.md){ .md-button aria-label="School Shake Viewer guide" }
 
-    **Test:** on a laptop or Chromebook (and a phone, if you like). Press Try the example, then
-    a day at your school's stand-in; zoom in, drag on the spectrogram, add a note, mark the
-    quakes, download a CSV. If you can, open a day file from a Shake.
+    ??? app-more "More, and what to test<span class='app-sr'> on the School Shake Viewer</span>"
 
-    **Send:** an email to Gus: what was useful, what was confusing, what a class would need.
+        *Prototype, being tested. Real data: University of Utah stations, a Shake's day file,
+        or a test folder in the UHSN data layout.*
 
-    [Open the School Shake Viewer](../app/shake-viewer/index.html){ .md-button .md-button--primary }
+        A day of one seismometer on one page: a 24-hour helicorder, a zoom with its
+        spectrogram, the noise in each hour, the class's own notes drawn on the record (bells,
+        buses, quakes), and a CSV of any window. Its example, HEB near Heber City with the
+        bell times of two schools as notes, comes with the site. For choosing what the school
+        version should do.
 
-    [School Shake Viewer guide](shake-viewer.md)
+        **Test:** on a laptop or Chromebook (and a phone, if you like). Press Try the
+        example, then a day at your school's stand-in; zoom in, drag on the spectrogram, add a
+        note, mark the quakes, download a CSV. If you can, open a day file from a Shake.
+
+        **Send:** an email to Gus: what was useful, what was confusing, what a class would
+        need.
 
 - **Quake Explorer E: How big was it?**
 
     --8<-- "img/graphics/thumb-quake-explorer-e.svg"
 
-    *Prototype, being tested: one investigation inside Quake Explorer. Real data: seismograms
-    from Utah stations.*
+    *Prototype. Real data.* One more investigation in Quake Explorer: measure a quake's
+    magnitude.
 
-    A fifth investigation in Quake Explorer: measure a quake's magnitude the way the
-    University of Utah does. Two nearby quakes at one station show what one step of magnitude
-    means. Then the app marks the biggest swing at each station, students check a few marks,
-    slide Richter's distance curve through the stations, and compare with the University of
-    Utah's magnitude. It has no activity card yet; its teacher notes are in the guide.
+    [Open](../app/quake-explorer/index.html?event=uu80162166&inv=E){ .md-button .md-button--primary aria-label="Open investigation E" } [Guide](quake-explorer.md#e){ .md-button aria-label="Investigation E in the Quake Explorer guide" }
 
-    **Test:** on a laptop or Chromebook (and a phone, if you like). Open E with the Junction
-    quake: do part 1, then part 2. Move one mark, drag the red curve, choose a prediction and
-    press Reveal. Then try a recent Utah quake from the list. Is each step clear? Is the curve
-    easy to drag, and with the arrow keys?
+    ??? app-more "More, and what to test<span class='app-sr'> on investigation E</span>"
 
-    **Send:** an email to Gus: what was clear, what was confusing, how long it took, and your
-    curve's magnitude against the University of Utah's.
+        *Prototype, being tested: one investigation inside Quake Explorer. Real data:
+        seismograms from Utah stations.*
 
-    [Open investigation E](../app/quake-explorer/index.html?event=uu80162166&inv=E){ .md-button .md-button--primary }
+        A fifth investigation in Quake Explorer: measure a quake's magnitude the way the
+        University of Utah does. Two nearby quakes at one station show what one step of
+        magnitude means. Then the app marks the biggest swing at each station, students check
+        a few marks, slide Richter's distance curve through the stations, and compare with the
+        University of Utah's magnitude. It has no activity card yet; its teacher notes are in
+        the guide.
 
-    [Investigation E in the Quake Explorer guide](quake-explorer.md#e)
+        **Test:** on a laptop or Chromebook (and a phone, if you like). Open E with the
+        Junction quake: do part 1, then part 2. Move one mark, drag the red curve, choose a
+        prediction and press Reveal. Then try a recent Utah quake from the list. Is each step
+        clear? Is the curve easy to drag, and with the arrow keys?
+
+        **Send:** an email to Gus: what was clear, what was confusing, how long it took, and
+        your curve's magnitude against the University of Utah's.
 
 </div>
 
-## Animations
+## Coming next { #coming-next }
 
-A short cartoon of one idea, shown on the science page it belongs to. It has no guide of its
-own and uses no real data.
+Apps we plan to build. There is nothing to open or test yet.
 
-<div class="grid cards" markdown>
+<div class="app-rows" markdown>
 
-- **How P and S waves move rock**
+- **School Pulse**
 
-    --8<-- "img/graphics/thumb-wave-motion.svg"
+    --8<-- "img/graphics/thumb-school-pulse.svg"
 
-    A P wave and an S wave cross a block of rock. P squeezes and stretches the rock along its
-    path; the slower S shakes it up and down. The wave travels on, but the rock comes back to
-    where it started.
+    *Real data: noise records from stations near the schools.* See the daily rhythm of a school
+    in its seismic noise: class changes, weekends, holidays.
 
-    [Open the animation](../app/wave-motion/index.html){ .md-button .md-button--primary }
-
-    [Watch it on Seismic waves](../theory/waves.md#two-body-waves)
+    School Pulse will show weeks of a school's noise at a glance, so weekends, holidays and the
+    clock change stand out; the [School Shake Viewer](shake-viewer.md) shows one day in detail.
+    Preview it on Beyond one seismogram:
+    [Months at a glance: the seismic carpet](../theory/plots.md#months-at-a-glance-the-seismic-carpet).
 
 </div>
 

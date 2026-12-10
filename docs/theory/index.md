@@ -9,12 +9,12 @@ and build on each other, so read them in order the first time.
 2. **[Reading a seismogram](seismograms.md):** how a seismometer records shaking, the parts of
    a quake record, and what else shows up (ocean hum, wind, people, blasts, distant quakes,
    instrument problems), with filters and spectrograms to pull them apart.<br>
-   *Used in: [Quake Locator](../apps/wave-race.md), [Quake Explorer](../apps/quake-explorer.md), [Build a Wiggle](../apps/build-a-wiggle.md); School Pulse (coming soon).*
+   *Used in: [Quake Locator](../apps/wave-race.md), [Quake Explorer](../apps/quake-explorer.md), [Build a Wiggle](../apps/build-a-wiggle.md); [School Pulse](../apps/index.md#coming-next) (coming soon).*
 3. **[Beyond one seismogram](plots.md):** plots that read many records at once: a day on a
    helicorder, months of noise as a seismic carpet, a station's noise against the quietest
    places on Earth and typical noisy stations, the ringing of soft ground, and stacking and
    matching more than a hundred explosions from one site.<br>
-   *Used in: School Pulse (coming soon).*
+   *Used in: [School Pulse](../apps/index.md#coming-next) (coming soon).*
 4. **[Distance from S minus P](s-minus-p.md):** how the time between P and S tells you how far
    away the quake was, and why the depth matters.<br>
    *Used in: [Quake Locator](../apps/wave-race.md), [Quake Explorer](../apps/quake-explorer.md), [Quake Waves](../apps/quake-waves.md).*

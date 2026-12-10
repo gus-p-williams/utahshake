@@ -5,7 +5,7 @@
 //  - Every graphic is used, is ONE line with NO trailing newline (a newline ends the paragraph
 //    after the include and knocks a small picture out of the text beside it), starts with
 //    <svg class="uhsn-g uhsn-, is aria-hidden, and has no script, no outside links, no <text>.
-//  - Every card on the All apps page has a thumb-*.svg right under its title.
+//  - Every row on the All apps page has a thumb-*.svg right under its title.
 //  - The home page has the banner and its credit line (constraint 5: attribute the data).
 //  - A home-page icon sits on the line directly above its text, so it floats beside it.
 import { test } from 'node:test';
@@ -72,14 +72,14 @@ test('every graphic is used, is one line with no trailing newline, and is safe a
   assert.deepEqual(problems, [], problems.join('\n'));
 });
 
-/** Cards of the grids on the All apps page: { title, lines } (the card's lines after its title line). */
+/** Rows on the All apps page, in its <div class="app-rows"> lists (or grid cards): { title, lines } (the lines after the title line). */
 function cards() {
   const md = stripCode(read('apps/index.md')).split('\n');
   const out = [];
   let inGrid = false;
   let card = null;
   for (const line of md) {
-    if (/<div class="grid cards"/.test(line)) { inGrid = true; continue; }
+    if (/<div class="(?:app-rows|grid cards)\b/.test(line)) { inGrid = true; continue; }
     if (inGrid && /^<\/div>/.test(line)) { inGrid = false; card = null; continue; }
     if (!inGrid) continue;
     const t = /^- \*\*(.+?)\*\*/.exec(line);
@@ -89,27 +89,27 @@ function cards() {
   return out;
 }
 
-test('every card on the All apps page has a thumb-*.svg under its title', () => {
+test('every row on the All apps page has a thumb-*.svg under its title', () => {
   const cs = cards();
-  assert.ok(cs.length >= 8, `expected the grids of docs/apps/index.md to hold at least 8 cards, found ${cs.length}`);
+  assert.ok(cs.length >= 8, `expected the app-rows lists of docs/apps/index.md to hold at least 8 rows, found ${cs.length}`);
   const problems = [];
   const names = [];
   for (const c of cs) {
     const first = c.lines.filter((l) => l.trim() !== '').slice(0, 2);
     const hit = first.map((l) => SNIPPET.exec(l)?.[1]).find((n) => n && /^img\/graphics\/thumb-[a-z0-9-]+\.svg$/.test(n));
     if (!hit) {
-      problems.push(`card "${c.title}" has no picture: add a draw function to tools/figures/site-graphics.mjs, rerun it, and put --8<-- "img/graphics/thumb-<app>.svg" on its own paragraph right under the title. ${HOW}`);
+      problems.push(`row "${c.title}" has no picture: add a draw function to tools/figures/site-graphics.mjs, rerun it, and put --8<-- "img/graphics/thumb-<app>.svg" on its own paragraph right under the title. ${HOW}`);
       continue;
     }
     names.push(hit);
     const i = c.lines.findIndex((l) => SNIPPET.test(l));
-    if (i > 0 && c.lines[i - 1].trim() !== '') problems.push(`card "${c.title}": the picture must be its own paragraph (blank line above it)`);
-    if (c.lines[i + 1] !== undefined && c.lines[i + 1].trim() !== '') problems.push(`card "${c.title}": the picture must be its own paragraph (blank line below it)`);
+    if (i > 0 && c.lines[i - 1].trim() !== '') problems.push(`row "${c.title}": the picture must be its own paragraph (blank line above it)`);
+    if (c.lines[i + 1] !== undefined && c.lines[i + 1].trim() !== '') problems.push(`row "${c.title}": the picture must be its own paragraph (blank line below it)`);
   }
   const dup = names.filter((n, i) => names.indexOf(n) !== i);
-  if (dup.length) problems.push(`the same thumb is used on two cards: ${[...new Set(dup)].join(', ')}`);
+  if (dup.length) problems.push(`the same thumb is used on two rows: ${[...new Set(dup)].join(', ')}`);
   const unused = graphicFiles().filter((f) => f.startsWith('thumb-')).map((f) => `img/graphics/${f}`).filter((n) => !names.includes(n));
-  if (unused.length) problems.push(`thumbs with no card on the All apps page: ${unused.join(', ')}`);
+  if (unused.length) problems.push(`thumbs with no row on the All apps page: ${unused.join(', ')}`);
   assert.deepEqual(problems, [], problems.join('\n'));
 });
 

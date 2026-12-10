@@ -111,5 +111,5 @@ fade first; why up goes with away in a P wave).
 
 ## Coming later
 
-Future apps (such as School Pulse, which looks at the daily rhythm of campus noise) will add
+Future apps (such as [School Pulse](../apps/index.md#coming-next), which looks at the daily rhythm of campus noise) will add
 rows here as they are released.
