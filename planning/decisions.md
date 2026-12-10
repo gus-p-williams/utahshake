@@ -4,6 +4,18 @@ Newest first. Each entry: date, decision, why, consequences.
 
 ## 2026-12-10
 
+**D46. The All apps page: one row per app, In development last.** Gus, 2026-12-10 (session
+D18-apps-layout; he chose layout D from four prototypes, A–D, with three changes). Each app is
+one row: its picture, name, one line that starts with the data tag ("Real data.", "Made-up
+waves", "Prototype."), Open and Guide buttons, and a closed **More** with the rest. The order is
+the apps, then Animations, then In development; the page's contents list stays. Every app is
+in view within 2.5 screens on a laptop (was 5.2) and 3.0 on a phone (was 6.8). The row is the
+rule for new apps (`developers/adding-an-app.md`, step 3); `tests/site-graphics.test.js` still
+requires a picture in every row and `tests/app-list.test.js` checks that In development comes
+last. Older browsers without `:has()` or container queries get the narrow (phone) layout. The
+prototypes stay in git at `c11d0d6`; the comparison and measurements are in
+`planning/apps-layout.md` and `planning/apps-layout/`.
+
 **D45. Science fixes, phase 1: each wave keeps its own name; S − P stops at 83°; SUU's
 vertical is faulty.** Gus, 2026-12-10 (session D17-science-fixes, from the independent science
 review of 2026-12-04, findings L1–L5 and S1).
