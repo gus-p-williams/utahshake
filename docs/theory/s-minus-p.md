@@ -54,11 +54,15 @@ $$
 
 [Quake Locator](../apps/wave-race.md#changing-the-speeds-and-depth) uses \(V_P = 5.8\) km/s and
 \(V_S = 3.3\) km/s instead, which gives
-\(k \approx 7.66\) km/s. We chose these by checking real Utah quakes. For three quakes in
-2026, we took the University of Utah analysts' P and S picks and the official locations.
-Stations 20–80 km away mostly needed between 7.3 and 8.2 km per second of S − P (typically
-about 7.7). The textbook value of 8.4 made most distances roughly 10% too long. The top few kilometers of Utah's crust are slower than
-the rock deeper down, and short paths spend much of their time in that slow rock.
+\(k \approx 7.66\) km/s. We checked these speeds on 30 Utah earthquakes from 2020 to 2026. At
+every station where University of Utah analysts picked both P and S (132 records in all, every
+one within about 100 km of its quake), we divided the distance from the quake by S − P. Quake by quake (the 28 quakes with at least two
+such records), the answer was typically 7.7 km per second, and for half of them between 7.3 and
+7.8.
+It is smaller close to the quake (about 6.8 within 20 km) and larger farther out (about 7.9 at
+50–100 km). Short paths spend most of their time in the slow rock of the top few kilometers,
+and longer paths dive into faster rock. The textbook value of 8.4 made most distances roughly
+10% too long.
 
 !!! example "Worked example (the offline sample quake)"
     At station TCRU, P arrived 6.92 s after the quake started and S arrived 11.99 s after it.

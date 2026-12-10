@@ -12,8 +12,11 @@ UHSN, the apps use stations of the **University of Utah Regional Seismic Network
 code **UU**) instead. These are professional stations, and their data are open to everyone.
 
 For each school, one University of Utah station **stands in** for the school's own sensor. It
-is the nearest active University of Utah station to the school. Quake Locator marks it as
-"stands in for …".
+is the nearest active University of Utah station to the school, with one exception. Wasatch
+Academy shares a town with North Sanpete High School, whose stand-in ELU (24 km away) is the
+nearest station to both schools. Wasatch Academy's stand-in is TMU (35 km), a broadband station
+with three sensors; LEVU, 31 km away, is a little nearer but has only an up-down sensor. Quake
+Locator marks each stand-in as "stands in for …".
 
 | School | Town | Stand-in station |
 | --- | --- | --- |

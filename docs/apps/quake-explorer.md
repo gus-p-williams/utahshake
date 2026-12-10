@@ -182,7 +182,7 @@ Choose a big quake from **Big quakes far away**, or the 2025 Sand Point, Alaska 
 three sensors, the spectrogram, and a **travel-time chart** from a model of the whole Earth.
 
 <figure markdown="span">
-  ![Investigation D for the 2025 Sand Point, Alaska earthquake at station SGU, Gunnison Valley's stand-in, 3,985 km away. Top: half an hour of three traces; small fast wiggles start near 7 minutes, a second change near 12 minutes, and big slow waves from about 16 to 22 minutes. Middle: the spectrogram on a log frequency scale, strongest near 0.05 Hz. Bottom: the travel-time chart, minutes after the quake against distance in degrees, with a blue P curve and a red S curve from the Earth model, both ending at about 98 to 99 degrees, the core shadow shaded from 100 degrees, a short blue line labeled PKP: through the core from about 114 degrees, the student's P and S picks as diamonds and a dashed line at the real distance of 35.8 degrees.](img/qe-d-distant.png){ loading=lazy }
+  ![Investigation D for the 2025 Sand Point, Alaska earthquake at station SGU, Gunnison Valley's stand-in, 3,985 km away. Top: half an hour of three traces; small fast wiggles start near 7 minutes, a second change near 12 minutes, and big slow waves from about 16 to 22 minutes. Middle: the spectrogram on a log frequency scale, strongest near 0.05 Hz. Bottom: the travel-time chart, minutes after the quake against distance in degrees, with a blue P curve and a red S curve from the Earth model, both ending at about 98 to 99 degrees, the core shadow shaded from 100 degrees, a dashed red line labeled SKS from about 83 degrees (S that crossed the core as P), a short dashed blue line labeled PKIKP: weak from about 114 degrees, the student's P and S picks as diamonds and a dashed line at the real distance of 35.8 degrees.](img/qe-d-distant.png){ loading=lazy }
   <figcaption>Figure 5. The 2025 Sand Point, Alaska earthquake at station SGU (the stand-in for
   Gunnison Valley), after picking P and S and the reveal.</figcaption>
 </figure>
@@ -239,8 +239,8 @@ site, whichever quake is loaded.
    shaded window, where the quake's waves are. A swing runs from one big turn of the pen to the
    next: little wiggles smaller than a tenth of the biggest swing don't end it. That rule is our
    reading of how the University of Utah measures; they don't publish it, but read this way our
-   swings match theirs within 10% on 96 of every 100 sideways sensors we checked (33 Utah
-   quakes), most of them within 2%. Choose a
+   swings match theirs within 10% on 96 of every 100 sideways broadband sensors we
+   checked (33 Utah quakes), most of them within 2%. Choose a
    station in the menu, or click its dot or its row in the table. If a mark sits on the wrong
    wiggle, click a bigger swing to move it;
    **Put back the app's marks** undoes your changes.
@@ -291,11 +291,11 @@ the check compares with the quake's own magnitude and names its type.
   CS 11/12.DA.1 with the Make it step; see the
   [crosswalk for the science page](../teachers/standards.md#magnitude).
 - **Answer key, Junction quake (offline sample).** 19 stations count (WCU, DBD, ELU, BCE and HEB
-  have only an up-down sensor). Their middle value is **3.40** (CVRU, 120 km), their mean 3.45;
+  have only an up-down sensor). Their middle value is **3.40** (CVRU, 120 km), their mean 3.46;
   the University of Utah's ML is **3.30**. A curve at 3.40 has 9 stations above it and 10
   below (CVRU sits right on it). High: LIUT 4.25, SGU 3.99 (the University of Utah gives SGU no
-  correction and leaves it out of its average), SZCU 3.92, TMU 3.81. Low: WTU 2.53, whose
-  east–west sensor reads about 11 times less than its north–south one: a sensor problem worth
+  correction and leaves it out of its average), SZCU 3.92, TMU 3.81. Low: WTU 2.57, whose
+  east–west sensor reads about 15 times less than its north–south one: a sensor problem worth
   discussing. Kanosh pair at MMU: 13.5 times on the east–west sensor, 12.8 on the north–south
   one; the magnitudes predict 12.9.
 - **Prediction.** Most students choose 1.4 or 2 times. One step up is 10 times the swing: that
@@ -310,7 +310,7 @@ the check compares with the quake's own magnitude and names its type.
     official value. These are the numbers behind it.
 
     <figure markdown="span">
-      ![A line chart: the share of groups whose middle value lands within 0.3 of the University of Utah's magnitude, from 0 to 100%, against the number of stations in the group: 1, 3, 5 and 10. The dark blue line, 10 quakes held out from all tuning, rises from 61% with 1 station to 78% with 3, 86% with 5 and 97% with 10. A lighter line for the 22 training quakes runs almost on top of it.](../theory/img/mag-how-many.svg){ loading=lazy }
+      ![A line chart: the share of groups whose middle value lands within 0.3 of the University of Utah's magnitude, from 0 to 100%, against the number of stations in the group: 1, 3, 5 and 10. The dark blue line, 10 quakes held out from all tuning, rises from 61% with 1 station to 78% with 3, 86% with 5 and 94% with 10. A lighter line for the 22 training quakes runs almost on top of it.](../theory/img/mag-how-many.svg){ loading=lazy }
       <figcaption>Figure 8. How often a group of students lands within 0.3 of the official
       value, by the number of stations it uses. Each group takes its stations at random from
       those Quake Explorer loads and gives their middle value (400 groups per quake).</figcaption>
@@ -322,7 +322,7 @@ the check compares with the quake's own magnitude and names its type.
       simulated seismograph, both sideways sensors, Richter's table, the middle value, no
       station corrections.
     - **What they show:** with 5 stations, 86% of groups on the held-out quakes (89% on the
-      others) land within 0.3; with 10 stations, 97%. Using every station Quake Explorer loads
+      others) land within 0.3; with 10 stations, 94%. Using every station Quake Explorer loads
       (11 to 23), all 32 quakes land within 0.3; on average the answer is 0.03 to 0.05 above
       the official value, because the stations have no corrections.
     - **What they don't promise:** quakes below magnitude 2, quakes above 5 whose nearby

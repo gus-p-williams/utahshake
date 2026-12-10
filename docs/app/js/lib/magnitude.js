@@ -17,6 +17,7 @@
 // Richter's table runs about 0.1 high; UUSS's station corrections take that out (Uhrhammer and
 // Collins 1990). Students have no corrections, so their values run a few hundredths high.
 import { fft, nextPow2 } from './spectral.js';
+import { geophoneGain } from './units.js';
 
 /** Richter's nominal Wood-Anderson torsion seismograph, as UUSS simulates it. */
 export const WOOD_ANDERSON = Object.freeze({ periodSec: 0.8, damping: 0.8, magnification: 2800 });
@@ -105,6 +106,14 @@ function rampUp(f, f1, f2) {
 }
 
 /**
+ * The most any one frequency of a short-period sensor's record is raised when its geophone
+ * response is divided out (woodAnderson's `sensor` option): 2 times. A 1 Hz geophone is
+ * corrected exactly from about 0.76 Hz up (where it reads half its 5 Hz value); below that the
+ * raise stays at 2, so the sensor's own low-frequency noise isn't blown up.
+ */
+export const MAX_SENSOR_BOOST = 2;
+
+/**
  * The record Richter's Wood-Anderson would have drawn, from ground velocity.
  *
  * Done in the frequency domain with the app's own FFT: remove the mean and trend, taper the
@@ -112,13 +121,21 @@ function rampUp(f, f1, f2) {
  * high-pass (default 0.1-0.2 Hz) removes long-period drift the pendulum would barely feel
  * anyway; the top 5-15% below Nyquist is tapered off. Missing samples (NaN) are filled with the
  * mean before filtering and come back as NaN.
+ *
+ * `sensor` (lib/units.js geophoneModel(), for a short-period EH channel): its counts were
+ * divided by one sensitivity given at 5 Hz, but a 1 Hz geophone reads 29% low at 1 Hz, so its
+ * response is divided out too: its size (raising no frequency more than MAX_SENSOR_BOOST times)
+ * and its phase shift, which moves the low notes in time against the high ones. So a swing can
+ * come out bigger or smaller: for the Junction quake WCU's up-down swing goes from 1.30 to
+ * 1.16 mm (science review 2026-12-04, M2).
  * @param {ArrayLike<number>} velocity ground velocity, m/s
  * @param {number} sampleRate samples per second
- * @param {{highpassHz?:[number,number], taperSec?:number, wa?:object}} [opt]
+ * @param {{highpassHz?:[number,number], taperSec?:number, wa?:object,
+ *   sensor?:{f0:number, damping:number, refHz:number}|null}} [opt]
  * @returns {Float64Array} trace displacement, mm
  */
 export function woodAnderson(velocity, sampleRate, opt = {}) {
-  const { highpassHz = [0.1, 0.2], taperSec = 1.5, wa = WOOD_ANDERSON } = opt;
+  const { highpassHz = [0.1, 0.2], taperSec = 1.5, wa = WOOD_ANDERSON, sensor = null } = opt;
   const n = velocity.length;
   const out = new Float64Array(n);
   if (n < 4) return out;
@@ -152,7 +169,18 @@ export function woodAnderson(velocity, sampleRate, opt = {}) {
     const f = (kk * sampleRate) / N;
     const af = Math.abs(f);
     const t = rampUp(af, h1, h2) * (1 - rampUp(af, 0.85 * nyq, 0.95 * nyq));
-    const g = woodAndersonGain(f, wa);
+    let g = woodAndersonGain(f, wa);
+    if (sensor && t > 0) {
+      // divide by the geophone's response (size and phase); its size is held to at least
+      // 1 / MAX_SENSOR_BOOST, so no frequency is raised more than that
+      const s = geophoneGain(f, sensor);
+      const size = Math.hypot(s.re, s.im);
+      const lift = size > 0 ? Math.max(size, 1 / MAX_SENSOR_BOOST) / size : 0;
+      const sr = s.re * lift;
+      const si = s.im * lift;
+      const d = sr * sr + si * si;
+      g = d ? { re: (g.re * sr + g.im * si) / d, im: (g.im * sr - g.re * si) / d } : { re: 0, im: 0 };
+    }
     const gr = g.re * t;
     const gi = g.im * t;
     const r = re[k] * gr - im[k] * gi;
@@ -260,9 +288,11 @@ export const STATION_RULE = Object.freeze({
   minKm: 10,
   maxKm: 300,
   // The quake's biggest wiggle must be at least twice the biggest one before P (peak against
-  // peak, so pure noise, whose later peaks are only about 1.1 times its earlier ones, never
-  // passes). With 3 instead of 2 the gate dropped many real far-station signals, often because a
-  // swarm's earlier quake was still ringing before P (tools/quake-explorer/magnitude-check.mjs).
+  // peak, so pure noise, whose later peaks are typically only about 1.1 times its earlier ones,
+  // almost never passes: in 300 trials per distance, white noise never passed and smoothed
+  // noise passed 4 times at 15 km and never farther out; science review 2026-12-04, N6). With 3
+  // instead of 2 the gate dropped many real far-station signals, often because a swarm's earlier
+  // quake was still ringing before P (tools/quake-explorer/magnitude-check.mjs).
   minSnr: 2,
   maxMissing: 0.005,    // a record missing more than 0.5% of its samples is dropped
   bigQuakeML: 4.5,      // from this size, broadband (HH) channels only
@@ -294,11 +324,13 @@ export const DROP_REASONS = Object.freeze({
  * @param {boolean} [a.clipped] the app's isClipped() on the raw counts
  * @param {object} [a.rule] STATION_RULE overrides
  * @param {number} [a.minReversal] see halfPeakToPeak (default MIN_REVERSAL)
+ * @param {object|null} [a.sensor] a short-period channel's geophone model (lib/units.js
+ *   geophoneModel), divided out in woodAnderson; null for broadband channels
  * @returns {{gate:string, ampMm?:number, ml?:number, snr?:number, wa?:Float64Array,
  *   i?:number, j?:number}} gate 'ok' or a DROP_REASONS key
  */
 export function measureChannel({ velocity, sampleRate, startSec, distKm, clipped = false, rule = {},
-  minReversal = MIN_REVERSAL }) {
+  minReversal = MIN_REVERSAL, sensor = null }) {
   const R = { ...STATION_RULE, ...rule };
   if (!(distKm >= R.minKm && distKm <= R.maxKm)) return { gate: 'distance' };
   if (!velocity || !velocity.length) return { gate: 'nodata' };
@@ -312,14 +344,14 @@ export function measureChannel({ velocity, sampleRate, startSec, distKm, clipped
   const i1 = Math.min(velocity.length, idx(win.endSec));
   const n1 = Math.min(i0, idx(win.pSec - 2));
   if (i1 - i0 < sampleRate * 2) return { gate: 'short' };
-  const wa = woodAnderson(velocity, sampleRate);
+  const wa = woodAnderson(velocity, sampleRate, { sensor });
   const swing = halfPeakToPeak(wa, i0, i1, minReversal);
   if (!swing) return { gate: 'flat' };
   let zp = 0;
   for (let i = i0; i < i1; i++) if (Number.isFinite(wa[i])) zp = Math.max(zp, Math.abs(wa[i]));
   // noise: the biggest wiggle of the simulated record before P (skipping the tapered first
-  // 1.5 s). Peak against peak, so a record of pure noise doesn't pass: over a long window the
-  // noise's own peak is about 4 times its RMS.
+  // 1.5 s). Peak against peak, so a record of pure noise almost never passes (STATION_RULE.minSnr):
+  // over a long window the noise's own peak is about 4 times its RMS.
   let noise = 0;
   let c = 0;
   for (let i = Math.min(n1, Math.round(1.5 * sampleRate)); i < n1; i++) {

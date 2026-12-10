@@ -357,8 +357,13 @@ A **band-pass filter** keeps only a chosen range of frequencies, for example 1â€
 quake stands out from the noise. That is what the Filter menu in
 [Quake Locator](../apps/wave-race.md#2-pick-the-p-and-s-waves) does.
 
-The instruments sample the ground 100 times per second, so nothing faster than 50 Hz (half
-the sampling rate, the **Nyquist frequency**) can be recorded.
+The instruments sample the ground 100 times per second. A record needs more than two samples
+in each cycle of a wave, so nothing faster than 50 Hz (half the sampling rate, the **Nyquist
+frequency**) can be recorded. That is the top note of the record, not of the sensor. Faster
+shaking would not just disappear: with too few samples per cycle it would pretend to be a
+slower wave (**aliasing**, like a spinning wheel that seems to turn backward on video). So the
+digitizer filters out the faster shaking before it takes its samples (an **anti-alias
+filter**).
 
 A **spectrogram** shows all the frequencies at once: time goes across, frequency goes up, and
 color shows how strong the shaking is at each frequency and moment. A filter keeps one

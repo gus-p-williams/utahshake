@@ -65,6 +65,11 @@ function peakBetween(rec, fromMs, toMs) {
 
 // ---------------------------------------------------------------------------------------------
 // V1. Helicorder: SUU (stands in for Juab High School, Nephi), Monday, October 26, 2026.
+// SUU's up-down sensor (EHZ) records low notes far too weakly (science review 2026-12-04, S1;
+// Reading a seismogram, "A faulty channel"), but a weak gain scales day and night alike: its
+// day/night ratio is 1.72 at 1–10 Hz and 1.73 at 5–10 Hz, where it works, close to NLU's healthy
+// sensors 25 km west (1.39 HHZ, 1.45 HHN, 1.64 HHE). SUU's own sideways sensors give 6.9 (EHN)
+// and 4.0 (EHE): something near SUU shakes them more by day (cause unknown). The page says so.
 async function helicorder() {
   const sta = 'SUU';
   const startMs = Date.parse('2026-10-26T06:00:00Z'); // midnight MDT

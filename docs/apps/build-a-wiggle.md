@@ -60,12 +60,17 @@ Predict before each step, then check.
    real hum is even slower), with a small quake on top. *Predict:* which waves will a filter
    that keeps only 1 to 10 Hz remove? Tick it and see (Figure 2). *Notice:* the slow wave is
    removed and the quake's notes stay. Quake Locator and Quake Explorer filter real
-   seismograms the same way.
+   seismograms in a similar way, but more gently: this filter keeps each note whole or removes
+   it completely, while theirs fades notes gradually near the edges of the band. Their 1–10 Hz
+   filter keeps about 71% of the size of a 1 Hz or a 10 Hz note, 13% of a 15 Hz note and 5% of
+   a 0.5 Hz note (on a record of 100 samples per second).
 5. **Near and far.** Press **Near quake**: notes at 2, 6 and 14 Hz, all of size 0.60. Then press
    **Far quake**: the same three notes after 60 seconds of travel (about 200 km) through
    Utah's crust. *Notice:* every note gets smaller, but not by the same amount. The 2 Hz note
    keeps a third of its size (0.20); the 14 Hz note keeps only a twelfth (0.05). That is why a
-   far quake sounds like a low rumble: [the high notes fade first](../theory/frequencies.md#why-high-notes-fade-first).
+   far quake sounds like a low rumble: [the high notes fade first](../theory/frequencies.md#why-high-notes-fade-first),
+   lost to heat and scattering. (The fading rule was measured on 1–5 Hz waves; for 6 and
+   14 Hz it is stretched past that, so take those two as a fair guess.)
 6. **Square-ish.** Press **Square-ish**: notes at 1, 3 and 5 Hz, each smaller than the last.
    The sum starts to look like a square wave. More odd notes (7, 9, 11 Hz and so on) would
    make it squarer still: with enough sine waves you can build any shape.

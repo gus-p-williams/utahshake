@@ -171,8 +171,9 @@ Click in a box and type a new number, or use the arrows in the box.
 
 - The line next to them shows how many **km of distance per second of S − P** those speeds
   give. Quake Locator starts with 5.8 and 3.3 km/s, which give 7.66.
-- The circles redraw as soon as you change a number. Faster speeds make the circles bigger;
-  a bigger difference between the P and S speeds makes them smaller.
+- The circles redraw as soon as you change a number. A faster S speed makes the circles bigger,
+  and so does making both speeds faster together. A faster P speed on its own makes them
+  smaller (6.0 and 3.3 km/s give 7.33), because the gap between the P and S speeds grows.
 - A deeper quake makes the circles a little smaller, most of all for nearby stations.
 - The purple star is removed, because it was found with the old numbers: press
   **Find the best epicenter** again. Your green pin stays where it is, and its "miss" number

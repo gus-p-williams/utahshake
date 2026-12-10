@@ -57,7 +57,7 @@ export async function quakeLocatorView(source, eventId) {
     if (!trs.length) { missing.push(s.sta); continue; }
     const p = analyst[`${s.net}.${s.sta}`] || {};
     rows.push({
-      sta: s.sta, distKm: s.distKm, clipped: trs.some((t) => isClipped(t.data)),
+      sta: s.sta, distKm: s.distKm, clipped: trs.some((t) => isClipped(t.data, t.cha)),
       components: trs.map((t) => ({ cha: t.cha, data: filteredData(t, filter), sampleRate: t.sampleRate,
         startSec: secAfter(event, t.startMs) })),
       pSec: secAfter(event, p.P), sSec: secAfter(event, p.S),

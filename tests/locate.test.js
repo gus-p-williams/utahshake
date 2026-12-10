@@ -5,7 +5,7 @@ import { distanceKm, destination } from '../docs/app/js/lib/geo.js';
 
 const close = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg ?? ''} ${a} vs ${b}`);
 
-test('Utah crust: about 8.4 km per second of S-minus-P', () => {
+test('textbook speeds 6.0 / 3.5: 8.4 km per second of S-minus-P (Quake Locator uses 5.8 / 3.3, 7.66)', () => {
   close(kmPerSecond(6.0, 3.5), 8.4, 1e-12);
   close(spToDistanceKm(10, 6.0, 3.5), 84, 1e-9);
 });

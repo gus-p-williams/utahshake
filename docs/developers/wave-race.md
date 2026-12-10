@@ -59,8 +59,16 @@ the address, so teachers can share the address to send a class to the same quake
   the epicenter. `selectStations()` adds helpers that fill empty compass quadrants first, then
   the nearest. Within each pass, stations where UUSS analysts picked P and S come first
   (their arrivals are known to be clear).
-- **Velocity defaults** (Vp 5.8, Vs 3.3 km/s) were calibrated against UUSS analyst picks; the
-  textbook 6.0 and 3.5 made distances about 10% too long. Students can still edit them.
+- **Velocity defaults** (Vp 5.8, Vs 3.3 km/s, so 7.66 km per second of S − P) were calibrated
+  against UUSS analyst picks; the textbook 6.0 and 3.5 made distances about 10% too long.
+  Students can still edit them. `tools/quake-explorer/sp-constant.mjs` reruns the check (its
+  table: `tools/quake-explorer/data/sp-constant.json`). It lists 34 events, 33 quakes and a
+  blast (left out); 30 quakes have a station where the analysts picked both P and S (132 records),
+  and over the 28 with at least two, the median quake needs 7.66. Over the 22 quakes it locates,
+  these speeds give the smallest median epicenter error of the options tried (2.2 km); on the
+  held-out quakes alone the textbook 6.0 and 3.5 do slightly better (2.5 against 3.0 km), but
+  they miss the Kanosh M3.3 by 23 km and the offline sample by 17 km (science review 2026-12-04,
+  L6; Gus kept 5.8 and 3.3 on 2026-12-10).
 - **Picks and the student's pin** are kept in the browser's `localStorage` per quake, for
   convenience only, and are included in the CSV download, `quake-locator-<quake id>.csv`
   (built with `csvRow` and saved with `downloadCsv` from `ui/page.js`).

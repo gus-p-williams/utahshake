@@ -102,7 +102,7 @@ rows.sort((a, b) => b.uuss.ML - a.uuss.ML); // bigger first
 
 const info = channelInfo(station, choice).map((c) => {
   const ts = rows.map((r) => r.traces.find((t) => t.cha === c.cha && t.loc === c.loc));
-  return { ...c, sampleRate: ts[0].sampleRate, clipped: ts.some((t) => isClipped(t.data)) };
+  return { ...c, sampleRate: ts[0].sampleRate, clipped: ts.some((t) => isClipped(t.data, t.cha)) };
 });
 const pair = {
   station: { net: NET, sta: STA, loc: choice.loc, lat: station.lat, lon: station.lon, elevM: station.elevM, channels: info },

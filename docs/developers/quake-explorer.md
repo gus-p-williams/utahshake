@@ -98,7 +98,11 @@ quake and investigation.
   EarthScope travel-time web service has been retired. `lib/teleseism.js` keeps each wave
   apart: direct P stops at about 98° and direct S at about 99° (the core's shadow), PKP/PKIKP
   appears from about 114°, and S − P is turned into a distance only up to about 83°, where SKS
-  starts to arrive before S (`spLimitDeg`).
+  starts to arrive before S (`spLimitDeg`). The table's `reach` gives each wave's first and
+  last distance at each depth (to 0.01°); the reader carries a wave on from its last whole
+  degree up to there, also between depth rows, so no wave stops early. D's chart draws SKS
+  (dashed) from where it overtakes S, and the wave through the core dashed while it is the weak
+  PKIKP (114–145°), solid beyond (PKP), labeled as the science page's whole-Earth figure.
 
 The checks behind these numbers are in section 9 of
 [planning/quake-explorer.md](https://github.com/gus-p-williams/utahshake/blob/main/planning/quake-explorer.md)
@@ -169,6 +173,27 @@ it. The offline Magna quake has both sideways sensors at its broadband stations 
 against UUSS's 5.61. Every left-out station is listed under the table with its reason (`REASONS`, from
 `DROP_REASONS` in `lib/magnitude.js` plus E's own `updown`); the Station menu marks it
 "(left out)".
+
+**Short-period (EH) sensors** (science review 2026-12-04, M2). Where a station has both, E
+takes the broadband (HH) sensors (`lib/fdsn.js` `chooseChannels`). A UU EH channel is a 1 Hz
+geophone whose one-number sensitivity is given at 5 Hz, so it reads 29% low at 1 Hz.
+`measureRecord` passes `geophoneModel` (`lib/units.js`: natural frequency from the sensor's
+description, else 1 Hz; damping 0.707) to `measureChannel`, and `woodAnderson` divides that
+response out: its size, raising no frequency by more than `MAX_SENSOR_BOOST` (2) so the
+sensor's own low-frequency noise isn't blown up, and its phase shift. Removing the phase shift
+can make a swing smaller (for Junction, WCU's up-down swing 1.30 → 1.16 mm, ML 2.99 → 2.94;
+ELU, HEB, NMU's north–south and WTU's east–west a little). The model applies only to networks
+in `GEOPHONE_NETWORKS` (UU), whose sensors we checked; any other short-period channel, such as
+a school's Raspberry Shake (a 4.5 Hz geophone), gets none. The filter some analog-telemetry EH channels
+have above about 6 Hz (NMU, WTU, HEB, DBD, ELU) is not modeled: up to about 0.05 in magnitude.
+
+**Clipped records** (M3). For a channel that may be 16-bit (`mayBe16Bit`: short-period EH?
+and SH?), `isClipped(data, cha)` (`lib/signal.js` `flatTopInfo`) also catches a record that sits
+within 0.1% of a known full scale (`FULL_SCALES`, the 16-bit 32,767) with a few counts of jitter
+or a spike past it, not only exact repeats of the extreme. Broadband channels are 24-bit, so a
+healthy wave of theirs passing 32,767 doesn't count, and a run that holds a value past the full
+scale is a crest, not a flat top. On the bundled samples the clipped set is unchanged
+(14 channels).
 
 ### The Check and its fallback
 
@@ -247,8 +272,8 @@ catalog magnitude after the Check.
   stations beyond about 187 km; live records end at +150 s, cut beyond about 256 km. For
   Junction the far stations (LIUT, PNSU, HLJ, BSUT, BGU) still match UUSS within 1%, because
   the biggest swing comes early in the window.
-- **WTU, Junction.** Its east–west sensor (EHE) reads about 11 times less than its north–south
-  one (0.019 mm against 0.216 mm), so WTU's value, 2.53, is the lowest. UUSS did not use WTU.
+- **WTU, Junction.** Its east–west sensor (EHE) reads about 15 times less than its north–south
+  one (0.018 mm against 0.270 mm), so WTU's value, 2.57, is the lowest. UUSS did not use WTU.
   E keeps it: the teacher notes use it as a sensor problem to discuss.
 - **How a swing is read (`MIN_REVERSAL`, adopted 2026-11-30, Gus).** A swing runs from one big
   turn to the next: `halfPeakToPeak` first finds every turning point, then keeps only those
@@ -292,6 +317,12 @@ catalog magnitude after the Check.
 - `tests/magnitude.test.js` checks our Wood-Anderson against UUSS's stored amplitudes on every
   horizontal channel of the samples within 250 km (median ratio 1.00), and the small-reversal
   rule on made-up records.
+- `tests/geophone.test.js` checks the geophone model against `lib/response.js`, its cap, that
+  Junction's answer doesn't move, and that the table shows an up-down station's measured
+  swing; `tests/clip-tolerance.test.js`
+  the clip test on clean, jittered and spiked records; `tests/magnitude-page-numbers.test.js`
+  the science page's numbers that come from the samples (Kanosh speeds, the worked example,
+  five-station groups on Junction).
 - `tests/app-list.test.js` checks the prototype tab (see
   [What the tests check](adding-an-app.md#what-the-tests-check)).
 

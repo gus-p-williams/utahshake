@@ -114,7 +114,11 @@ They picked P at 9 of the 10 stations and S at 3; the table lists every station,
 | SUU (Juab stand-in) | Z N E | – | – | – | – | 182.9 km |
 
 With the three stations that have both picks (MTPU, TCRU, WCU) and the app's default
-settings, the best epicenter is about **5.5 km** from the official one. Student answers within
+settings, the best epicenter is about **5.5 km** from the official one. Why not closer? These
+three stations happen to need about 7.4 km per second of S − P, a little less than the app's
+7.66, which suits most Utah quakes best ([Which speeds?](../theory/s-minus-p.md#which-speeds)).
+*Optional extension:* set the S speed to 3.25 km/s (7.39 km per second) and press **Find the
+best epicenter** again: it lands about 1 km from the official one. Student answers within
 about 10 km are good; within 5 km are excellent. After revealing the answer, students can show
 the analysts' picks as dashed lines. The analysts picked WCU's S on a strong-motion channel the
 app does not download, so students pick it on the Z trace, where it is weaker.

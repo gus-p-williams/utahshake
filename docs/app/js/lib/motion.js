@@ -13,6 +13,14 @@
 // - An S wave shakes the ground sideways, across its direction of travel.
 //
 // Directions are azimuths: degrees clockwise from north (east = 90).
+//
+// Known limit: these functions take the records in counts, as they come. A station's three
+// sensors usually turn the same ground motion into the same counts, but not always: in the
+// Junction sample NMU's north sensor gives 5% fewer counts per m/s than its east one (WTU's,
+// 3%; its vertical 7% more than its north). Unequal sensors tilt the horizontal direction
+// a little, at most about 1.4° at NMU and 0.9° at WTU, far less than the scatter of real P
+// waves (typically 14°), so the apps do not correct it. To correct it, divide each record by
+// its channel's sensitivity (fdsn.js channelInfo) before rotateHorizontals.
 
 const RAD = Math.PI / 180;
 

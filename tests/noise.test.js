@@ -100,6 +100,51 @@ test('response: refuses a document with several channels', () => {
   assert.throws(() => parseResponse(two), /one channel/);
 });
 
+// A digital poles-and-zeros stage (science review 2026-12-04, S5): a one-pole high-pass at
+// 0.1 Hz in a 100 samples/s digitizer, zero at z = 1 and pole at z = e^(−2π·0.1/100). Its
+// poles and zeros are z-plane values, so they are read on the unit circle, z = e^(i·2πf/fs).
+// (Checked against ObsPy 1.5.2's evalresp: same curve to 1e-6.)
+const HP_POLE = Math.exp((-2 * Math.PI * 0.1) / 100);
+/** Exact size of that stage at f: |1 − z⁻¹| / |1 − p·z⁻¹| with z = e^(i·2πf/100). */
+const hpGain = (f) => {
+  const w = (2 * Math.PI * f) / 100;
+  return Math.hypot(1 - Math.cos(w), Math.sin(w)) / Math.hypot(1 - HP_POLE * Math.cos(w), HP_POLE * Math.sin(w));
+};
+const digitalXml = ({ decimation = true, channelRate = 100 } = {}) => geophoneXml().replace('<Stage number="2">',
+  `<Stage number="2"><PolesZeros><InputUnits><Name>count</Name></InputUnits><OutputUnits><Name>count</Name></OutputUnits>
+  <PzTransferFunctionType>DIGITAL (Z-TRANSFORM)</PzTransferFunctionType><NormalizationFactor>1</NormalizationFactor><NormalizationFrequency>10</NormalizationFrequency>
+  <Zero number="0"><Real>1</Real><Imaginary>0</Imaginary></Zero>
+  <Pole number="0"><Real>${HP_POLE}</Real><Imaginary>0</Imaginary></Pole></PolesZeros>
+  ${decimation ? '<Decimation><InputSampleRate>100</InputSampleRate><Factor>1</Factor><Offset>0</Offset><Delay>0</Delay><Correction>0</Correction></Decimation>' : ''}
+  <StageGain><Value>1</Value><Frequency>10</Frequency></StageGain></Stage>
+  <Stage number="3">`).replace('<Response>', channelRate ? `<SampleRate>${channelRate}</SampleRate><Response>` : '<Response>');
+
+test('response: a digital (z-transform) stage is read on the unit circle', () => {
+  const plain = parseResponse(geophoneXml());
+  const dig = parseResponse(digitalXml());
+  assert.equal(dig.stages.length, 2);
+  assert.equal(dig.stages[0].digital, false);
+  assert.equal(dig.stages[1].digital, true);
+  assert.equal(dig.stages[1].sampleRate, 100);
+  close(responseAmplitude(dig, 10), 1e9, 1, 'still equals the sensitivity at its frequency');
+  for (const f of [0.01, 0.05, 0.1, 1, 3, 30]) {
+    const want = (responseAmplitude(plain, f) * hpGain(f)) / hpGain(10);
+    close(responseAmplitude(dig, f) / want, 1, 1e-9, `at ${f} Hz`);
+  }
+  // read as if it were analog, the stage would barely change the curve; read right, it takes
+  // 10× off at 0.01 Hz (a tenth of its corner)
+  close(responseAmplitude(dig, 0.01) / responseAmplitude(plain, 0.01), 0.1, 0.002, '10× lower at 0.01 Hz');
+  close(responseAmplitude(dig, 0.1) / responseAmplitude(plain, 0.1), Math.SQRT1_2, 0.002, '√½ at its corner');
+});
+
+test('response: a digital stage without a Decimation block uses the channel\'s sample rate', () => {
+  const withDec = parseResponse(digitalXml());
+  const noDec = parseResponse(digitalXml({ decimation: false }));
+  assert.equal(noDec.stages[1].sampleRate, 100);
+  for (const f of [0.02, 0.1, 5]) close(responseAmplitude(noDec, f) / responseAmplitude(withDec, f), 1, 1e-12, `at ${f} Hz`);
+  assert.throws(() => parseResponse(digitalXml({ decimation: false, channelRate: 0 })), /sample rate/);
+});
+
 test('welchPsd: white noise of variance 1 has a flat PSD of 2/sampleRate', () => {
   const sr = 100;
   const { freqs, psd, segments } = welchPsd(whiteNoise(2 ** 16), sr, 1024);

@@ -74,8 +74,10 @@ A computer does this in a fraction of a second. You can do a coarse version by h
 with a ruler and a compass.
 
 Its **rough uncertainty** is the size of the region where the misfit is no more than about
-1.5 km worse than the best point. That is how much the distances can move if each pick is
-off by 0.2 s.
+1.5 km worse than the best point. That is how much the distances can move if S − P is off by
+0.2 s (each pick off by about 0.14 s). It is a cautious size: in 300 tries with made-up picks at
+the offline sample's three stations, the region held the true epicenter every time when each
+pick was off by about 0.1 s, and 88 times in 100 when each was off by about 0.2 s.
 
 <figure markdown="span">
   ![A blue map, light where the circles fit and dark where they miss badly, around stations WCU, TCRU and MTPU. A light oval valley holds the purple best-fit star and the orange official epicenter, inside a black outline labeled rough uncertainty. An inset zooms in on the valley: open circles mark the 2 km grid, a fine mesh marks the 0.25 km grid around the best coarse point, and a small square marks the 0.05 km grid around the best fit.](img/misfit-map.svg){ loading=lazy }

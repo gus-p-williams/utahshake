@@ -70,8 +70,8 @@ No accounts or logins. Student names are never entered or stored.
 | Phase | Time | What happens |
 | --- | --- | --- |
 | Engage | 5 min | [Build a Wiggle](../app/build-a-wiggle/index.html): add two or three waves with the **Frequency** and **Size** sliders. The bold sum looks messy, but the spectrum below finds each wave again. "A seismogram is a mix of notes too. Which notes does a quake play?" Then play the Junction quake at MTPU once. |
-| Explore | 15 min | Pairs, with headphones, on the Junction quake. (1) At a far station such as TMU (Wasatch Academy) or BGU, drag bands on the spectrogram and find the one where **Quake ÷ noise in this band** is largest. (2) Listen at each **Speed-up** (50×, 100×, 200×, 400×) and record the two sound readouts: what 1 Hz sounds like, and what the sensor's top note becomes. (3) Choose the prediction, then use **Nearest**, **Farthest** and **Compare the nearest and farthest stations**. |
-| Explain | 10 min | Discuss with [Frequencies, fading and sound](../theory/frequencies.md). Speeding a record up by k multiplies every frequency by k. At 400× the sensor's top note (50 Hz, half its 100 samples per second) becomes 20,000 Hz, the top of human hearing: a sensor cannot record notes higher than half its sampling rate. High notes fade first because each back-and-forth turns a little energy into heat, and high notes make more of them on the same trip (PHYS.2.1). All notes also weaken as the wave's energy spreads over a bigger and bigger area. |
+| Explore | 15 min | Pairs, with headphones, on the Junction quake. (1) At a far station such as TMU (Wasatch Academy) or BGU, drag bands on the spectrogram and find the one where **Quake ÷ noise in this band** is largest. (2) Listen at each **Speed-up** (50×, 100×, 200×, 400×) and record the two sound readouts: what 1 Hz sounds like, and what the record's top note becomes. (3) Choose the prediction, then use **Nearest**, **Farthest** and **Compare the nearest and farthest stations**. |
+| Explain | 10 min | Discuss with [Frequencies, fading and sound](../theory/frequencies.md). Speeding a record up by k multiplies every frequency by k. At 400× the record's top note (50 Hz, half its 100 samples per second) becomes 20,000 Hz, the top of human hearing: a record cannot hold notes higher than half its sampling rate, because each cycle needs more than two samples. (Faster shaking would show up as a false, slower note, called aliasing, so the digitizer filters it out before sampling.) High notes fade first because each back-and-forth turns a little energy into heat, and high notes make more of them on the same trip (PHYS.2.1). All notes also weaken as the wave's energy spreads over a bigger and bigger area. |
 | Elaborate | 10–15 min | **Quake or blast?** Open the Leamington quarry blast (station NLU). Choose a prediction and press **Compare the nearest and farthest stations**. Under the result, a "Quake or blast?" box compares the blast with an earthquake of the same size 13 km away, at the same station: high ÷ low notes, and P ÷ S. Press **Open the earthquake in B** and listen to both. Add the clues the catalog gives: the time (blast 5:33 pm on a Monday; quake 8:30 pm on a Friday) and the depth (blast at the surface; quake 2.6 km down). Is it proof? Pairs switch **Station** and press the button again to compare at another station. |
 | Evaluate | 5 min | Exit ticket (below). Optional: **Download my answers (CSV)**. |
 
@@ -112,8 +112,8 @@ notes." SGU and LIUT, measured the same way, show the steady fall in between.
 
 **Quake ÷ noise in this band** (rough values; they depend on the exact band dragged):
 
-- MTPU, 29 km: over 1,000 in any band from 1 to 25 Hz. This close, the quake is huge next to
-  the noise.
+- MTPU, 29 km: about 1,800 to 3,100 in bands from 1 to 15 Hz, falling to about 500 at
+  20–25 Hz. This close, the quake is huge next to the noise.
 - TMU (Wasatch Academy), 146 km: about 190 at 1–5 Hz, 30 at 8–20 Hz, 12 at 15–40 Hz.
 - BGU, 299 km: about 19 at 1–8 Hz, 7 at 8–20 Hz, and barely more than 1 at 15–40 Hz.
 
@@ -121,7 +121,7 @@ So at a far station the quake stands out best in the low notes, roughly 1–8 Hz
 
 **Sound.** The readouts for a 100 samples per second record:
 
-| Speed-up | 1 Hz sounds like | The sensor's top note (50 Hz) becomes |
+| Speed-up | 1 Hz sounds like | The record's top note (50 Hz) becomes |
 | --- | --- | --- |
 | 50× | 50 Hz | 2,500 Hz |
 | 100× | 100 Hz | 5,000 Hz |
@@ -211,9 +211,11 @@ distant quake the **Nearest** and **Farthest** buttons are hidden, and the speed
 - **Other blasts.** The **Utah quakes and blasts** list marks quarry and mine blasts in orange.
   Load one, and a quake of about the same size, and compare their spectrograms at stations at
   similar distances by eye and by ear.
-- **The sampling limit.** Why can't a sensor that takes 100 samples per second record a 60 Hz
-  wave? (It needs at least two samples per back-and-forth, so 50 Hz is its top note.) At 400×
-  that top note lands at 20,000 Hz: the limit made audible.
+- **The sampling limit.** Why can't a record of 100 samples per second hold a 60 Hz wave? (It
+  needs more than two samples per back-and-forth, so 50 Hz is its top note. Sampled 100 times
+  a second, a 60 Hz wave would look just like a 40 Hz one: that is **aliasing**, and it is why
+  the digitizer filters out the fast shaking before it samples.) At 400× that top note lands at
+  20,000 Hz: the limit made audible.
 - **Class data** (CS 9/10.DA.3). From everyone's CSV files, plot the band each pair chose against
   its **Quake ÷ noise** at the same station. Which band works best for a far station, and why?
 

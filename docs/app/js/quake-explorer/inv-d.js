@@ -101,7 +101,7 @@ export function createD(ctx) {
     audio.stop();
     $('d-station').value = key;
     ctx.selectStation(key);
-    $('d-note').textContent = 'Loading half an hour of record…';
+    $('d-note').textContent = 'Loading the record…';
     table = await ctx.travelTimes();
     model = await ctx.modelTimes(item.station);
     const post = Math.min(3600, Math.ceil(surfaceWaveWindow(model.deg).endSec + 300));
@@ -177,6 +177,24 @@ export function createD(ctx) {
     return NaN;
   }
 
+  /**
+   * The surface waves in the reveal. The record stops an hour after the quake, so for quakes
+   * beyond about 97° it ends before they have all arrived: say so rather than name a peak.
+   */
+  function surfaceText(peak, sw) {
+    const recEnd = (st.startMs - ctx.event.timeMs) / 1000 + st.zd.length / st.rate;
+    const span = `${mmss(sw.startSec)} and ${mmss(sw.endSec)}`;
+    if (sw.endSec > recEnd) {
+      return `This record ends at <b>${mmss(recEnd)}</b>, before the slow surface waves have all
+        arrived: at 3.0–4.2 km/s along the surface they reach this station between ${span}.
+        To see them, choose a closer quake.`;
+    }
+    const inside = peak >= sw.startSec && peak <= sw.endSec;
+    return `The biggest slow waves (surface waves) peak at <b>${mmss(peak)}</b>${inside
+      ? `, inside the ${mmss(sw.startSec)}–${mmss(sw.endSec)} window of 3.0–4.2 km/s along the surface.`
+      : `. Waves at 3.0–4.2 km/s along the surface would arrive between ${span}.`}`;
+  }
+
   function reveal() {
     if (!st || !model) return;
     revealed = true;
@@ -203,8 +221,7 @@ export function createD(ctx) {
         ${row(named('P', model.Pphase), picks.P != null ? secOf(picks.P) : null, model.P)}
         ${row(named('S', model.Sphase), picks.S != null ? secOf(picks.S) : null, model.S)}
       </div>
-      <p>The biggest slow waves (surface waves) peak at <b>${mmss(peak)}</b>, inside the
-        ${mmss(sw.startSec)}–${mmss(sw.endSec)} window of 3.0–4.2 km/s along the surface.
+      <p>${surfaceText(peak, sw)}
         ${steps.prediction() === 'surface' ? 'You predicted it: surface waves arrive last.' : 'Surface waves arrive last: they are the slowest.'}</p>
       <p class="hint">Real waves often reach Utah a few seconds later than the model, which
         averages the whole Earth. A good thing to discuss: what could make the rock under

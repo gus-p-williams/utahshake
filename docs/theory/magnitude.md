@@ -74,7 +74,7 @@ in moment magnitude it releases about 32,000 times the energy.
     times on the north–south one); over 25 stations the middle value is about 14 to 15. No
     single station gives exactly 13: each path and site is a little different, so
     seismologists use many stations. If you compare plain ground speed instead of Richter's
-    seismograph, the ratio is only about 10. Small quakes put more of their shaking into high
+    seismograph, the ratio is only about 9. Small quakes put more of their shaking into high
     notes, and Richter's seismograph, which follows how far the ground moves rather than how
     fast, counts high notes less.
 
@@ -91,15 +91,27 @@ times the swing at the same distance is magnitude 4.
 <figure markdown="span">
   ![Three parts. Top: how fast the ground moved at station FOR1, 71 km from the Junction quake, east–west sensor, filtered 1 to 10 Hz as Quake Explorer shows it, from 6 to 40 seconds after the quake; a blue line marks P at 12 seconds, and the wiggles reach about 18 micrometers per second. Middle: the same record as Richter's seismograph would have drawn it, in millimeters; the biggest swing, at 21 seconds, runs from +2.7 to −2.1 mm and is marked with a bracket labeled half of this = 2.39 mm, the biggest swing is the number the magnitude uses. Bottom: a schematic of a Wood-Anderson seismograph: a small mass with a mirror hangs on a taut vertical wire held by two clamps; a lamp shines a beam onto the mirror, and the beam goes on to photographic paper on a turning drum. A note says the mass lags behind and twists the wire, and the spot of light swings about 2,000 times farther than the ground moved.](img/mag-wood-anderson.svg){ loading=lazy }
   <figcaption>Figure 2. Richter's seismograph, and what it would have drawn for the Junction
-  quake at FOR1. The 2.39 mm is what the University of Utah measured too (2.39 mm). Data:
-  University of Utah Seismograph Stations (network UU, doi:10.7914/SN/UU) via EarthScope;
-  their amplitude via USGS ComCat.</figcaption>
+  quake at FOR1. The middle record is worked out by computer, which magnifies quick shaking
+  2,800 times (see below). The 2.39 mm is what the University of Utah measured too (2.39 mm).
+  Data: University of Utah Seismograph Stations (network UU, doi:10.7914/SN/UU) via
+  EarthScope; their amplitude via USGS ComCat.</figcaption>
 </figure>
 
 No seismic network uses a real Wood-Anderson any more. Berkeley ran them from 1928 until
 January 1994 and keeps one on display. Computers take each station's modern record and work
-out what a Wood-Anderson would have drawn. The University of Utah Seismograph Stations (UUSS)
-still use Richter's table for Utah quakes.
+out what a Wood-Anderson would have drawn. They use the magnification Richter quoted, 2,800
+times; careful measurements later showed that the real instruments magnified about 2,080 times
+(the "about 2,000" above). So a swing on this page or in Quake Explorer is about 2,800 times
+the ground's motion (less for slow waves), not 2,000 times. The University of Utah Seismograph
+Stations (UUSS) still use Richter's table for Utah quakes.
+
+??? note "Teachers: why the computer uses 2,800, not 2,080"
+    The University of Utah's computer versions of the seismograph use Richter's 2,800, and so
+    does Quake Explorer, so students' swings match the ones the University of Utah stores
+    (FOR1: 2.39 mm in both). Read with Richter's table, a 2,800 seismograph gives magnitudes
+    about 0.1 too big on average. The University of Utah's station corrections take that out;
+    students have no corrections, which is one reason their middle values run a little high (a
+    few hundredths on average, 0.1 for the Junction quake).
 
 Stations are never all at 100 km, so Richter made a table of how much a swing shrinks with
 distance. To get a magnitude from any station:
@@ -112,7 +124,7 @@ distance. To get a magnitude from any station:
 
 The rule about little wiggles is our reading of how the University of Utah measures: they don't
 publish it, but read this way our swings match the ones they store within 10% on 96 of every
-100 sideways sensors we checked (33 Utah quakes), most of them within 2%.
+100 sideways broadband sensors we checked (33 Utah quakes), most of them within 2%.
 
 | Distance | Add | Distance | Add |
 | -------- | --- | -------- | --- |
@@ -127,9 +139,11 @@ publish it, but read this way our swings match the ones they store within 10% on
 at 75 km, add about 2.85.*
 
 **Worked example: the Junction quake (October 31, 2026, UTC).** The swings below are the ones
-UUSS measured and published (the mean of each station's two sideways sensors). Each magnitude
-is log(swing) plus the number from the nearest row of Richter's table (30, 70, 270 and 110 km).
-The official magnitude is 3.3.
+UUSS measured and published, averaged over each station's two sideways sensors (Figure 2 showed
+FOR1's east–west sensor alone, 2.39 mm; its north–south one swung 1.23 mm). Each magnitude is
+log(swing) plus the number from the nearest row of Richter's table (30, 70, 270 and 110 km).
+The official magnitude is 3.3. Quake Explorer does it the other way round: a magnitude for each
+sensor, then their average. That gives up to about 0.03 less here.
 
 | Station | Distance | Swing (mm) | log + table = magnitude |
 | ------- | -------- | ---------- | ----------------------- |
@@ -138,8 +152,8 @@ The official magnitude is 3.3.
 | HLJ | 269 km | 0.261 | −0.58 + 3.9 = **3.3** |
 | SGU | 114 km | 8.47 | 0.93 + 3.1 = **4.0** |
 
-The swing shrank about 40 times from MTPU to HLJ, yet the three stations agree within 0.2: the
-table did its job. SGU says 4.0, most of a step too big;
+The swing shrank about 40 times from MTPU to HLJ, yet the three stations agree within about
+0.25: the table did its job. SGU says 4.0, most of a step too big;
 [Why stations disagree](#why-stations-and-methods-disagree) explains. The University of Utah's
 official value is 3.3: the average of 30 stations, each with its own correction.
 
@@ -211,7 +225,10 @@ That is why seismologists use many stations. The University of Utah **averages**
 after correcting each one. Without corrections, the **middle value** is safer: a few odd
 stations move an average more than a middle value. With 5 or more good stations, the middle
 value usually lands within about 0.3 of the official value; with 10, nearly always. (Teachers:
-the numbers behind "usually" are in the [teacher notes of investigation E](../apps/quake-explorer.md#e-teachers).)
+the numbers behind "usually" are in the [teacher notes of investigation E](../apps/quake-explorer.md#e-teachers).
+They are averages over 32 quakes. On the Junction quake, E's main example, about 1 group in 4
+that picks 5 stations at random lands more than 0.3 too high: without corrections its stations
+read about 0.1 high in the middle (3.40 against 3.30), and several read much higher.)
 
 Different **methods** also give different numbers, because each measures something slightly
 different. For the 2026 Kanosh quake the University of Utah lists 3.63 from the biggest swings

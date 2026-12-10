@@ -86,17 +86,36 @@ export const CLEAR_S_QUAKE = {
 };
 
 /**
- * Notes on particular stations' records for one quake (a preset's stationNotes),
- * for the stations that are shown, as "STA: note" lines. Investigation A lists
- * them beside the clipped stations.
+ * Known faults in a station's sensors, by date (UTC), for any quake inside the dates (live or
+ * offline): shown in A beside the clipped stations, and in B and C when the station is chosen.
+ * SUU, the Juab stand-in: science review 2026-12-04, S1; Reading a seismogram, "A faulty
+ * channel". The fault was found in records from January 2025 on; nothing is claimed before.
+ */
+export const SENSOR_NOTES = [
+  { sta: 'SUU', fromMs: Date.UTC(2025, 0, 1), toMs: Infinity,
+    text: 'its up-down sensor has recorded low notes (below about 8 Hz) far too weakly since at least ' +
+      "January 2025, so its up-and-down motion and its balance of high and low notes are not the " +
+      "ground's. Its sideways sensors are fine" },
+];
+
+/** The sensor notes for one station at the time of a quake (no "STA:" in front). */
+export function sensorNotes(sta, timeMs) {
+  return SENSOR_NOTES.filter((n) => n.sta === sta && timeMs >= n.fromMs && timeMs < n.toMs).map((n) => n.text);
+}
+
+/**
+ * Notes on particular stations' records for one quake (a preset's stationNotes, and the
+ * sensor notes for the quake's date), for the stations that are shown, as "STA: note" lines.
+ * Investigation A lists them beside the clipped stations.
  * @param {string} eventId
  * @param {string[]} stations station codes on the page
+ * @param {number} [timeMs] the quake's time, for the sensor notes
  * @returns {string[]}
  */
-export function stationNotes(eventId, stations) {
-  const notes = EXPLORER_PRESETS.find((p) => p.id === eventId)?.stationNotes;
-  if (!notes) return [];
-  return [...new Set(stations)].filter((s) => notes[s]).map((s) => `${s}: ${notes[s]}`);
+export function stationNotes(eventId, stations, timeMs) {
+  const notes = EXPLORER_PRESETS.find((p) => p.id === eventId)?.stationNotes ?? {};
+  return [...new Set(stations)].flatMap((s) => [notes[s], ...(Number.isFinite(timeMs) ? sensorNotes(s, timeMs) : [])]
+    .filter(Boolean).map((n) => `${s}: ${n}`));
 }
 
 /** Settings for distant quakes (investigation D). */

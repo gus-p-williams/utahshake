@@ -136,7 +136,7 @@ const stationJson = keep.map((m) => ({
   bazDeg: +azimuthDeg(m.s.lat, m.s.lon, event.lat, event.lon).toFixed(1),
   channels: m.info.map((c) => {
     const t = traces.find((x) => x.sta === m.s.sta && x.cha === c.cha);
-    return { ...c, sampleRate: t?.sampleRate ?? c.sampleRate, clipped: t ? isClipped(t.data) : undefined };
+    return { ...c, sampleRate: t?.sampleRate ?? c.sampleRate, clipped: t ? isClipped(t.data, t.cha) : undefined };
   }),
 }));
 const keptKeys = new Set(keep.map((m) => `${m.s.net}.${m.s.sta}`));

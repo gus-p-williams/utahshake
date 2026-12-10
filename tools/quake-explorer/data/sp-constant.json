@@ -1,0 +1,1707 @@
+{
+ "made": "2026-12-10",
+ "about": "Km of distance per second of S − P (k) from the University of Utah analysts' P and S picks, and how Quake Locator's epicenters change with the speeds that set k (science review 2026-12-04, L6; decision D9). Made by tools/quake-explorer/sp-constant.mjs; see its header for the method.",
+ "source": "USGS ComCat (https://earthquake.usgs.gov/fdsnws/event/1/): locations and the UUSS \"phase-data\" QuakeML (analyst picks). EarthScope FDSN station service: UU station positions. Quakes: tools/quake-explorer/data/magnitude-events.json (training and holdout) plus uu80164656 (D9).",
+ "units": "pairs: [event id, station, epicentral km, hypocentral km (catalog depth), S − P s]; k in km/s; errors in km",
+ "quakes": [
+  {
+   "id": "uu60363602",
+   "set": "training",
+   "cluster": "Magna",
+   "place": "5 km NNE of Magna, Utah",
+   "mag": 5.7,
+   "depthKm": 11.9,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu80131546",
+   "set": "training",
+   "cluster": "Torrey",
+   "place": "29 km ENE of Torrey, Utah",
+   "mag": 3.96,
+   "depthKm": 2.32,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu80137106",
+   "set": "training",
+   "cluster": "Kanosh",
+   "place": "8 km SSW of Kanosh, Utah",
+   "mag": 3.63,
+   "depthKm": 4.07,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu80129556",
+   "set": "training",
+   "cluster": "West Valley City",
+   "place": "4 km NNW of West Valley City, Utah",
+   "mag": 3.52,
+   "depthKm": 9.29,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu80162166",
+   "set": "training",
+   "cluster": "Junction",
+   "place": "8 km NW of Junction, Utah",
+   "mag": 3.3,
+   "depthKm": 3.96,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu80156586",
+   "set": "training",
+   "cluster": "Milford",
+   "place": "16 km NE of Milford, Utah",
+   "mag": 3.13,
+   "depthKm": 3.65,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu80138736",
+   "set": "training",
+   "cluster": "Panguitch",
+   "place": "20 km ENE of Panguitch, Utah",
+   "mag": 3.05,
+   "depthKm": 8.31,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu80158051",
+   "set": "training",
+   "cluster": "Kenilworth",
+   "place": "15 km E of Kenilworth, Utah",
+   "mag": 2.69,
+   "depthKm": 3.21,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu80114836",
+   "set": "training",
+   "cluster": "Mount Pleasant",
+   "place": "7 km ENE of Mount Pleasant, Utah",
+   "mag": 2.46,
+   "depthKm": 1.39,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu80130416",
+   "set": "training",
+   "cluster": "Fayette",
+   "place": "15 km NW of Fayette, Utah",
+   "mag": 2.43,
+   "depthKm": 7.23,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu80120191",
+   "set": "training",
+   "cluster": "Leamington",
+   "place": "17 km E of Leamington, Utah",
+   "mag": 2.11,
+   "depthKm": 2.59,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu80161881",
+   "set": "training",
+   "cluster": "Leamington",
+   "place": "4 km ENE of Leamington, Utah",
+   "mag": 2.11,
+   "depthKm": -2,
+   "type": "quarry blast"
+  },
+  {
+   "id": "uu80137056",
+   "set": "training",
+   "cluster": "Kanosh",
+   "place": "8 km SSW of Kanosh, Utah",
+   "mag": 3.26,
+   "depthKm": 6.78,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu80137836",
+   "set": "training",
+   "cluster": "Kanosh",
+   "place": "8 km SSW of Kanosh, Utah",
+   "mag": 3.22,
+   "depthKm": 7.64,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu80136966",
+   "set": "training",
+   "cluster": "Kanosh",
+   "place": "7 km SSW of Kanosh, Utah",
+   "mag": 3.2,
+   "depthKm": 4.13,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu80136971",
+   "set": "training",
+   "cluster": "Kanosh",
+   "place": "9 km SSW of Kanosh, Utah",
+   "mag": 2.59,
+   "depthKm": 7.42,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu80137331",
+   "set": "training",
+   "cluster": "Kanosh",
+   "place": "10 km SSW of Kanosh, Utah",
+   "mag": 2.58,
+   "depthKm": 9.21,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu80137126",
+   "set": "training",
+   "cluster": "Kanosh",
+   "place": "10 km SSW of Kanosh, Utah",
+   "mag": 2.52,
+   "depthKm": 8.12,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu80137201",
+   "set": "training",
+   "cluster": "Kanosh",
+   "place": "9 km SSW of Kanosh, Utah",
+   "mag": 2.5,
+   "depthKm": 7.42,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu80163521",
+   "set": "training",
+   "cluster": "Milford",
+   "place": "13 km NE of Milford, Utah",
+   "mag": 3.12,
+   "depthKm": 3.5,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu80165416",
+   "set": "training",
+   "cluster": "Milford",
+   "place": "15 km NNE of Milford, Utah",
+   "mag": 2.78,
+   "depthKm": 3.46,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu80163431",
+   "set": "training",
+   "cluster": "Milford",
+   "place": "14 km NE of Milford, Utah",
+   "mag": 2.71,
+   "depthKm": 5.23,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu80162171",
+   "set": "training",
+   "cluster": "Junction",
+   "place": "8 km NW of Junction, Utah",
+   "mag": 2.97,
+   "depthKm": 8.74,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu80068651",
+   "set": "holdout",
+   "cluster": "uu80068651",
+   "place": "16 km SW of Thatcher, Utah",
+   "mag": 4.37,
+   "depthKm": 6.97,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu80127041",
+   "set": "holdout",
+   "cluster": "uu80127041",
+   "place": "17 km WSW of Garden, Utah",
+   "mag": 2.94,
+   "depthKm": 6.82,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu80117176",
+   "set": "holdout",
+   "cluster": "uu80117176",
+   "place": "10 km W of Maeser, Utah",
+   "mag": 4.13,
+   "depthKm": 68.34,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu60555582",
+   "set": "holdout",
+   "cluster": "uu60555582",
+   "place": "13 km SSE of Kanarraville, Utah",
+   "mag": 3.86,
+   "depthKm": 11.43,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu80136961",
+   "set": "holdout",
+   "cluster": "uu80136961",
+   "place": "1 km W of Kanarraville, Utah",
+   "mag": 2.99,
+   "depthKm": 2.2,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu80059666",
+   "set": "holdout",
+   "cluster": "uu80059666",
+   "place": "23 km SE of Elmo, Utah",
+   "mag": 2.7,
+   "depthKm": 9.58,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu60490147",
+   "set": "holdout",
+   "cluster": "uu60490147",
+   "place": "15 km SSE of Sunnyside, Utah",
+   "mag": 2.69,
+   "depthKm": -3.31,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu60500212",
+   "set": "holdout",
+   "cluster": "uu60500212",
+   "place": "37 km ENE of Thompson Springs, Utah",
+   "mag": 3.76,
+   "depthKm": 6.81,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu80140161",
+   "set": "holdout",
+   "cluster": "uu80140161",
+   "place": "8 km W of Bennington, Idaho",
+   "mag": 3.81,
+   "depthKm": 1.39,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu60525337",
+   "set": "holdout",
+   "cluster": "uu60525337",
+   "place": "17 km NNW of Taylor, Wyoming",
+   "mag": 2.97,
+   "depthKm": 10.25,
+   "type": "earthquake"
+  },
+  {
+   "id": "uu80164656",
+   "set": "D9",
+   "cluster": "Enterprise",
+   "place": "12 km NE of Enterprise, Utah",
+   "mag": 3.41,
+   "depthKm": 12.07,
+   "type": "earthquake"
+  }
+ ],
+ "pairs": [
+  [
+   "uu60363602",
+   "NOQ",
+   11.51,
+   16.56,
+   2.36
+  ],
+  [
+   "uu80131546",
+   "HMU",
+   55.65,
+   55.7,
+   7.21
+  ],
+  [
+   "uu80131546",
+   "CVRU",
+   62.81,
+   62.86,
+   7.8
+  ],
+  [
+   "uu80131546",
+   "WPUT",
+   75,
+   75.03,
+   9.78
+  ],
+  [
+   "uu80131546",
+   "MMU",
+   24.92,
+   25.02,
+   3.33
+  ],
+  [
+   "uu80137106",
+   "TCRU",
+   12.84,
+   13.47,
+   2.16
+  ],
+  [
+   "uu80137106",
+   "NMU",
+   40.55,
+   40.75,
+   5.64
+  ],
+  [
+   "uu80137106",
+   "WCU",
+   42.12,
+   42.31,
+   5.75
+  ],
+  [
+   "uu80129556",
+   "NOQ",
+   11.23,
+   14.58,
+   1.7
+  ],
+  [
+   "uu80129556",
+   "MHD",
+   20.31,
+   22.34,
+   2.96
+  ],
+  [
+   "uu80129556",
+   "CTU",
+   23.56,
+   25.32,
+   3.15
+  ],
+  [
+   "uu80129556",
+   "FPU",
+   37.18,
+   38.32,
+   5.21
+  ],
+  [
+   "uu80162166",
+   "MTPU",
+   29.09,
+   29.36,
+   4.14
+  ],
+  [
+   "uu80162166",
+   "TCRU",
+   38.12,
+   38.32,
+   5.07
+  ],
+  [
+   "uu80162166",
+   "WCU",
+   77.02,
+   77.12,
+   10.4
+  ],
+  [
+   "uu80156586",
+   "FORK2",
+   0.46,
+   3.68,
+   0.54
+  ],
+  [
+   "uu80156586",
+   "FORK3",
+   1.55,
+   3.96,
+   0.61
+  ],
+  [
+   "uu80156586",
+   "FSB3",
+   1.64,
+   4,
+   0.65
+  ],
+  [
+   "uu80156586",
+   "FORK",
+   1.83,
+   4.08,
+   0.6
+  ],
+  [
+   "uu80156586",
+   "FOR2",
+   3.18,
+   4.84,
+   0.71
+  ],
+  [
+   "uu80156586",
+   "NMU",
+   4.31,
+   5.65,
+   0.71
+  ],
+  [
+   "uu80156586",
+   "FORU",
+   6.99,
+   7.89,
+   0.97
+  ],
+  [
+   "uu80156586",
+   "FOR5",
+   7.31,
+   8.17,
+   1.11
+  ],
+  [
+   "uu80156586",
+   "FOR6",
+   10.12,
+   10.75,
+   1.61
+  ],
+  [
+   "uu80156586",
+   "FOR8",
+   15.61,
+   16.03,
+   2.4
+  ],
+  [
+   "uu80156586",
+   "FOR1",
+   23.39,
+   23.68,
+   3.16
+  ],
+  [
+   "uu80156586",
+   "TCRU",
+   40.73,
+   40.89,
+   5.51
+  ],
+  [
+   "uu80156586",
+   "MTPU",
+   81.61,
+   81.69,
+   10.39
+  ],
+  [
+   "uu80138736",
+   "MTPU",
+   14.94,
+   17.09,
+   2.83
+  ],
+  [
+   "uu80138736",
+   "BTU",
+   35.3,
+   36.27,
+   5.1
+  ],
+  [
+   "uu80158051",
+   "BCW",
+   10.56,
+   11.03,
+   2.61
+  ],
+  [
+   "uu80158051",
+   "SRU",
+   67.26,
+   67.34,
+   8.22
+  ],
+  [
+   "uu80114836",
+   "TMU",
+   32.78,
+   32.81,
+   5.32
+  ],
+  [
+   "uu80114836",
+   "BRPU",
+   55.25,
+   55.27,
+   7.1
+  ],
+  [
+   "uu80114836",
+   "EMU",
+   55.38,
+   55.39,
+   7.29
+  ],
+  [
+   "uu80114836",
+   "WPUT",
+   62.8,
+   62.82,
+   8.7
+  ],
+  [
+   "uu80114836",
+   "LIUT",
+   91.28,
+   91.29,
+   11.32
+  ],
+  [
+   "uu80114836",
+   "PNSU",
+   96.92,
+   96.93,
+   12.02
+  ],
+  [
+   "uu80130416",
+   "ECUT",
+   23.02,
+   24.12,
+   4.19
+  ],
+  [
+   "uu80130416",
+   "FLU",
+   18.31,
+   19.69,
+   3.33
+  ],
+  [
+   "uu80130416",
+   "LEVU",
+   23.24,
+   24.34,
+   3.67
+  ],
+  [
+   "uu80130416",
+   "TMU",
+   65.37,
+   65.77,
+   8.29
+  ],
+  [
+   "uu80120191",
+   "LEVU",
+   23.08,
+   23.22,
+   3.53
+  ],
+  [
+   "uu80120191",
+   "NLU",
+   46.48,
+   46.55,
+   5.97
+  ],
+  [
+   "uu80120191",
+   "SGU",
+   54.41,
+   54.47,
+   7.4
+  ],
+  [
+   "uu80161881",
+   "NLU",
+   47.23,
+   47.23,
+   6.68
+  ],
+  [
+   "uu80137056",
+   "TCRU",
+   13.56,
+   15.16,
+   2.22
+  ],
+  [
+   "uu80137056",
+   "FOR5",
+   38.28,
+   38.88,
+   5.02
+  ],
+  [
+   "uu80137056",
+   "FOR6",
+   38.77,
+   39.36,
+   5.61
+  ],
+  [
+   "uu80137056",
+   "ECUT",
+   56.81,
+   57.21,
+   8.28
+  ],
+  [
+   "uu80137836",
+   "TCRU",
+   12.97,
+   15.05,
+   1.91
+  ],
+  [
+   "uu80137836",
+   "FOR6",
+   38.15,
+   38.91,
+   5.23
+  ],
+  [
+   "uu80137836",
+   "NMU",
+   40.49,
+   41.21,
+   5.28
+  ],
+  [
+   "uu80136966",
+   "TCRU",
+   13.94,
+   14.54,
+   2.21
+  ],
+  [
+   "uu80136966",
+   "FOR6",
+   38.83,
+   39.05,
+   5.33
+  ],
+  [
+   "uu80136966",
+   "FOR1",
+   67.89,
+   68.02,
+   8.43
+  ],
+  [
+   "uu80136971",
+   "TCRU",
+   12.48,
+   14.52,
+   2.24
+  ],
+  [
+   "uu80136971",
+   "FOR1",
+   66.22,
+   66.63,
+   8.57
+  ],
+  [
+   "uu80137331",
+   "TCRU",
+   11.86,
+   15.01,
+   2.05
+  ],
+  [
+   "uu80137331",
+   "NMU",
+   39.34,
+   40.4,
+   5.16
+  ],
+  [
+   "uu80137331",
+   "MTPU",
+   78.94,
+   79.47,
+   9.86
+  ],
+  [
+   "uu80137126",
+   "TCRU",
+   11.63,
+   14.19,
+   2.08
+  ],
+  [
+   "uu80137126",
+   "ECUT",
+   59.4,
+   59.95,
+   7.39
+  ],
+  [
+   "uu80137201",
+   "TCRU",
+   12.44,
+   14.49,
+   2.21
+  ],
+  [
+   "uu80137201",
+   "NMU",
+   40.26,
+   40.94,
+   5.21
+  ],
+  [
+   "uu80137201",
+   "ECUT",
+   57.9,
+   58.37,
+   8.35
+  ],
+  [
+   "uu80163521",
+   "FOR5",
+   10.76,
+   11.31,
+   1.52
+  ],
+  [
+   "uu80163521",
+   "FSB1",
+   0.81,
+   3.59,
+   0.88
+  ],
+  [
+   "uu80163521",
+   "FORK",
+   2.66,
+   4.39,
+   0.82
+  ],
+  [
+   "uu80163521",
+   "FOR2",
+   2.72,
+   4.43,
+   0.85
+  ],
+  [
+   "uu80163521",
+   "FORK2",
+   3.55,
+   4.99,
+   0.88
+  ],
+  [
+   "uu80163521",
+   "FOR7",
+   7.4,
+   8.19,
+   1.24
+  ],
+  [
+   "uu80163521",
+   "FOR1",
+   21.15,
+   21.44,
+   2.87
+  ],
+  [
+   "uu80163521",
+   "TCRU",
+   41.6,
+   41.75,
+   5.43
+  ],
+  [
+   "uu80165416",
+   "FORK2",
+   2.62,
+   4.34,
+   0.73
+  ],
+  [
+   "uu80165416",
+   "FORK",
+   3.92,
+   5.23,
+   0.81
+  ],
+  [
+   "uu80165416",
+   "FSB1",
+   4.72,
+   5.85,
+   0.99
+  ],
+  [
+   "uu80165416",
+   "FOR2",
+   5.33,
+   6.36,
+   0.92
+  ],
+  [
+   "uu80165416",
+   "NMU",
+   6.67,
+   7.51,
+   1.07
+  ],
+  [
+   "uu80165416",
+   "FOR5",
+   8.57,
+   9.25,
+   1.3
+  ],
+  [
+   "uu80165416",
+   "FOR6",
+   12.49,
+   12.96,
+   1.94
+  ],
+  [
+   "uu80165416",
+   "FOR8",
+   13.22,
+   13.67,
+   2.05
+  ],
+  [
+   "uu80165416",
+   "FOR1",
+   21.99,
+   22.26,
+   2.95
+  ],
+  [
+   "uu80165416",
+   "TCRU",
+   42.93,
+   43.07,
+   5.8
+  ],
+  [
+   "uu80163431",
+   "FOR2",
+   1.81,
+   5.53,
+   0.84
+  ],
+  [
+   "uu80163431",
+   "FORK",
+   1.48,
+   5.43,
+   0.81
+  ],
+  [
+   "uu80163431",
+   "FORK2",
+   2.48,
+   5.79,
+   0.89
+  ],
+  [
+   "uu80163431",
+   "FSB4",
+   7.89,
+   9.47,
+   1.5
+  ],
+  [
+   "uu80163431",
+   "FOR6",
+   9.04,
+   10.44,
+   1.56
+  ],
+  [
+   "uu80163431",
+   "FOR5",
+   9.58,
+   10.92,
+   1.52
+  ],
+  [
+   "uu80163431",
+   "FSB1",
+   0.4,
+   5.24,
+   0.86
+  ],
+  [
+   "uu80163431",
+   "FOR8",
+   16.84,
+   17.63,
+   2.33
+  ],
+  [
+   "uu80163431",
+   "FOR1",
+   22.09,
+   22.7,
+   2.99
+  ],
+  [
+   "uu80163431",
+   "TCRU",
+   40.9,
+   41.23,
+   5.54
+  ],
+  [
+   "uu80162171",
+   "MTPU",
+   29.38,
+   30.65,
+   4.17
+  ],
+  [
+   "uu80162171",
+   "TCRU",
+   37.81,
+   38.81,
+   5.13
+  ],
+  [
+   "uu80162171",
+   "NMU",
+   54.48,
+   55.17,
+   6.89
+  ],
+  [
+   "uu80068651",
+   "LTU",
+   14.31,
+   15.91,
+   2.32
+  ],
+  [
+   "uu80068651",
+   "SPU",
+   30.17,
+   30.96,
+   4.28
+  ],
+  [
+   "uu80068651",
+   "MLI",
+   55.4,
+   55.83,
+   6.6
+  ],
+  [
+   "uu80127041",
+   "HDUT",
+   15.45,
+   16.89,
+   2.48
+  ],
+  [
+   "uu80127041",
+   "BEID",
+   35.83,
+   36.47,
+   5.03
+  ],
+  [
+   "uu60555582",
+   "LCMT",
+   48.1,
+   49.44,
+   5.73
+  ],
+  [
+   "uu60555582",
+   "ZNPU",
+   8.55,
+   14.27,
+   1.84
+  ],
+  [
+   "uu60555582",
+   "SZCU",
+   18.29,
+   21.57,
+   2.61
+  ],
+  [
+   "uu60555582",
+   "CCUT",
+   25.16,
+   27.64,
+   3.7
+  ],
+  [
+   "uu60555582",
+   "KNB",
+   53.24,
+   54.45,
+   6.62
+  ],
+  [
+   "uu60555582",
+   "VRUT",
+   65.21,
+   66.2,
+   8.2
+  ],
+  [
+   "uu80136961",
+   "SZCU",
+   12.11,
+   12.31,
+   1.84
+  ],
+  [
+   "uu80136961",
+   "CCUT",
+   14.1,
+   14.27,
+   2.26
+  ],
+  [
+   "uu80136961",
+   "ZNPU",
+   21.3,
+   21.42,
+   3.01
+  ],
+  [
+   "uu80136961",
+   "VRUT",
+   58.24,
+   58.28,
+   7.21
+  ],
+  [
+   "uu80136961",
+   "LCMT",
+   58.54,
+   58.59,
+   6.87
+  ],
+  [
+   "uu80059666",
+   "SRU",
+   17.93,
+   20.33,
+   2.66
+  ],
+  [
+   "uu80059666",
+   "BRPU",
+   26.51,
+   28.19,
+   3.5
+  ],
+  [
+   "uu80059666",
+   "LIUT",
+   29.48,
+   31,
+   3.93
+  ],
+  [
+   "uu80059666",
+   "PNSU",
+   50.62,
+   51.51,
+   6.29
+  ],
+  [
+   "uu80059666",
+   "TMU",
+   52.8,
+   53.66,
+   6.6
+  ],
+  [
+   "uu80059666",
+   "CVRU",
+   62.7,
+   63.43,
+   7.84
+  ],
+  [
+   "uu80059666",
+   "EMU",
+   64.19,
+   64.9,
+   7.68
+  ],
+  [
+   "uu80059666",
+   "WPUT",
+   72.05,
+   72.69,
+   8.86
+  ],
+  [
+   "uu80140161",
+   "BEID",
+   42.58,
+   42.6,
+   6.07
+  ],
+  [
+   "uu80140161",
+   "PCCW",
+   55.92,
+   55.94,
+   7.85
+  ],
+  [
+   "uu60525337",
+   "PCCW",
+   21.55,
+   23.87,
+   3.55
+  ],
+  [
+   "uu80164656",
+   "TCU",
+   21.62,
+   24.76,
+   3.96
+  ],
+  [
+   "uu80164656",
+   "FPU",
+   24.04,
+   26.9,
+   3.48
+  ],
+  [
+   "uu80164656",
+   "HDUT",
+   69,
+   70.05,
+   8.85
+  ],
+  [
+   "uu80164656",
+   "MOUT",
+   19.42,
+   22.86,
+   2.94
+  ],
+  [
+   "uu80164656",
+   "MCU",
+   32.49,
+   34.66,
+   4.72
+  ],
+  [
+   "uu80164656",
+   "NAI",
+   52.27,
+   53.65,
+   6.66
+  ],
+  [
+   "uu80164656",
+   "CTU",
+   55.88,
+   57.16,
+   7.41
+  ],
+  [
+   "uu80164656",
+   "NOQ",
+   71.66,
+   72.67,
+   9.21
+  ],
+  [
+   "uu80164656",
+   "SNUT",
+   79.71,
+   80.62,
+   9.84
+  ]
+ ],
+ "fits": [
+  {
+   "label": "all quakes, 0-220 km",
+   "n": 132,
+   "k": 7.7,
+   "rmsKm": 2.81
+  },
+  {
+   "label": "training, 0-220 km",
+   "n": 96,
+   "k": 7.58,
+   "rmsKm": 2.62
+  },
+  {
+   "label": "holdout, 0-220 km",
+   "n": 27,
+   "k": 7.95,
+   "rmsKm": 2.93
+  },
+  {
+   "label": "all quakes, 0-20 km",
+   "n": 53,
+   "k": 6.78,
+   "rmsKm": 1.55
+  },
+  {
+   "label": "all quakes, 20-50 km",
+   "n": 43,
+   "k": 7.38,
+   "rmsKm": 2.37
+  },
+  {
+   "label": "all quakes, 50-100 km",
+   "n": 36,
+   "k": 7.88,
+   "rmsKm": 3.15
+  },
+  {
+   "label": "all quakes, 20-80 km (D9's range)",
+   "n": 76,
+   "k": 7.71,
+   "rmsKm": 3.11
+  }
+ ],
+ "perQuakeK": [
+  [
+   "uu80131546",
+   "training",
+   4,
+   7.78
+  ],
+  [
+   "uu80137106",
+   "training",
+   3,
+   7.22
+  ],
+  [
+   "uu80129556",
+   "training",
+   4,
+   7.6
+  ],
+  [
+   "uu80162166",
+   "training",
+   3,
+   7.4
+  ],
+  [
+   "uu80156586",
+   "training",
+   13,
+   7.68
+  ],
+  [
+   "uu80138736",
+   "training",
+   2,
+   6.86
+  ],
+  [
+   "uu80158051",
+   "training",
+   2,
+   7.83
+  ],
+  [
+   "uu80114836",
+   "training",
+   6,
+   7.74
+  ],
+  [
+   "uu80130416",
+   "training",
+   4,
+   7.23
+  ],
+  [
+   "uu80120191",
+   "training",
+   3,
+   7.42
+  ],
+  [
+   "uu80137056",
+   "training",
+   4,
+   7.09
+  ],
+  [
+   "uu80137836",
+   "training",
+   3,
+   7.64
+  ],
+  [
+   "uu80136966",
+   "training",
+   3,
+   7.8
+  ],
+  [
+   "uu80136971",
+   "training",
+   2,
+   7.69
+  ],
+  [
+   "uu80137331",
+   "training",
+   3,
+   7.99
+  ],
+  [
+   "uu80137126",
+   "training",
+   2,
+   8.02
+  ],
+  [
+   "uu80137201",
+   "training",
+   3,
+   7.2
+  ],
+  [
+   "uu80163521",
+   "training",
+   8,
+   7.42
+  ],
+  [
+   "uu80165416",
+   "training",
+   10,
+   7.26
+  ],
+  [
+   "uu80163431",
+   "training",
+   10,
+   7.34
+  ],
+  [
+   "uu80162171",
+   "training",
+   3,
+   7.75
+  ],
+  [
+   "uu80068651",
+   "holdout",
+   3,
+   8
+  ],
+  [
+   "uu80127041",
+   "holdout",
+   2,
+   7.16
+  ],
+  [
+   "uu60555582",
+   "holdout",
+   6,
+   8.17
+  ],
+  [
+   "uu80136961",
+   "holdout",
+   5,
+   8.07
+  ],
+  [
+   "uu80059666",
+   "holdout",
+   8,
+   8.18
+  ],
+  [
+   "uu80140161",
+   "holdout",
+   2,
+   7.09
+  ],
+  [
+   "uu80164656",
+   "D9",
+   9,
+   7.86
+  ]
+ ],
+ "quakeMedianK": 7.66,
+ "options": [
+  {
+   "option": "5.8/3.3",
+   "k": "7.66",
+   "offline (3 st.)": "5.5",
+   "Junction": "5.5 (3)",
+   "Kanosh M3.3": "1.1 (4)",
+   "Enterprise": "3.2 (7)",
+   "median, all": "2.2",
+   "90%, all": "5.5",
+   "median, holdout": "3.0",
+   "quakes": 22
+  },
+  {
+   "option": "5.8/3.27",
+   "k": "7.50",
+   "offline (3 st.)": "2.5",
+   "Junction": "2.5 (3)",
+   "Kanosh M3.3": "1.1 (4)",
+   "Enterprise": "3.6 (7)",
+   "median, all": "2.4",
+   "90%, all": "5.6",
+   "median, holdout": "3.8",
+   "quakes": 22
+  },
+  {
+   "option": "5.8/3.25",
+   "k": "7.39",
+   "offline (3 st.)": "1.1",
+   "Junction": "1.1 (3)",
+   "Kanosh M3.3": "1.5 (4)",
+   "Enterprise": "3.9 (7)",
+   "median, all": "2.4",
+   "90%, all": "6.1",
+   "median, holdout": "4.2",
+   "quakes": 22
+  },
+  {
+   "option": "6/3.5",
+   "k": "8.40",
+   "offline (3 st.)": "17.3",
+   "Junction": "17.3 (3)",
+   "Kanosh M3.3": "23.2 (4)",
+   "Enterprise": "1.3 (7)",
+   "median, all": "4.2",
+   "90%, all": "23.6",
+   "median, holdout": "2.5",
+   "quakes": 22
+  }
+ ],
+ "perQuakeError": [
+  {
+   "id": "uu80131546",
+   "n": 4,
+   "now": 0.89,
+   "7.5": 1.36,
+   "7.4": 1.63,
+   "textbook": 1.5
+  },
+  {
+   "id": "uu80137106",
+   "n": 3,
+   "now": 1.68,
+   "7.5": 1.27,
+   "7.4": 0.97,
+   "textbook": 23.56
+  },
+  {
+   "id": "uu80129556",
+   "n": 4,
+   "now": 1.6,
+   "7.5": 1.31,
+   "7.4": 1.22,
+   "textbook": 3.87
+  },
+  {
+   "id": "uu80162166",
+   "n": 3,
+   "now": 5.51,
+   "7.5": 2.5,
+   "7.4": 1.11,
+   "textbook": 17.26
+  },
+  {
+   "id": "uu80156586",
+   "n": 5,
+   "now": 1.03,
+   "7.5": 1.02,
+   "7.4": 1.08,
+   "textbook": 1.83
+  },
+  {
+   "id": "uu80114836",
+   "n": 6,
+   "now": 5.21,
+   "7.5": 5.63,
+   "7.4": 6.18,
+   "textbook": 9.36
+  },
+  {
+   "id": "uu80130416",
+   "n": 4,
+   "now": 5.93,
+   "7.5": 6.07,
+   "7.4": 6.13,
+   "textbook": 5.49
+  },
+  {
+   "id": "uu80120191",
+   "n": 3,
+   "now": 2.37,
+   "7.5": 1.89,
+   "7.4": 2.03,
+   "textbook": 46.2
+  },
+  {
+   "id": "uu80137056",
+   "n": 4,
+   "now": 1.13,
+   "7.5": 1.11,
+   "7.4": 1.45,
+   "textbook": 23.21
+  },
+  {
+   "id": "uu80137836",
+   "n": 3,
+   "now": 0.58,
+   "7.5": 0.97,
+   "7.4": 1.44,
+   "textbook": 4.39
+  },
+  {
+   "id": "uu80136966",
+   "n": 3,
+   "now": 28.72,
+   "7.5": 28.6,
+   "7.4": 28.52,
+   "textbook": 28.83
+  },
+  {
+   "id": "uu80137331",
+   "n": 3,
+   "now": 1.76,
+   "7.5": 3,
+   "7.4": 3.93,
+   "textbook": 4.06
+  },
+  {
+   "id": "uu80137201",
+   "n": 3,
+   "now": 4.61,
+   "7.5": 4.5,
+   "7.4": 4.4,
+   "textbook": 23.09
+  },
+  {
+   "id": "uu80163521",
+   "n": 5,
+   "now": 0.27,
+   "7.5": 0.14,
+   "7.4": 0.15,
+   "textbook": 1.52
+  },
+  {
+   "id": "uu80165416",
+   "n": 5,
+   "now": 2.11,
+   "7.5": 2.11,
+   "7.4": 2.13,
+   "textbook": 2.59
+  },
+  {
+   "id": "uu80163431",
+   "n": 4,
+   "now": 1.08,
+   "7.5": 1.08,
+   "7.4": 1.08,
+   "textbook": 1.1
+  },
+  {
+   "id": "uu80162171",
+   "n": 3,
+   "now": 3.61,
+   "7.5": 4.78,
+   "7.4": 5.32,
+   "textbook": 7.82
+  },
+  {
+   "id": "uu80068651",
+   "n": 3,
+   "now": 3.82,
+   "7.5": 3.83,
+   "7.4": 3.91,
+   "textbook": 5.7
+  },
+  {
+   "id": "uu60555582",
+   "n": 6,
+   "now": 2.66,
+   "7.5": 3.71,
+   "7.4": 4.4,
+   "textbook": 3.77
+  },
+  {
+   "id": "uu80136961",
+   "n": 5,
+   "now": 3.44,
+   "7.5": 4.25,
+   "7.4": 4.81,
+   "textbook": 1.23
+  },
+  {
+   "id": "uu80059666",
+   "n": 6,
+   "now": 1.91,
+   "7.5": 2.38,
+   "7.4": 2.63,
+   "textbook": 0.6
+  },
+  {
+   "id": "uu80164656",
+   "n": 7,
+   "now": 3.23,
+   "7.5": 3.62,
+   "7.4": 3.87,
+   "textbook": 1.31
+  }
+ ],
+ "offlineSample": {
+  "id": "uu80162166",
+  "stations": [
+   [
+    "WCU",
+    10.4
+   ],
+   [
+    "MTPU",
+    4.14
+   ],
+   [
+    "TCRU",
+    5.07
+   ]
+  ]
+ }
+}

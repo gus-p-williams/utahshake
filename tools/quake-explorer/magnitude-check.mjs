@@ -13,10 +13,12 @@
 // (UU, HH?/EH?/BH?, one station per 12.5 km band out to 300 km, analyst-picked stations first,
 // the school stand-ins added; 300 km for every quake, Magna included). Then all three components
 // of those stations (the record section itself loads only the vertical), -10 s to +150 s around
-// the origin. Counts -> m/s with lib/units.js toVelocity; isFlat and isClipped (lib/signal.js)
-// on the raw counts. All the magnitude math is docs/app/js/lib/magnitude.js, the module
-// students' investigation E runs: Wood-Anderson (0.8 s, damping 0.8, x 2,800), half the biggest
-// peak-to-peak swing in swingWindow(), Richter's 1958 table (every row), the gates in
+// the origin. Counts -> m/s with lib/units.js toVelocity, and for short-period (EH) channels a
+// 1 Hz geophone divided out (geophoneModel; science review 2026-12-04, M2); isFlat and
+// isClipped (lib/signal.js, with its 16-bit tolerance, review M3) on the raw counts. All the
+// magnitude math is docs/app/js/lib/magnitude.js, the module students' investigation E runs:
+// Wood-Anderson (0.8 s, damping 0.8, x 2,800), half the biggest peak-to-peak swing in
+// swingWindow(), Richter's 1958 table (every row), the gates in
 // STATION_RULE (10-300 km; clipped; more than 0.5% of samples missing; noise: the quake's
 // biggest wiggle at least STATION_RULE.minSnr = 2 times the biggest one before P),
 // stationValue (both horizontals must pass; their mean), eventML. For a quake of catalog
@@ -51,7 +53,7 @@ import { app, root, parseArgs, table, networkRequests } from './node-setup.mjs';
 const { EarthScopeUSGSSource } = await app('data/earthscope-usgs.js');
 const { selectRecordSection } = await app('lib/stations.js');
 const { picksByStation, pickRanks } = await app('lib/fdsn.js');
-const { toVelocity } = await app('lib/units.js');
+const { toVelocity, geophoneModel } = await app('lib/units.js');
 const { isFlat, isClipped } = await app('lib/signal.js');
 const { QUAKE_EXPLORER, SCHOOLS } = await app('quake-explorer/config.js');
 const MAG = await app('lib/magnitude.js');
@@ -127,12 +129,13 @@ function measureOne(tr, info, distKm, event, bigQuake) {
   for (let i = 0; i < raw.length; i++) if (Number.isNaN(raw[i])) nan++;
   if (nan === raw.length) return { gate: 'nodata' };
   if (isFlat(raw)) return { gate: 'flat' };
-  const clipped = isClipped(raw);
+  const clipped = isClipped(raw, info.cha);
   if (!clipped && nan > GAP_FRACTION * raw.length) return { gate: 'gap' };
   const v = toVelocity(raw, info);
   if (!v) return { gate: clipped ? 'clipped' : 'units' };
   const startSec = (tr.startMs - event.timeMs) / 1000;
-  const m = measureChannel({ velocity: v.data, sampleRate: tr.sampleRate, startSec, distKm, clipped });
+  const sensor = geophoneModel({ ...info, net: tr.net }); // UU short-period (EH) channels: the geophone divided out, as in E
+  const m = measureChannel({ velocity: v.data, sampleRate: tr.sampleRate, startSec, distKm, clipped, sensor });
   const out = { gate: m.gate };
   if (m.ml != null) out.ml = m.ml;
   if (m.j != null) out.tPeak = startSec + m.j / tr.sampleRate;

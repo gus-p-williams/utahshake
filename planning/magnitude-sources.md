@@ -582,7 +582,8 @@ left as they are.
   WTU, so its station value, 2.53, is the lowest of the
   19; the teacher notes present it as a sensor problem to discuss. Either the sensor or its
   sensitivity in the station metadata is off; not checked further. UUSS's phase-data has no
-  amplitude or duration for WTU at all for this quake.
+  amplitude or duration for WTU at all for this quake. Since the geophone is divided out
+  (2026-12-10, section below): 0.018 mm against 0.270 mm, about 15 times; WTU 2.57.
 - **(c) Two more channels that don't reproduce UUSS (Magna).** CVRU's east–west sensor (HHE)
   reads low against UUSS for two quakes, Kenilworth (0.53) and Magna (0.79), while its
   north–south one matches (1.05 for Magna): probably a gain difference on that channel, on
@@ -594,3 +595,60 @@ left as they are.
   are skipped (finding (a)), Magna's CVRU HHE reads 0.81 and its HHN 1.22 (the rule joins a
   small reversal there that UUSS's reading evidently doesn't); PNSU HHN stays 1.43. These two,
   CVRU HHN and PNSU HHN, are the "two others" the test allows.
+
+## Science review fixes (session D17-science-fixes, 2026-12-10)
+
+Sources behind the fixes to the science review's magnitude findings
+(`planning/science-review-2026-12-04.md`, M1–M4 and N1–N6): the magnification note and its
+teacher note on "How big was it?" (`docs/theory/magnitude.md`), the sensor correction for
+short-period (EH) channels (`lib/units.js` `geophoneModel`/`geophoneGain`, used by
+`lib/magnitude.js` `woodAnderson`), and the clip test (`lib/signal.js` `flatTopInfo`).
+Accessed 2026-12-10.
+
+- **Uhrhammer and Collins (1990)** (entry above), re-read 2026-12-10, pp. 702–704, from the
+  same link (<https://ncedc.org/ftp/outgoing/peggy/ML/Uhrhammer_Collins_1990.pdf>). Read: full,
+  pp. 702–704. Supports the page's new sentence and teacher note (review M1): the abstract,
+  "the static magnification … is 2080 ± 60, and not 2800 as often reported"; p. 702, 2,800
+  as the maker's value (period 0.8 s, damping 0.8); p. 703, the measured 2,080 ± 60 on four
+  instruments; p. 704, assuming 2,800 overestimates ML "by an average of 0.13 ML units".
+  The teacher note's "about 0.1 on average" is Bormann and Dewey (2012, p. 15; entry above),
+  who say the real offset depends on frequency. That UUSS and Quake Explorer use 2,800 is our
+  own check (FOR1's east–west swing for Junction, 2.39 mm in both; Figure 2).
+- **UU short-period sensors' responses**: EarthScope FDSN `station` service at
+  `level=response`, e.g.
+  <https://service.earthscope.org/fdsnws/station/1/query?net=UU&sta=WTU&cha=EHN&level=response&starttime=2026-10-31T04:44:00&format=xml>,
+  for the EH channels Quake Explorer E reads in the bundled samples at each quake's time: NMU,
+  SUU and WTU (EHN, EHE; Junction), SUU (EHN, EHE), FLU, LEVU and WCU (EHZ; both Leamington
+  samples), and the up-down sensors WCU, DBD, ELU, BCE and HEB. Read: full (machine). Supports
+  the comment in `lib/units.js` and the model's defaults (review M2):
+    - the sensors are Geotech S-13 (1 Hz; WTU 1.25 Hz), Geotech 18300 (FLU) and Mark Products
+      L-4C (LEVU), each a moving-coil geophone that reads ground speed truly only above its
+      natural frequency;
+    - on the digital stations (SUU, BCE, WCU) the response is that geophone alone (1 Hz,
+      damping 0.707, sensitivity given at 5 Hz): against 5 Hz it reads 3% low at 2 Hz, 9% at
+      1.5 Hz, 16% at 1.25 Hz and 29% at 1 Hz (also the review's check);
+    - the stations on older analog links (NMU, WTU, HEB, DBD, ELU) add a 0.11 Hz high-pass and a
+      low-pass near 10–12 Hz: against 5 Hz, 0.81 at 1 Hz, 1.10 at 2 and 3 Hz, 0.85 at 7 Hz,
+      0.54 at 10 Hz, 0.07 at 15 Hz. WTU's geophone is 1.25 Hz with damping 0.8.
+  - What we did with it: E (and `magnitude-check.mjs`) divide each EH record by a 1 Hz (or the
+    sensor's stated frequency), damping 0.707 geophone before the Wood-Anderson, boosting no
+    frequency more than 2 times. The analog links' low-pass is not modeled: on those stations
+    the full response and the geophone model differ by up to about 0.05 in magnitude. Every
+    number that moved is in the D17 report to M1 (Junction's middle value 3.40 is unchanged;
+    WTU 2.53 → 2.57, its north–south to east–west ratio about 11 → about 15; the mean 3.45 →
+    3.46; held-out quakes within 0.3 with 10 stations, 97% → 94%).
+  - A finding, not followed up: in the magnitude check, UU's EH sideways sensors read on
+    average about 0.16 lower against UUSS than its HH (broadband) ones, with or without the
+    correction; the geophone's shape does not explain it (older gains or sites, perhaps).
+- **Numbers on the page from our own runs** (no outside source; guarded by
+  `tests/magnitude-page-numbers.test.js`): the Kanosh pair's peak ground speeds at MMU, 8.8
+  times on the east–west sensor (9.7 north–south), against 13.5 on the Wood-Anderson (review
+  N1); the worked example's range of station values, 0.26 (N2), and the per-sensor average
+  lower by up to 0.03 (N3); and for Junction, groups of 5 of the 19 stations picked at random
+  (all 11,628 groups): 23.7% land more than 0.3 above ML 3.30 and none below (M4). The noise
+  gate's trial counts in `lib/magnitude.js` (white noise 0 of 300 at every distance, smoothed
+  noise 4 of 300 at 15 km, N6) come from the review's check 7, rerun on the fixed code.
+- **The clip test** (review M3) needs no outside source: a 16-bit digitizer's full scale is
+  32,767 counts up and 32,768 down. `tests/clip-tolerance.test.js` checks it on made-up clipped
+  records (clean, with 0–7 counts of jitter inside the limit, with single samples past it) and
+  on every bundled sample, whose clipped stations do not change.

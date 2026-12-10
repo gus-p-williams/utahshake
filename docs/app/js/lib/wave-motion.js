@@ -9,7 +9,8 @@
 //
 // The pulse is a Ricker wavelet ("Mexican hat"): one big swing with a smaller swing the
 // other way on each side, about one and a half cycles. It is cut off at REACH widths from
-// its peak (where it is below one millionth), so the rock ahead of it is exactly at rest.
+// its peak (where it is about 3.5 millionths of the peak, far too small to draw), so the
+// rock ahead of it is exactly at rest.
 //
 // Pure functions: no browser APIs, so they run in node tests too.
 

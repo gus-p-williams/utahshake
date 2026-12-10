@@ -10,7 +10,9 @@
 //      reference curves (noise-models.js).
 //   3. Average over one octave around each of a fixed set of frequencies (8 per octave) and
 //      write it in decibels: 10·log10(power). Every 10 dB is 10× the power, about 3.2× the
-//      size of the shaking; 20 dB is 10× the size.
+//      size of the shaking; 20 dB is 10× the size. We average the power itself; ObsPy's PPSD
+//      averages the dB values instead (see octaveAverage), so ours can read a little higher
+//      where the spectrum is steep.
 // A PPSD counts, for each frequency, how many hours fell in each 1 dB bin: the dark band is
 // the station's usual level, the faint top is the rare noisy hours (storms, quakes, work).
 // Pure functions; NaN marks a missing sample.
@@ -84,6 +86,17 @@ export function octaveFreqs(fMin, fMax, perOctave = 8) {
 /**
  * Average of `values` (power, not dB) over `width` octaves centered on each frequency in
  * `centers` (from fc / 2^(width/2) to fc · 2^(width/2)). NaN where no value falls inside.
+ *
+ * Power, not dB: ObsPy's PPSD (1.5, spectral_estimation.py) turns each spectrum into dB first
+ * and then averages the dB values. A power average is never lower. The two agree on a flat,
+ * smooth spectrum; where the spectrum climbs or falls steeply across the octave they part:
+ * about 0.9 dB apart for a slope of 10 dB per octave, 3 dB for 20 dB per octave (as on the
+ * slow side of the ocean hum, 0.03–0.05 Hz). Averaging the dB of noisy estimates also reads
+ * a little low (about 0.2 dB for spectra averaged from 10 pieces). This does not explain the
+ * small gap between our hourly spectra and EarthScope MUSTANG's noise-psd: for TMU HHZ,
+ * 2026-01-15 09:30–10:30 UTC, our power averages sit a median 0.3 dB above MUSTANG's, dB
+ * averages of the same spectrum 1.4 dB below, and ObsPy's PPSD 2.1 dB below. (Science
+ * review 2026-12-04, S6.)
  * @param {ArrayLike<number>} freqs
  * @param {ArrayLike<number>} values
  * @param {number[]} centers

@@ -124,7 +124,7 @@ if (added !== keep.length * 2) throw new Error(`expected ${keep.length * 2} new 
 for (const { st, s, ch } of keep) {
   const info = channelInfo(s, ch).slice(1).map((c) => {
     const t = traceOf(st.sta, c.cha);
-    return { ...c, sampleRate: t?.sampleRate ?? c.sampleRate, clipped: t ? isClipped(t.data) : undefined };
+    return { ...c, sampleRate: t?.sampleRate ?? c.sampleRate, clipped: t ? isClipped(t.data, t.cha) : undefined };
   });
   st.channels = [st.channels[0], ...info];
 }

@@ -89,7 +89,7 @@ export function createE(ctx) {
       <p><b>Part 2 · This quake, many stations.</b> The app marked the biggest swing at each
       station. Check a few stations: click a bigger swing to move a mark. Then drag the red curve,
       Richter's distance table, up or down until it runs through the middle of the dots. Its
-      height at 100 km is the magnitude.</p>`,
+      height at 100 km gives the magnitude: M = 3 + log(swing).</p>`,
     why: `<p>Shaking fades with distance
       (<a href="../../theory/frequencies/#why-waves-get-weaker-with-distance" target="_blank" rel="noopener">Frequencies, fading and sound ↗</a>).
       Richter's curve says by how much, so every station can tell the size: log(swing) plus the
@@ -243,7 +243,7 @@ export function createE(ctx) {
       const moved = st.channels.some((c) => c.moved);
       return `<tr data-key="${esc(st.key)}"${st.role === 'school' ? ' class="school"' : ''}>
         <td>${esc(ctx.label(st.sta))}${st.vertical ? ' <span class="hint">(up-down, +0.21)</span>' : ''}${moved ? ' <span class="hint">(your mark)</span>' : ''}</td>
-        <td>${Math.round(st.distKm)} km</td><td>${fmtMm(st.swingMm)}</td><td>${f2(st.ml)}</td>
+        <td>${Math.round(st.distKm)} km</td><td>${fmtMm(st.measuredMm)}</td><td>${f2(st.ml)}</td>
         ${showU ? `<td>${u ? `${f2(u.ml)}${u.weighted ? '' : '*'}` : '–'}</td>` : ''}</tr>`;
     }).join('');
     tb.querySelectorAll('tr').forEach((tr) => tr.addEventListener('click', () => select(tr.dataset.key)));
@@ -424,7 +424,7 @@ export function createE(ctx) {
         rows.push(['mean of the stations', f2(s.mean), '', '']);
       }
       for (const st of s.used) {
-        const notes = [`${st.distKm.toFixed(1)} km`, `swing ${fmtMm(st.swingMm)} mm`];
+        const notes = [`${st.distKm.toFixed(1)} km`, `swing ${fmtMm(st.measuredMm)} mm`];
         if (st.vertical) notes.push(`up-down sensor, +${VERTICAL_CORRECTION}`);
         if (st.channels.some((c) => c.moved)) notes.push('your mark');
         rows.push([`station ${st.sta}`, f2(st.ml), '', notes.join('; ')]);
