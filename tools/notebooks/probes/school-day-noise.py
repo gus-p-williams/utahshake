@@ -19,11 +19,11 @@ _lo_diff = _spec["Monday 1 pm"][1][_low] - _spec["Monday 2 am"][1][_low]
 _p, _db = get_nlnm()                                  # periods from longest to shortest
 _sel = (_f >= 0.7) & (_f <= 5)
 _above = _spec["Monday 2 am"][1][_sel] - np.interp(np.log10(_f[_sel]), np.log10(1 / _p), _db)
+_r = np.abs(ch.response.get_evalresp_response_for_frequencies(np.array([5.0, 10.0, 15.0]), output="VEL"))   # at exactly 5, 10, 15 Hz
 _values = {
     "live": client is not None, "n_hours": int(np.sum(np.isfinite(level))),
     "sensor": ch.sensor.description if ch.sensor else "", "elevation": float(sta_info.elevation),
-    "resp10": float(resp[np.argmin(np.abs(freqs - 10))] / resp[np.argmin(np.abs(freqs - 5))]),
-    "resp15": float(resp[np.argmin(np.abs(freqs - 15))] / resp[np.argmin(np.abs(freqs - 5))]),
+    "resp10": float(_r[1] / _r[0]), "resp15": float(_r[2] / _r[0]),
     "level_2am": _lv["Monday 2 am"], "level_1pm": _lv["Monday 1 pm"], "quiet": float(quiet),
     "night_max": float(np.nanmax(_night)), "night_max_up": _math.ceil(10 * float(np.nanmax(_night))) / 10,
     "weekday_peak": float(np.nanmax(np.nanmedian(level[:5], axis=0) / quiet)),

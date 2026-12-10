@@ -4,7 +4,7 @@ A Python notebook about the 2020 Magna earthquake: how many small quakes come fo
 how fast aftershocks die away, and whether students can forecast tomorrow. It runs in the
 browser, with no account and nothing to install. It is a prototype, being tested.
 
-[Open in your browser](../lab/notebooks/index.html?path=aftershock-lab.ipynb){ .md-button .md-button--primary } [Open in Colab](https://colab.research.google.com/github/gus-p-williams/utahshake/blob/main/docs/notebooks/aftershock-lab.ipynb){ .md-button } [Download the notebook](../notebooks/aftershock-lab.ipynb){ .md-button download="aftershock-lab.ipynb" }
+[Open in your browser](../lab/notebooks/index.html?path=aftershock-lab.ipynb){ .md-button .md-button--primary } [Open in Colab](https://colab.research.google.com/github/gus-p-williams/utahshake/blob/notebooks-v1/docs/notebooks/aftershock-lab.ipynb){ .md-button } [Download the notebook](../notebooks/aftershock-lab.ipynb){ .md-button download="aftershock-lab.ipynb" }
 
 The first time, Python takes up to a minute to load in the browser.
 
@@ -36,7 +36,7 @@ it gives with the saved copy of the catalog.
 ### 1. Get the list of quakes
 
 The notebook asks the USGS for every quake within 20 km of the main quake, from a week before
-it to the end of 2020: 2,533 quakes. If the school's network blocks the USGS, it uses a copy
+it to December 31, 2020: 2,533 quakes. If the school's network blocks the USGS, it uses a copy
 saved with the notebook and says so. None came in the week before: there was no warning.
 
 <figure markdown="span">
@@ -56,7 +56,7 @@ need a list that is complete above some magnitude, the **magnitude of completene
 notebook leaves out the first day, finds the most common magnitude (0.5) and adds 0.2: Mc = 0.7.
 
 <figure markdown="span">
-  [![A bar chart of how many quakes there were at each magnitude after the first day, on a log scale. The bars rise from magnitude minus 0.6 to a peak at 0.5, then fall steadily to magnitude 4.2. A red dashed line marks Mc = 0.7.](img/al-completeness.png){ loading=lazy }](img/al-completeness.png)
+  [![A bar chart of how many quakes there were at each magnitude after the first day, on a log scale. The bars rise from magnitude minus 0.6 to a peak at 0.5, then fall, unevenly at first, to magnitude 4.2. A red dashed line marks Mc = 0.7.](img/al-completeness.png){ loading=lazy }](img/al-completeness.png)
   <figcaption>Figure 2. Below the most common magnitude the network starts to miss quakes, so
   the bars fall off to the left.</figcaption>
 </figure>
@@ -65,7 +65,7 @@ notebook leaves out the first day, finds the most common magnitude (0.5) and add
 
 Above *Mc*, the number of quakes falls by the same factor for each step up in magnitude (the
 Gutenberg–Richter law). Its slope is ***b***. A short formula gives the most likely *b* from
-the average magnitude: **b = 0.86 ± 0.03**, from 920 quakes.
+the average magnitude: **b = 0.86 ± 0.03**, from 935 quakes.
 
 <figure markdown="span">
   [![The number of quakes of each magnitude or more, on a log scale, against magnitude from 0.7 to 4.2: the dots fall along a straight red line labeled Gutenberg–Richter, b = 0.86, from about 900 quakes at magnitude 0.7 to 2 at magnitude 4.2.](img/al-b-value.png){ loading=lazy }](img/al-b-value.png)
@@ -73,46 +73,56 @@ the average magnitude: **b = 0.86 ± 0.03**, from 920 quakes.
 </figure>
 
 **Try this 2, does the answer depend on my choices?** For any *Mc* from 0.7 to 1.5, *b* stays
-between 0.84 and 0.90. With the first day kept it drops to about 0.68, because the missed small
-quakes make the line too flat.
+between 0.84 and 0.93. With the first day kept it drops to about 0.69, because the missed small
+quakes make the line too flat. With only the *ml* magnitudes, b = 0.91 ± 0.06: mixing *md* and
+*ml* hardly matters.
 
 ### 4. How fast does it calm down? Omori's law
 
 The rate of aftershocks falls as *K* / (*t* + *c*)<sup>*p*</sup>. The notebook tries many pairs
 of *p* and *c* (a grid search, like Quake Locator's search for the epicenter) and keeps the
 pair that makes the real list of times most likely. From the first 90 days:
-**p = 1.10**, c = 0.126 days (about 3 hours), K = 237 per day.
+**p = 1.09**, c = 0.126 days (about 3 hours), K = 238 per day (*K* is the rate when *t* + *c* = 1
+day).
 
 <figure markdown="span">
-  [![Two plots. Left, quakes per day against days after the main quake, both on log scales: the dots stay near 1,000 to 2,000 per day for the first few hours, then fall along a red curve labeled Omori, p = 1.10, c = 0.126 d, to about 2 per day at 90 days. Right, a likelihood map of c against p: a bright tilted streak around p = 1.1 and c = 0.1 day, with a cyan cross at the best pair.](img/al-omori.png){ loading=lazy }](img/al-omori.png)
+  [![Two plots. Left, quakes per day against days after the main quake, both on log scales: the dots stay near 1,000 to 2,000 per day for the first few hours, then fall along a red curve labeled Omori, p = 1.09, c = 0.126 d, to about 2 per day at 90 days. Right, a likelihood map of c against p: a bright tilted streak around p = 1.1 and c = 0.1 day, with a cyan cross at the best pair.](img/al-omori.png){ loading=lazy }](img/al-omori.png)
   <figcaption>Figure 4. Left: Omori's law fitted to the first 90 days. Right: how well each pair
   of p and c fits; the bright streak shows that many pairs fit almost as well.</figcaption>
 </figure>
 
-**Try this 3, early or late?** From only the first 10 days, p = 1.27. Early in a sequence, when
-people most want a forecast, the fit is least sure.
+**Try this 3, early or late?** From only the first 10 days, p = 1.30. Early in a sequence, when
+people most want a forecast, the fit is least sure. With only the quakes of M2.0 or more, c drops
+to 0.016 days and p = 1.17, close to the 1.18 a USGS study found for Magna: most of *c* came from
+the small quakes the network missed in the first hours.
 
 ### 5. Forecast tomorrow, then score it
 
 For each day from 1 to 30, the notebook fits Omori's law to the quakes before that day only,
 forecasts the next day's count with a 90% range, and checks what happened. The real count fell
-inside the range on **23 of 30 days**. The average miss was 5.6 quakes, against 25.0 for the
-lazy forecast "tomorrow will be like today".
+inside the range on **23 of 30 days**, and every miss was above it: the forecasts add up to 512
+quakes, and 635 happened. The average miss was 5.5 quakes, against 25.2 for the lazy forecast
+"tomorrow will be like today". Most of the lazy forecast's misses came on day 1, when it missed
+by 479; without day 1 the averages are 5.7 against 9.6.
 
 <figure markdown="span">
-  [![Quakes of magnitude 0.7 or more each day, on a log scale, for days 1 to 30. A blue stepped line, the forecast, falls from about 125 on day 1 to about 5 by day 25, inside a shaded 90 percent range. Black dots show what happened: most sit inside the range, but on days 27 and 29 they jump well above it.](img/al-forecast.png){ loading=lazy }](img/al-forecast.png)
+  [![Quakes of magnitude 0.7 or more each day, on a log scale, for days 1 to 30. A blue stepped line, the forecast, falls from about 125 on day 1 to about 5 by day 25, inside a shaded 90 percent range. Black dots show what happened: 23 of the 30 sit inside the range, and the other seven are all above it, on days 27 and 29 well above.](img/al-forecast.png){ loading=lazy }](img/al-forecast.png)
   <figcaption>Figure 5. Next-day forecasts, each made with only the data before that day.</figcaption>
 </figure>
 
-**Try this 4, how good is the forecaster?** 23 of 30 is fewer than 9 days in 10. The range
-assumes each quake happens independently of the others, but aftershocks have their own
-aftershocks: on days 27 and 29 an M4.2 set off a burst.
+**Try this 4, how good is the forecaster?** A correct 90% range would hold about 28 of the 30
+days. The forecasts were too low for two reasons. The range assumes each quake happens
+independently of the others, but aftershocks have their own aftershocks: on days 27 and 29 an
+M4.2 set off a burst. And the fits made in the first days fall off too fast: on day 1, *p* comes
+out 1.76, near the top of the grid. Starting the fits 6 hours after the main quake
+(`FIT_START = 0.25`) gives 24 of 30 days.
 
 ### 6. "Will there be a big one?"
 
-The same model gives the chance of an M4 or bigger in the next week: 33% on day 1, 12% on day 7,
-and 5% on days 21 and 28. An M4.2 still came in each of those last two weeks. A small chance
-is not zero.
+The same model gives the chance of an M4 or bigger in the next week: 34% on day 1, 12% on day 7,
+and 5% on days 21 and 28. An M4.2 still came in each of those last two weeks. If the model were
+right, that would happen only about once in 400 tries: more likely its chances were too low, as
+its daily forecasts were.
 
 ### 7. What students hand in
 
@@ -129,6 +139,8 @@ The "Try this" boxes and the notebook's last section suggest these settings:
 | `RADIUS_KM` | How far from the main quake to count quakes | 10 or 30 km |
 | `SKIP_DAYS` | How much of the start to leave out when finding *Mc* and *b* | 0.5 or 3 days |
 | `FIT_END` | How many days Omori's law is fitted to | 10, then 280 |
+| `FIT_MC` | The smallest magnitude in the Omori fit | 2.0 |
+| `FIT_START` | Where the forecasts' fits start | 0.25 days (6 hours) |
 | `FORECAST_DAYS` | Which days to forecast and score | `range(30, 91)`, a quieter stretch |
 | The main quake's time, size and place | Another Utah sequence (needs the live USGS list) | |
 
@@ -143,29 +155,34 @@ Each choice is stated in the notebook, with its reason:
   first hours.
 - **One magnitude scale:** the list mixes *md* (from how long the shaking lasts), *ml* and three
   *mw*. The notebook treats them as one scale, as the catalog does: the University of Utah
-  calibrates its *md* to agree with *ml* on average.
+  calibrates its *md* to agree with *ml* on average. Small quakes are mostly *md* and bigger ones
+  *ml*; *b* from the *ml* quakes alone agrees within its uncertainty. The *md* of the quakes in
+  the first two minutes are probably too big (measured inside the main quake's shaking).
 - **The b-value:** the maximum-likelihood formula from the average magnitude, with half a
-  rounding step (0.05) taken off *Mc* because magnitudes are rounded to 0.1; uncertainty
-  *b*/√N.
+  rounding step (0.05) taken off *Mc* because the notebook rounds the magnitudes to 0.1 (the
+  catalog gives most of them to two decimals); uncertainty *b*/√N.
 - **Omori's law:** fitted by maximum likelihood to the quakes' times themselves, by a grid
   search over *p* (0.5 to 1.8) and *c* (0.0001 to 3 days), not to the binned rates in the plot.
-- **The forecast range:** a 90% range from the Poisson distribution, which assumes independent
-  quakes. It is too narrow for a clustered sequence, and Try this 4 makes that the lesson. The
-  USGS's own forecast ranges are wider.
+- **The forecasts:** each fitted to the quakes from the main quake up to that day
+  (`FIT_START = 0`), with a 90% range from the Poisson distribution, which assumes independent
+  quakes. The range is too narrow for a clustered sequence, and the first days' fits fall off
+  too fast, so the misses are all above it; Try this 4 makes that the lesson. The USGS's own
+  forecast ranges are wider.
 
 ## Running it
 
 - **In your browser** (the first button): JupyterLite runs Python inside the browser. Nothing
   to install, no account, and nothing is sent to us. The first visit downloads about 30 MB, most
   of it Python itself; the next visit is quicker. A student's changes stay in that browser only,
-  and a managed Chromebook may clear them, so answers go on paper. It needs a current Chrome,
+  and a managed Chromebook may clear them, so answers go on paper. A changed copy also stays in
+  place when we update the notebook on the site. It needs a current Chrome,
   Edge, Firefox (not a private window) or Safari 16.4 or later.
 - **In Google Colab:** needs a Google account. For school accounts, Colab is off unless the
   district turns it on, and students under 18 need parental consent first. Colab may warn that
   the notebook was not written by Google; choose **Run anyway**.
 - **On a computer with Python:** download the notebook and run it with numpy and matplotlib.
   It finds its saved copy of the catalog online, or beside it in a `data` folder. You can also
-  read it on [GitHub](https://github.com/gus-p-williams/utahshake/blob/main/docs/notebooks/aftershock-lab.ipynb).
+  read it on [GitHub](https://github.com/gus-p-williams/utahshake/blob/notebooks-v1/docs/notebooks/aftershock-lab.ipynb).
 
 ## For teachers { #for-teachers }
 
@@ -186,8 +203,11 @@ Until the notebook has an activity card:
 
 ## What to test and send
 
-**Test:** open it in your browser on a Chromebook or laptop, on a school network if you can. How
-long until the first cell runs? Run every cell (**Run → Run All Cells**). Do all the plots
+**Test:** open it in your browser on a Chromebook or laptop, on a school network if you can.
+JupyterLite keeps your changed copy in the browser, and it hides any newer version we put on the
+site, so start each test with a fresh copy: clear this site's data first (in Chrome, the icon to
+the left of the address, then **Site settings**, then **Delete data**; this also clears picks
+saved by the other apps here). How long until the first cell runs? Run every cell (**Run → Run All Cells**). Do all the plots
 appear? Then try one Try this box. If you have a Google account, try **Open in Colab** too.
 
 **Send:** an email to Gus: the device and network, how long Python took to load, anything that

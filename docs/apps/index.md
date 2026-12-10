@@ -228,7 +228,7 @@ device until you send them.
     *Prototype. Real data. A Python notebook that needs Colab or Binder.* A week of shaking
     near Heber City, in real units: when does the working day start?
 
-    [Open in Colab](https://colab.research.google.com/github/gus-p-williams/utahshake/blob/main/docs/notebooks/school-day-noise.ipynb){ .md-button .md-button--primary aria-label="Open Find the school day in the noise in Colab" } [Guide](school-day-noise.md){ .md-button aria-label="Find the school day in the noise guide" }
+    [Open in Colab](https://colab.research.google.com/github/gus-p-williams/utahshake/blob/notebooks-v1/docs/notebooks/school-day-noise.ipynb){ .md-button .md-button--primary aria-label="Open Find the school day in the noise in Colab" } [Guide](school-day-noise.md){ .md-button aria-label="Find the school day in the noise guide" }
 
     ??? app-more "More, and what to test<span class='app-sr'> on Find the school day in the noise</span>"
 

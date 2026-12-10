@@ -67,7 +67,8 @@ test('nothing in the notebooks, their data or tools points at Raspberry Shake se
   const files = [...filesUnder(NB_DIR), ...filesUnder('tools/notebooks'), ...filesUnder('binder')]
     .filter((f) => !/\.(mseed|png)$/.test(f));
   for (const f of files) {
-    assert.doesNotMatch(read(f), /raspberryshake/i, `${f} mentions raspberryshake (constraint 1: never their servers)`);
+    // raspberryshake.org (FDSN, StationView) and raspishake.org (their CAPS/SeedLink servers)
+    assert.doesNotMatch(read(f), /raspberryshake|raspishake/i, `${f} mentions a Raspberry Shake server (constraint 1: never their servers)`);
   }
 });
 
@@ -117,7 +118,7 @@ test('the notebooks in JupyterLite need nothing that the browser cannot run', ()
 
 test('saved-copy addresses name files that are in docs/notebooks/data/', () => {
   const SITE = 'https://gus-p-williams.github.io/utahshake/';
-  const RAW = /^https:\/\/raw\.githubusercontent\.com\/gus-p-williams\/utahshake\/(main|notebooks-v1)\/docs\//;
+  const RAW = /^https:\/\/raw\.githubusercontent\.com\/gus-p-williams\/utahshake\/(main|notebooks-v\d+)\/docs\//;
   for (const f of NOTEBOOKS) {
     const code = cellsOf(f, 'code').map(src).join('\n');
     const urls = [...code.matchAll(/"(https:\/\/(?:gus-p-williams\.github\.io|raw\.githubusercontent\.com)\/[^"]+)"/g)].map((m) => m[1]);
@@ -173,6 +174,17 @@ test('versions are pinned, and Binder matches the notebooks', () => {
       assert.equal(`python-${m[1]}`, py, `${wf} uses Python ${m[1]}, but binder/runtime.txt says ${py}`);
     }
   }
+  // CI's constraints file holds the same pins (docs/developers/notebooks.md#updating-the-pins)
+  const CON = 'tools/notebooks/constraints-ci.txt';
+  const norm = (n) => n.toLowerCase().replace(/[-_.]+/g, '-');
+  const con = Object.fromEntries(Object.entries(pinMap(CON)).map(([n, v]) => [norm(n), v]));
+  for (const file of [`${NB_DIR}/requirements.txt`, 'tools/notebooks/requirements-ci.txt']) {
+    for (const [n, v] of Object.entries(pinMap(file))) {
+      assert.equal(con[norm(n)], v, `${CON} has ${n} ${con[norm(n)] ?? 'missing'}, but ${file} pins ${v}: remake it with uv pip compile`);
+    }
+  }
+  assert.match(read(CON), new RegExp(`--python-version ${py.replace('python-', '').replace('.', '\\.')}\\b`),
+    `${CON} was not made for ${py}`);
 });
 
 test("expected.json's key numbers appear on the hub pages and in the notebooks", () => {
@@ -216,14 +228,15 @@ test('links into JupyterLite open a notebook that it carries', () => {
   assert.match(read('docs/lab/notebooks/index.html'), /uhsn-lite-placeholder/);
 });
 
-test('Colab, Binder and GitHub links name files that exist', () => {
-  const REF = '(main|notebooks-v1)';
+test('Colab, Binder and GitHub links name files that exist, and notebooks open on one tag', () => {
+  const REF = '(main|notebooks-v\\d+)';
   const kinds = [
     ['Colab', new RegExp(`^https://colab\\.research\\.google\\.com/github/gus-p-williams/utahshake/blob/${REF}/(.+)$`)],
     ['Binder', new RegExp(`^https://mybinder\\.org/v2/gh/gus-p-williams/utahshake/${REF}\\?urlpath=lab/tree/(.+)$`)],
     ['GitHub', new RegExp(`^https://github\\.com/gus-p-williams/utahshake/blob/${REF}/(.+)$`)],
   ];
   let seen = 0;
+  const tags = new Set();
   for (const { file, l } of siteLinks()) {
     for (const [kind, re] of kinds) {
       if (!l.includes(kind === 'Colab' ? 'colab.research' : kind === 'Binder' ? 'mybinder.org' : 'github.com/gus-p-williams/utahshake/blob')) continue;
@@ -231,10 +244,16 @@ test('Colab, Binder and GitHub links name files that exist', () => {
       assert.ok(m, `${file}: ${kind} link ${l} is not in the expected form (docs/developers/notebooks.md#links)`);
       const target = decodeURIComponent(m[2].split(/[?#]/)[0]);
       assert.ok(fs.existsSync(at(target)), `${file}: ${kind} link names ${target}, which does not exist`);
+      if (target.startsWith('docs/notebooks/') || kind === 'Binder') {
+        // a tag, so that the hub page's numbers match the notebook that opens (#links)
+        assert.match(m[1], /^notebooks-v\d+$/, `${file}: ${kind} link to ${target} should name the tag notebooks-vN, not ${m[1]}`);
+        tags.add(m[1]);
+      }
       seen++;
     }
   }
   assert.ok(seen >= 4, `only ${seen} Colab/Binder/GitHub links found`);
+  assert.ok(tags.size <= 1, `notebook links name different tags (${[...tags].join(', ')}): use the newest everywhere`);
 });
 
 test('each hub page has the run buttons its notebook needs', () => {

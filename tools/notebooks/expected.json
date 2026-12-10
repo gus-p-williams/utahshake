@@ -74,21 +74,22 @@
    },
    {
     "template": "from {n_b} quakes",
-    "text": "from 920 quakes",
+    "text": "from 935 quakes",
     "in": [
      "page"
     ]
    },
    {
     "template": "between {b_min:.2f} and {b_max:.2f}",
-    "text": "between 0.84 and 0.90",
+    "text": "between 0.84 and 0.93",
     "in": [
-     "page"
+     "page",
+     "notebook"
     ]
    },
    {
     "template": "drops to about {b_kept:.2f}",
-    "text": "drops to about 0.68",
+    "text": "drops to about 0.69",
     "in": [
      "page"
     ]
@@ -102,7 +103,7 @@
    },
    {
     "template": "p = {p:.2f}",
-    "text": "p = 1.10",
+    "text": "p = 1.09",
     "in": [
      "page"
     ]
@@ -116,14 +117,14 @@
    },
    {
     "template": "K = {K:.0f} per day",
-    "text": "K = 237 per day",
+    "text": "K = 238 per day",
     "in": [
      "page"
     ]
    },
    {
     "template": "first 10 days, p = {p10:.2f}",
-    "text": "first 10 days, p = 1.27",
+    "text": "first 10 days, p = 1.30",
     "in": [
      "page"
     ]
@@ -151,7 +152,7 @@
    },
    {
     "template": "average miss was {miss:.1f} quakes, against {miss_lazy:.1f}",
-    "text": "average miss was 5.6 quakes, against 25.0",
+    "text": "average miss was 5.5 quakes, against 25.2",
     "in": [
      "page"
     ]
@@ -165,7 +166,7 @@
    },
    {
     "template": "{m4_d1:.0f}% on day 1, {m4_d7:.0f}% on day 7, and {m4_d21:.0f}% on days 21 and 28",
-    "text": "33% on day 1, 12% on day 7, and 5% on days 21 and 28",
+    "text": "34% on day 1, 12% on day 7, and 5% on days 21 and 28",
     "in": [
      "page"
     ]
@@ -179,6 +180,140 @@
     "template": "M4+ in the week after day 21: {real_m4_d21}; after day 28: {real_m4_d28}",
     "text": "M4+ in the week after day 21: 1; after day 28: 1",
     "in": []
+   },
+   {
+    "template": "90 or 280 days (about {p280:.1f})",
+    "text": "90 or 280 days (about 1.1)",
+    "in": [
+     "notebook"
+    ]
+   },
+   {
+    "template": "{n_below}",
+    "text": "0",
+    "in": []
+   },
+   {
+    "template": "add up to {sum_fc:.0f} quakes, and {sum_real} happened",
+    "text": "add up to 512 quakes, and 635 happened",
+    "in": [
+     "page",
+     "notebook"
+    ]
+   },
+   {
+    "template": "range would hold about {correct_inside:.0f}",
+    "text": "range would hold about 28",
+    "in": [
+     "page",
+     "notebook"
+    ]
+   },
+   {
+    "template": "by {lazy_d1:.0f}",
+    "text": "by 479",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "day 1 ({lazy_d1:.0f} quakes)",
+    "text": "day 1 (479 quakes)",
+    "in": [
+     "notebook"
+    ]
+   },
+   {
+    "template": "{miss_wo1:.1f} against {lazy_wo1:.1f}",
+    "text": "5.7 against 9.6",
+    "in": [
+     "page",
+     "notebook"
+    ]
+   },
+   {
+    "template": "comes out {p_d1:.2f}",
+    "text": "comes out 1.76",
+    "in": [
+     "page",
+     "notebook"
+    ]
+   },
+   {
+    "template": "gives {inside_25} of 30 days",
+    "text": "gives 24 of 30 days",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "holds {inside_25} of the 30 days",
+    "text": "holds 24 of the 30 days",
+    "in": [
+     "notebook"
+    ]
+   },
+   {
+    "template": "= {p_d1_25:.2f} on day 1",
+    "text": "= 1.22 on day 1",
+    "in": [
+     "notebook"
+    ]
+   },
+   {
+    "template": "add up to {sum_fc_25:.0f} against {sum_real}",
+    "text": "add up to 555 against 635",
+    "in": [
+     "notebook"
+    ]
+   },
+   {
+    "template": "= {b_ml:.2f} ± {b_ml_err:.2f}",
+    "text": "= 0.91 ± 0.06",
+    "in": [
+     "page",
+     "notebook"
+    ]
+   },
+   {
+    "template": "against {b_mc15:.2f} for all",
+    "text": "against 0.93 for all",
+    "in": [
+     "notebook"
+    ]
+   },
+   {
+    "template": "to {c2:.3f} days and p = {p2:.2f}",
+    "text": "to 0.016 days and p = 1.17",
+    "in": [
+     "page"
+    ]
+   },
+   {
+    "template": "about {c2:.3f} day ({c2_min:.0f} minutes), and *p* is {p2:.2f}",
+    "text": "about 0.016 day (23 minutes), and *p* is 1.17",
+    "in": [
+     "notebook"
+    ]
+   },
+   {
+    "template": "about {md_small:.1f} of the small ones md",
+    "text": "about 0.9 of the small ones md",
+    "in": []
+   },
+   {
+    "template": "from M{early_md_min:.1f} to {early_md_max:.1f}",
+    "text": "from M3.2 to 4.2",
+    "in": [
+     "notebook"
+    ]
+   },
+   {
+    "template": "about 1/{energy:.0f}",
+    "text": "about 1/45",
+    "in": [
+     "notebook"
+    ]
    }
   ]
  },
@@ -215,7 +350,7 @@
    },
    {
     "template": "({resp10:.2f})",
-    "text": "(0.53)",
+    "text": "(0.54)",
     "in": [
      "page"
     ]
