@@ -2,8 +2,9 @@
 
 Every classroom app runs in any browser, including Chromebooks. No install, no accounts. Each
 line says whether the app uses real data (records from seismic stations in Utah) or made-up
-waves that show one idea clearly; **More** under it tells the rest. Apps that are still being
-tested are further down, under [In development](#in-development).
+waves that show one idea clearly; **More** under it tells the rest. After the apps comes a
+short [animation](#animations), and apps that are still being tested come last, under
+[In development](#in-development).
 
 <div class="al-list" markdown>
 
@@ -84,6 +85,26 @@ tested are further down, under [In development](#in-development).
 
     *Real data.* See the daily rhythm of a school in its seismic noise: class changes,
     weekends, holidays.
+
+</div>
+
+## Animations
+
+<div class="al-list" markdown>
+
+- **How P and S waves move rock**
+
+    --8<-- "img/graphics/thumb-wave-motion.svg"
+
+    *Made-up waves: a cartoon.* P squeezes and stretches the rock; S shakes it up and down.
+
+    [Open](../app/wave-motion/index.html){ .md-button .md-button--primary aria-label="Open the animation How P and S waves move rock" } [Seismic waves](../theory/waves.md#two-body-waves){ .md-button aria-label="Watch it on Seismic waves" }
+
+    ??? al-more "More<span class='al-sr'> about the animation</span>"
+
+        A P wave and an S wave cross a block of rock. P squeezes and stretches the rock along
+        its path; the slower S shakes it up and down. The wave travels on, but the rock comes
+        back to where it started.
 
 </div>
 
@@ -179,29 +200,6 @@ device until you send them.
 
         **Send:** an email to Gus: what was clear, what was confusing, how long it took, and
         your curve's magnitude against the University of Utah's.
-
-</div>
-
-## Animations
-
-A short cartoon of one idea, shown on the science page it belongs to. It has no guide of its
-own and uses no real data.
-
-<div class="al-list" markdown>
-
-- **How P and S waves move rock**
-
-    --8<-- "img/graphics/thumb-wave-motion.svg"
-
-    *Made-up waves: a cartoon.* P squeezes and stretches the rock; S shakes it up and down.
-
-    [Open](../app/wave-motion/index.html){ .md-button .md-button--primary aria-label="Open the animation How P and S waves move rock" } [Seismic waves](../theory/waves.md#two-body-waves){ .md-button aria-label="Watch it on Seismic waves" }
-
-    ??? al-more "More<span class='al-sr'> about the animation</span>"
-
-        A P wave and an S wave cross a block of rock. P squeezes and stretches the rock along
-        its path; the slower S shakes it up and down. The wave travels on, but the rock comes
-        back to where it started.
 
 </div>
 

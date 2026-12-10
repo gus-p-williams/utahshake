@@ -70,6 +70,7 @@ nav:
       - "B. Compact cards with More": layouts/b-more.md
       - "C. Compact list": layouts/c-list.md
       - "D. Rows with More": layouts/d-rows-more.md
+      - "D2. D, animation first": layouts/d2-animation-first.md
   - The Science:
       - theory/index.md
       - Seismic waves: theory/waves.md

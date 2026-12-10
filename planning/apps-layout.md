@@ -6,12 +6,29 @@ prototype layouts are built as pages on the `apps-layout` branch, under a tempor
 options (prototype)" menu group (`docs/layouts/`). The live page is unchanged; nothing merges
 until Gus picks.
 
+## Gus's choice (2026-12-10)
+
+**D**, with three changes:
+
+- **The table of contents stays.** My suggestion to hide it is dropped.
+- **In development goes last,** after the animation. D now runs: apps, then Animations, then
+  In development.
+- **Maybe the animation first.** Built as **D2**: the animation, then the apps (under a new
+  "Apps" heading), then In development. Gus picks D or D2.
+
+Both pages also drop the note under "Animations" ("A short cartoon of one idea, shown on the
+science page it belongs to. It has no guide of its own and uses no real data."). The row already
+says *Made-up waves: a cartoon.*, and its second button goes to Seismic waves. Without the note,
+D2's first laptop screen shows Quake Locator as well as the animation. D and D2 now differ only
+in order.
+
 | Option | What it does | Long text |
 | --- | --- | --- |
 | **A. Index strip** | Picture-and-title tiles at the top (2 rows on a laptop) jump to the full cards, which are unchanged | unchanged |
 | **B. Compact cards with More** | The same grid of cards: picture, title, one line, Open and Guide side by side | behind **More** in each card, closed (for prototypes: "More, and what to test") |
 | **C. Compact list** | One row per app: small picture, title, one line, Open and Guide on the right | moves to each app's guide |
-| **D. Rows with More** (my option) | C's rows | behind **More** under each row, closed |
+| **D. Rows with More** (my option; Gus's choice) | C's rows; apps, then Animations, then In development | behind **More** under each row, closed |
+| **D2. D, animation first** | D with the animation first, then "Apps", then In development | as D |
 
 The one-line descriptions in B, C and D are new writing, and Gus should check them. Each one starts with the data tag
 the page promises (D34): *Real data.*, *Made-up waves: a cartoon.*, *Prototype. Real data.*
@@ -24,28 +41,32 @@ From `tools/figures/apps-layout-screens.mjs` (headless Chrome on the built site;
 A real 1366 × 768 laptop shows about 650 px under the browser's bars, so real counts there are
 about 15% higher.
 
-| | Live | A | B | C | D |
-| --- | --- | --- | --- | --- | --- |
-| **1366 × 768** apps' names on the first screen (of 9) | 2 | 9 | 4 | 4 | 3 |
-| screens until every app's name has been seen | 5.2 | 0.6 | 3.1 | 2.3 | 2.6 |
-| screens until every Open button has been seen | 5.5 | 5.8 | 3.4 | 2.3 | 2.6 |
-| whole page | 5.9 | 6.3 | 3.9 | 2.9 | 3.2 |
-| whole page with every More open | | | 6.5 | | 5.7 |
-| **390 × 844** apps' names on the first screen | 1 | 9 | 2 | 3 | 2 |
-| screens until every app's name has been seen | 6.8 | 0.8 | 4.3 | 2.8 | 3.1 |
-| screens until every Open button has been seen | 7.2 | 7.5 | 4.6 | 2.9 | 3.2 |
-| whole page | 7.5 | 8.0 | 5.1 | 3.4 | 3.7 |
+| | Live | A | B | C | D | D2 |
+| --- | --- | --- | --- | --- | --- | --- |
+| **1366 × 768** apps' names on the first screen (of 9) | 2 | 9 | 4 | 4 | 3 | 2 (the animation and Quake Locator) |
+| screens until every app's name has been seen | 5.2 | 0.6 | 3.1 | 2.3 | 2.5 | 2.6 |
+| screens until every Open button has been seen | 5.5 | 5.8 | 3.4 | 2.3 | 2.5 | 2.6 |
+| whole page | 5.9 | 6.3 | 3.9 | 2.9 | 3.1 | 3.2 |
+| whole page with every More open | | | 6.5 | | 5.6 | 5.7 |
+| **390 × 844** apps' names on the first screen | 1 | 9 | 2 | 3 | 2 | 1 |
+| screens until every app's name has been seen | 6.8 | 0.8 | 4.3 | 2.8 | 3.0 | 3.1 |
+| screens until every Open button has been seen | 7.2 | 7.5 | 4.6 | 2.9 | 3.1 | 3.2 |
+| whole page | 7.5 | 8.0 | 5.1 | 3.4 | 3.7 | 3.8 |
 
-**An add-on for any option:** hide the right-hand table of contents on this page (front matter
-`hide: [toc]`; it lists only "In development" and "Animations"). On a 1366 px screen the text
-column widens, and the measure (simulated) drops to C 2.0, D 2.25, B 3.05, live 4.5. Phones
-have no such column, so it changes nothing there.
+D's numbers are from the reordered page without the Animations note. The new order alone
+changed nothing; dropping the note made D about 0.1 screen shorter.
+
+**Hiding the table of contents (dropped: Gus keeps it).** For the record, hiding the right-hand
+table of contents (front matter `hide: [toc]`) widens the text column on a 1366 px screen. The
+"names seen" measure (simulated) then drops to C 2.0, D 2.2, D2 2.3, B 3.05, live 4.5. Phones
+have no such column. In D2 the table of contents lists three sections: Animations, Apps, In
+development.
 
 The phone layouts got one pass only (Gus: phones are low priority for now).
 
 ## Screenshots
 
-- `apps-layout/compare-1366.png` and `compare-390.png`: all five pages side by side at the same
+- `apps-layout/compare-1366.png` and `compare-390.png`: all six pages side by side at the same
   scale, light mode, with a dashed line at each screen height and a red line where the last
   app's name has been seen.
 - Whole pages, light and dark, at both widths, for the live page and every option, plus B and D
@@ -68,6 +89,10 @@ The phone layouts got one pass only (Gus: phones are low priority for now).
 - **D** is nearly as short as C and loses nothing from the page. The description and the testers' notes are one
   click away under each row. It has C's smaller pictures, and a row is a line taller because
   of its More.
+- **D2** is D with the animation first. A reader meets the P and S cartoon before the apps, and
+  the table of contents gets an "Apps" entry. The cost is small: on a laptop's first screen
+  the animation takes the place of two apps (Quake Explorer and Quake Waves), and every app is
+  seen 0.1 screen later.
 
 What C would move, and where it already is (checked against the hubs):
 
@@ -122,17 +147,31 @@ I tried each option in place of `docs/apps/index.md` and ran `app-list`, `site-g
 also removes `docs/layouts/`, the menu group and the other options' CSS (all scoped to `al-`
 classes in `docs/stylesheets/extra.css`).
 
+**With In development last (D and D2, 2026-12-10).** I tried both in place of the live page with
+the one-line change to the test: all 29 tests pass, and the parser still finds exactly the two
+prototype guides (Phone Bench, School Shake Viewer) and E. The In development section now runs
+to the end of the page, so the data credit falls inside it. That is harmless: its link,
+`../theory/stations.md`, is not a guide in `docs/apps/`. Phase 1 should also:
+
+- in `adding-an-app.md`, "What the tests check": the section runs "to the next `## ` heading
+  or the end of the page". Also say in step 3 that In development comes last, so nothing that
+  links a guide goes after it.
+- in `app-list.test.js`, add a case with In development last to the parser test. Its sample
+  page now has In development before Animations.
+- for D2: step 3's "top grid" becomes the "Apps" section, under the animation.
+
 ## Recommendation
 
-**D, with the table of contents hidden.** On a laptop it is about half the live page's
-scrolling: every app is seen in 2.6 screens against 5.2 (about 2.25 without the table of
-contents), every Open button sits beside its app, and nothing leaves the page. The testers'
-"what to test" stays on All apps, where Dale and Cleat are sent, and no guide needs new text.
-Adopting it takes one line in one test.
+*First recommendation (before Gus chose):* D, with the table of contents hidden. C for the
+cleanest page; B if the bigger pictures matter more than length; A alone doesn't shorten the
+page.
 
-Choose **C** if you want the cleanest page and are content to send readers to the guides for
-more. It is the shortest, at 2.3 screens, but E's test notes need a new home. Choose **B** if the
-bigger pictures matter more than length. **A** alone doesn't shorten the page.
+**Gus chose D (2026-12-10).** Between the two orders, I recommend **D: apps first.** This is
+the page students and teachers come to for an app, and on a laptop D's first screen shows three
+of them. If the animation should greet readers, D2 costs little: two apps leave the first screen,
+and every app is seen 0.1 screen later. Either way it is about half the live page's scrolling
+(2.5 or 2.6 screens against 5.2), every Open button sits beside its app, and nothing leaves the
+page.
 
 ## See them live
 
@@ -149,5 +188,6 @@ Then open (port 8001, so it doesn't clash with a `mkdocs serve` already running 
 - http://127.0.0.1:8001/utahshake/layouts/b-more/
 - http://127.0.0.1:8001/utahshake/layouts/c-list/
 - http://127.0.0.1:8001/utahshake/layouts/d-rows-more/
+- http://127.0.0.1:8001/utahshake/layouts/d2-animation-first/
 
 The dark-mode switch is the sun icon in the header.

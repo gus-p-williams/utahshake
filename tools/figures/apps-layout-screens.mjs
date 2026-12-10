@@ -33,6 +33,7 @@ const PAGES = [
   { key: 'b', label: 'B. Compact cards, More', url: '/layouts/b-more/' },
   { key: 'c', label: 'C. Compact list', url: '/layouts/c-list/' },
   { key: 'd', label: 'D. Rows with More', url: '/layouts/d-rows-more/' },
+  { key: 'd2', label: 'D2. D, animation first', url: '/layouts/d2-animation-first/' },
 ];
 const SIZES = [[1366, 768], [390, 844]];
 // The nine entries of All apps: names as the pages show them, and the address of each Open button.
