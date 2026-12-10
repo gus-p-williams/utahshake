@@ -1,0 +1,12 @@
+# Pinned versions for the site's notebooks (docs/notebooks/*.ipynb). Tested together on Python 3.12.
+#   aftershock-lab.ipynb    needs numpy and matplotlib only
+#   school-day-noise.ipynb  needs obspy (which brings scipy, lxml, requests, sqlalchemy, ...)
+# Install: pip install -r requirements.txt
+# The same pins: binder/requirements.txt (Binder) and CI (tools/notebooks/requirements-ci.txt adds
+# the runner). Colab keeps its own numpy, scipy and matplotlib; notebook 2 installs only obspy.
+# JupyterLite (notebook 1 in the browser) uses the versions of its own Python, Pyodide.
+# How to update them: docs/developers/notebooks.md#updating-the-pins
+numpy==2.5.5
+matplotlib==3.11.2
+scipy==1.18.1
+obspy==1.5.2
