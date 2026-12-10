@@ -104,9 +104,10 @@ steady speed makes its arrivals line up. The steeper the line, the faster the wa
 
 **The bend.** For the Magna quake, look past about 150 km. The first arrivals leave the P line
 and follow a faster one, about 7.8 km/s. Those waves went down to the top of the mantle (the
-**Moho**), raced along it in faster rock and came back up. Where the two lines cross tells you
-how thick the crust is: about 37 km here. [Travel times and Earth's layers](../theory/travel-times.md)
-explains how.
+**Moho**), raced along it in faster rock and came back up. Follow the faster line back to 0 km:
+it starts about 6 s after the quake, not at 0. That head start is the time the wave spent going
+down to the Moho and back up, so it tells you how thick the crust is: about 37 km here.
+[Travel times and Earth's layers](../theory/travel-times.md) explains how.
 
 **Each trace stretched to fit, or true ground speed?** Normally every trace is stretched to the
 same height, so far, weak stations are easy to see. With **true ground speed**, every trace is
@@ -142,8 +143,7 @@ introduces spectrograms.
 
 **Quake or blast?** Load the 2026 quarry blast near Leamington, or the 2025 earthquake 13 km
 from it. They are the same size. After the check, the panel compares both at the same station
-(SUU, the stand-in for Juab High School): how many high notes, and how strong P is compared
-with S. **Open the … in B** switches to the other one.
+(NLU at first): how many high notes, and how strong P is compared with S. **Open the … in B** switches to the other one.
 
 ## C. Which way did the ground move? { #c }
 
@@ -180,16 +180,17 @@ Choose a big quake from **Big quakes far away**, or the 2025 Sand Point, Alaska 
 three sensors, the spectrogram, and a **travel-time chart** from a model of the whole Earth.
 
 <figure markdown="span">
-  ![Investigation D for the 2025 Sand Point, Alaska earthquake at station SGU, Gunnison Valley's stand-in, 3,985 km away. Top: half an hour of three traces; small fast wiggles start near 7 minutes, a second change near 12 minutes, and big slow waves from about 16 to 22 minutes. Middle: the spectrogram on a log frequency scale, strongest near 0.05 Hz. Bottom: the travel-time chart, minutes after the quake against distance in degrees, with a blue P curve and a red S curve from the Earth model, the core shadow shaded beyond 103 degrees, the student's P and S picks as diamonds and a dashed line at the real distance of 35.8 degrees.](img/qe-d-distant.png){ loading=lazy }
+  ![Investigation D for the 2025 Sand Point, Alaska earthquake at station SGU, Gunnison Valley's stand-in, 3,985 km away. Top: half an hour of three traces; small fast wiggles start near 7 minutes, a second change near 12 minutes, and big slow waves from about 16 to 22 minutes. Middle: the spectrogram on a log frequency scale, strongest near 0.05 Hz. Bottom: the travel-time chart, minutes after the quake against distance in degrees, with a blue P curve and a red S curve from the Earth model, both ending at about 98 to 99 degrees, the core shadow shaded from 100 degrees, a short blue line labeled PKP: through the core from about 114 degrees, the student's P and S picks as diamonds and a dashed line at the real distance of 35.8 degrees.](img/qe-d-distant.png){ loading=lazy }
   <figcaption>Figure 5. The 2025 Sand Point, Alaska earthquake at station SGU (the stand-in for
   Gunnison Valley), after picking P and S and the reveal.</figcaption>
 </figure>
 
 1. Press **Pick P** and click where the first small wiggles start. Zoom in with the scroll wheel.
 2. Press **Pick S** and click the start of the second, bigger change. It is easiest to see on
-   the north and east sensors: far away, S arrives from almost straight below, so it shakes
-   the ground sideways.
-3. The panel turns your S − P time into a distance, using the Earth model.
+   the north and east sensors: far away, S comes up steeply from below (about 28° from straight
+   up at Sand Point's distance), so it shakes the ground mostly sideways.
+3. The panel turns your S − P time into a distance, using the Earth model. This works out to
+   about 83°: for S − P, choose a quake 25–80° away (the **Distance** column).
 4. Press **Reveal the real distance and the model times**.
 5. Find the biggest, slowest waves (choose **Notes: surface waves**). Then press **▶ Listen**.
 

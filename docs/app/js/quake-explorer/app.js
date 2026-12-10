@@ -7,7 +7,7 @@ import { EarthScopeUSGSSource, SampleSource } from '../data/datasource.js';
 import { esc, showCredits, showSourceBadge, csvRow, downloadCsv } from '../ui/page.js';
 import { distanceKm, centroid } from '../lib/geo.js';
 import { picksByStation } from '../lib/fdsn.js';
-import { distanceDeg, bodyWaveTimes } from '../lib/teleseism.js';
+import { distanceDeg, expectedArrivals } from '../lib/teleseism.js';
 import { createA } from './inv-a.js';
 import { createB } from './inv-b.js';
 import { createC } from './inv-c.js';
@@ -93,11 +93,15 @@ const ctx = {
       .then((r) => { if (!r.ok) throw new Error('Travel-time table missing'); return r.json(); });
     return ctx._tt;
   },
-  /** Earth-model P and S times (s after origin) and distance (degrees) at a station. */
+  /**
+   * Earth-model P and S times (s after origin) and distance (degrees) at a station: the waves
+   * to look for (expectedArrivals): direct P and S, or past the core's edge the waves through
+   * it (Pphase, Sphase say which, e.g. PKIKP, SKS).
+   */
   async modelTimes(station) {
     const e = ctx.event;
     const deg = distanceDeg(e.lat, e.lon, station.lat, station.lon);
-    return { ...bodyWaveTimes(await ctx.travelTimes(), deg, Math.max(0, e.depthKm)), deg };
+    return { ...expectedArrivals(await ctx.travelTimes(), deg, Math.max(0, e.depthKm)), deg };
   },
 };
 

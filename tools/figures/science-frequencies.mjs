@@ -12,8 +12,16 @@
 //                               high/low ratio at all 24 stations.
 //   freq-distance.svg           Peak ground speed against distance (log-log) for the Junction
 //                               quake, with the fitted line and the slopes spreading alone gives.
-//   freq-blast-quake.svg        Quarry blast and earthquake near Leamington at station SUU: P/S
+//   freq-blast-quake.svg        Quarry blast and earthquake near Leamington at station NLU: P/S
 //                               peaks and high/low ratios.
+//   bad-channel.svg             (for Reading a seismogram, "A faulty channel") The Junction quake on
+//                               the three sensors of SRU (healthy) and SUU (faulty up-down sensor),
+//                               filtered to low notes (1–5 Hz) and to high notes (8–20 Hz).
+//
+// SUU's up-down sensor (EHZ, the Juab stand-in) reads its low notes (1–5 Hz) about 20 times too
+// weak against its own sideways sensors, while its high notes agree (science review
+// 2026-12-04, S1; Reading a seismogram, "A faulty channel"). Figures 2 and 3 still show it,
+// marked, but leave it out of their fits and medians; Figure 4 uses NLU's healthy HHZ.
 //
 // Node only, no network: reads docs/app/data/samples/qe-* (event.json, stations.json with
 // sensitivity, picks.json, computer-picks.json, waveforms.mseed) and uses the app's own
@@ -29,7 +37,7 @@ const { filteredData } = await import('../../docs/app/js/data/filters.js');
 const { picksByStation } = await import('../../docs/app/js/lib/fdsn.js');
 const { amplitudeSpectrum, stft, dbRange, STFT_PRESETS } = await import('../../docs/app/js/lib/spectral.js');
 const { peakAbs } = await import('../../docs/app/js/lib/signal.js');
-const { toVelocity } = await import('../../docs/app/js/lib/units.js');
+const { toVelocity, formatVelocity } = await import('../../docs/app/js/lib/units.js');
 
 const outDir = new URL('../../docs/theory/img/', import.meta.url);
 fs.mkdirSync(outDir, { recursive: true });
@@ -42,6 +50,8 @@ const W = 760;
 const SERIES = ['#2a78d6', '#eb6834'];
 const HIGH = [8, 20]; // "high notes" band, Hz (as in tools/quake-explorer/answer-key.mjs)
 const LOW = [1, 5];   // "low notes" band, Hz
+// Vertical channels known to be faulty in these samples: shown, marked, left out of the numbers.
+const FAULTY = new Set(['SUU']);
 
 function write(name, svg) {
   fs.writeFileSync(new URL(name, outDir), svg + '\n');
@@ -303,10 +313,11 @@ function far() {
     const my = ys.reduce((a, b) => a + b) / ys.length;
     return xs.reduce((acc, x, i) => acc + (x - mx) * (ys[i] - my), 0) / xs.reduce((acc, x) => acc + (x - mx) ** 2, 0);
   };
-  const slope = lr(all, (n) => n.ratio);
-  const below = all.filter((n) => n.km > 200);
-  console.log(`  trend (least squares, log10 ratio vs km, all ${all.length}): ×${(10 ** (100 * slope)).toFixed(2)} per 100 km; ` +
-    `median within 50 km ${fmt(median(all.filter((n) => n.km <= 50).map((n) => n.ratio)), 2)}, beyond 200 km ${fmt(median(below.map((n) => n.ratio)), 2)} (${below.length} stations)`);
+  const good = all.filter((n) => !FAULTY.has(n.st.sta));
+  const slope = lr(good, (n) => n.ratio);
+  const below = good.filter((n) => n.km > 200);
+  console.log(`  trend (least squares, log10 ratio vs km, ${good.length} stations, faulty ${[...FAULTY].join(', ')} left out; all ${all.length}: ×${(10 ** (100 * lr(all, (n) => n.ratio))).toFixed(2)}): ×${(10 ** (100 * slope)).toFixed(2)} per 100 km; ` +
+    `median within 50 km ${fmt(median(good.filter((n) => n.km <= 50).map((n) => n.ratio)), 2)}, beyond 200 km ${fmt(median(below.map((n) => n.ratio)), 2)} (${below.length} stations)`);
 
   // Card 1: the two spectra, each divided by its own 1–5 Hz mean, smoothed over ±1/20 decade
   const padL = 58;
@@ -397,7 +408,9 @@ function far() {
   for (const n of all) {
     const i = pair.indexOf(n);
     if (i >= 0) continue;
-    c2.push(`<circle cx="${r1(x2(n.km))}" cy="${r1(y2(n.ratio))}" r="4.5" fill="#9aa1ac" stroke="${C.bg}" stroke-width="1.5"/>`);
+    c2.push(FAULTY.has(n.st.sta)
+      ? `<circle cx="${r1(x2(n.km))}" cy="${r1(y2(n.ratio))}" r="4.5" fill="${C.bg}" stroke="#9aa1ac" stroke-width="1.8"/>`
+      : `<circle cx="${r1(x2(n.km))}" cy="${r1(y2(n.ratio))}" r="4.5" fill="#9aa1ac" stroke="${C.bg}" stroke-width="1.5"/>`);
   }
   for (const [i, n] of pair.entries()) {
     c2.push(`<circle cx="${r1(x2(n.km))}" cy="${r1(y2(n.ratio))}" r="6" fill="${SERIES[i]}" stroke="${C.bg}" stroke-width="2"/>`);
@@ -405,10 +418,15 @@ function far() {
     c2.push(text(x2(n.km) + (right ? -9 : 9), y2(n.ratio) + 16, n.st.sta, { size: 12.5, weight: 700, anchor: right ? 'end' : 'start', halo: true }));
   }
   c2.push(text(x2(sgu.km) + 8, y2(sgu.ratio) + 4, 'SGU', { size: 12, weight: 600, fill: C.muted, halo: true }));
-  // the stations far above the rest: the rock under them lets high notes through
-  for (const sta of ['FOR1', 'SZCU', 'SUU']) {
+  // the stations well above the rest
+  for (const sta of ['FOR1', 'SZCU']) {
     const n = all.find((m) => m.st.sta === sta);
     c2.push(text(x2(n.km) + 8, y2(n.ratio) + 4, sta, { size: 12, fill: C.muted, halo: true }));
+  }
+  // SUU: high only because its up-down sensor's low notes are too weak (left out of the numbers)
+  for (const sta of FAULTY) {
+    const n = all.find((m) => m.st.sta === sta);
+    c2.push(text(x2(n.km) + 8, y2(n.ratio) + 4, `${sta}: faulty up-down sensor`, { size: 12, fill: C.muted, halo: true }));
   }
   c2.push('</svg>');
   write('freq-near-far.svg', stack([c1.join('\n'), c2.join('\n')]));
@@ -424,18 +442,19 @@ function distance() {
     const ch = st.channels[0];
     const tr = s.traces.find((t) => t.sta === st.sta && t.cha === ch.cha);
     const v = toVelocity(filteredData(tr, { lo: 1, hi: 10 }), ch);
-    if (v && !ch.clipped) rows.push({ sta: st.sta, km: st.distKm, pgv: peakAbs(v.data), approx: v.approx, schools: st.schools || [] });
+    if (v && !ch.clipped) rows.push({ sta: st.sta, km: st.distKm, pgv: peakAbs(v.data), approx: v.approx, schools: st.schools || [], faulty: FAULTY.has(st.sta) });
   }
-  const xs = rows.map((r) => Math.log10(r.km));
-  const ys = rows.map((r) => Math.log10(r.pgv));
+  const used = rows.filter((r) => !r.faulty);
+  const xs = used.map((r) => Math.log10(r.km));
+  const ys = used.map((r) => Math.log10(r.pgv));
   const mx = xs.reduce((a, b) => a + b) / xs.length;
   const my = ys.reduce((a, b) => a + b) / ys.length;
   const b = xs.reduce((acc, x, i) => acc + (x - mx) * (ys[i] - my), 0) / xs.reduce((acc, x) => acc + (x - mx) ** 2, 0);
   const a = my - b * mx;
-  const spread = Math.sqrt(rows.reduce((acc, r, i) => acc + (ys[i] - a - b * xs[i]) ** 2, 0) / rows.length);
+  const spread = Math.sqrt(used.reduce((acc, r, i) => acc + (ys[i] - a - b * xs[i]) ** 2, 0) / used.length);
   const fit = (km) => 10 ** (a + b * Math.log10(km));
   const um = (mps) => mps * 1e6;
-  console.log(`distance: ${rows.length} stations; peak ground speed falls as distance^${b.toFixed(2)}, scatter ×${(10 ** spread).toFixed(1)}; ` +
+  console.log(`distance: ${rows.length} stations, ${used.length} in the fit (faulty ${rows.filter((r) => r.faulty).map((r) => r.sta).join(', ')} left out); peak ground speed falls as distance^${b.toFixed(2)}, scatter ×${(10 ** spread).toFixed(1)}; ` +
     `line at 30 km ${um(fit(30)).toFixed(1)} µm/s, at 300 km ${um(fit(300)).toFixed(2)} µm/s (×${(fit(30) / fit(300)).toFixed(0)}); ` +
     `doubling the distance: ×${(2 ** b).toFixed(2)}`);
   for (const r of rows) console.log(`  ${r.sta.padEnd(5)} ${r.km.toFixed(0).padStart(4)} km  ${um(r.pgv).toFixed(2).padStart(7)} µm/s${r.approx ? ' (approx: metadata in m)' : ''}${r.schools.length ? '  stand-in: ' + r.schools.join(', ') : ''}`);
@@ -479,16 +498,22 @@ function distance() {
   for (const r of rows) {
     const cx = x(r.km);
     const cy = y(um(r.pgv));
+    if (r.faulty) {
+      // a faulty channel: a gray ring, left out of the fit
+      out.push(`<circle cx="${r1(cx)}" cy="${r1(cy)}" r="4.5" fill="${C.bg}" stroke="#9aa1ac" stroke-width="1.8" stroke-dasharray="2 2"/>`);
+      continue;
+    }
     out.push(r.approx
       ? `<circle cx="${r1(cx)}" cy="${r1(cy)}" r="4.5" fill="${C.bg}" stroke="${C.trace}" stroke-width="1.8"/>`
       : `<circle cx="${r1(cx)}" cy="${r1(cy)}" r="5" fill="${C.trace}" stroke="${C.bg}" stroke-width="1.5"/>`);
   }
   // labels: the two nearest stations and the school stand-ins (code only; the schools are in the footer)
   const LABEL = { MTPU: [8, 4, 'start'], TCRU: [8, 4, 'start'], WCU: [-8, 4, 'end'], SGU: [0, -10, 'middle'],
-    TMU: [0, 18, 'middle'], ELU: [8, 4, 'start'], SUU: [8, 4, 'start'] };
+    TMU: [0, 18, 'middle'], ELU: [8, 4, 'start'], SUU: [-9, 4, 'end'] };
   for (const r of rows) {
     const L = LABEL[r.sta];
-    if (L) out.push(text(x(r.km) + L[0], y(um(r.pgv)) + L[1], r.sta, { size: 12.5, weight: 700, anchor: L[2], halo: true }));
+    if (L) out.push(text(x(r.km) + L[0], y(um(r.pgv)) + L[1], r.faulty ? `${r.sta}: faulty sensor, left out` : r.sta,
+      { size: 12.5, weight: 700, anchor: L[2], halo: true, ...(r.faulty ? { fill: C.muted } : {}) }));
   }
   // legend (top): markers, then lines
   const ly = 46;
@@ -512,29 +537,31 @@ function distance() {
 }
 
 // ---------------------------------------------------------------------------------------------
-// 4. Quarry blast and earthquake near Leamington, at SUU (the Juab stand-in)
+// 4. Quarry blast and earthquake near Leamington, at NLU (a healthy HHZ about 47 km from both;
+//    SUU, the Juab stand-in, has a faulty up-down sensor: see FAULTY above)
+const BLAST_STA = 'NLU';
 function blast() {
   const cards = [];
   const res = [];
   for (const [dir, what] of [['qe-leamington-blast', 'Quarry blast'], ['qe-leamington-quake', 'Earthquake']]) {
     const s = loadSample(dir);
-    const n = notes(s, 'SUU');
+    const n = notes(s, BLAST_STA);
     // P/S as in answer-key.mjs: peak in the 2 s after P / peak in the 4 s after S, 1–20 Hz
     const pAmp = peakAbs(n.y, idx(s, n.tr, n.p), idx(s, n.tr, n.p + 2));
     const sAmp = peakAbs(n.y, idx(s, n.tr, n.s), idx(s, n.tr, n.s + 4));
     const local = new Date(s.event.timeMs).toLocaleString('en-US', { timeZone: 'America/Denver', weekday: 'long', hour: 'numeric', minute: '2-digit' })
       .replace(' AM', ' am').replace(' PM', ' pm');
     res.push({ what, n, ps: pAmp / sAmp, local, s });
-    console.log(`blast: ${dir} ${s.event.id} M${s.event.mag} depth ${s.event.depthKm} km, ${local}; SUU ${n.km.toFixed(1)} km: ` +
+    console.log(`blast: ${dir} ${s.event.id} M${s.event.mag} depth ${s.event.depthKm} km, ${local}; ${BLAST_STA} ${n.ch.cha} ${n.km.toFixed(1)} km: ` +
       `P ${n.p.toFixed(2)} s (${n.pWho}), S ${n.s.toFixed(2)} s (${n.sWho}); P/S ${fmt(pAmp / sAmp)}; high/low ${fmt(n.ratio)}`);
   }
   for (const r of res) {
-    const tr = { label: 'SUU EHZ, 1–20 Hz', startMs: r.n.tr.startMs, sampleRate: r.n.tr.sampleRate, data: r.n.y,
+    const tr = { label: `${BLAST_STA} ${r.n.ch.cha}, 1–20 Hz`, startMs: r.n.tr.startMs, sampleRate: r.n.tr.sampleRate, data: r.n.y,
       rightLabel: `P/S ${fmt(r.ps)} · high/low ${fmt(r.n.ratio)}` };
     cards.push(figure({
       traces: [tr], originMs: r.s.event.timeMs, fromSec: -2, toSec: 40, width: W, trackH: 120, top: 58,
       axisLabel: `seconds after the ${r.what === 'Quarry blast' ? 'blast' : 'quake'}`,
-      title: `${r.what}, magnitude ${r.s.event.mag.toFixed(1)}, ${Math.round(r.n.km)} km from SUU (${r.local})`,
+      title: `${r.what}, magnitude ${r.s.event.mag.toFixed(1)}, ${Math.round(r.n.km)} km from ${BLAST_STA} (${r.local})`,
       bands: [
         { from: r.n.p, to: r.n.p + 2, fill: 'rgba(29,78,216,0.12)', label: 'P: 2 s', labelColor: C.p, where: 'before' },
         { from: r.n.s, to: r.n.s + 4, fill: 'rgba(192,38,45,0.12)', label: 'S: 4 s', labelColor: C.s, where: 'after' },
@@ -545,5 +572,62 @@ function blast() {
   write('freq-blast-quake.svg', stack(cards));
 }
 
-const ALL = { steps, far, distance, blast };
+// ---------------------------------------------------------------------------------------------
+// 5. A faulty channel (Reading a seismogram): one station's three sensors should tell one story
+
+/**
+ * SRU and SUU are 178 and 183 km from the Junction quake. Each station's three sensors in ground
+ * speed (counts ÷ sensitivity), on one shared scale per card. In low notes SRU's up-down sensor
+ * records about two-thirds as much as its sideways ones (S shakes mostly sideways); SUU's records
+ * about a twentieth. In high notes all three of SUU's sensors agree, so the sensor is not dead:
+ * it has lost its low notes.
+ */
+// The fault is worst at 1–3 Hz (up-down ÷ sideways about 0.02–0.03 in the spectrum) and fades
+// above 10 Hz; a 1–5 Hz filter lets the 4–7 Hz notes (about 0.1) dominate the wiggles.
+const BAD_LOW = [1, 3];
+const BAD_HIGH = [10, 20];
+function badChannel() {
+  const s = loadSample('qe-junction');
+  const COMP = { Z: 'up-down', N: 'north' + EN + 'south', E: 'east' + EN + 'west' };
+  const rows = ['SRU', 'SUU'].map((sta) => {
+    const r = station(s, sta);
+    const chans = ['Z', 'N', 'E'].map((c) => {
+      const ch = r.st.channels.find((x) => x.cha.endsWith(c));
+      const tr = s.traces.find((t) => t.sta === sta && t.cha === ch.cha);
+      const v = toVelocity(tr.data, ch).data;
+      const band = (lo, hi) => filteredData({ ...tr, data: v }, { lo, hi });
+      return { c, ch, tr, low: band(...BAD_LOW), high: band(...BAD_HIGH) };
+    });
+    return { sta, r, chans };
+  });
+  // start 20 s before P: some noise before it, and P clear of the trace labels
+  const fromSec = Math.floor(Math.min(...rows.map((o) => o.r.p)) - 20);
+  const toSec = Math.ceil(Math.max(...rows.map((o) => o.r.s)) + 34);
+  const peakOf = (o, key) => o.chans.map((c) => peakAbs(c[key], idx(s, c.tr, fromSec), idx(s, c.tr, toSec)));
+  // one scale for both low-note cards (the stations are about the same distance away)
+  const lowAmp = 1.05 * Math.max(...rows.flatMap((o) => peakOf(o, 'low')));
+  const cards = [];
+  console.log(`bad-channel: Junction ${s.event.id}, ${fromSec}–${toSec} s after the quake; peak ground speed:`);
+  const cardFor = (o, key, title, amp) => {
+    const peaks = peakOf(o, key);
+    console.log(`  ${o.sta} ${Math.round(o.r.km)} km ${(key === 'low' ? BAD_LOW : BAD_HIGH).join('–')} Hz: ` +
+      o.chans.map((c, i) => `${c.ch.cha} ${formatVelocity(peaks[i])}`).join(', ') +
+      `; up-down ÷ sideways ${fmt(peaks[0] / Math.sqrt((peaks[1] ** 2 + peaks[2] ** 2) / 2))}`);
+    return figure({
+      traces: o.chans.map((c, i) => ({ label: `${COMP[c.c]} (${c.ch.cha})`, startMs: c.tr.startMs, sampleRate: c.tr.sampleRate,
+        data: c[key], amp: amp ?? 1.05 * Math.max(...peaks), rightLabel: `biggest ${formatVelocity(peaks[i])}` })),
+      originMs: s.event.timeMs, fromSec, toSec, width: W, trackH: 62, top: 40, title,
+      marks: [{ sec: o.r.p, color: C.p, label: 'P', side: 'left' }, { sec: o.r.s, color: C.s, label: 'S' }],
+    });
+  };
+  const [sru, suu] = rows;
+  const hz = ([a, b]) => `${a}${EN}${b} Hz`;
+  cards.push(cardFor(sru, 'low', `${sru.sta}, ${Math.round(sru.r.km)} km away, low notes (${hz(BAD_LOW)}): a healthy station`, lowAmp));
+  cards.push(cardFor(suu, 'low', `${suu.sta}, ${Math.round(suu.r.km)} km away, low notes (${hz(BAD_LOW)}): the up-down sensor hardly moves`, lowAmp));
+  cards.push(cardFor(suu, 'high', `${suu.sta} again, high notes (${hz(BAD_HIGH)}): all three sensors agree`));
+  console.log(`  same scale for both low-note cards: ${formatVelocity(lowAmp / 1.05)}`);
+  write('bad-channel.svg', stack(cards));
+}
+
+const ALL = { steps, far, distance, blast, badChannel };
 for (const [name, fn] of Object.entries(ALL)) if (!only.length || only.includes(name)) fn();

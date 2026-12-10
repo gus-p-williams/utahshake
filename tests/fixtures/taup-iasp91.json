@@ -1,0 +1,233 @@
+{
+ "about": "Earliest arrival (s after origin) of each named phase in iasp91, by ObsPy TauP, for tests/teleseism-reference.test.js. Made by tools/quake-explorer/taup_fixture.py.",
+ "obspy": "1.5.2",
+ "points": [
+  {
+   "depthKm": 33,
+   "distDeg": 30,
+   "times": {
+    "P": 365.496,
+    "S": 662.086
+   }
+  },
+  {
+   "depthKm": 33,
+   "distDeg": 60,
+   "times": {
+    "P": 603.232,
+    "S": 1094.128
+   }
+  },
+  {
+   "depthKm": 33,
+   "distDeg": 83,
+   "times": {
+    "P": 741.848,
+    "S": 1359.11,
+    "SKS": 1359.97
+   }
+  },
+  {
+   "depthKm": 33,
+   "distDeg": 84,
+   "times": {
+    "P": 746.974,
+    "SKS": 1366.548,
+    "S": 1369.172
+   }
+  },
+  {
+   "depthKm": 33,
+   "distDeg": 86,
+   "times": {
+    "P": 756.99,
+    "SKS": 1379.373,
+    "S": 1388.903
+   }
+  },
+  {
+   "depthKm": 33,
+   "distDeg": 90,
+   "times": {
+    "P": 776.065,
+    "SKS": 1403.699,
+    "S": 1426.754
+   }
+  },
+  {
+   "depthKm": 33,
+   "distDeg": 98,
+   "times": {
+    "P": 812.581,
+    "SKS": 1447.451,
+    "S": 1496.717
+   }
+  },
+  {
+   "depthKm": 33,
+   "distDeg": 99,
+   "times": {
+    "Pdiff": 817.022,
+    "SKS": 1452.499,
+    "S": 1505.1
+   }
+  },
+  {
+   "depthKm": 33,
+   "distDeg": 100,
+   "times": {
+    "Pdiff": 821.461,
+    "SKS": 1457.459,
+    "Sdiff": 1513.424
+   }
+  },
+  {
+   "depthKm": 33,
+   "distDeg": 113,
+   "times": {
+    "Pdiff": 879.167,
+    "SKS": 1514.666,
+    "SKIKS": 1542.933,
+    "Sdiff": 1621.627
+   }
+  },
+  {
+   "depthKm": 33,
+   "distDeg": 114,
+   "times": {
+    "Pdiff": 883.606,
+    "PKIKP": 1115.388,
+    "SKS": 1518.551,
+    "SKIKS": 1544.839,
+    "Sdiff": 1629.95
+   }
+  },
+  {
+   "depthKm": 33,
+   "distDeg": 120,
+   "times": {
+    "Pdiff": 910.24,
+    "PKIKP": 1126.871,
+    "SKS": 1540.462,
+    "SKIKS": 1556.213,
+    "Sdiff": 1679.89
+   }
+  },
+  {
+   "depthKm": 33,
+   "distDeg": 140,
+   "times": {
+    "Pdiff": 999.018,
+    "PKIKP": 1164.349,
+    "SKIKS": 1591.937,
+    "SKS": 1597.764,
+    "Sdiff": 1846.355
+   }
+  },
+  {
+   "depthKm": 33,
+   "distDeg": 150,
+   "times": {
+    "Pdiff": 1043.407,
+    "PKIKP": 1181.305,
+    "PKP": 1186.548,
+    "SKIKS": 1606.662,
+    "Sdiff": 1929.588
+   }
+  },
+  {
+   "depthKm": 33,
+   "distDeg": 170,
+   "times": {
+    "PKIKP": 1203.671,
+    "PKP": 1278.957,
+    "SKIKS": 1624.646
+   }
+  },
+  {
+   "depthKm": 0,
+   "distDeg": 36,
+   "times": {
+    "P": 422.559,
+    "S": 763.256
+   }
+  },
+  {
+   "depthKm": 10,
+   "distDeg": 75,
+   "times": {
+    "P": 701.598,
+    "S": 1280.093,
+    "SKS": 1310.011
+   }
+  },
+  {
+   "depthKm": 300,
+   "distDeg": 60,
+   "times": {
+    "P": 575.404,
+    "S": 1044.229
+   }
+  },
+  {
+   "depthKm": 300,
+   "distDeg": 95,
+   "times": {
+    "P": 768.549,
+    "SKS": 1374.244,
+    "S": 1416.036
+   }
+  },
+  {
+   "depthKm": 700,
+   "distDeg": 80,
+   "times": {
+    "P": 659.958,
+    "S": 1209.774,
+    "SKS": 1211.28
+   }
+  },
+  {
+   "depthKm": 700,
+   "distDeg": 82,
+   "times": {
+    "P": 670.106,
+    "SKS": 1224.521,
+    "S": 1229.647
+   }
+  },
+  {
+   "depthKm": 38.0,
+   "distDeg": 35.8,
+   "times": {
+    "P": 415.476,
+    "S": 750.972
+   }
+  },
+  {
+   "depthKm": 20.0,
+   "distDeg": 36.4,
+   "times": {
+    "P": 422.891,
+    "S": 764.089
+   }
+  },
+  {
+   "depthKm": 100.0,
+   "distDeg": 55.5,
+   "times": {
+    "P": 564.435,
+    "S": 1022.505
+   }
+  },
+  {
+   "depthKm": 400.0,
+   "distDeg": 72.3,
+   "times": {
+    "P": 643.291,
+    "S": 1173.646,
+    "SKS": 1207.914
+   }
+  }
+ ]
+}

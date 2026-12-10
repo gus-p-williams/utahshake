@@ -36,7 +36,7 @@ const { speedFromArrivals, twoLineFit } = await import('../../docs/app/js/lib/li
 const { directTime, headTime, headIntercept, headMinDistance, crustFromIntercept, crossoverKm } =
   await import('../../docs/app/js/lib/traveltime.js');
 const { reducedTime } = await import('../../docs/app/js/lib/record-section.js');
-const { distanceDeg, bodyWaveTimes, inPShadow } = await import('../../docs/app/js/lib/teleseism.js');
+const { distanceDeg, bodyWaveTimes, SHADOW_DEG } = await import('../../docs/app/js/lib/teleseism.js');
 const { decimate, peakAbs } = await import('../../docs/app/js/lib/signal.js');
 const { aicPick } = await import('../../docs/app/js/lib/picker.js');
 const { QUAKE_EXPLORER } = await import('../../docs/app/js/quake-explorer/config.js');
@@ -578,7 +578,9 @@ function figMagna(m) {
   console.log(`    ti ± its standard error (${f2(two.far.interceptSE)} s): crust ${f1(crustFromIntercept(ti - two.far.interceptSE, v1, v2, h))}–${f1(crustFromIntercept(ti + two.far.interceptSE, v1, v2, h))} km`);
   console.log(`    if the Pg line's own start (${f2(two.near.interceptSec)} s) is a delay every P shares: ti ${f2(ti - two.near.interceptSec)} s -> crust ${f1(crustFromIntercept(ti - two.near.interceptSec, v1, v2, h))} km`);
   console.log(`    model Pg from the hypocenter at 0 km: ${f2(directTime(0, h, v1))} s; at 150 km ${f2(directTime(150, h, v1))} s vs fitted Pg line ${f2(tg(150))} s`);
-  console.log(`    reduced time: Pg leans ${f2(100 * (1 / v1 - 1 / V))} s per 100 km; Pn ${f2(100 * (1 / v2 - 1 / V))} s per 100 km`);
+  // The page quotes the leans from the rounded speeds it gives (6.17, 7.78 km/s).
+  const lean = (v) => f2(100 * (1 / Number(f2(v)) - 1 / V));
+  console.log(`    reduced time (from the rounded speeds): Pg leans ${lean(v1)} s per 100 km; Pn ${lean(v2)} s per 100 km`);
 }
 
 // =============================================================================================
@@ -617,17 +619,17 @@ function figGlobal() {
   const y = (d) => top + (d / DEG1) * plotH;
   const bottom = top + plotH;
   const Hpx = bottom + 50;
-  const sh0 = 103;
-  const sh1 = 142;
-  if (!inPShadow(sh0) || !inPShadow(sh1)) throw new Error('shadow zone limits changed in teleseism.js');
+  // The P shadow zone as the app draws it (about 100–145° in iasp91).
+  const [sh0, sh1] = SHADOW_DEG;
   const turn = tt.rays.find((r) => Math.abs(r.deg - 35.8) < 0.01);
 
   const desc = `Travel-time curves for P and S waves through the whole Earth (iasp91 model, quake ${tt.depthKm} km deep): distance `
     + `from 0 to 180 degrees runs down the page and minutes after the quake across. Both curves bend: they get steeper with `
     + `distance, because the waves that reach far stations dive deeper into faster rock. A gray dashed straight line shows a wave `
     + `that kept a steady 8 km/s. Direct P stops at about 98 degrees; a weak wave bent around the core (Pdiff) continues, and the `
-    + `band from ${sh0} to ${sh1} degrees is the P shadow zone. Waves through the core (PKP) arrive beyond it. Direct S stops near `
-    + `100 degrees. A line at ${f1(deg)} degrees marks station SGU for the 2025 Sand Point, Alaska M7.3 quake: P predicted at `
+    + `band from about ${sh0} to ${sh1} degrees is the P shadow zone. A weak wave through the inner core (PKIKP) arrives from about `
+    + `114 degrees, and strong waves through the core (PKP) beyond the shadow. Direct S stops near 100 degrees, like direct P: the `
+    + `core is in the way. A line at ${f1(deg)} degrees marks station SGU for the 2025 Sand Point, Alaska M7.3 quake: P predicted at `
     + `${mmss(pred.P)} and picked at ${mmss(pPick.tSec)}; S predicted at ${mmss(pred.S)} and picked at about ${mmss(sPicks[0].tSec)}. `
     + `An inset shows the Earth to scale with P ray paths curving through the mantle, one to SGU reaching ${turn.turnDepthKm} km deep, `
     + 'and one through the core.';
@@ -648,7 +650,7 @@ function figGlobal() {
   out.push(`<rect x="${plotL}" y="${top}" width="${plotR - plotL}" height="${plotH}" fill="none" stroke="${C.border}"/>`);
   out.push(text((plotL + plotR) / 2, bottom + 36, 'minutes after the quake', { size: 12, fill: C.muted, anchor: 'middle' }));
   out.push(text(14, top - 12, `distance ↓ (1° ≈ ${Math.round(kmPerDeg)} km)`, { size: 12, fill: C.muted }));
-  out.push(text(plotL + 10, y(sh0) + 20, `P shadow zone, ${sh0}°–${sh1}°:`, { size: 12.5, weight: 700, fill: C.muted }));
+  out.push(text(plotL + 10, y(sh0) + 20, `P shadow zone, about ${sh0}°–${sh1}°:`, { size: 12.5, weight: 700, fill: C.muted }));
   out.push(text(plotL + 10, y(sh0) + 36, 'the core is in the way', { size: 12.5, weight: 600, fill: C.muted }));
 
   // steady 8 km/s, for comparison
@@ -681,9 +683,10 @@ function figGlobal() {
   out.push(text(x(c.P[45]) - 10, y(45) + 4, 'P', { size: 15, weight: 700, fill: C.p, anchor: 'end', halo: true }));
   out.push(text(x(c.S[80]) + 10, y(80) + 4, 'S', { size: 15, weight: 700, fill: C.s, halo: true }));
   out.push(text(x(c.S[sEnd]) - 14, y(sEnd) + 18, `direct S stops near ${Math.round(sEnd / 10) * 10}°:`, { size: 12.5, weight: 600, fill: C.s, anchor: 'end', halo: true }));
-  out.push(text(x(c.S[sEnd]) - 14, y(sEnd) + 33, 'it can’t cross the liquid core', { size: 12.5, weight: 600, fill: C.s, anchor: 'end', halo: true }));
+  out.push(text(x(c.S[sEnd]) - 14, y(sEnd) + 33, 'the core is in the way, as for P', { size: 12.5, weight: 600, fill: C.s, anchor: 'end', halo: true }));
   out.push(text(x(c.Pdiff[132]) + 8, y(132) + 4, 'Pdiff: weak, bent around the core', { size: 12.5, weight: 600, fill: C.p, halo: true }));
   out.push(text(x(c.PKIKP[165]) + 10, y(165) + 4, 'PKP: through the core', { size: 12.5, weight: 700, fill: C.p, halo: true }));
+  out.push(text(x(c.PKIKP[141]) - 8, y(141) + 4, 'PKIKP: weak, through the inner core', { size: 12.5, weight: 600, fill: C.p, anchor: 'end', halo: true }));
 
   // Sand Point at SGU: model times on the curves; the numbers in the free space below the P curve
   {

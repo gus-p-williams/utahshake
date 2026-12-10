@@ -61,9 +61,11 @@ export const EXPLORER_PRESETS = [
       SGU: "in 2020 its record is about 100 times weaker than its neighbors'; no clear quake. " +
         'Its up-down sensor also read about 100 times too weak from December 2023 to May 2024',
     } },
-  { id: 'uu80161881', sample: 'qe-leamington-blast', views: ['frequencies'], pair: 'uu80120191', station: 'SUU',
+  // The Leamington pair opens at NLU (healthy, about 47 km from both). Not SUU, the Juab
+  // stand-in: its up-down sensor reads low notes about 20 times too weak (science review S1).
+  { id: 'uu80161881', sample: 'qe-leamington-blast', views: ['frequencies'], pair: 'uu80120191', station: 'NLU',
     label: '2026 quarry blast near Leamington (M2.1)', note: 'compare with the quake 13 km away' },
-  { id: 'uu80120191', sample: 'qe-leamington-quake', views: ['frequencies'], pair: 'uu80161881', station: 'SUU',
+  { id: 'uu80120191', sample: 'qe-leamington-quake', views: ['frequencies'], pair: 'uu80161881', station: 'NLU',
     label: '2025 earthquake near Leamington (M2.1)', note: 'compare with the quarry blast' },
   { id: 'uu80158051', sample: 'qe-kenilworth', views: ['motion', 'frequencies'], hidePlace: true, station: 'TMU',
     label: '2026 quake (M2.7) recorded at Wasatch Academy', note: 'which way did it come from? (S is faint)' },

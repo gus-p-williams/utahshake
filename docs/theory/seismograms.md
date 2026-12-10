@@ -217,7 +217,7 @@ quakes also make more low notes to begin with, and the far quakes below are big 
 - **A small quake nearby** (tens of km) is over in less than a minute: sharp P, bigger S a few
   seconds later, then the coda. It is high-pitched; here it is also much bigger than the
   background, so it looks much the same raw or filtered. (A smaller one can hide in the ocean
-  hum: see Figure 12.)
+  hum: see Figure 13.)
 - **A regional quake** (hundreds of km) lasts minutes. P and S are far apart (here about
   100 seconds), and slow **surface waves**, which travel along the surface, come last. At
   these distances the simple S − P rule no longer works well (see
@@ -288,13 +288,50 @@ them as a quake:
 - **A dead channel:** a flat line while everything around it shakes. During the Magna quake,
   SUU recorded only −3 to +1 counts; NLU, 25 km away, recorded over a million. A flat line
   means the station wasn't working, not that the ground was still. SUU got a new sensor in
-  July 2021 and is the stand-in for Juab High School today.
+  July 2021 and is the stand-in for Juab High School today, though its up-down sensor has a
+  problem of its own ([below](#a-faulty-channel)).
 - **Gaps:** stretches of missing data, when the connection from the station drops or the
   recorder restarts. Don't pick an arrival at the edge of a gap.
 - **Spikes:** a single sample far off the line, made by an electrical glitch. Real ground
   motion can't jump that far and back in a hundredth of a second. EarthScope checks every
   station every day for gaps and spikes; in September and October 2026 it found gaps at many
   University of Utah stations but no spikes on their vertical sensors.
+
+### A faulty channel { #a-faulty-channel }
+
+A channel can also be wrong without being flat. A station's three sensors feel the same
+shaking, so they should tell one story. The up-down sensor often records less than the
+sideways ones once S arrives (S shakes the ground mostly sideways), but not *much* less. If one
+sensor disagrees with the other two, and with the same kind of sensor at a station nearby,
+suspect the sensor, not the ground.
+
+<figure markdown="span">
+  ![Three panels, each with three traces (up-down, north–south and east–west), from 10 to 87 seconds after the Junction quake. Top: station SRU, 178 km away, filtered to low notes (1 to 3 Hz). The up-down trace shakes after P at 29 seconds, and all three shake strongly after S at 50 seconds; the biggest wiggles are 6.7, 12 and 10 micrometers per second. Middle: station SUU, 183 km away, the same low notes on the same scale. The two sideways traces shake after S (biggest 3.5 and 5 micrometers per second), but the up-down trace is almost a flat line (biggest 0.8). Bottom: SUU again, filtered to high notes (10 to 20 Hz). All three traces shake about equally after P at 30 seconds and S at 53 seconds, biggest 0.65, 0.69 and 0.53 micrometers per second.](img/bad-channel.svg){ loading=lazy }
+  <figcaption>Figure 11. The Junction quake (magnitude 3.3, 2026) on the three sensors of
+  stations SRU and SUU, in ground speed: each sensor's counts divided by its sensitivity. The
+  two low-note panels share one scale. P and S: University of Utah analysts' picks where they
+  made one, otherwise Quake Explorer's computer picks. Data: University of Utah Seismograph
+  Stations (network UU, doi:10.7914/SN/UU) via EarthScope; quake from USGS
+  ComCat.</figcaption>
+</figure>
+
+SUU, the stand-in for Juab High School, has such a sensor. During the Junction quake its
+up-down sensor hardly moved in the low notes while its sideways sensors shook. Averaged over
+the quake's low notes (1–5 Hz), it recorded about a twentieth of what they did; at SRU, about
+as far away, the up-down sensor recorded more than half. In the high notes all three of SUU's
+sensors agree, so the sensor isn't dead: it has lost its low notes. It has read low in every
+record we checked since January 2025.
+
+So anything measured from SUU's up-down record, such as the balance of
+[high and low notes](frequencies.md#why-high-notes-fade-first), comes out wrong, and our pages
+leave it out. To check a station yourself:
+
+- Compare its three sensors side by side, in low notes.
+  [Quake Explorer](../apps/quake-explorer.md#c)'s investigation C shows all three, filtered to
+  1–5 Hz.
+- Compare them with the same sensors at a station nearby, at about the same distance from the
+  quake.
+- Check another quake. A faulty sensor stays faulty; a quirk of one quake doesn't repeat.
 
 ## Filters and spectrograms
 
@@ -311,7 +348,7 @@ Different sources shake the ground at different frequencies, like low and high n
 
 <figure markdown="span">
   ![A frequency ruler from 0.02 to 100 Hz on a log scale, with low notes on the left and high notes on the right. Colored bars show rough ranges: ocean hum 0.05 to 0.3 Hz; distant big quakes 0.02 to 2 Hz; nearby small quakes 1 to 20 Hz; wind 0.5 to 50 Hz; people and machines 1 to 50 Hz. A dashed blue box from 1 to 10 Hz is labeled kept by a 1 to 10 Hz filter. A thick line at 50 Hz is labeled the limit for 100 samples per second, with the area beyond it hatched. Under the axis, two more rows give the time for one wave (20 s at 0.05 Hz to 0.02 s at 50 Hz) and the length of one P wave at 6 km/s (120 km at 0.05 Hz to 120 m at 50 Hz).](img/frequency-ruler.svg){ loading=lazy }
-  <figcaption>Figure 11. What shakes the ground at which frequency. The ranges are rough: each
+  <figcaption>Figure 12. What shakes the ground at which frequency. The ranges are rough: each
   source is strongest in part of its range. The ocean hum range was checked on station TMU's
   records (University of Utah Seismograph Stations, network UU, doi:10.7914/SN/UU).</figcaption>
 </figure>
@@ -329,7 +366,7 @@ horizontal strip of the spectrogram.
 
 <figure markdown="span">
   ![Top: three minutes of station TMU's vertical sensor around a magnitude 2.1 quake 36 km away, on February 22, 2026 at 9:41 pm. The raw trace shows smooth ocean-hum waves all the way through, with small fast wiggles riding on them from the P line at 7 seconds to about 40 seconds. The trace filtered 1 to 10 Hz is flat before P, then shows a clear burst that fades by 50 seconds. Bottom: the same three minutes as a spectrogram, with frequency from 0.1 to 50 Hz going up on a log scale and color from dark purple (weak) to yellow (strong). A bright yellow band near 0.2 Hz, labeled ocean hum: always there, runs the whole way across. A dashed white box marks the band from 1 to 10 Hz that the filter keeps. At the P line, 7 seconds, green colors start suddenly, reaching from about 1 Hz up to 20 Hz, above the box, and fade by about 50 seconds; inside the box, an arrow labeled the quake points to them.](img/hidden-quake.svg){ loading=lazy }
-  <figcaption>Figure 12. A small quake on a winter night at station TMU. In the raw record it
+  <figcaption>Figure 13. A small quake on a winter night at station TMU. In the raw record it
   rides on the ocean hum; the 1–10 Hz filter removes the hum and the quake stands out. The
   spectrogram shows why: the hum and the quake are at different frequencies. P pick by
   University of Utah analysts. Data: University of Utah Seismograph Stations (network UU,
@@ -344,7 +381,7 @@ and the time of day.
 
 <figure markdown="span">
   ![Four unlabeled records. Record A, raw, 40 minutes long: small fast wiggles at first, a slower wave near 8 minutes, then from 14 minutes big slow waves that last to the end. Record B, raw, at 2 am, 90 seconds long: smooth waves about 5 seconds apart, with no start or end. Record C, raw, 45 seconds long: a quiet line, then at 7 seconds the trace suddenly jumps between flat tops and flat bottoms at the same two levels until the end. Record D, filtered 1 to 10 Hz, at 1:20 am, 90 seconds long: a ragged band of wiggles that grows and shrinks, with a few bigger bursts, but no clear start.](img/mystery-records.svg){ loading=lazy }
-  <figcaption>Figure 13. Four mystery records. Data: University of Utah Seismograph Stations
+  <figcaption>Figure 14. Four mystery records. Data: University of Utah Seismograph Stations
   (network UU, doi:10.7914/SN/UU) via EarthScope; quakes from USGS ComCat.</figcaption>
 </figure>
 

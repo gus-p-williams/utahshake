@@ -102,11 +102,14 @@ shrinks the circle to 6 km; for one 80 km away, to 79.6 km.
 
 - **Timing.** A pick that is off by 0.1 s moves the distance by about 0.8 km.
   [Zoom in!](../apps/wave-race.md#how-to-find-p-and-s-look-wide-then-zoom-in)
-- **Far stations.** Beyond about 120 km, the first P wave often travels part of the way along
-  the fast top of Earth's mantle (8 km/s), so one constant \(k\) no longer fits. Distances from
-  far stations are less reliable; nearby stations are better for locating. In Figure 1, the P
-  picks at the three farthest stations (114–177 km) arrive up to 1.2 s before the 5.8 km/s
-  line.
+- **Far stations.** 5.8 km/s is an average for the whole trip. Waves to far stations dive into
+  deeper, faster crust, so they arrive a little early: in Figure 1, the P picks at the three
+  farthest stations (114–177 km) arrive up to 1.2 s before the 5.8 km/s line, though they still
+  sit on a straight 6.1 km/s line. Farther still, the first P wave can travel part of the way
+  along the fast top of Earth's mantle (about 8 km/s); for the Junction quake that wave (Pn)
+  shows up only beyond about 200 km ([Travel times and Earth's layers](travel-times.md)). Either
+  way, one constant \(k\) fits far stations less well, so nearby stations are better for
+  locating.
 - **Speeds vary.** Rock under the Wasatch Front, the Colorado Plateau and the Basin and Range
   is not the same. [Professional locations](locating.md#how-professionals-do-it) use a layered
   velocity model instead of one pair of speeds.

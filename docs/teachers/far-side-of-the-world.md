@@ -37,7 +37,8 @@ No accounts or logins. Student names are never entered or stored.
     samples**, top right in the app): the [answer key](#answer-key-offline-sample) below is for
     that quake. For the class chart you need live data, because Sand Point is the only distant
     quake stored offline. In **Big quakes far away**, choose four to six quakes at different
-    distances (the **Distance** column, in degrees) between about 25° and 90°. What to ask IT to
+    distances (the **Distance** column, in degrees) between about 25° and 80°: S − P gives the
+    distance only out to about 83° (see Common difficulties). What to ask IT to
     allow, and how to send the whole class to the same quake, are under
     [Before class](index.md#before-class).
 
@@ -64,7 +65,7 @@ No accounts or logins. Student names are never entered or stored.
 | --- | --- | --- |
 | Engage | 5 min | Hook as above. Pairs choose their prediction in the panel and write one sentence saying why. |
 | Explore | 15 min | Pairs pick P and S on Sand Point at SGU (three sensors) and record P, S (minutes:seconds), S − P and the distance from S − P. They switch **Station** to TMU (Wasatch Academy, up sensor only) and try S there: why is it harder? Then they choose **Notes: surface waves (0.02–0.1 Hz)**, find the biggest, slowest waves, and press **▶ Listen**. |
-| Explain | 10 min | Press **Reveal the real distance and the model times** and discuss with [Travel times and Earth's layers](../theory/travel-times.md). Rock gets faster with depth, so waves going far dive deep and come back up: twice the distance takes less than twice the time, and the travel-time curves on the chart bend. S shows on the north and east sensors because, from far away, it arrives from almost straight below and shakes across its path, which is sideways ([Which way the ground moves](../theory/ground-motion.md)). Surface waves are biggest this far away because they spread over a ring, not a sphere. |
+| Explain | 10 min | Press **Reveal the real distance and the model times** and discuss with [Travel times and Earth's layers](../theory/travel-times.md). Rock gets faster with depth, so waves going far dive deep and come back up: twice the distance takes less than twice the time, and the travel-time curves on the chart bend. S shows on the north and east sensors because, from far away, it comes up steeply from below and shakes across its path, which is mostly sideways ([Which way the ground moves](../theory/ground-motion.md)). Surface waves are biggest this far away because they spread over a ring, not a sphere. |
 | Elaborate | 10–15 min | **Class travel-time chart.** Each group loads a different quake from **Big quakes far away** (live data), picks P and S, presses the reveal and **Download my answers (CSV)**. On the board or in a spreadsheet, plot each group's S − P (minutes) against the real distance (degrees). Does it fall on a straight line? |
 | Evaluate | 5 min | Exit ticket (below). |
 
@@ -82,8 +83,8 @@ No accounts or logins. Student names are never entered or stored.
 spreads over a ring around the surface instead of a growing sphere, so it thins out more
 slowly. (2) About 40° (4,400 km). (3) Waves going farther dive deeper into the Earth, where rock
 is faster, so the extra distance costs less and less extra time. (4) S shakes the ground across
-its path. From far away it arrives from almost straight below, so "across" is sideways, which
-the north and east sensors record.
+its path. From far away it comes up steeply from below (at Sand Point's distance, about 28° from
+straight up), so "across" is mostly sideways, which the north and east sensors record.
 
 ## Answer key: offline sample
 
@@ -145,9 +146,12 @@ keep working.
 - **Seconds and minutes.** The record's time axis counts seconds after the quake; the panel
   shows minutes:seconds (6:59 is 419 s).
 - **No distance from S − P** ("–"). The panel leaves it blank when S − P does not match any
-  distance between 0° and 100°, for example when S was picked before P.
-- **Quakes in the core's shadow.** Beyond about 103° (shaded on the chart as "core shadow") the
-  Earth's core blocks the direct P wave. Leave these quakes out of the class chart.
+  distance, for example when S was picked before P.
+- **Quakes beyond 80°.** S − P gives the distance only out to about 83°. Farther, SKS, an S wave
+  that crossed the core as a P wave, arrives before the direct S, so S − P no longer gives the
+  distance: the panel says "over 83°" and why. Beyond about 98° the core blocks direct P and S
+  altogether; from about 100° to 145° (shaded on the chart as "core shadow") only weak P waves
+  arrive. Leave quakes beyond 80° out of the class chart.
 - **Discussion prompt: the model and the real Earth.** *The Earth model averages the whole
   planet. At SGU, P arrived about 3 s later than the model said and S about 13 s later. What
   could make waves under Utah slower than average? Why might S be delayed more than P?* (Let
@@ -166,9 +170,11 @@ keep working.
   rock, so the lowest notes arrive first and the pitch rises.
 - **Direction from far away.** Open the same quake in C (station SGU). Does the P motion point
   toward Alaska? (With the default window, the computer says 334° against the true 312°.)
-- **The core** (ESS.2.2). On the app's travel-time chart, the region beyond 103° is shaded "core
-  shadow". Why do the direct P waves disappear there, and what does that say about the inside of
-  the Earth?
+- **The core** (ESS.2.2). On the app's travel-time chart, the region from about 100° is shaded
+  "core shadow". Why do the direct P and S waves both stop near 100°? (The core is in the way:
+  their deepest rays just graze it.) If both stop, what does show that the outer core is liquid?
+  (The waves that cross it always cross as P waves, never as S waves; see
+  [Travel times and Earth's layers](../theory/travel-times.md#far-away-travel-times-through-the-whole-earth).)
 
 *Data: waveforms from University of Utah Seismograph Stations (network UU,
 [doi:10.7914/SN/UU](https://doi.org/10.7914/SN/UU)) via EarthScope; quake locations from USGS

@@ -157,7 +157,7 @@ same height. Quake Explorer measures **high/low**: the average strength of the h
 to 15 seconds after S.
 
 <figure markdown="span">
-  ![Top: two spectra on log scales, frequency from 1 to 20 Hz across and strength down to 0.01, each scaled so its low notes (1 to 5 Hz, shaded) average 1. The blue curve, MTPU 29 km away, stays near 0.2 to 0.4 through the high notes (8 to 20 Hz, shaded) and falls to about 0.06 at 20 Hz; high/low = 0.22. The orange curve, BGU 299 km away, follows it up to about 8 Hz and then falls much faster, to about 0.01 at 20 Hz; high/low = 0.08. Bottom: the high/low ratio, on a log scale from 0.01 to 3, against distance from 0 to 300 km for all 24 stations. Near the quake the ratios are about 0.15 to 0.3; beyond 200 km they are about 0.02 to 0.08. MTPU (blue) and BGU (orange) are highlighted; FOR1, SZCU and SUU stand well above the others, SUU at about 2.](img/freq-near-far.svg){ loading=lazy }
+  ![Top: two spectra on log scales, frequency from 1 to 20 Hz across and strength down to 0.01, each scaled so its low notes (1 to 5 Hz, shaded) average 1. The blue curve, MTPU 29 km away, stays near 0.2 to 0.4 through the high notes (8 to 20 Hz, shaded) and falls to about 0.06 at 20 Hz; high/low = 0.22. The orange curve, BGU 299 km away, follows it up to about 8 Hz and then falls much faster, to about 0.01 at 20 Hz; high/low = 0.08. Bottom: the high/low ratio, on a log scale from 0.01 to 3, against distance from 0 to 300 km for all 24 stations. Near the quake the ratios are about 0.15 to 0.3; beyond 200 km they are about 0.02 to 0.08. MTPU (blue) and BGU (orange) are highlighted; FOR1 and SZCU stand above the others, at about 0.5 to 0.7. SUU, at about 2, is drawn as an open circle labeled faulty up-down sensor.](img/freq-near-far.svg){ loading=lazy }
   <figcaption>Figure 2. High notes fade first: the Junction quake (magnitude 3.3, 2026) at its
   nearest and farthest stations (top) and at all 24 (bottom). Vertical sensors, filtered
   1–20 Hz, from 0.5 s before P to 15 s after S. P and S times: University of Utah analysts'
@@ -171,10 +171,13 @@ to 15 seconds after S.
   (0.22). At 299 km (BGU) they are less than a tenth (0.08).
 - Over all 24 stations the ratio falls by more than half every 100 km: the two stations
   within 50 km have a median of 0.25, the eight beyond 200 km a median of 0.04.
-- Some stations (FOR1, SZCU, SUU) keep far more high notes than their neighbors. The ground
-  right under a station changes the notes too: hard rock passes high notes better than soft
+- Some stations (FOR1, SZCU) keep more high notes than their neighbors. The ground right
+  under a station changes the notes too: hard rock passes high notes better than soft
   sediment. So compare stations with care, or better, compare the same station for two
   quakes, as in [Quake or blast](#quake-or-blast-a-closer-look) below.
+- SUU's dot, far above the rest, is not the ground. Its up-down sensor records the low notes
+  far too weakly, so its ratio comes out too high. It is left out of the numbers above (see
+  [A faulty channel](seismograms.md#a-faulty-channel)).
 
 This is why the distant quakes in [Other quakes](seismograms.md#other-quakes) almost vanish
 when they are filtered 1–10 Hz: by the time they reach Utah, their high notes are gone.
@@ -201,12 +204,12 @@ per second of ground speed makes (see
 [What the instrument records](seismograms.md#what-the-instrument-records)).
 
 <figure markdown="span">
-  ![Log-log graph of peak ground speed, from 0.3 to 300 micrometers per second, against distance from 20 to 400 km, for 24 stations. The dots fall from about 40 to 130 micrometers per second at 29 to 38 km (MTPU, TCRU) to about 0.5 to 2.5 at 250 to 300 km. A red line through them falls as distance to the power minus 1.7. Two gray dashed lines start from the red line at 30 km and fall much more gently: spreading alone for body waves (1 over r) and for surface waves (1 over the square root of r). Open circles mark older sensors whose numbers are given in meters and converted roughly. The school stand-ins are labeled: WCU, SGU, TMU, ELU and SUU.](img/freq-distance.svg){ loading=lazy }
+  ![Log-log graph of peak ground speed, from 0.3 to 300 micrometers per second, against distance from 20 to 400 km, for 24 stations. The dots fall from about 40 to 130 micrometers per second at 29 to 38 km (MTPU, TCRU) to about 0.5 to 2.5 at 250 to 300 km. A red line through them falls as distance to the power minus 1.7. Two gray dashed lines start from the red line at 30 km and fall much more gently: spreading alone for body waves (1 over r) and for surface waves (1 over the square root of r). Open circles mark older sensors whose numbers are given in meters and converted roughly. The school stand-ins are labeled: WCU, SGU, TMU and ELU. SUU, at about 3 micrometers per second near 180 km, is a dashed ring labeled faulty sensor, left out.](img/freq-distance.svg){ loading=lazy }
   <figcaption>Figure 3. Peak ground speed at 24 stations for the Junction quake (magnitude
   3.3, 2026): vertical sensors, filtered 1–10 Hz, converted from counts to meters per second
-  with each station's sensitivity. Data: University of Utah Seismograph Stations (network UU,
-  doi:10.7914/SN/UU) via EarthScope, including the station sensitivities; quake from USGS
-  ComCat.</figcaption>
+  with each station's sensitivity. SUU's up-down sensor is faulty, so the red line leaves it
+  out. Data: University of Utah Seismograph Stations (network UU, doi:10.7914/SN/UU) via
+  EarthScope, including the station sensitivities; quake from USGS ComCat.</figcaption>
 </figure>
 
 - The peaks fall as **distance\(^{-1.7}\)**: twice as far, about 0.3 times the shaking. From
@@ -279,22 +282,21 @@ Why might they differ?
   blast out in time. Both can take away high notes.
 
 <figure markdown="span">
-  ![Two records from station SUU, filtered 1 to 20 Hz, each about 40 seconds long. Top: the quarry blast, 53 km away; P at 10 seconds is followed by strong shaking that peaks within about 3 seconds, and the shaking is already weaker in the shaded S window, which starts at the time S is expected (17 seconds); P/S 2.44, high/low 1.89. Bottom: the earthquake, 46 km away; small waves after P at 8 seconds, then the biggest waves in the shaded S window from 14 seconds; P/S 0.66, high/low 3.04.](img/freq-blast-quake.svg){ loading=lazy }
+  ![Two records from the up-down sensor at station NLU, filtered 1 to 20 Hz, each about 40 seconds long. Top: the quarry blast, 47 km away; strong shaking starts at once with P at about 9 seconds, and the shaking in the shaded S window from 15.5 seconds is only about twice as big; P/S 0.55, high/low 0.27. Bottom: the earthquake, 46 km away; small waves after P at 8 seconds, then much bigger waves in the shaded S window from 14 seconds; P/S 0.22, high/low 0.76.](img/freq-blast-quake.svg){ loading=lazy }
   <figcaption>Figure 4. The Leamington quarry blast (2026) and an earthquake of the same
-  size 13 km from it (2025), at station SUU (the stand-in for Juab High School). P/S: the
-  biggest wiggle in the 2 s after P divided by the biggest in the 4 s after S; S is shaded
-  where it is expected (P at 6.1 km/s, S at 3.45 km/s), because the analysts picked no S
-  here. P picks by University of Utah analysts. Data: University of Utah Seismograph Stations
-  (network UU, doi:10.7914/SN/UU) via EarthScope; events from USGS ComCat.</figcaption>
+  size 13 km from it (2025), at station NLU's up-down sensor. P/S: the biggest wiggle in the
+  2 s after P divided by the biggest in the 4 s after S. P and S picks by University of Utah
+  analysts. Data: University of Utah Seismograph Stations (network UU, doi:10.7914/SN/UU) via
+  EarthScope; events from USGS ComCat.</figcaption>
 </figure>
 
-At SUU the blast's P is 2.44 times its S; the quake's P is only 0.66 times its S. The blast
-also has fewer high notes: high/low 1.89 against 3.04. (SUU hears more high notes than low
-ones from both events, and from the Junction quake too: that is probably the station's own
-ground. What counts is the comparison.)
+At NLU the blast's P is about half as big as its S (0.55); the quake's P is only about a
+fifth of its S (0.22). The blast also has fewer high notes: high/low 0.27 against 0.76.
+(Why not SUU, the stand-in for Juab High School? Its up-down sensor is faulty: see
+[A faulty channel](seismograms.md#a-faulty-channel).)
 
-When we checked 13 stations that recorded both events, the blast had fewer high notes at all
-13 (median high/low 0.27 against 0.61), and a larger P/S at 9 of the 13. A second quake in the
+When we checked 12 stations that recorded both events, the blast had fewer high notes at all
+12 (median high/low 0.22 against 0.58), and a larger P/S at 8 of the 12. A second quake in the
 area (magnitude 1.9, about 15 km from the blast) agreed.
 
 That is **evidence, not proof.** It is one blast and two quakes, and some quakes look like
@@ -317,11 +319,11 @@ event a blast.
    page.
 6. At what speed-up does a 0.5 Hz wave sound at 200 Hz? At 50×, could you hear the 0.2 Hz
    ocean hum?
-7. The blast was 53 km from SUU and the quake 46 km. Could the extra 7 km explain why the
-   blast has fewer high notes? Use Figure 2: the high/low ratio falls by a little more than
-   half every 100 km.
-8. FOR1, SZCU and SUU have more high notes than other stations at the same distance. How
-   could you test whether that is caused by the ground under the station rather than by the
-   quake?
+7. The blast was 36 km from station LEVU and the quake 23 km. At LEVU the blast's high/low
+   is 0.31 and the quake's 0.61. Could the extra 13 km explain why the blast has fewer high
+   notes? Use Figure 2: the high/low ratio falls by a little more than half every 100 km.
+8. FOR1 and SZCU have more high notes than other stations at the same distance. How could you
+   test whether that is caused by the ground under the station rather than by the quake? How
+   could you tell it apart from a faulty sensor, like SUU's?
 
 Using these records in your own work? [Credit the data](stations.md#how-to-credit-the-data).

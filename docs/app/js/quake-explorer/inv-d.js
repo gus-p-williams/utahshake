@@ -4,6 +4,9 @@
 // P and S on half an hour of record; the time between them, read off a model of the whole
 // Earth (iasp91), says how far away the quake was. Then they reveal the real distance and
 // the model's times, and find the surface waves: slowest, but biggest this far away.
+//
+// S − P gives the distance only out to about 83° (spLimitDeg): farther, SKS, which crossed
+// the core as a P wave, arrives before the direct S. Quakes 25–80° away suit the class chart.
 import { TraceView } from '../ui/trace-view.js';
 import { SpectrogramView, followTraceView } from './spectrogram-view.js';
 import { QuakeAudio } from './audio.js';
@@ -15,7 +18,7 @@ import { filteredData } from '../data/filters.js';
 import { stft, suggestStft } from '../lib/spectral.js';
 import { decimate, peakAbs } from '../lib/signal.js';
 import { allowedSpeedUps } from '../lib/audify.js';
-import { distanceFromSP, surfaceWaveWindow } from '../lib/teleseism.js';
+import { distanceFromSP, spRange, surfaceWaveWindow } from '../lib/teleseism.js';
 import { esc } from '../ui/page.js';
 
 const $ = (id) => document.getElementById(id);
@@ -61,7 +64,7 @@ export function createD(ctx) {
       dive deep and come back up: the travel times curve instead of growing in a straight
       line. Surface waves stay near the surface: they are the slowest, but they spread over
       a ring instead of a sphere, so far away they are the biggest.</p>
-      <p>Far away, S arrives from almost straight below, so it shakes the ground sideways:
+      <p>Far away, S comes up steeply from below, so it shakes the ground mostly sideways:
       look for it on the north and east sensors.</p>
       <p><a href="../../theory/travel-times/" target="_blank" rel="noopener">Travel times and Earth's layers ↗</a> ·
       <a href="../../theory/ground-motion/" target="_blank" rel="noopener">Which way the ground moves ↗</a></p>`,
@@ -137,12 +140,19 @@ export function createD(ctx) {
     tv.setPicks({ ...picks });
   }
 
+  /** The student's S − P and the distance it gives; tooFar when S − P is past what 83° gives. */
   function measured() {
     if (picks.P == null || picks.S == null) return null;
     const sp = (picks.S - picks.P) / 1000;
-    const deg = distanceFromSP(table, sp, Math.max(0, ctx.event.depthKm));
-    return { sp, deg };
+    const depth = Math.max(0, ctx.event.depthKm);
+    const deg = distanceFromSP(table, sp, depth);
+    const range = spRange(table, depth);
+    return { sp, deg, tooFar: !Number.isFinite(deg) && sp > range.maxSec, maxDeg: range.maxDeg };
   }
+
+  /** The plain reason S − P can't give a distance beyond about 83°. */
+  const farText = (maxDeg) => `S − P gives the distance only out to about ${Math.round(maxDeg)}°. Farther, the
+    first S-type wave to arrive crossed the core as a P wave, so S − P no longer gives the distance.`;
 
   function update() {
     const m = measured();
@@ -150,7 +160,8 @@ export function createD(ctx) {
       <div><span>Your P (min:s after the quake)</span><b>${picks.P != null ? mmss(secOf(picks.P)) : '–'}</b></div>
       <div><span>Your S (min:s)</span><b>${picks.S != null ? mmss(secOf(picks.S)) : '–'}</b></div>
       <div><span>S − P</span><b>${m ? `${Math.round(m.sp)} s` : '–'}</b></div>
-      <div><span>Distance from S − P</span><b>${m && Number.isFinite(m.deg) ? `${m.deg.toFixed(1)}° ≈ ${Math.round(m.deg * KM_PER_DEG).toLocaleString('en-US')} km` : '–'}</b></div>`;
+      <div><span>Distance from S − P</span><b>${m && Number.isFinite(m.deg) ? `${m.deg.toFixed(1)}° ≈ ${Math.round(m.deg * KM_PER_DEG).toLocaleString('en-US')} km` : m?.tooFar ? `over ${Math.round(m.maxDeg)}°` : '–'}</b></div>
+      ${m?.tooFar ? `<p class="hint">${farText(m.maxDeg)}</p>` : ''}`;
     const marks = [];
     if (picks.P != null) marks.push({ phase: 'P', tSec: secOf(picks.P) });
     if (picks.S != null) marks.push({ phase: 'S', tSec: secOf(picks.S) });
@@ -173,15 +184,22 @@ export function createD(ctx) {
     const m = measured();
     const sw = surfaceWaveWindow(model.deg);
     const peak = surfacePeak();
-    const row = (label, mine, theirs) => `<div><span>${label}</span><b>${mine != null ? mmss(mine) : '–'} · ${mmss(theirs)}</b></div>`;
+    const row = (label, mine, theirs) => `<div><span>${label}</span><b>${mine != null ? mmss(mine) : '–'} · ${Number.isFinite(theirs) ? mmss(theirs) : '–'}</b></div>`;
+    // Past the core's edge the model's first P and S are waves through the core: say which.
+    const CORE = { PKIKP: 'through the core', PKP: 'through the core', Pdiff: 'weak, bent around the core',
+      SKS: 'crossed the core as P', SKIKS: 'crossed the core as P', Sdiff: 'weak, bent around the core' };
+    const named = (wave, phase) => (CORE[phase] ? `${wave} (${phase}: ${CORE[phase]})` : wave);
+    const beyond = model.deg > (m?.maxDeg ?? spRange(table, Math.max(0, ctx.event.depthKm)).maxDeg);
     steps.result.innerHTML = `<div class="qe-result">
       <p>Real distance: <span class="big">${model.deg.toFixed(1)}°</span>
         (${Math.round(model.deg * KM_PER_DEG).toLocaleString('en-US')} km).
         ${m && Number.isFinite(m.deg) ? `Your S − P gave ${m.deg.toFixed(1)}°: ${Math.abs(m.deg - model.deg) <= 3 ? 'very close' : `${Math.abs(m.deg - model.deg).toFixed(0)}° off`}.` : ''}</p>
+      ${beyond ? `<p class="hint">This quake is too far for S − P. ${farText(m?.maxDeg ?? 83)} For S − P, choose
+        a quake 25–80° away.</p>` : ''}
       <div class="qe-readout">
         <div><span></span><b>you · Earth model</b></div>
-        ${row('P', picks.P != null ? secOf(picks.P) : null, model.P)}
-        ${row('S', picks.S != null ? secOf(picks.S) : null, model.S)}
+        ${row(named('P', model.Pphase), picks.P != null ? secOf(picks.P) : null, model.P)}
+        ${row(named('S', model.Sphase), picks.S != null ? secOf(picks.S) : null, model.S)}
       </div>
       <p>The biggest slow waves (surface waves) peak at <b>${mmss(peak)}</b>, inside the
         ${mmss(sw.startSec)}–${mmss(sw.endSec)} window of 3.0–4.2 km/s along the surface.
@@ -192,8 +210,8 @@ export function createD(ctx) {
     </div>`;
     steps.extra.innerHTML = `<div class="qe-result">
       <p><b>Make a class travel-time chart.</b> Each group picks P and S for a different big
-        quake (from &ldquo;Big quakes far away&rdquo;), then downloads its answers (CSV). Plot S − P against the
-        real distance: does it fall on a straight line?</p>
+        quake 25–80° away (from &ldquo;Big quakes far away&rdquo;), then downloads its answers (CSV). Plot S − P
+        against the real distance: does it fall on a straight line?</p>
     </div>`;
   }
 
@@ -242,7 +260,7 @@ export function createD(ctx) {
       const m = measured();
       if (m) rows.push(['my S - P', m.sp.toFixed(1), 's', Number.isFinite(m.deg) ? `${m.deg.toFixed(1)} degrees` : '']);
       if (model) rows.push(['real distance', model.deg.toFixed(2), 'degrees', `${Math.round(model.deg * KM_PER_DEG)} km`]);
-      if (model) rows.push(['Earth model P, S', `${model.P.toFixed(1)} / ${model.S.toFixed(1)}`, 's', 'iasp91']);
+      if (model) rows.push(['Earth model P, S', `${model.P.toFixed(1)} / ${model.S.toFixed(1)}`, 's', `iasp91 (${model.Pphase}, ${model.Sphase})`]);
       return rows;
     },
   };

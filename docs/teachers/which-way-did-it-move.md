@@ -161,7 +161,9 @@ C opens at MTPU. The menu lists the 13 three-component stations within 200 km:
 
 All five stations within 100 km point within 30° of the truth. Beyond 100 km the answers
 scatter: four of the eight far stations are within 15° (ZNPU, 127 km away, is only 3° off), but
-SGU and SUU point the wrong way.
+SGU and SUU point the wrong way. (SUU's up-down sensor is also faulty in the low notes, which
+weakens "up goes with away": see
+[A faulty channel](../theory/seismograms.md#a-faulty-channel).)
 
 Load the 2020 Magna earthquake in C and the menu lists 8 three-component stations within 200 km.
 Six point within 15° of the truth: NOQ (12 km) −4° (but "Up goes with one end" is weak), SPU
@@ -212,12 +214,13 @@ are from many recent quakes, the waves have bent and scattered too much.
   three circles, and compare with the one-station answers above. When is one station good
   enough, and when is it risky?
 - **A quake 4,000 km away.** Load the 2025 Sand Point, Alaska earthquake in C (station SGU). Far
-  away, P arrives from almost straight below. Does the motion still point toward Alaska? (With
+  away, P comes up steeply from below (about 27° from straight up). Does the motion still point toward Alaska? (With
   the default window, the computer says 334° against the true 312°: about 20° off, but the
   right way.)
-- **Why S proves the outer core is liquid** (ESS.2.2). S shears the rock, and a liquid cannot be
-  sheared, so S cannot cross the liquid outer core. The sideways motion students saw on T is the
-  reason.
+- **S and the liquid outer core** (ESS.2.2). S shears the rock, and a liquid cannot be sheared,
+  so S cannot cross a liquid. The sideways motion students saw on T is that shearing. Waves that
+  cross Earth's outer core always cross it as P waves, never as S waves: one of the clues that
+  the outer core is liquid ([Travel times and Earth's layers](../theory/travel-times.md#far-away-travel-times-through-the-whole-earth)).
 
 *Data: waveforms from University of Utah Seismograph Stations (network UU,
 [doi:10.7914/SN/UU](https://doi.org/10.7914/SN/UU)) via EarthScope; quake locations and analyst

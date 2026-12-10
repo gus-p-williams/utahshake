@@ -157,5 +157,6 @@ at TMU misses badly has found a real effect, not made a mistake.
 - Plot true distance against S − P for many stations (from the CSVs). The slope is the km per
   second of S − P. Is it constant? (It bends upward for far stations: see
   [Limits](../theory/s-minus-p.md#limits) on the Distance from S minus P page.)
-- Connect to [ESS.2.2](standards.md#wave-race): the same S-wave behavior revealed that Earth's
-  outer core is liquid.
+- Connect to [ESS.2.2](standards.md#wave-race): S waves can't travel through a liquid, and waves
+  that cross Earth's outer core always cross it as P waves, never as S waves: one of the clues
+  that the outer core is liquid ([Travel times and Earth's layers](../theory/travel-times.md#far-away-travel-times-through-the-whole-earth)).

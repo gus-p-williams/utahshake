@@ -25,7 +25,7 @@ data services and their licenses are in [Data sources and licensing](data-source
 | `docs/app/js/quake-explorer/travel-time-chart.js` | Travel-time chart for distant quakes |
 | `docs/app/js/lib/` | Pure, tested logic: `spectral.js` (FFT, spectrogram), `traveltime.js` (Pg, Pn, crossover, crust from the intercept), `linefit.js` (speeds, two-line fit), `motion.js` (rotations, direction from P), `units.js` (counts to m/s), `picker.js` (AIC computer picks), `teleseism.js` (Earth-model travel times), `audify.js`, `record-section.js`, `hodogram.js`, `magnitude.js` (Wood-Anderson, Richter's table, the station rule, UUSS's QuakeML numbers; shared with the science page How big was it?), and additions to `signal.js` (decimate, clipping) |
 | `docs/app/data/samples/qe-*/` | Six offline quakes (the `explorer` list in `samples/index.json`; Junction's has both horizontals wherever a station has them, for E), and E's Kanosh pair, `qe-kanosh-pair/` (the `pairs` list: not a quake students choose) |
-| `docs/app/data/traveltimes-iasp91.json` | First P and S times through the iasp91 Earth model, by depth and distance |
+| `docs/app/data/traveltimes-iasp91.json` | iasp91 Earth-model times by depth and distance, one column per wave: direct P, Pdiff, PKP/PKIKP, direct S, Sdiff, SKS (made by `tools/quake-explorer/traveltime_table.py`; checked against TauP by `tests/teleseism-reference.test.js`) |
 | `tools/quake-explorer/` | Science checks (`pn-check.mjs`, `motion-check.mjs`, `blast-check.mjs`, `clear-s-check.mjs`, `magnitude-check.mjs`), UUSS's magnitudes beside each sample (`sample-amplitudes.mjs`, writing `uuss-magnitudes.json`), the answer key (`answer-key.mjs`), the sample builders (`make-sample.mjs`; `add-horizontals.mjs` adds a sample's missing horizontals; `make-pair.mjs` bundles E's Kanosh pair) and the travel-time table (`traveltime_table.py`, needs ObsPy) |
 
 ## Data flow
@@ -95,7 +95,10 @@ quake and investigation.
   quake load and switching tabs at once threw a canvas error.
 - **Distant quakes** are recorded at stations near the schools, shown downsampled to 20
   samples per second; travel times come from the precomputed iasp91 table, because the
-  EarthScope travel-time web service has been retired.
+  EarthScope travel-time web service has been retired. `lib/teleseism.js` keeps each wave
+  apart: direct P stops at about 98° and direct S at about 99° (the core's shadow), PKP/PKIKP
+  appears from about 114°, and S − P is turned into a distance only up to about 83°, where SKS
+  starts to arrive before S (`spLimitDeg`).
 
 The checks behind these numbers are in section 9 of
 [planning/quake-explorer.md](https://github.com/gus-p-williams/utahshake/blob/main/planning/quake-explorer.md)

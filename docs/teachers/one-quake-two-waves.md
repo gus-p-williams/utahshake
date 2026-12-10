@@ -122,5 +122,6 @@ In the P and S animation the block is 60 km long: P crosses it in about 10.3 s a
 - **Next lesson:** [Quake Locator](wave-race-card.md) uses the same rule on real Utah records, where
   picking S is hard and the circles never quite meet.
 - **Earth's interior (ESS.2.2):** a liquid does not spring back when it is sheared, so S waves
-  cannot cross one. That is how seismologists found that Earth's outer core is liquid
-  ([Seismic waves](../theory/waves.md)).
+  cannot cross one. Waves that cross Earth's outer core always cross it as P waves, never as S
+  waves: one of the clues that the outer core is liquid
+  ([Travel times and Earth's layers](../theory/travel-times.md#far-away-travel-times-through-the-whole-earth)).

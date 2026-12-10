@@ -123,9 +123,12 @@ const hfAt = (d, sta) => {
   const ps = peakAbs(y, i(by.P), i(by.P + 2000)) / peakAbs(y, i(sMs), i(sMs + 4000));
   return { d, sta, km: st.distKm.toFixed(0), 'HF 8-20/1-5 Hz': (band(8, 20) / band(1, 5)).toFixed(3), 'P/S': ps.toFixed(2), type: s.sample.eventType ?? s.event.eventType };
 };
-console.log(table([hfAt('qe-leamington-blast', 'SUU'), hfAt('qe-leamington-quake', 'SUU'),
+// NLU: where the app opens the pair. SUU (Juab's stand-in) is listed last for reference only:
+// its up-down sensor reads low notes about 20 times too weak, so its numbers aren't the ground's.
+console.log(table([hfAt('qe-leamington-blast', 'NLU'), hfAt('qe-leamington-quake', 'NLU'),
   hfAt('qe-leamington-blast', 'LEVU'), hfAt('qe-leamington-quake', 'LEVU'),
-  hfAt('qe-junction', 'MTPU'), hfAt('qe-junction', 'SGU'), hfAt('qe-junction', 'LIUT'), hfAt('qe-junction', 'BGU')],
+  hfAt('qe-junction', 'MTPU'), hfAt('qe-junction', 'SGU'), hfAt('qe-junction', 'LIUT'), hfAt('qe-junction', 'BGU'),
+  hfAt('qe-leamington-blast', 'SUU'), hfAt('qe-leamington-quake', 'SUU')],
 ['d', 'type', 'sta', 'km', 'HF 8-20/1-5 Hz', 'P/S']));
 
 console.log('\n== C. Which way did the ground move? (1–5 Hz, P window from the analyst pick)');
