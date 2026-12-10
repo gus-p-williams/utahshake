@@ -32,7 +32,9 @@ see, analyze and do research with seismic data from their own school and the reg
   `tools/planning-docx/ideas-figures.py`.
 - Notebook plan (P7): `planning/plan-notebooks.md`, with two prototype notebooks in
   `planning/prototypes/notebooks/` (Aftershock Lab, no ObsPy, runs in JupyterLite; "Find the
-  school day in the noise", ObsPy) and the source log `planning/notebooks-sources.md`.
+  school day in the noise", ObsPy) and the source log `planning/notebooks-sources.md`. Built
+  by D19 (D47): the live notebooks are in `docs/notebooks/`; the prototypes go once Gus's
+  Colab test passes.
 - For DRI IT (via Cleat): `planning/brief-dri-it.md` and the data spec
   `planning/spec-uhsn-data.md` (Word copies "UHSN brief - DRI IT.docx" and "UHSN data spec -
   DRI server.docx"). Feasibility reviews: `planning/review-shake-viewer.md` and
@@ -102,6 +104,9 @@ docs/
   img/graphics/         site pictures (All apps thumbnails, home banner), from
                         tools/figures/site-graphics.mjs, included with snippets (D42)
   app/                  the static apps (index.html, js/, css/, vendor/, data/samples/)
+  notebooks/            the Python notebooks (no outputs), data/ (saved copies), requirements.txt
+                        (pins); served for download, Colab opens them from GitHub (D47)
+  lab/                  a placeholder; the deploy builds JupyterLite here (tools/notebooks/)
   apps/                 index.md (the one app list) + one hub page per app (D17)
   theory/               "The Science": index.md, primer pages, stations.md (data/credits)
   teachers/             index.md (#before-class, Utah standards at a glance), activity cards
@@ -115,7 +120,9 @@ package.json            npm test (node --test), npm run serve
 tests/                  node --test for js logic + real-data sample checks
 tools/                  vendor/ (esbuild bundles), samples/, figures/ (guide images, site graphics),
                         quake-explorer/ (science checks, answer key, samples),
-                        planning-docx/ (Word copies), serve.mjs
+                        planning-docx/ (Word copies), notebooks/ (run checks, figures,
+                        JupyterLite build and browser check, CI pins), serve.mjs
+binder/                 Binder's requirements.txt and runtime.txt (notebook 2)
 ```
 
 ## Setting up on a new machine (check this first)
@@ -128,6 +135,7 @@ Git does not carry installed packages (`node_modules/` is ignored), so after clo
 | MkDocs Material | `mkdocs serve` / `mkdocs build --strict` | `pip install -r requirements-docs.txt` (conda env) |
 | puppeteer-core | `tools/figures/screenshots.mjs` (guide screenshots), `tools/site-check.mjs` (site check at 3 widths) | `cd tools/figures && npm install`, plus Google Chrome installed (or set `CHROME=` to its path) |
 | esbuild, seisplotjs, Leaflet | only when changing vendored library versions | `cd tools/vendor && npm install` |
+| Python 3.12 env `uhsn-notebooks` | running and checking the notebooks (`tools/notebooks/check.py`, `build_lite.py`, `figures.py`) | `conda create -n uhsn-notebooks python=3.12`, then `pip install -r docs/notebooks/requirements.txt -r tools/notebooks/requirements-ci.txt -c tools/notebooks/constraints-ci.txt` (see developers/notebooks.md) |
 
 If `tools/figures/node_modules/` is missing and screenshots need regenerating, run the
 `npm install` above first; it downloads no browser and touches nothing outside that folder.
@@ -195,11 +203,11 @@ sequences the work and integrates it.
   | D14-spec-sync | Bring the demo-tree generator and comments in line with data spec 1.1; a conformance checker for DRI's server (`tools/uhsn-test/check-tree.mjs`) | `-specsync`, branch `spec-sync` | merged 2026-11-25 |
   | D15-web-design | A little visual interest without losing the minimal design: options first (app-card thumbnails, a home graphic, index icons), then build what Gus picks | `-design`, branch `web-design` | merged 2026-11-25 (D42) |
   | D16-viewer-fixes | School Shake Viewer: Gus's four usability problems (the pale red selection, the band filter not shown on the spectrogram, what notes are, the two zoom-length controls) | `-viewerfix`, branch `viewer-fixes` | merged 2026-11-30 (D44), then `viewer-axis`: the log/linear axis toggle, merged 2026-11-30 |
-  | D17-science-fixes | Fix the science review's findings (`planning/science-review-2026-12-04.md`): the three errors first (distant-quake table L1/L2, SUU's faulty vertical S1), then the misleading points, reference tests and nits; the S − P constant (L6) goes to Gus | `-science`, branch `science-fixes` | phases 1 and 2 merged 2026-12-10 (D45) |
+  | D17-science-fixes | Fix the science review's findings (`planning/science-review-2026-12-04.md`): the three errors first (distant-quake table L1/L2, SUU's faulty vertical S1), then the misleading points, reference tests and nits; the S − P constant (L6) goes to Gus | `-science`, branch `science-fixes` | phases 1 and 2 merged 2026-12-10 (D45); worktree and branch removed |
   | P6-ideas | A document for Dale and Cleat: ideas for new apps, activities and Python notebooks (`planning/ideas.md` + Word copy) | main folder, `planning/` | done, committed 2026-12-10; for Gus to send |
   | D18-apps-layout | Phase 0: four prototype layouts for the All apps page (shorter, see every app at once); Gus chose D. Phase 1: D became the All apps page (one row per app with More; In development last) | `-appslayout`, branch `apps-layout` | merged 2026-12-10 (D46); worktree and branch removed |
   | P7-notebooks | Plan for a working notebook activity (a page showing a notebook that opens to run: Colab, JupyterLite, Binder), with two prototype notebooks, one without ObsPy and one with (`planning/plan-notebooks.md`) | main folder, `planning/` | done, committed 2026-12-10; Gus approved, no critiques (a science check at D19's merge) |
-  | D19-notebooks | Build P7's plan: both notebooks in `docs/notebooks/`, JupyterLite at `/lab/`, two hub pages under Apps › In development, notebook checks (`pages.yml`, new `notebooks.yml`), Binder files | `-notebooks`, branch `notebooks` | active |
+  | D19-notebooks | Build P7's plan: both notebooks in `docs/notebooks/`, JupyterLite at `/lab/`, two hub pages under Apps › In development, notebook checks (`pages.yml`, new `notebooks.yml`), Binder files | `-notebooks`, branch `notebooks` | merged 2026-12-10 (D47) |
   | P8-wadati | Plan (Cleat's suggestion): a Wadati diagram for origin time and Vp/Vs from P and S picks; where it lives, a real-data check (`planning/plan-wadati.md`) | main folder, `planning/` | prompt ready |
   | P9-focal | Plan (Cleat's suggestion): beach balls and fault planes: first motions, focal mechanisms, visualizing faults; a real-data check (`planning/plan-focal.md`) | main folder, `planning/` | prompt ready |
 
@@ -578,6 +586,20 @@ out of the menus:
     helicorder's day/night ratio; a clip test that called healthy 24-bit waves near 32,767
     counts clipped; the geophone model applied to any EH channel (now only known sensors);
     wording. `npm test` = 479; site check 43.
+- 2026-12-10: **Python notebooks on the site** (D47, session D19-notebooks).
+  - Aftershock Lab runs in the browser from `/lab/` (JupyterLite, built in `pages.yml` after
+    its offline check) or in Colab; Find the school day in the noise runs in Colab or Binder.
+    Hand-written hubs under Apps › In development, with figures from the notebooks
+    (`tools/notebooks/figures.py`) and every page number tied to them (`expected.json`, 42
+    facts).
+  - `notebooks.yml` checks both after a change and live every Monday, without affecting
+    deploys. CI pins every package (`tools/notebooks/constraints-ci.txt`, uv, Linux,
+    Python 3.12). Notebook links open the tag `notebooks-v1` (a new tag per notebook change).
+  - M1's review: an independent code read and a science check. D19 fixed before the merge:
+    the wind claim (wind reaches 1–10 Hz; weekdays against weekends is the evidence), the
+    forecast's misses (all above the range: early fits fall too fast), notebook 2's fallback,
+    the RASPISHAKE guard, the school-filter hosts for Colab and Binder, and nits.
+  - `npm test` = 492; site check 46 pages; lite-check 42 of 42 facts.
 
 ## Next steps
 
@@ -621,6 +643,11 @@ out of the menus:
       particle-motion directions use counts (at most 1.4°); B doesn't show each preset's own
       notes. E keeps the geophone correction (Gus). The review's
       17 ideas are in P6's ideas document for Dale and Cleat.
+   m. Notebooks (D47): Gus runs both from the live hub pages (Open in the browser, Colab,
+      Binder; plan Appendix A); when Colab passes, delete `planning/prototypes/notebooks/`.
+      Then a Chromebook on a school network (jsDelivr reachable?) and a teacher trial before
+      an activity card. Each change to a notebook, its data or `binder/` needs a new tag
+      (`notebooks-v2`, …) and the links moved to it (`developers/notebooks.md#links`).
    j. Data spec 1.2, when next revised: say whether a filling day's sidecar is rewritten
       when no new data arrive (its coverage depends on publicUntil, which moves every run),
       and that the publish step switches a day to "closed" once publicUntil passes its end

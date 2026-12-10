@@ -190,6 +190,16 @@ D28). None is scheduled until Dale and Cleat choose activities.
 - Standards crosswalk: add ESS.2.6, PHYS.1.2, PHYS.1.3 and CS 9/10.NI.1 when activities using
   them are published.
 
+## Notebooks
+
+- [x] Plan (P7, `planning/plan-notebooks.md`) and two prototypes on the site under In
+      development (D47): Aftershock Lab (JupyterLite at `/lab/`) and Find the school day in
+      the noise (ObsPy; Colab, Binder). CI in `pages.yml` and `notebooks.yml`.
+- [ ] Gus's Colab test (plan Appendix A); a Chromebook on a school network; a teacher trial
+      (plan section 8.5), then an activity card.
+- [ ] Later options (plan section 11): self-host Pyodide if school filters block jsDelivr;
+      ObsPy in the browser; a third notebook (magnitude with ObsPy, or TauP).
+
 ## Later
 
 - Python package + notebooks (ObsPy) for local analysis and the research track.

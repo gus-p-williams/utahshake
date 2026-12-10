@@ -18,6 +18,9 @@ rural Utah high schools.
   CSV, from a Shake's day file, a University of Utah station or files in the UHSN data layout.
   Quake Explorer's fifth investigation, **E. How big was it?** (a quake's magnitude from many
   stations by Richter's recipe, checked against the University of Utah's), is a prototype too.
+  Two **Python notebooks** are prototypes as well: **Aftershock Lab** (the 2020 Magna
+  aftershocks; runs in the browser with JupyterLite, no account) and **Find the school day in
+  the noise** (a week of seismic noise near Heber City, with ObsPy, in Colab or Binder).
 - **Docs**: student guides, theory written for advanced high-school students, teacher
   activity cards mapped to Utah SEEd standards, and developer notes.
 

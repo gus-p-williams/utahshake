@@ -4,6 +4,32 @@ Newest first. Each entry: date, decision, why, consequences.
 
 ## 2026-12-10
 
+**D47. Python notebooks on the site: two prototypes under In development.** Gus, 2026-12-10
+(plan by session P7-notebooks, `planning/plan-notebooks.md`; built by session D19-notebooks).
+- **Where:** the notebooks and their saved data live in `docs/notebooks/`, so MkDocs serves
+  them for download and as the saved-data fallback, and Colab opens them from GitHub.
+- **How students run them:** notebook 1, **Aftershock Lab** (the 2020 Magna aftershocks; numpy
+  and matplotlib only), opens in the browser on our site with JupyterLite at `/lab/`: no
+  account, no install. Colab and Download are second choices. Notebook 2, **Find the school
+  day in the noise** (a practice week at UU.HEB near Heber City; ObsPy), opens in Colab or
+  Binder, or runs on a computer with Python. JupyterLite's first visit loads about 30 MB from
+  our site and cdn.jsdelivr.net (Teachers › Before class lists the hosts).
+- **Pages:** a hand-written hub page for each (a worked example with the notebook's own
+  figures and numbers, "What you can change", the run buttons), with rows under All apps › In
+  development (D36, D46) and no activity card until a trial. No mkdocs-jupyter plugin.
+- **Checks:** `pages.yml` runs Aftershock Lab on its saved data and builds JupyterLite on every
+  deploy, so a broken notebook 1 stops the deploy. Notebook 2 is checked in its own
+  `notebooks.yml` (Gus) after notebook changes and every Monday against live USGS and
+  EarthScope data; a break there never stops a deploy. Notebooks are committed without
+  outputs; pins in `docs/notebooks/requirements.txt` serve CI, Binder and local runs, and CI
+  also pins every dependency (`tools/notebooks/constraints-ci.txt`, made with uv for Linux).
+  Every page number is checked against the notebook (`tools/notebooks/expected.json`).
+- **Links:** Colab, Binder and GitHub links open a tag, `notebooks-v1`, so they open the tested
+  version and Binder doesn't rebuild after every commit; each change to a notebook, its data
+  or `binder/` gets a new tag (`developers/notebooks.md#links`).
+- **Review:** no separate critiques of the plan (Gus); M1's review at the merge included an
+  independent science check of both notebooks.
+
 **D46. The All apps page: one row per app, In development last.** Gus, 2026-12-10 (session
 D18-apps-layout; he chose layout D from four prototypes, A–D, with three changes). Each app is
 one row: its picture, name, one line that starts with the data tag ("Real data.", "Made-up
