@@ -35,6 +35,11 @@ see, analyze and do research with seismic data from their own school and the reg
   school day in the noise", ObsPy) and the source log `planning/notebooks-sources.md`. Built
   by D19 (D47): the live notebooks are in `docs/notebooks/`; the prototypes go once Gus's
   Colab test passes.
+- Plans for Cleat's two suggested modules (version 1, 2026-12-10, **not yet reviewed by M1**):
+  `planning/plan-wadati.md` (a Wadati diagram: origin time and Vp/Vs from P and S picks; source
+  log `planning/wadati-sources.md`, checks in `tools/wadati-check/`, mockup
+  `planning/img/wadati-mockup.svg`) and `planning/plan-focal.md` (beach balls and fault planes;
+  `planning/focal-sources.md`, checks in `tools/focal-check/`, figures `planning/img/focal-*.png`).
 - For DRI IT (via Cleat): `planning/brief-dri-it.md` and the data spec
   `planning/spec-uhsn-data.md` (Word copies "UHSN brief - DRI IT.docx" and "UHSN data spec -
   DRI server.docx"). Feasibility reviews: `planning/review-shake-viewer.md` and
@@ -175,7 +180,8 @@ sequences the work and integrates it.
   prompt's first line is "You are session <ID>." Sessions start their reports with their ID.
   Letters: **M** master (plans, reviews, integrates), **P** planning documents (`planning/`
   only), **D** development on its own branch and worktree (site, apps, figures), **R** a
-  read-only review. Numbers are never reused. Register (master keeps it current):
+  read-only review. Numbers are never reused (next free on 2026-12-10: D20, P10, R5; the next
+  decision is D48). Register (master keeps it current):
 
   | ID | Job | Where | Status |
   | --- | --- | --- | --- |
@@ -207,9 +213,9 @@ sequences the work and integrates it.
   | P6-ideas | A document for Dale and Cleat: ideas for new apps, activities and Python notebooks (`planning/ideas.md` + Word copy) | main folder, `planning/` | done, committed 2026-12-10; for Gus to send |
   | D18-apps-layout | Phase 0: four prototype layouts for the All apps page (shorter, see every app at once); Gus chose D. Phase 1: D became the All apps page (one row per app with More; In development last) | `-appslayout`, branch `apps-layout` | merged 2026-12-10 (D46); worktree and branch removed |
   | P7-notebooks | Plan for a working notebook activity (a page showing a notebook that opens to run: Colab, JupyterLite, Binder), with two prototype notebooks, one without ObsPy and one with (`planning/plan-notebooks.md`) | main folder, `planning/` | done, committed 2026-12-10; Gus approved, no critiques (a science check at D19's merge) |
-  | D19-notebooks | Build P7's plan: both notebooks in `docs/notebooks/`, JupyterLite at `/lab/`, two hub pages under Apps › In development, notebook checks (`pages.yml`, new `notebooks.yml`), Binder files | `-notebooks`, branch `notebooks` | merged 2026-12-10 (D47) |
-  | P8-wadati | Plan (Cleat's suggestion): a Wadati diagram for origin time and Vp/Vs from P and S picks; where it lives, a real-data check (`planning/plan-wadati.md`) | main folder, `planning/` | prompt ready |
-  | P9-focal | Plan (Cleat's suggestion): beach balls and fault planes: first motions, focal mechanisms, visualizing faults; a real-data check (`planning/plan-focal.md`) | main folder, `planning/` | prompt ready |
+  | D19-notebooks | Build P7's plan: both notebooks in `docs/notebooks/`, JupyterLite at `/lab/`, two hub pages under Apps › In development, notebook checks (`pages.yml`, new `notebooks.yml`), Binder files | `-notebooks`, branch `notebooks` | merged 2026-12-10 (D47), tag `notebooks-v1`; worktree and branch removed |
+  | P8-wadati | Plan (Cleat's suggestion): a Wadati diagram for origin time and Vp/Vs from P and S picks; where it lives, a real-data check (`planning/plan-wadati.md`) | main folder, `planning/` | v1 committed 2026-12-10 as it stood (Gus left the machine), not yet reviewed by M1 |
+  | P9-focal | Plan (Cleat's suggestion): beach balls and fault planes: first motions, focal mechanisms, visualizing faults; a real-data check (`planning/plan-focal.md`) | main folder, `planning/` | v1 committed 2026-12-10 as it stood, not yet reviewed by M1; the session has ended |
 
   Review process for planning studies (Gus, 2026-11-25): authors (P) write; two independent
   critics (R, one in Claude and one in Codex) review without seeing each other's critique;
@@ -600,6 +606,16 @@ out of the menus:
     forecast's misses (all above the range: early fits fall too fast), notebook 2's fallback,
     the RASPISHAKE guard, the school-filter hosts for Colab and Binder, and nits.
   - `npm test` = 492; site check 46 pages; lite-check 42 of 42 facts.
+  - Merged by fast-forward after `notebooks.yml` passed on GitHub's Linux runners; tag
+    `notebooks-v1` on 206bb9f; deploy, hub pages, `/lab/` and the tag's GitHub links checked
+    live (Colab only answers a browser: Gus's test). Worktree, local and GitHub branches removed.
+- 2026-12-10 (evening): **Plans for Cleat's two modules committed, not yet reviewed** (sessions
+  P8-wadati and P9-focal): a Wadati diagram (`planning/plan-wadati.md`) and beach balls and
+  fault planes (`planning/plan-focal.md`), with source logs, check scripts and figures.
+  Committed as they stood when Gus left this machine, so they travel; M1 has not reviewed
+  them (a quick scan only: no Raspberry Shake sources, no secrets). The check scripts' downloads
+  are git-ignored, so a rerun on another machine fetches them again (`tools/focal-check/.cache/`
+  about 45 MB; `tools/wadati-check/` uses Quake Explorer's node cache).
 
 ## Next steps
 
@@ -612,9 +628,10 @@ out of the menus:
       (D31), D4-spelling (D32), D6-clear-s (D33), D7-wiggle-app (D34), D8-waves-hint (D35).
       Their worktrees and local branches were removed on 2026-11-25 (Gus), figure caches
       included; only `main` is left. D15's `-design` worktree and `web-design` branch were
-      removed on 2026-11-30 (Gus). The empty folder `G:\GIT_Repo\2026_11_Shake-qexp`
-      stays until the process holding it closes. GitHub has only `main` (the merged
-      `quake-explorer` branch was deleted on 2026-11-25, Gus).
+      removed on 2026-11-30 (Gus), and D17's, D18's and D19's on 2026-12-10 (Gus). The empty
+      folder `-qexp` was deleted on 2026-12-10. GitHub has only `main` and the tag
+      `notebooks-v1` (the merged `quake-explorer` branch was deleted on 2026-11-25, Gus;
+      `notebooks` on 2026-12-10).
    d. Planning set committed (D37): the two feasibility reviews, both critiques, the source
       logs, and for DRI IT the brief and the data spec. **Cleat can take the brief and spec to
       DRI IT.** After DRI picks the data path, a later session writes the polished "connect
@@ -648,6 +665,11 @@ out of the menus:
       Then a Chromebook on a school network (jsDelivr reachable?) and a teacher trial before
       an activity card. Each change to a notebook, its data or `binder/` needs a new tag
       (`notebooks-v2`, …) and the links moved to it (`developers/notebooks.md#links`).
+   n. Cleat's two modules (P8-wadati, P9-focal): v1 of both plans is committed but **not yet
+      reviewed**. Next: M1 reviews each (the key constraints, numbers rerun from the check
+      scripts, wording), the authors fix (P9's session has ended: a new P session or M1
+      takes its fixes); Gus decides on critiques (R5 Claude, R6 Codex, as for P3–P5) and
+      what to build. Then Cleat sees them.
    j. Data spec 1.2, when next revised: say whether a filling day's sidecar is rewritten
       when no new data arrive (its coverage depends on publicUntil, which moves every run),
       and that the publish step switches a day to "closed" once publicUntil passes its end
@@ -682,5 +704,6 @@ out of the menus:
    (update site_url/repo_url; the site is static, so any web server works). Optional: confirm
    SEEd wording against the current USBE PDF. (The question for UUSS about where Pn overtakes
    Pg is answered: beyond about 200 km, D45; plan figure S5 is no longer blocked.)
-9. Delete the empty folders `G:\GIT_Repo\2026_11_Shake-qexp` and `G:\GIT_Repo\2026_11_Shake-appslayout`
-   once nothing holds them open (D18's worktree was removed on 2026-12-10; Windows kept the folder).
+9. Delete the empty folder `G:\GIT_Repo\2026_11_Shake-appslayout` once nothing holds it open
+   (D18's worktree was removed on 2026-12-10; Windows kept the folder). `-qexp` was deleted on
+   2026-12-10.
