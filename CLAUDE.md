@@ -35,7 +35,8 @@ see, analyze and do research with seismic data from their own school and the reg
   school day in the noise", ObsPy) and the source log `planning/notebooks-sources.md`. Built
   by D19 (D47): the live notebooks are in `docs/notebooks/`; the prototypes go once Gus's
   Colab test passes.
-- Plans for Cleat's two suggested modules (version 1, 2026-12-10, **not yet reviewed by M1**):
+- Plans for Cleat's two suggested modules (version 1, 2026-12-10; M1's reviews of 2026-12-11 in
+  `planning/review-m1-wadati.md` and `planning/review-m1-focal.md`, v2 of each under way):
   `planning/plan-wadati.md` (a Wadati diagram: origin time and Vp/Vs from P and S picks; source
   log `planning/wadati-sources.md`, checks in `tools/wadati-check/`, mockup
   `planning/img/wadati-mockup.svg`) and `planning/plan-focal.md` (beach balls and fault planes;
@@ -180,7 +181,7 @@ sequences the work and integrates it.
   prompt's first line is "You are session <ID>." Sessions start their reports with their ID.
   Letters: **M** master (plans, reviews, integrates), **P** planning documents (`planning/`
   only), **D** development on its own branch and worktree (site, apps, figures), **R** a
-  read-only review. Numbers are never reused (next free on 2026-12-10: D20, P10, R5; the next
+  read-only review. Numbers are never reused (next free on 2026-12-11: D20, P11, R5; the next
   decision is D48). Register (master keeps it current):
 
   | ID | Job | Where | Status |
@@ -214,8 +215,9 @@ sequences the work and integrates it.
   | D18-apps-layout | Phase 0: four prototype layouts for the All apps page (shorter, see every app at once); Gus chose D. Phase 1: D became the All apps page (one row per app with More; In development last) | `-appslayout`, branch `apps-layout` | merged 2026-12-10 (D46); worktree and branch removed |
   | P7-notebooks | Plan for a working notebook activity (a page showing a notebook that opens to run: Colab, JupyterLite, Binder), with two prototype notebooks, one without ObsPy and one with (`planning/plan-notebooks.md`) | main folder, `planning/` | done, committed 2026-12-10; Gus approved, no critiques (a science check at D19's merge) |
   | D19-notebooks | Build P7's plan: both notebooks in `docs/notebooks/`, JupyterLite at `/lab/`, two hub pages under Apps › In development, notebook checks (`pages.yml`, new `notebooks.yml`), Binder files | `-notebooks`, branch `notebooks` | merged 2026-12-10 (D47), tag `notebooks-v1`; worktree and branch removed |
-  | P8-wadati | Plan (Cleat's suggestion): a Wadati diagram for origin time and Vp/Vs from P and S picks; where it lives, a real-data check (`planning/plan-wadati.md`) | main folder, `planning/` | v1 committed 2026-12-10 as it stood (Gus left the machine), not yet reviewed by M1 |
-  | P9-focal | Plan (Cleat's suggestion): beach balls and fault planes: first motions, focal mechanisms, visualizing faults; a real-data check (`planning/plan-focal.md`) | main folder, `planning/` | v1 committed 2026-12-10 as it stood, not yet reviewed by M1; the session has ended |
+  | P8-wadati | Plan (Cleat's suggestion): a Wadati diagram for origin time and Vp/Vs from P and S picks; where it lives, a real-data check (`planning/plan-wadati.md`) | main folder, `planning/` | v1 committed 2026-12-10; M1's review 2026-12-11 (`planning/review-m1-wadati.md`); v2 asked |
+  | P9-focal | Plan (Cleat's suggestion): beach balls and fault planes: first motions, focal mechanisms, visualizing faults; a real-data check (`planning/plan-focal.md`) | main folder, `planning/` | v1 committed 2026-12-10; M1's review 2026-12-11 (`planning/review-m1-focal.md`); the session has ended, so P10 writes v2 |
+  | P10-focal-v2 | Version 2 of P9's focal-mechanism plan from M1's review (`planning/review-m1-focal.md`), with a response table | main folder, `planning/`, `tools/focal-check/` | prompt ready |
 
   Review process for planning studies (Gus, 2026-11-25): authors (P) write; two independent
   critics (R, one in Claude and one in Codex) review without seeing each other's critique;
@@ -616,6 +618,19 @@ out of the menus:
   them (a quick scan only: no Raspberry Shake sources, no secrets). The check scripts' downloads
   are git-ignored, so a rerun on another machine fetches them again (`tools/focal-check/.cache/`
   about 45 MB; `tools/wadati-check/` uses Quake Explorer's node cache).
+- 2026-12-11: **M1 reviewed both plans** (`planning/review-m1-wadati.md`,
+  `planning/review-m1-focal.md`). An independent reader reran both check folders (every number
+  reproduces) and checked the science, constraints and code; M1 confirmed the main points.
+  - Wadati: sound; fix the bad-quake explanation (Fayette was one far S pick), Junction's
+    fragility (the offline sample's leave-one-out range is −3.17 to +1.20 s), a fit limit of
+    150 km rather than 200, prototype status (D36/D43), and three more places Quake Locator
+    shows the origin time (the picker, the summary, the CSV).
+  - Focal: sound numbers and recommendation; fix "Pn" (the 80–120 km jumps are deeper crustal
+    layers), Magna (the aftershocks show a west dip but can't choose between the professionals'
+    planes), Kenilworth (the fit doesn't favor a collapse; the setting does), the takeoff
+    comparison, and the drawing check's wording.
+  - P8 is writing its v2; P9 has ended, so P10-focal-v2 writes the focal v2 (prompt from M1).
+  - Gus: Aftershock Lab loads and runs with no errors.
 
 ## Next steps
 
@@ -665,11 +680,11 @@ out of the menus:
       Then a Chromebook on a school network (jsDelivr reachable?) and a teacher trial before
       an activity card. Each change to a notebook, its data or `binder/` needs a new tag
       (`notebooks-v2`, …) and the links moved to it (`developers/notebooks.md#links`).
-   n. Cleat's two modules (P8-wadati, P9-focal): v1 of both plans is committed but **not yet
-      reviewed**. Next: M1 reviews each (the key constraints, numbers rerun from the check
-      scripts, wording), the authors fix (P9's session has ended: a new P session or M1
-      takes its fixes); Gus decides on critiques (R5 Claude, R6 Codex, as for P3–P5) and
-      what to build. Then Cleat sees them.
+   n. Cleat's two modules: M1 reviewed both v1 plans on 2026-12-11 (`planning/review-m1-*.md`).
+      P8 writes the Wadati v2; P10-focal-v2 (a new session, prompt from M1) writes the focal v2.
+      Each v2 adds a "Response to the review" table; M1 checks and commits. Open for Gus: his
+      questions in each plan (Wadati G1–G5; focal section 7), outside critiques or not (M1
+      recommends none: Cleat, a seismologist, is the expert reader), then Cleat sees them.
    j. Data spec 1.2, when next revised: say whether a filling day's sidecar is rewritten
       when no new data arrive (its coverage depends on publicUntil, which moves every run),
       and that the publish step switches a day to "closed" once publicUntil passes its end
