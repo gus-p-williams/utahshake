@@ -41,7 +41,7 @@
 <line x1="62" y1="55.9" x2="742" y2="55.9" stroke="#e8ebef"/>
 <text x="56" y="59.9" font-size="11" text-anchor="end" fill="#5b6472">14</text>
 <line x1="62" y1="278" x2="742" y2="278" stroke="#5b6472"/>
-<text x="402" y="312" font-size="12" text-anchor="middle" fill="#111827">P arrival time: seconds after 01:40 UTC</text>
+<text x="402" y="312" font-size="12" text-anchor="middle" fill="#111827">P arrival time: seconds after 6:40 PM MST (Utah time)</text>
 <text transform="translate(16 159) rotate(-90)" font-size="12" text-anchor="middle" fill="#111827">S − P (s)</text>
 <line x1="184.8" y1="278" x2="627" y2="114.3" stroke="#1d4ed8" stroke-width="2"/>
 <line x1="627" y1="114.3" x2="742" y2="71.8" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="5 4"/>
@@ -60,10 +60,10 @@
 <circle cx="572.6" cy="131.9" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
 <circle cx="627" cy="121.9" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
 <circle cx="184.8" cy="278" r="6" fill="none" stroke="#c0262d" stroke-width="2.5"/>
-<text x="194.8" y="268" font-size="12" font-weight="600" fill="#c0262d" stroke="#ffffff" stroke-width="4" paint-order="stroke">line meets S − P = 0 at 01:40:03.0: the origin time</text>
+<text x="194.8" y="268" font-size="12" font-weight="600" fill="#c0262d" stroke="#ffffff" stroke-width="4" paint-order="stroke">line meets S − P = 0 at 6:40:03.0 PM: the origin time</text>
 <line x1="185.6" y1="280" x2="185.6" y2="289" stroke="#15803d" stroke-width="3"/>
 <text x="423.9" y="222.2" font-size="12" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" paint-order="stroke">slope 0.72 s of S − P per s, so Vp/Vs = 1 + 0.72 = 1.72</text>
-<text x="70" y="54" font-size="11.5" fill="#15803d" stroke="#ffffff" stroke-width="4" paint-order="stroke">UUSS's origin time: 01:40:03.0 (green tick). The line's: −0.03 s from it.</text>
+<text x="70" y="54" font-size="11.5" fill="#15803d" stroke="#ffffff" stroke-width="4" paint-order="stroke">UUSS's origin time: 6:40:03.0 PM (green tick). The line's: −0.03 s from it.</text>
 <text x="70" y="70" font-size="11.5" fill="#5b6472" stroke="#ffffff" stroke-width="4" paint-order="stroke">No location, no distances, no wave speeds: only each station's P and S times.</text>
 </svg>
 <svg x="0" y="342" width="760" height="330" viewBox="0 0 760 330">
@@ -106,56 +106,63 @@
 <line x1="62" y1="40" x2="742" y2="40" stroke="#e8ebef"/>
 <text x="56" y="44" font-size="11" text-anchor="end" fill="#5b6472">50</text>
 <line x1="62" y1="278" x2="742" y2="278" stroke="#5b6472"/>
-<text x="402" y="312" font-size="12" text-anchor="middle" fill="#111827">P arrival time: seconds after 13:47 UTC</text>
+<text x="402" y="312" font-size="12" text-anchor="middle" fill="#111827">P arrival time: seconds after 7:47 AM MDT (Utah time)</text>
 <text transform="translate(16 159) rotate(-90)" font-size="12" text-anchor="middle" fill="#111827">S − P (s)</text>
-<line x1="115.8" y1="278" x2="408.8" y2="196.5" stroke="#1d4ed8" stroke-width="2"/>
+<line x1="115.9" y1="278" x2="408.8" y2="196.5" stroke="#1d4ed8" stroke-width="2"/>
 <line x1="408.8" y1="196.5" x2="742" y2="103.7" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="5 4"/>
 <circle cx="156.4" cy="267.4" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
 <circle cx="199.7" cy="254.1" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
 <circle cx="203" cy="251.3" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="206.8" cy="253.1" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="215.1" cy="253" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="215.5" cy="247.9" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="214.1" cy="252.9" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="214.6" cy="250.9" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="217.2" cy="252.5" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="218" cy="251.1" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="220.8" cy="250.6" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="219.6" cy="248.3" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="234.4" cy="245.9" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="238.6" cy="243.4" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="206.8" cy="253.1" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="215.1" cy="253" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="215.5" cy="247.9" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="214.1" cy="252.9" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="214.6" cy="251" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="217.2" cy="252.6" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="218" cy="251.1" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="220.7" cy="250.6" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="219.5" cy="248.3" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="234.3" cy="245.9" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="238.6" cy="243.5" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
 <circle cx="235.6" cy="238.6" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="237" cy="243.3" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="258.8" cy="238" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="287.6" cy="230.4" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="300.6" cy="223.8" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="311.3" cy="226.7" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="325.3" cy="218.6" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="349.2" cy="213.7" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="355" cy="209.9" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="369.9" cy="207.5" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="372.1" cy="207.4" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="394.1" cy="202.3" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="405.7" cy="197.1" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="408.8" cy="196" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="438" cy="183.5" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="455.2" cy="182.2" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="461.5" cy="180.1" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="482.8" cy="170.9" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="490.5" cy="173" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="507.1" cy="171.6" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
-<circle cx="517.7" cy="170.8" r="4.2" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/>
-<circle cx="523.3" cy="161.9" r="4.2" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/>
-<circle cx="546.1" cy="158.5" r="4.2" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/>
-<circle cx="587.5" cy="123.2" r="4.2" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/>
-<circle cx="560.4" cy="116.2" r="4.2" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/>
-<circle cx="626" cy="87.4" r="4.2" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/>
-<circle cx="678.1" cy="66.8" r="4.2" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/>
-<circle cx="115.8" cy="278" r="6" fill="none" stroke="#c0262d" stroke-width="2.5"/>
-<text x="125.8" y="268" font-size="12" font-weight="600" fill="#c0262d" stroke="#ffffff" stroke-width="4" paint-order="stroke">line meets S − P = 0 at 13:47:13.5: the origin time</text>
+<circle cx="237" cy="243.4" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="258.8" cy="238" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="287.6" cy="230.4" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="300.6" cy="223.8" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="311.3" cy="226.7" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="325.3" cy="218.6" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="349.2" cy="213.7" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="355" cy="209.9" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="369.9" cy="207.5" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="372.1" cy="207.4" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="394.1" cy="202.3" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="405.7" cy="197.1" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="408.8" cy="196" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="438" cy="183.5" r="7.5" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+<circle cx="438" cy="183.5" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="455.2" cy="182.2" r="7.5" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+<circle cx="455.2" cy="182.2" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="461.5" cy="180.1" r="7.5" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+<circle cx="461.5" cy="180.1" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="482.8" cy="170.9" r="7.5" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+<circle cx="482.8" cy="170.9" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="490.5" cy="173" r="7.5" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+<circle cx="490.5" cy="173" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="507.1" cy="171.6" r="7.5" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+<circle cx="507.1" cy="171.6" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="517.7" cy="170.8" r="4.2" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<circle cx="523.3" cy="161.9" r="4.2" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<circle cx="546.1" cy="158.5" r="4.2" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<circle cx="587.5" cy="123.2" r="4.2" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<circle cx="560.4" cy="116.2" r="4.2" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<circle cx="626" cy="87.4" r="4.2" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<circle cx="678.1" cy="66.8" r="4.2" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+<circle cx="115.9" cy="278" r="6" fill="none" stroke="#c0262d" stroke-width="2.5"/>
+<text x="125.9" y="268" font-size="12" font-weight="600" fill="#c0262d" stroke="#ffffff" stroke-width="4" paint-order="stroke">line meets S − P = 0 at 7:47:13.5 AM: the origin time</text>
 <line x1="118.3" y1="280" x2="118.3" y2="289" stroke="#15803d" stroke-width="3"/>
 <text x="446.5" y="217" font-size="12" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" paint-order="stroke">slope 0.70 s of S − P per s, so Vp/Vs = 1 + 0.70 = 1.70</text>
-<text x="70" y="54" font-size="11.5" fill="#5b6472" stroke="#ffffff" stroke-width="4" paint-order="stroke">Filled: analysts' picks. Open: the computer's, where the analysts made none. Line: the stations within 150 km.</text>
-<text x="70" y="70" font-size="11.5" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">Orange: 200 km and more, where the first P can be one that raced along the top of the mantle (Pn); the big S has not.</text>
+<text x="70" y="54" font-size="11.5" fill="#5b6472" stroke="#ffffff" stroke-width="4" paint-order="stroke">Line: the 28 stations within 150 km. Ringed: 150–200 km, &#34;check&#34; (left out of the line).</text>
+<text x="70" y="70" font-size="11.5" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">Hollow: 200 km and more, where the first P can be one that took a faster path deep down; the big S did not.</text>
+<text x="70" y="86" font-size="11.5" fill="#5b6472" stroke="#ffffff" stroke-width="4" paint-order="stroke">Picks: the analysts' where they made them (P at 22 of these 41 stations, S at 4), the computer's elsewhere.</text>
 </svg>
 </svg>

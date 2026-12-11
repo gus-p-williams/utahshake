@@ -6,7 +6,9 @@
 // a. Enterprise M3.4 (uu80164656): the 14 stations where UUSS analysts picked P and S, the
 //    least-squares line, where it reaches S − P = 0 (the origin time) and UUSS's origin time.
 // b. Kanosh M3.3 (uu80137056) out to 314 km: analysts' picks, and the computer's where they made
-//    none; the line through the stations within 150 km, and the far points that leave it.
+//    none; the line through the stations within 150 km (the plan's fitting limit), 150–200 km
+//    ringed ("check", left out of the line), 200 km and more hollow (left out).
+// Time across in Utah clock time, as the plan's design has it (section 4.1).
 import fs from 'node:fs';
 import path from 'node:path';
 import { app, root } from '../quake-explorer/node-setup.mjs';
@@ -20,12 +22,22 @@ const data = JSON.parse(fs.readFileSync(path.join(root, 'tools/wadati-check/wada
 const src = new EarthScopeUSGSSource();
 const ORANGE = '#c2410c';
 const GREEN = '#15803d';
+const TZ = 'America/Denver';
+const fmtHM = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' });
+const fmtHMZ = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+/** Utah clock time to a tenth of a second, e.g. "7:40:15.3 PM". */
+function clockOf(ms) {
+  const m = Math.floor(ms / 60000) * 60000;
+  const p = Object.fromEntries(fmtHM.formatToParts(m).map((x) => [x.type, x.value]));
+  return `${p.hour}:${p.minute}:${((ms - m) / 1000).toFixed(1).padStart(4, '0')} ${p.dayPeriod}`;
+}
 
-/** One Wadati panel. pts: {tP, sp, far?} with tP in s after the origin; clockMs: the origin. */
+/** One Wadati panel. pts: {tP, sp, ring?, far?} with tP in s after the origin; clockMs: the origin. */
 function panel({ title, pts, clockMs, fitPts, width = 760, height = 330, notes = [], showOrigin = true, slopeAt }) {
   const out = card(width, height, title);
   const L = 62, R = width - 18, T = 40, B = height - 52;
-  // x: seconds after the whole minute before the origin (what a clock shows)
+  // x: seconds after the whole minute before the origin (what a clock shows; Utah's offset from
+  // UTC is whole hours, so the minute is the same)
   const minuteMs = Math.floor(clockMs / 60000) * 60000;
   const off = (clockMs - minuteMs) / 1000;
   const xs = pts.map((p) => p.tP + off);
@@ -49,8 +61,7 @@ function panel({ title, pts, clockMs, fitPts, width = 760, height = 330, notes =
     out.push(text(L - 6, Y(y) + 4, String(y), { size: 11, fill: C.muted, anchor: 'end' }));
   }
   out.push(`<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="${C.muted}"/>`);
-  const hhmm = new Date(minuteMs).toISOString().slice(11, 16);
-  out.push(text((L + R) / 2, B + 34, `P arrival time: seconds after ${hhmm} UTC`, { size: 12, fill: C.note, anchor: 'middle' }));
+  out.push(text((L + R) / 2, B + 34, `P arrival time: seconds after ${fmtHMZ.format(minuteMs)} (Utah time)`, { size: 12, fill: C.note, anchor: 'middle' }));
   out.push(`<text transform="translate(16 ${r1((T + B) / 2)}) rotate(-90)" font-size="12" text-anchor="middle" fill="${C.note}">S − P (s)</text>`);
   // the fitted line, from the origin to the last fitted point (dashed beyond)
   const xLast = Math.max(...fitPts.map((p) => p.tP + off));
@@ -61,12 +72,12 @@ function panel({ title, pts, clockMs, fitPts, width = 760, height = 330, notes =
     out.push(`<line x1="${r1(X(xLast))}" y1="${r1(Y(yAt(xLast)))}" x2="${r1(X(xEnd))}" y2="${r1(Y(yAt(xEnd)))}" stroke="${C.p}" stroke-width="1.5" stroke-dasharray="5 4"/>`);
   }
   for (const [i, p] of pts.entries()) {
-    const fill = p.far ? ORANGE : p.computer ? '#ffffff' : C.p;
-    out.push(`<circle cx="${r1(X(xs[i]))}" cy="${r1(Y(p.sp))}" r="4.2" fill="${fill}" stroke="${p.far ? ORANGE : C.p}" stroke-width="1.5"/>`);
+    if (p.ring) out.push(`<circle cx="${r1(X(xs[i]))}" cy="${r1(Y(p.sp))}" r="7.5" fill="none" stroke="${ORANGE}" stroke-width="1.5"/>`);
+    out.push(`<circle cx="${r1(X(xs[i]))}" cy="${r1(Y(p.sp))}" r="4.2" fill="${p.far ? '#ffffff' : C.p}" stroke="${p.far ? ORANGE : C.p}" stroke-width="${p.far ? 2 : 1.5}"/>`);
   }
   // origin time: where the line reaches S − P = 0
   out.push(`<circle cx="${r1(X(t0))}" cy="${r1(Y(0))}" r="6" fill="none" stroke="${C.s}" stroke-width="2.5"/>`);
-  const clock = (sec) => `${hhmm}:${sec.toFixed(1).padStart(4, '0')}`;
+  const clock = (sec) => clockOf(minuteMs + sec * 1000);
   out.push(text(X(t0) + 10, Y(0) - 10, `line meets S − P = 0 at ${clock(t0)}: the origin time`, { size: 12, weight: 600, fill: C.s, halo: true }));
   if (showOrigin) {
     out.push(`<line x1="${r1(X(off))}" y1="${B + 2}" x2="${r1(X(off))}" y2="${B + 11}" stroke="${GREEN}" stroke-width="3"/>`);
@@ -95,13 +106,14 @@ const a = panel({
 // b. Kanosh to 314 km
 const kan = data.farStations.points.uu80137056;
 const kanEv = await src.getEvent('uu80137056');
-const kanPts = kan.map(([, km, tP, tS, who]) => ({ tP, sp: tS - tP, km, far: km >= 200, computer: who !== 'aa' }));
+const kanPts = kan.map(([, km, tP, tS]) => ({ tP, sp: tS - tP, km, ring: km >= 150 && km < 200, far: km >= 200 }));
 const b = panel({
   title: 'b. Kanosh M3.3 quake out to 314 km: past about 240 km the points leave the line',
   pts: kanPts, fitPts: kanPts.filter((p) => p.km < 150), clockMs: kanEv.timeMs, slopeAt: 26,
   notes: [
-    { text: () => 'Filled: analysts\' picks. Open: the computer\'s, where the analysts made none. Line: the stations within 150 km.' },
-    { text: () => 'Orange: 200 km and more, where the first P can be one that raced along the top of the mantle (Pn); the big S has not.', fill: ORANGE },
+    { text: () => `Line: the ${kanPts.filter((p) => p.km < 150).length} stations within 150 km. Ringed: 150–200 km, "check" (left out of the line).` },
+    { text: () => 'Hollow: 200 km and more, where the first P can be one that took a faster path deep down; the big S did not.', fill: ORANGE },
+    { text: () => `Picks: the analysts' where they made them (P at ${kan.filter((x) => x[4][0] === 'a').length} of these ${kan.length} stations, S at ${kan.filter((x) => x[4][1] === 'a').length}), the computer's elsewhere.` },
   ],
 });
 

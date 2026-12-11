@@ -1,5 +1,6 @@
 // Wadati diagrams from real Utah picks: the check behind planning/plan-wadati.md (session
-// P8-wadati, 2026-12-10). Rerunnable; nothing in the apps reads it.
+// P8-wadati, 2026-12-10; version 2, 2026-12-11, after M1's review). Rerunnable; nothing in the
+// apps reads it.
 //
 //   node tools/wadati-check/wadati-check.mjs          every check, writes wadati-check.json
 //   node tools/wadati-check/wadati-check.mjs --pairs  also print every station pair
@@ -13,28 +14,36 @@
 // The fit: ordinary least squares of S − P on tP (lib/linefit.js fitLine, the app's own).
 // "Robust": the same, after leaving out, one at a time, any point more than 1 s from the line
 // fitted to the others (only with 4 or more points; at most a quarter of them).
+// "Leave-one-out range": refit with each station left out in turn (3 or more points); the
+// lowest and highest origin time and ratio.
 //
-// Quakes: the 34 of D17's S − P check (tools/quake-explorer/data/magnitude-events.json, 23
-// training and 10 holdout, plus the Enterprise M3.4 uu80164656 of decision D9). The quarry blast
-// (uu80161881) is reported on its own. For each: the ComCat location and origin time, and the
+// Events: 34. The 33 of tools/quake-explorer/data/magnitude-events.json (23 training and 10
+// holdout; D17's S − P check used the same list), plus the Enterprise M3.4 uu80164656 of decision
+// D9. One of the 34 is a quarry blast (uu80161881), reported on its own, so 33 quakes. For each:
+// the ComCat location and origin time, and the
 // UUSS analysts' picks from the event's phase-data QuakeML (the file the apps read, through the
 // app's EarthScopeUSGSSource; cached on disk by node-setup.mjs). Every station with both picks
 // counts, whatever its network or sensor: the Wadati diagram needs no position.
 //
 // Checks:
-//   1. Each quake: Wadati with the analysts' picks; t0 against UUSS's origin time; Vp/Vs.
+//   1. Each quake: Wadati with the analysts' picks; t0 against UUSS's origin time; Vp/Vs; the
+//      leave-one-out range; the pooled ratio; the nearest station's P time against the error;
+//      the median P travel time (how far an error in the slope moves the crossing).
 //   2. Each station's own ratio tS / tP measured from UUSS's origin time, by distance: does
 //      Vp/Vs change with distance, or is the growth of k (D17) a growth of Vp?
 //   3. The offline samples: Quake Locator's (3 stations) and Quake Explorer's Junction and
 //      Magna, with the computer's picks added where the analysts made none (to 300-400 km):
 //      what happens where the first P is Pn?
-//   4. How many stations: random subsets of the quakes with 8 or more pairs.
-//   5. Student-rough picks: S moved by up to ±0.1, 0.2, 0.3 or 0.5 s (P by up to ±0.05 s),
-//      2,000 tries each, seeded.
-//   6. Far stations (to 320 km) for five quakes: the analysts' P with the computer's S on the
-//      horizontals (lib/picker.js aicPick, SNR ≥ 3) where the analysts had none; and a simple
-//      two-layer model of where a Pn-with-Sg point lands. Downloads waveforms (EarthScope).
-//      Also the 10 stations Quake Locator loads for Junction, Kanosh M3.3 and Enterprise.
+//   4. How many stations: random subsets (2–6) of the quakes with 8 or more pairs, against the
+//      quake's own all-station line and against UUSS's origin time.
+//   5. Student-rough picks: S moved at random by up to ±0.1, 0.2, 0.3 or 0.5 s (P by up to
+//      ±0.05 s), 2,000 tries each, seeded; and every S 0.3 s late (a consistent error).
+//   6. Far stations (to 320 km) for six quakes: the analysts' picks; where they had none, P by
+//      the computer on the vertical (lib/picker.js aicPick, SNR ≥ 5) and S on the horizontals
+//      (SNR ≥ 3); a simple two-layer model of where a Pn-with-Sg point lands, and the same
+//      arithmetic for UUSS's Wasatch Front model. Downloads waveforms (EarthScope). Also the 10
+//      stations Quake Locator loads for Junction, Kanosh M3.3 and Enterprise, and why some of
+//      them give no pair.
 //   7. Vp/Vs held fixed (1.70, 1.73, the apps' 1.758): each station's own origin time.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -114,6 +123,20 @@ export function robustWadati(points, { limitSec = 1, minN = 4 } = {}) {
   return { fit: wadatiFit(pts), dropped };
 }
 
+/** Refit with each point left out in turn (3 or more points): the range of t0 and Vp/Vs. */
+export function leaveOneOut(points) {
+  if (points.length < 3) return null;
+  const fits = [];
+  points.forEach((_, i) => {
+    try { fits.push(wadatiFit(points.filter((__, j) => j !== i))); } catch { /* two P times equal */ }
+  });
+  const ok = fits.filter((f) => Number.isFinite(f.t0));
+  if (!ok.length) return null;
+  const t0s = ok.map((f) => f.t0);
+  const rs = ok.map((f) => f.vpvs);
+  return { t0: [Math.min(...t0s), Math.max(...t0s)], vpvs: [Math.min(...rs), Math.max(...rs)] };
+}
+
 // ---------------------------------------------------------------------------------------------
 // Picks with distances, from the phase-data QuakeML
 
@@ -184,6 +207,7 @@ for (const e of EVENTS) {
   if (pairs.length >= 2) {
     q.fit = wadatiFit(pairs);
     q.robust = robustWadati(pairs);
+    q.loo = leaveOneOut(pairs);
   }
   quakes.push(q);
   for (const p of pairs) allPairs.push({ id: e.id, blast, depthKm: ev.depthKm, ...p });
@@ -235,6 +259,39 @@ function pooledVpVs(list) {
 }
 const pooled = pooledVpVs(eq);
 console.log(`Pooled Vp/Vs (one ratio, a line per quake, ${eq.length} quakes): ${pooled.toFixed(3)}`);
+
+// How close the nearest station was (its P time), against the origin-time error
+const nearestP = (q) => Math.min(...q.pairs.map((p) => p.tP));
+const nearRows = [['nearest P within 4 s', (q) => nearestP(q) < 4], ['nearest P 4 s or later', (q) => nearestP(q) >= 4]]
+  .map(([set, test]) => {
+    const list = eq3.filter(test);
+    return { set, quakes: list.length, 'median |t0 - UUSS|': median(list.map((q) => Math.abs(q.fit.t0))).toFixed(2),
+      'worst': Math.max(...list.map((q) => Math.abs(q.fit.t0))).toFixed(2) };
+  });
+console.log('Quakes with 3+ pairs, by how soon P reached the nearest station:');
+console.log(table(nearRows));
+
+// The trade-off: a slope off by 0.05 moves the crossing by (mean tP − t0) × 0.05 ÷ slope
+const meanTP = eq3.map((q) => q.pairs.reduce((s, p) => s + p.tP, 0) / q.pairs.length);
+const lever = eq3.map((q, i) => ((meanTP[i] - q.fit.t0) * 0.05) / q.fit.slope);
+const tradeoff = { quakes: eq3.length, 'median mean P travel time (s)': r2(median(meanTP)),
+  'median t0 shift for a slope off by 0.05 (s)': r2(median(lever)) };
+console.log(`Trade-off (3+ pairs): ${JSON.stringify(tradeoff)}`);
+
+// Leave-one-out ranges: does the range hold UUSS's origin time, and how wide is it?
+const looRows = [[3, 4], [5, 99]].map(([a, b]) => {
+  const list = eq.filter((q) => q.pairs.length >= a && q.pairs.length <= b && q.loo);
+  const width = list.map((q) => q.loo.t0[1] - q.loo.t0[0]);
+  return { pairs: b === 99 ? `${a}+` : `${a}-${b}`, quakes: list.length,
+    'range holds UUSS (0)': list.filter((q) => q.loo.t0[0] <= 0 && q.loo.t0[1] >= 0).length,
+    'median width (s)': median(width).toFixed(2), 'widest (s)': Math.max(...width).toFixed(2),
+    'median Vp/Vs width': median(list.map((q) => q.loo.vpvs[1] - q.loo.vpvs[0])).toFixed(3) };
+});
+console.log('Leave-one-out ranges of the origin time (analysts\' picks):');
+console.log(table(looRows));
+console.log(table(eq.filter((q) => NAMED[q.id] || q.robust.dropped.length).filter((q) => q.loo).map((q) => ({
+  quake: q.name.slice(0, 26), pairs: q.pairs.length, 't0': q.fit.t0.toFixed(2),
+  'loo t0': `${q.loo.t0[0].toFixed(2)} to ${q.loo.t0[1].toFixed(2)}`, 'loo Vp/Vs': `${q.loo.vpvs[0].toFixed(2)}-${q.loo.vpvs[1].toFixed(2)}` }))));
 
 // ---------------------------------------------------------------------------------------------
 // 2. Each station's ratio tS / tP from UUSS's origin time, by distance
@@ -294,15 +351,18 @@ for (const c of cases) {
   const fAll = c.pairs.length >= 2 ? wadatiFit(c.pairs) : null;
   const fNear = near.length >= 2 ? wadatiFit(near) : null;
   const rob = c.pairs.length >= 4 ? robustWadati(c.pairs) : null;
+  const loo = leaveOneOut(near.length >= 3 ? near : c.pairs);
   // far points against the near line
   const farRes = fNear ? far.map((p) => (p.tS - p.tP) - (fNear.intercept + fNear.slope * p.tP)) : [];
   const row = { sample: c.label, pairs: c.pairs.length, 'near (<150 km)': near.length,
     'Vp/Vs all': fAll?.vpvs.toFixed(3) ?? '', 't0 all': fAll?.t0.toFixed(2) ?? '', 'rms all': fAll && fAll.n > 2 ? fAll.rms.toFixed(2) : '',
     'Vp/Vs near': fNear?.vpvs.toFixed(3) ?? '', 't0 near': fNear?.t0.toFixed(2) ?? '',
     'robust Vp/Vs': rob?.fit.vpvs.toFixed(3) ?? '', 'robust t0': rob?.fit.t0.toFixed(2) ?? '', 'left out': rob?.dropped.map((d) => d.key.split('.')[1]).join(' ') ?? '',
+    'leave-one-out t0 (near)': loo ? `${loo.t0[0].toFixed(2)} to ${loo.t0[1].toFixed(2)}` : '',
+    'leave-one-out Vp/Vs (near)': loo ? `${loo.vpvs[0].toFixed(2)}-${loo.vpvs[1].toFixed(2)}` : '',
     'far: median S-P above near line (s)': farRes.length ? median(farRes).toFixed(2) : '' };
   caseRows.push(row);
-  offline.push({ ...row, points: c.pairs.map((p) => [p.key, r2(p.km), r2(p.tP), r2(p.tS), p.by]) });
+  offline.push({ ...row, points: c.pairs.map((p) => [p.key, r2(p.km), r3(p.tP), r3(p.tS), p.by]) });
   if (args.pairs || c.label.includes('computer')) {
     console.log(`  ${c.label}:`);
     console.log(table(c.pairs.map((p) => ({ sta: p.key, km: p.km.toFixed(0), tP: p.tP.toFixed(2), 'S-P': (p.tS - p.tP).toFixed(2),
@@ -312,15 +372,40 @@ for (const c of cases) {
 }
 console.log(table(caseRows));
 
+// The offline sample with the Quake Locator card's extra stations: the analysts' P (picks.json)
+// and the S times in the card's answer key ("Students' own S picks", a computer check made for
+// that key, rounded: DWU about 20.1 s, SGU about 34.0, TMU about 41.4 after the origin).
+const CARD_S = { 'UU.DWU': 20.1, 'UU.SGU': 34.0, 'UU.TMU': 41.4 };
+const samplePicks = JSON.parse(fs.readFileSync(path.join(root, 'docs/app/data/samples/uu80162166/picks.json'), 'utf8'));
+const sampleEv = await sampleSource('samples').getEvent('uu80162166');
+const cardPts = Object.fromEntries(Object.entries(CARD_S).map(([k, s]) => {
+  const p = samplePicks.find((x) => `${x.net}.${x.sta}` === k && x.phase.toUpperCase().startsWith('P'));
+  return [k, { key: k, tP: (p.timeMs - sampleEv.timeMs) / 1000, tS: s }];
+}));
+const cardRows = [['the three (MTPU, TCRU, WCU)', []], ['+ DWU', ['UU.DWU']], ['+ SGU', ['UU.SGU']],
+  ['+ DWU + SGU', ['UU.DWU', 'UU.SGU']], ['+ DWU + SGU + TMU', ['UU.DWU', 'UU.SGU', 'UU.TMU']]].map(([label, add]) => {
+  const pts = [...cases[0].pairs, ...add.map((k) => cardPts[k])];
+  const f = wadatiFit(pts);
+  const loo = leaveOneOut(pts);
+  // the added station's S half a second either way (the card's "half a second either way")
+  const swing = add.length ? [-0.5, 0.5].map((d) => wadatiFit(pts.map((p, i) => (i === pts.length - 1 ? { ...p, tS: p.tS + d } : p))).t0) : [];
+  return { stations: label, n: pts.length, 'Vp/Vs': f.vpvs.toFixed(3), 't0 - UUSS (s)': f.t0.toFixed(2),
+    'leave-one-out t0': `${loo.t0[0].toFixed(2)} to ${loo.t0[1].toFixed(2)}`, 'leave-one-out Vp/Vs': `${loo.vpvs[0].toFixed(2)}-${loo.vpvs[1].toFixed(2)}`,
+    'last S ±0.5 s: t0': swing.length ? `${swing[0].toFixed(2)} / ${swing[1].toFixed(2)}` : '' };
+});
+console.log('The offline sample with the card\'s extra stations (S from its answer key):');
+console.log(table(cardRows));
+
 // ---------------------------------------------------------------------------------------------
 // 4. How many stations: random subsets
 
-const SUBSET_N = [2, 3, 4, 5, 6, 8];
+// No 8-station row: 3 of the 7 quakes have exactly 8 pairs, so it would be their own fit.
+const SUBSET_N = [2, 3, 4, 5, 6];
 const rich = eq.filter((q) => q.pairs.length >= 8);
 const rand = rng(20261210);
 const subsetRows = [];
 for (const n of SUBSET_N) {
-  const dt = [], dr = [];
+  const dt = [], dr = [], du = [];
   for (const q of rich) {
     for (let k = 0; k < 300; k++) {
       const pick = [...q.pairs].map((p) => [rand(), p]).sort((a, b) => a[0] - b[0]).slice(0, n).map((x) => x[1]);
@@ -329,13 +414,19 @@ for (const n of SUBSET_N) {
       if (!Number.isFinite(f.t0)) continue;
       dt.push(Math.abs(f.t0 - q.fit.t0));
       dr.push(Math.abs(f.vpvs - q.fit.vpvs));
+      du.push(Math.abs(f.t0));
     }
   }
   subsetRows.push({ stations: n, 'median |t0 change| (s)': median(dt).toFixed(2), '90% (s)': quantile(dt, 0.9).toFixed(2),
-    'median |Vp/Vs change|': median(dr).toFixed(3), '90%': quantile(dr, 0.9).toFixed(3) });
+    'median |Vp/Vs change|': median(dr).toFixed(3), '90%': quantile(dr, 0.9).toFixed(3),
+    'median |t0 - UUSS| (s)': median(du).toFixed(2), '90% |t0 - UUSS| (s)': quantile(du, 0.9).toFixed(2) });
 }
+subsetRows.push({ stations: `all (${Math.min(...rich.map((q) => q.pairs.length))}-${Math.max(...rich.map((q) => q.pairs.length))})`,
+  'median |t0 change| (s)': '0.00', '90% (s)': '0.00', 'median |Vp/Vs change|': '0.000', '90%': '0.000',
+  'median |t0 - UUSS| (s)': median(rich.map((q) => Math.abs(q.fit.t0))).toFixed(2),
+  '90% |t0 - UUSS| (s)': quantile(rich.map((q) => Math.abs(q.fit.t0)), 0.9).toFixed(2) });
 console.log(`\n4. Random subsets of the ${rich.length} quakes with 8+ pairs (${rich.map((q) => q.name.slice(0, 14)).join(', ')}), ` +
-  '300 per quake, against the fit with all their pairs:');
+  '300 per quake, against the fit with all their pairs and against UUSS\'s origin time:');
 console.log(table(subsetRows));
 
 // ---------------------------------------------------------------------------------------------
@@ -368,6 +459,17 @@ for (const c of studentCases) {
 }
 console.log('\n5. Student-rough picks (S moved at random by up to ± the amount, P by up to ±0.05 s; 2,000 tries):');
 console.log(table(noiseRows));
+// A consistent error does not average out: every S 0.3 s late raises every point by 0.3 s, so
+// the slope stays and the crossing moves 0.3 ÷ slope earlier, whatever the number of stations.
+const biasRows = studentCases.map((c) => {
+  const base = wadatiFit(c.pts);
+  const late = wadatiFit(c.pts.map((p) => ({ tP: p.tP, tS: p.tS + 0.3 })));
+  return { case: c.label, n: c.pts.length, 't0 - UUSS, own picks': base.t0.toFixed(2),
+    'every S 0.3 s late': late.t0.toFixed(2), 'moved by': (late.t0 - base.t0).toFixed(2),
+    'Vp/Vs': `${base.vpvs.toFixed(3)} -> ${late.vpvs.toFixed(3)}` };
+});
+console.log('Every S picked 0.3 s late (a consistent error):');
+console.log(table(biasRows));
 
 // ---------------------------------------------------------------------------------------------
 // 6. Far stations: the analysts' P (Pn where Pn comes first) with the computer's S on the
@@ -394,10 +496,11 @@ for (const id of FAR_EVENTS) {
   const startMs = ev.timeMs - 10_000;
   const endMs = ev.timeMs + 130_000;
   const want = [];
+  const why = {}; // why a station gives no pair
   for (const s of stations) {
     const a = st[`${s.net}.${s.sta}`] || {};
     const ch = chooseChannels(s);
-    if (!ch) continue; // vertical-only stations count where the analysts picked both
+    if (!ch) { why[`${s.net}.${s.sta}`] = 'no vertical channel'; continue; }
     want.push({ s, ch, a, km: distanceKm(ev.lat, ev.lon, s.lat, s.lon) });
   }
   const reqs = want.flatMap((w) => w.ch.channels.map((cha) => ({ net: w.s.net, sta: w.s.sta, loc: w.ch.loc, cha })));
@@ -407,18 +510,20 @@ for (const id of FAR_EVENTS) {
   const traces = buf.length ? parseMiniseed(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.length), { fromMs: startMs, toMs: endMs }) : [];
   const pts = [];
   for (const w of want) {
+    const key = `${w.s.net}.${w.s.sta}`;
     let pSec, whoP = 'analyst';
     if (w.a.P !== undefined) pSec = (w.a.P - ev.timeMs) / 1000;
     else {
       const tr = traces.find((t) => t.sta === w.s.sta && t.cha === w.ch.channels[0]);
-      if (!tr || isFlat(tr.data, 50)) continue;
+      if (!tr || isFlat(tr.data, 50)) { why[key] = 'no vertical data'; continue; }
       const pk = aicPick(filteredData(tr, { lo: 1, hi: 10 }), tr.sampleRate, (tr.startMs - ev.timeMs) / 1000,
         ...searchWindow('P', w.km));
-      if (!pk || pk.snr < 5) continue;
+      if (!pk || pk.snr < 5) { why[key] = 'no clear P for the computer'; continue; }
       pSec = pk.tSec; whoP = 'computer';
     }
     let sSec, who = 'analyst', snr = NaN;
     if (w.a.S !== undefined) sSec = (w.a.S - ev.timeMs) / 1000;
+    else if (w.ch.channels.length < 2) { why[key] = 'vertical only, and no analyst S'; continue; }
     else {
       let best = null;
       for (const cha of w.ch.channels.slice(1)) {
@@ -429,10 +534,10 @@ for (const id of FAR_EVENTS) {
         const pk = aicPick(filteredData(tr, { lo: 1, hi: 10 }), tr.sampleRate, (tr.startMs - ev.timeMs) / 1000, ...win);
         if (pk && (!best || pk.snr > best.snr)) best = pk;
       }
-      if (!best || best.snr < 3) continue;
+      if (!best || best.snr < 3) { why[key] = 'no S onset the computer could pick (SNR < 3)'; continue; }
       sSec = best.tSec; who = 'computer'; snr = best.snr;
     }
-    if (!(sSec > pSec)) continue;
+    if (!(sSec > pSec)) { why[key] = 'S before P'; continue; }
     pts.push({ key: `${w.s.net}.${w.s.sta}`, km: w.km, tP: pSec, tS: sSec, who: `${whoP[0]}${who[0]}`, snr });
   }
   pts.sort((a, b) => a.km - b.km);
@@ -450,7 +555,7 @@ for (const id of FAR_EVENTS) {
         return [`${a}-${b} km: n, median res (s)`, r.length ? `${r.length}, ${median(r) >= 0 ? '+' : ''}${median(r).toFixed(2)}` : ''];
       })) });
   }
-  farPoints[id] = pts.map((p) => [p.key, r2(p.km), r2(p.tP), r2(p.tS), p.who]);
+  farPoints[id] = pts.map((p) => [p.key, r2(p.km), r3(p.tP), r3(p.tS), p.who]);
   // The 10 stations Quake Locator loads for this quake (as wave-race/app.js and D17's sp-constant.mjs)
   if (['uu80162166', 'uu80137056', 'uu80164656'].includes(id)) {
     const cands = await src.getStations({ lat: ev.lat, lon: ev.lon, maxKm: Math.max(W.maxStandInKm, W.maxHelperKm), atMs: ev.timeMs });
@@ -464,8 +569,11 @@ for (const id of FAR_EVENTS) {
     qlRows.push({ quake: name, 'QL stations': chosen.length, 'with P and S': ql.length,
       km: ql.length ? `${Math.round(ql[0].km)}-${Math.round(ql[ql.length - 1].km)}` : '',
       'Vp/Vs': f ? f.vpvs.toFixed(3) : '', 't0 - UUSS (s)': f ? f.t0.toFixed(2) : '', 'rms (s)': f && f.n > 2 ? f.rms.toFixed(2) : '',
+      'leave-one-out t0': (() => { const l = leaveOneOut(ql); return l ? `${l.t0[0].toFixed(2)} to ${l.t0[1].toFixed(2)}` : ''; })(),
       'analysts only: n': aa.length, 'Vp/Vs ': fa ? fa.vpvs.toFixed(3) : '', 't0 ': fa ? fa.t0.toFixed(2) : '',
-      stations: ql.map((p) => `${p.key.split('.')[1]}(${p.who})`).join(' ') });
+      stations: ql.map((p) => `${p.key.split('.')[1]}(${p.who})`).join(' '),
+      'no pair': chosen.map((c) => `${c.net}.${c.sta}`).filter((k) => !ql.some((p) => p.key === k))
+        .map((k) => `${k.split('.')[1]} (${why[k] || 'beyond 320 km'})`).join('; ') });
   }
   if (args.pairs) {
     console.log(`  ${name}:`);
@@ -499,6 +607,38 @@ for (const h of [4, 12]) {
 }
 console.log(`Model (QE reveal's crust: Pg ${M.vp1}, Pn ${M.vp2}, Sg ${M.vs1} km/s, Moho ${M.crustKm} km):`);
 console.log(table(modelRows));
+
+// The same arithmetic in UUSS's Wasatch Front P model (quake.utah.edu, "Computation of UUSS
+// Earthquake Locations: 1981 – 2012"): layer tops 0, 1.4, 15.5, 25.4, 42 km; P 3.4, 5.9, 6.4,
+// 7.5, 7.9 km/s. Flat layers; the direct wave approximated by a straight ray in the 5.9 layer
+// plus the vertical delay of the top layer. "Lead": how much earlier the first P comes than
+// the crustal P (direct or along the 6.4 layer); a point pairing it with the crustal S sits
+// about 1.74 × lead above the line (UUSS's Vp/Vs).
+const UU = { tops: [0, 1.4, 15.5, 25.4, 42], v: [3.4, 5.9, 6.4, 7.5, 7.9], vpvs: 1.74 };
+function uuHead(n, x, h) {
+  let t = x / UU.v[n];
+  for (let i = 0; i < n; i++) {
+    const th = UU.tops[i + 1] - UU.tops[i];
+    const above = h >= UU.tops[i + 1] ? th : h > UU.tops[i] ? h - UU.tops[i] : 0; // crossed once
+    t += (above + 2 * (th - above)) * Math.sqrt(1 / UU.v[i] ** 2 - 1 / UU.v[n] ** 2);
+  }
+  return t;
+}
+const uuDirect = (x, h) => Math.hypot(x, h - UU.tops[1]) / UU.v[1] + UU.tops[1] * Math.sqrt(1 / UU.v[0] ** 2 - 1 / UU.v[1] ** 2);
+const uussRows = [];
+for (const h of [4, 12]) {
+  let from75 = null, fromPn = null;
+  for (let x = 20; x <= 400; x += 5) {
+    const crustal = Math.min(uuDirect(x, h), uuHead(2, x, h));
+    if (from75 === null && uuHead(3, x, h) < crustal) from75 = x;
+    if (fromPn === null && uuHead(4, x, h) < Math.min(crustal, uuHead(3, x, h))) fromPn = x;
+  }
+  const lead = (x) => { const c = Math.min(uuDirect(x, h), uuHead(2, x, h)); return c - Math.min(c, uuHead(3, x, h), uuHead(4, x, h)); };
+  uussRows.push({ 'depth km': h, '7.5 km/s P first from (km)': from75, 'Pn (7.9) first from (km)': fromPn,
+    ...Object.fromEntries([125, 150, 175, 200, 250, 300].map((x) => [`${x} km: above line (s)`, r2(UU.vpvs * lead(x))])) });
+}
+console.log('UUSS\'s Wasatch Front model: where a faster deep P comes first, and how far a point pairing it with the crustal S sits above the line:');
+console.log(table(uussRows));
 
 // ---------------------------------------------------------------------------------------------
 // 7. A fixed ratio: each station gives its own origin time, t0 = tP − (S − P) / (Vp/Vs − 1).
@@ -564,14 +704,20 @@ const body = {
     pPicks: q.nP, pairs: q.pairs.length,
     fit: q.fit ? { vpvs: r3(q.fit.vpvs), vpvsSE: r3(q.fit.vpvsSE), t0: r2(q.fit.t0), t0SE: r2(q.fit.t0SE), rms: r2(q.fit.rms) } : null,
     robust: q.robust ? { vpvs: r3(q.robust.fit.vpvs), t0: r2(q.robust.fit.t0), leftOut: q.robust.dropped.map((d) => d.key) } : null,
-    points: q.pairs.map((p) => [p.key, r2(p.km), r2(p.tP), r2(p.tS)]) })),
+    leaveOneOut: q.loo ? { t0: q.loo.t0.map(r2), vpvs: q.loo.vpvs.map(r3) } : null,
+    points: q.pairs.map((p) => [p.key, r2(p.km), r3(p.tP), r3(p.tS)]) })),
   summary: sumRows,
   pooledVpVs: r3(pooled),
+  nearestStation: nearRows,
+  tradeoff,
+  leaveOneOut: looRows,
   ratioByDistance: ratioRows,
   offlineSamples: offline,
+  offlineWithCardStations: cardRows,
   subsets: subsetRows,
   studentNoise: noiseRows,
-  farStations: { rows: farRows, points: farPoints, model: modelRows },
+  consistentlyLateS: biasRows,
+  farStations: { rows: farRows, points: farPoints, model: modelRows, uussModel: uussRows },
   quakeLocatorStations: qlRows,
   fixedRatio: { rows: fixedRows, noise: fixedNoise },
 };

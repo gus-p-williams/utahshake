@@ -1,5 +1,5 @@
 {
- "made": "2026-12-10",
+ "made": "2026-12-11",
  "about": "Wadati diagrams (S − P against P arrival time) from University of Utah analysts' picks, for planning/plan-wadati.md (session P8-wadati). Made by tools/wadati-check/wadati-check.mjs; see its header.",
  "source": "USGS ComCat (https://earthquake.usgs.gov/fdsnws/event/1/): locations, origin times and the UUSS \"phase-data\" QuakeML (analyst picks and arrival distances). Offline samples in docs/app/data/samples/ (analyst picks and the computer's AIC picks). Quakes: tools/quake-explorer/data/magnitude-events.json plus uu80164656 (D9).",
  "units": "times in s after UUSS's origin time; t0 = the Wadati origin time minus UUSS's (s); km epicentral",
@@ -24,6 +24,16 @@
     "vpvs": 1.73,
     "t0": 0.05,
     "leftOut": []
+   },
+   "leaveOneOut": {
+    "t0": [
+     -0.12,
+     0.12
+    ],
+    "vpvs": [
+     1.691,
+     1.735
+    ]
    },
    "points": [
     [
@@ -79,6 +89,16 @@
     "t0": -0.24,
     "leftOut": []
    },
+   "leaveOneOut": {
+    "t0": [
+     -0.51,
+     0.72
+    ],
+    "vpvs": [
+     1.722,
+     1.821
+    ]
+   },
    "points": [
     [
      "UU.MMU",
@@ -127,6 +147,16 @@
     "t0": 0.3,
     "leftOut": []
    },
+   "leaveOneOut": {
+    "t0": [
+     -7.25,
+     0.35
+    ],
+    "vpvs": [
+     1.393,
+     1.835
+    ]
+   },
    "points": [
     [
      "UU.TCRU",
@@ -168,6 +198,16 @@
     "vpvs": 1.692,
     "t0": -0.05,
     "leftOut": []
+   },
+   "leaveOneOut": {
+    "t0": [
+     -0.82,
+     0.18
+    ],
+    "vpvs": [
+     1.554,
+     1.73
+    ]
    },
    "points": [
     [
@@ -243,6 +283,16 @@
      "UU.WCU"
     ]
    },
+   "leaveOneOut": {
+    "t0": [
+     -3.78,
+     0.35
+    ],
+    "vpvs": [
+     1.477,
+     1.822
+    ]
+   },
    "points": [
     [
      "UU.MTPU",
@@ -290,6 +340,16 @@
     "vpvs": 1.733,
     "t0": 0.31,
     "leftOut": []
+   },
+   "leaveOneOut": {
+    "t0": [
+     0.28,
+     0.37
+    ],
+    "vpvs": [
+     1.731,
+     1.758
+    ]
    },
    "points": [
     [
@@ -393,6 +453,7 @@
     "t0": -0.22,
     "leftOut": []
    },
+   "leaveOneOut": null,
    "points": [
     [
      "UU.MTPU",
@@ -429,6 +490,7 @@
     "t0": -2.18,
     "leftOut": []
    },
+   "leaveOneOut": null,
    "points": [
     [
      "UU.BCW",
@@ -464,6 +526,16 @@
     "vpvs": 1.646,
     "t0": -2.14,
     "leftOut": []
+   },
+   "leaveOneOut": {
+    "t0": [
+     -2.4,
+     -1.74
+    ],
+    "vpvs": [
+     1.638,
+     1.663
+    ]
    },
    "points": [
     [
@@ -527,6 +599,16 @@
      "UU.TMU"
     ]
    },
+   "leaveOneOut": {
+    "t0": [
+     -2.36,
+     -0.63
+    ],
+    "vpvs": [
+     1.577,
+     1.759
+    ]
+   },
    "points": [
     [
      "UU.FLU",
@@ -575,6 +657,16 @@
     "t0": -0.73,
     "leftOut": []
    },
+   "leaveOneOut": {
+    "t0": [
+     -0.99,
+     0.15
+    ],
+    "vpvs": [
+     1.649,
+     1.741
+    ]
+   },
    "points": [
     [
      "UU.LEVU",
@@ -607,6 +699,7 @@
    "pairs": 1,
    "fit": null,
    "robust": null,
+   "leaveOneOut": null,
    "points": [
     [
      "UU.NLU",
@@ -636,6 +729,16 @@
     "vpvs": 1.908,
     "t0": 0.92,
     "leftOut": []
+   },
+   "leaveOneOut": {
+    "t0": [
+     0.52,
+     1.86
+    ],
+    "vpvs": [
+     1.826,
+     2.041
+    ]
    },
    "points": [
     [
@@ -685,6 +788,16 @@
     "t0": 0.95,
     "leftOut": []
    },
+   "leaveOneOut": {
+    "t0": [
+     -10.65,
+     0.99
+    ],
+    "vpvs": [
+     1.294,
+     1.851
+    ]
+   },
    "points": [
     [
      "UU.TCRU",
@@ -726,6 +839,16 @@
     "vpvs": 1.717,
     "t0": -0.02,
     "leftOut": []
+   },
+   "leaveOneOut": {
+    "t0": [
+     -1.02,
+     0.45
+    ],
+    "vpvs": [
+     1.654,
+     1.798
+    ]
    },
    "points": [
     [
@@ -769,6 +892,7 @@
     "t0": 0.02,
     "leftOut": []
    },
+   "leaveOneOut": null,
    "points": [
     [
      "UU.TCRU",
@@ -805,6 +929,16 @@
     "t0": 0.22,
     "leftOut": [
      "UU.MTPU"
+    ]
+   },
+   "leaveOneOut": {
+    "t0": [
+     -1.99,
+     0.22
+    ],
+    "vpvs": [
+     1.608,
+     1.801
     ]
    },
    "points": [
@@ -855,6 +989,7 @@
     "t0": -0.24,
     "leftOut": []
    },
+   "leaveOneOut": null,
    "points": [
     [
      "UU.TCRU",
@@ -890,6 +1025,16 @@
     "vpvs": 1.858,
     "t0": 0.56,
     "leftOut": []
+   },
+   "leaveOneOut": {
+    "t0": [
+     -0.25,
+     2.65
+    ],
+    "vpvs": [
+     1.699,
+     2.146
+    ]
    },
    "points": [
     [
@@ -932,6 +1077,16 @@
     "vpvs": 1.722,
     "t0": 0.07,
     "leftOut": []
+   },
+   "leaveOneOut": {
+    "t0": [
+     0.06,
+     0.09
+    ],
+    "vpvs": [
+     1.721,
+     1.726
+    ]
    },
    "points": [
     [
@@ -1004,6 +1159,16 @@
     "vpvs": 1.75,
     "t0": 0.23,
     "leftOut": []
+   },
+   "leaveOneOut": {
+    "t0": [
+     0.21,
+     0.26
+    ],
+    "vpvs": [
+     1.748,
+     1.761
+    ]
    },
    "points": [
     [
@@ -1089,6 +1254,16 @@
     "t0": 0.2,
     "leftOut": []
    },
+   "leaveOneOut": {
+    "t0": [
+     0.19,
+     0.25
+    ],
+    "vpvs": [
+     1.735,
+     1.759
+    ]
+   },
    "points": [
     [
      "UU.FORK",
@@ -1173,6 +1348,16 @@
     "t0": -3.02,
     "leftOut": []
    },
+   "leaveOneOut": {
+    "t0": [
+     -5.91,
+     -1.84
+    ],
+    "vpvs": [
+     1.4,
+     1.589
+    ]
+   },
    "points": [
     [
      "UU.MTPU",
@@ -1221,6 +1406,16 @@
     "t0": -0.79,
     "leftOut": []
    },
+   "leaveOneOut": {
+    "t0": [
+     -2.14,
+     0.18
+    ],
+    "vpvs": [
+     1.54,
+     1.763
+    ]
+   },
    "points": [
     [
      "UU.LTU",
@@ -1263,6 +1458,16 @@
     "t0": 0.97,
     "leftOut": []
    },
+   "leaveOneOut": {
+    "t0": [
+     0.54,
+     3.56
+    ],
+    "vpvs": [
+     1.779,
+     2.756
+    ]
+   },
    "points": [
     [
      "UU.HDUT",
@@ -1295,6 +1500,7 @@
    "pairs": 1,
    "fit": null,
    "robust": null,
+   "leaveOneOut": null,
    "points": [
     [
      "UU.VNL2",
@@ -1324,6 +1530,16 @@
     "vpvs": 1.727,
     "t0": 0.27,
     "leftOut": []
+   },
+   "leaveOneOut": {
+    "t0": [
+     0.18,
+     0.37
+    ],
+    "vpvs": [
+     1.721,
+     1.735
+    ]
    },
    "points": [
     [
@@ -1391,6 +1607,16 @@
     "t0": -0.62,
     "leftOut": []
    },
+   "leaveOneOut": {
+    "t0": [
+     -0.75,
+     -0.51
+    ],
+    "vpvs": [
+     1.643,
+     1.664
+    ]
+   },
    "points": [
     [
      "UU.SZCU",
@@ -1450,6 +1676,16 @@
     "vpvs": 1.7,
     "t0": -0.16,
     "leftOut": []
+   },
+   "leaveOneOut": {
+    "t0": [
+     -0.22,
+     -0.11
+    ],
+    "vpvs": [
+     1.691,
+     1.708
+    ]
    },
    "points": [
     [
@@ -1513,6 +1749,7 @@
    "pairs": 0,
    "fit": null,
    "robust": null,
+   "leaveOneOut": null,
    "points": []
   },
   {
@@ -1526,6 +1763,7 @@
    "pairs": 1,
    "fit": null,
    "robust": null,
+   "leaveOneOut": null,
    "points": [
     [
      "RE.PV21",
@@ -1556,6 +1794,7 @@
     "t0": 1.44,
     "leftOut": []
    },
+   "leaveOneOut": null,
    "points": [
     [
      "UU.BEID",
@@ -1592,6 +1831,7 @@
     "t0": -0.26,
     "leftOut": []
    },
+   "leaveOneOut": null,
    "points": [
     [
      "UU.PCCW",
@@ -1627,6 +1867,16 @@
     "vpvs": 1.721,
     "t0": -0.03,
     "leftOut": []
+   },
+   "leaveOneOut": {
+    "t0": [
+     -0.14,
+     0.23
+    ],
+    "vpvs": [
+     1.711,
+     1.753
+    ]
    },
    "points": [
     [
@@ -1759,6 +2009,43 @@
   }
  ],
  "pooledVpVs": 1.712,
+ "nearestStation": [
+  {
+   "set": "nearest P within 4 s",
+   "quakes": 19,
+   "median |t0 - UUSS|": "0.30",
+   "worst": "2.04"
+  },
+  {
+   "set": "nearest P 4 s or later",
+   "quakes": 5,
+   "median |t0 - UUSS|": "0.73",
+   "worst": "3.02"
+  }
+ ],
+ "tradeoff": {
+  "quakes": 24,
+  "median mean P travel time (s)": 6.53,
+  "median t0 shift for a slope off by 0.05 (s)": 0.47
+ },
+ "leaveOneOut": [
+  {
+   "pairs": "3-4",
+   "quakes": 13,
+   "range holds UUSS (0)": 9,
+   "median width (s)": "2.32",
+   "widest (s)": "11.64",
+   "median Vp/Vs width": "0.214"
+  },
+  {
+   "pairs": "5+",
+   "quakes": 11,
+   "range holds UUSS (0)": 3,
+   "median width (s)": "0.20",
+   "widest (s)": "1.00",
+   "median Vp/Vs width": "0.024"
+  }
+ ],
  "ratioByDistance": [
   {
    "km": "0-20",
@@ -1802,6 +2089,8 @@
    "robust Vp/Vs": "",
    "robust t0": "",
    "left out": "",
+   "leave-one-out t0 (near)": "-3.17 to 1.20",
+   "leave-one-out Vp/Vs (near)": "1.50-1.89",
    "far: median S-P above near line (s)": "",
    "points": [
     [
@@ -1839,6 +2128,8 @@
    "robust Vp/Vs": "1.690",
    "robust t0": "-1.00",
    "left out": "SGU ELU",
+   "leave-one-out t0 (near)": "-1.03 to -0.34",
+   "leave-one-out Vp/Vs (near)": "1.70-1.72",
    "far: median S-P above near line (s)": "-0.46",
    "points": [
     [
@@ -1974,6 +2265,8 @@
    "robust Vp/Vs": "",
    "robust t0": "",
    "left out": "",
+   "leave-one-out t0 (near)": "",
+   "leave-one-out Vp/Vs (near)": "",
    "far: median S-P above near line (s)": "",
    "points": [
     [
@@ -1997,6 +2290,8 @@
    "robust Vp/Vs": "1.851",
    "robust t0": "1.24",
    "left out": "ELU PNSU",
+   "leave-one-out t0 (near)": "-8.98 to 0.94",
+   "leave-one-out Vp/Vs (near)": "1.40-1.82",
    "far: median S-P above near line (s)": "6.92",
    "points": [
     [
@@ -2065,48 +2360,107 @@
    ]
   }
  ],
+ "offlineWithCardStations": [
+  {
+   "stations": "the three (MTPU, TCRU, WCU)",
+   "n": 3,
+   "Vp/Vs": "1.819",
+   "t0 - UUSS (s)": "0.32",
+   "leave-one-out t0": "-3.17 to 1.20",
+   "leave-one-out Vp/Vs": "1.50-1.89",
+   "last S ±0.5 s: t0": ""
+  },
+  {
+   "stations": "+ DWU",
+   "n": 4,
+   "Vp/Vs": "1.819",
+   "t0 - UUSS (s)": "0.33",
+   "leave-one-out t0": "-0.14 to 1.21",
+   "leave-one-out Vp/Vs": "1.79-1.89",
+   "last S ±0.5 s: t0": "0.19 / 0.46"
+  },
+  {
+   "stations": "+ SGU",
+   "n": 4,
+   "Vp/Vs": "1.772",
+   "t0 - UUSS (s)": "-0.10",
+   "leave-one-out t0": "-0.57 to 0.32",
+   "leave-one-out Vp/Vs": "1.75-1.82",
+   "last S ±0.5 s: t0": "-0.43 / 0.20"
+  },
+  {
+   "stations": "+ DWU + SGU",
+   "n": 5,
+   "Vp/Vs": "1.772",
+   "t0 - UUSS (s)": "-0.15",
+   "leave-one-out t0": "-0.60 to 0.33",
+   "leave-one-out Vp/Vs": "1.75-1.82",
+   "last S ±0.5 s: t0": "-0.52 / 0.19"
+  },
+  {
+   "stations": "+ DWU + SGU + TMU",
+   "n": 6,
+   "Vp/Vs": "1.719",
+   "t0 - UUSS (s)": "-0.83",
+   "leave-one-out t0": "-1.36 to -0.15",
+   "leave-one-out Vp/Vs": "1.70-1.77",
+   "last S ±0.5 s: t0": "-1.12 / -0.55"
+  }
+ ],
  "subsets": [
   {
    "stations": 2,
    "median |t0 change| (s)": "0.24",
    "90% (s)": "2.83",
    "median |Vp/Vs change|": "0.051",
-   "90%": "0.510"
+   "90%": "0.510",
+   "median |t0 - UUSS| (s)": "0.35",
+   "90% |t0 - UUSS| (s)": "2.82"
   },
   {
    "stations": 3,
    "median |t0 change| (s)": "0.11",
    "90% (s)": "0.81",
    "median |Vp/Vs change|": "0.024",
-   "90%": "0.163"
+   "90%": "0.163",
+   "median |t0 - UUSS| (s)": "0.25",
+   "90% |t0 - UUSS| (s)": "0.80"
   },
   {
    "stations": 4,
    "median |t0 change| (s)": "0.07",
    "90% (s)": "0.54",
    "median |Vp/Vs change|": "0.017",
-   "90%": "0.097"
+   "90%": "0.097",
+   "median |t0 - UUSS| (s)": "0.23",
+   "90% |t0 - UUSS| (s)": "0.56"
   },
   {
    "stations": 5,
    "median |t0 change| (s)": "0.06",
    "90% (s)": "0.41",
    "median |Vp/Vs change|": "0.010",
-   "90%": "0.068"
+   "90%": "0.068",
+   "median |t0 - UUSS| (s)": "0.22",
+   "90% |t0 - UUSS| (s)": "0.47"
   },
   {
    "stations": 6,
    "median |t0 change| (s)": "0.05",
    "90% (s)": "0.31",
    "median |Vp/Vs change|": "0.007",
-   "90%": "0.051"
+   "90%": "0.051",
+   "median |t0 - UUSS| (s)": "0.21",
+   "90% |t0 - UUSS| (s)": "0.39"
   },
   {
-   "stations": 8,
-   "median |t0 change| (s)": "0.01",
-   "90% (s)": "0.14",
-   "median |Vp/Vs change|": "0.001",
-   "90%": "0.025"
+   "stations": "all (8-14)",
+   "median |t0 change| (s)": "0.00",
+   "90% (s)": "0.00",
+   "median |Vp/Vs change|": "0.000",
+   "90%": "0.000",
+   "median |t0 - UUSS| (s)": "0.16",
+   "90% |t0 - UUSS| (s)": "0.23"
   }
  ],
  "studentNoise": [
@@ -2336,6 +2690,48 @@
    "90%": "0.027"
   }
  ],
+ "consistentlyLateS": [
+  {
+   "case": "Quake Locator offline sample, 3 stations",
+   "n": 3,
+   "t0 - UUSS, own picks": "0.32",
+   "every S 0.3 s late": "-0.04",
+   "moved by": "-0.37",
+   "Vp/Vs": "1.819 -> 1.819"
+  },
+  {
+   "case": "Kanosh M3.3 (4 pairs, analysts)",
+   "n": 4,
+   "t0 - UUSS, own picks": "0.92",
+   "every S 0.3 s late": "0.59",
+   "moved by": "-0.33",
+   "Vp/Vs": "1.908 -> 1.908"
+  },
+  {
+   "case": "Enterprise (14 pairs, analysts)",
+   "n": 14,
+   "t0 - UUSS, own picks": "-0.03",
+   "every S 0.3 s late": "-0.44",
+   "moved by": "-0.42",
+   "Vp/Vs": "1.721 -> 1.721"
+  },
+  {
+   "case": "16 km NE of Milford, Utah (13 pairs, analysts)",
+   "n": 13,
+   "t0 - UUSS, own picks": "0.31",
+   "every S 0.3 s late": "-0.10",
+   "moved by": "-0.41",
+   "Vp/Vs": "1.733 -> 1.733"
+  },
+  {
+   "case": "QE Junction within 150 km (analysts + computer)",
+   "n": 9,
+   "t0 - UUSS, own picks": "-0.64",
+   "every S 0.3 s late": "-1.06",
+   "moved by": "-0.42",
+   "Vp/Vs": "1.713 -> 1.713"
+  }
+ ],
  "farStations": {
   "rows": [
    {
@@ -2437,14 +2833,14 @@
     [
      "UU.FOR5",
      58.23,
-     10.13,
+     10.125,
      17.65,
      "cc"
     ],
     [
      "UU.FORK2",
      58.4,
-     10.23,
+     10.225,
      17.81,
      "cc"
     ],
@@ -2459,7 +2855,7 @@
      "UU.FOR8",
      73.64,
      12.71,
-     22.15,
+     22.145,
      "cc"
     ],
     [
@@ -2650,35 +3046,35 @@
      "UU.FSB3",
      43.46,
      8.11,
-     13.36,
+     13.365,
      "cc"
     ],
     [
      "UU.FSB6",
      43.76,
-     8.15,
-     14.47,
+     8.145,
+     14.465,
      "cc"
     ],
     [
      "UU.FOR2",
      44.05,
      8.03,
-     13.31,
+     13.305,
      "cc"
     ],
     [
      "UU.FORK",
      44.64,
-     8.07,
-     13.76,
+     8.075,
+     13.755,
      "cc"
     ],
     [
      "UU.FORK2",
      44.91,
      8.29,
-     13.64,
+     13.635,
      "cc"
     ],
     [
@@ -2691,29 +3087,29 @@
     [
      "UU.FSB1",
      46.04,
-     8.59,
-     14.35,
+     8.585,
+     14.345,
      "cc"
     ],
     [
      "UU.FOR7",
      48.21,
-     8.49,
-     14.73,
+     8.485,
+     14.725,
      "cc"
     ],
     [
      "UU.FSB4",
      53.01,
-     9.73,
-     16.47,
+     9.725,
+     16.465,
      "cc"
     ],
     [
      "UU.FSB5",
      53.99,
      10.08,
-     17.34,
+     17.335,
      "cc"
     ],
     [
@@ -2727,7 +3123,7 @@
      "UU.FOR8",
      57.8,
      9.95,
-     17.23,
+     17.225,
      "cc"
     ],
     [
@@ -3107,7 +3503,7 @@
      "UU.FOR5",
      308.91,
      45.64,
-     88.71,
+     88.705,
      "cc"
     ],
     [
@@ -3207,7 +3603,7 @@
      "UU.FOR7",
      153.66,
      25.54,
-     43.56,
+     43.555,
      "ac"
     ],
     [
@@ -3241,28 +3637,28 @@
     [
      "UU.FSB3",
      156.81,
-     26.06,
-     45.08,
+     26.055,
+     45.075,
      "cc"
     ],
     [
      "UU.FORK",
      157.19,
      26.03,
-     44.71,
+     44.705,
      "cc"
     ],
     [
      "UU.FSB1",
      157.45,
-     26.2,
-     45.43,
+     26.195,
+     45.425,
      "cc"
     ],
     [
      "UU.FORK3",
      158.16,
-     26.3,
+     26.295,
      44.99,
      "cc"
     ],
@@ -3304,8 +3700,8 @@
     [
      "UU.FOR1",
      174.58,
-     28.64,
-     49.37,
+     28.635,
+     49.365,
      "cc"
     ],
     [
@@ -3603,21 +3999,21 @@
      "UU.FORU",
      116.3,
      19.81,
-     33.63,
+     33.625,
      "ac"
     ],
     [
      "UU.FSB1",
      118.68,
      20.42,
-     34.48,
+     34.475,
      "cc"
     ],
     [
      "UU.FSB5",
      119.37,
      20.66,
-     35.46,
+     35.455,
      "ac"
     ],
     [
@@ -3638,14 +4034,14 @@
      "UU.FSB2",
      120.8,
      20.76,
-     35.53,
+     35.535,
      "ac"
     ],
     [
      "UU.FOR6",
      121.07,
      20.84,
-     35.47,
+     35.465,
      "ac"
     ],
     [
@@ -3658,8 +4054,8 @@
     [
      "UU.FSB3",
      121.96,
-     20.91,
-     35.07,
+     20.905,
+     35.065,
      "cc"
     ],
     [
@@ -3672,15 +4068,15 @@
     [
      "UU.FOR5",
      128.53,
-     21.82,
-     36.89,
+     21.815,
+     36.885,
      "cc"
     ],
     [
      "UU.FSB6",
      130.94,
-     22.67,
-     38.83,
+     22.675,
+     38.825,
      "cc"
     ],
     [
@@ -3829,6 +4225,30 @@
     "first P": "Pn",
     "Pn + Sg point above the line (s)": "7.7"
    }
+  ],
+  "uussModel": [
+   {
+    "depth km": 4,
+    "7.5 km/s P first from (km)": 120,
+    "Pn (7.9) first from (km)": 270,
+    "125 km: above line (s)": 0.35,
+    "150 km: above line (s)": 1.41,
+    "175 km: above line (s)": 2.4,
+    "200 km: above line (s)": 3.4,
+    "250 km: above line (s)": 5.39,
+    "300 km: above line (s)": 7.78
+   },
+   {
+    "depth km": 12,
+    "7.5 km/s P first from (km)": 105,
+    "Pn (7.9) first from (km)": 260,
+    "125 km: above line (s)": 0.95,
+    "150 km: above line (s)": 1.95,
+    "175 km: above line (s)": 2.95,
+    "200 km: above line (s)": 3.94,
+    "250 km: above line (s)": 5.94,
+    "300 km: above line (s)": 8.43
+   }
   ]
  },
  "quakeLocatorStations": [
@@ -3840,10 +4260,12 @@
    "Vp/Vs": "1.720",
    "t0 - UUSS (s)": "-0.73",
    "rms (s)": "0.42",
+   "leave-one-out t0": "-1.30 to -0.10",
    "analysts only: n": 3,
    "Vp/Vs ": "1.819",
    "t0 ": "0.32",
-   "stations": "MTPU(aa) TCRU(aa) WCU(aa) SGU(ac) TMU(ac)"
+   "stations": "MTPU(aa) TCRU(aa) WCU(aa) SGU(ac) TMU(ac)",
+   "no pair": "SUU (no S onset the computer could pick (SNR < 3)); ELU (vertical only, and no analyst S); DWU (vertical only, and no analyst S); FOR6 (no S onset the computer could pick (SNR < 3)); MSU (vertical only, and no analyst S)"
   },
   {
    "quake": "Kanosh M3.3",
@@ -3853,10 +4275,12 @@
    "Vp/Vs": "1.679",
    "t0 - UUSS (s)": "-0.87",
    "rms (s)": "0.53",
+   "leave-one-out t0": "-1.48 to -0.45",
    "analysts only: n": 4,
    "Vp/Vs ": "1.908",
    "t0 ": "0.92",
-   "stations": "TCRU(aa) FOR5(aa) FOR6(aa) ECUT(aa) SGU(ac) SWUT(ac) TMU(ac) SUU(ac)"
+   "stations": "TCRU(aa) FOR5(aa) FOR6(aa) ECUT(aa) SGU(ac) SWUT(ac) TMU(ac) SUU(ac)",
+   "no pair": "ELU (vertical only, and no analyst S); WCU (vertical only, and no analyst S)"
   },
   {
    "quake": "Enterprise",
@@ -3866,10 +4290,12 @@
    "Vp/Vs": "1.847",
    "t0 - UUSS (s)": "1.00",
    "rms (s)": "0.28",
+   "leave-one-out t0": "0.39 to 1.17",
    "analysts only: n": 7,
    "Vp/Vs ": "1.770",
    "t0 ": "0.39",
-   "stations": "MOUT(aa) TCU(aa) FPU(aa) MCU(aa) NAI(aa) CTU(aa) HDUT(aa) TMU(cc)"
+   "stations": "MOUT(aa) TCU(aa) FPU(aa) MCU(aa) NAI(aa) CTU(aa) HDUT(aa) TMU(cc)",
+   "no pair": "SUU (no S onset the computer could pick (SNR < 3)); ELU (vertical only, and no analyst S)"
   }
  ],
  "fixedRatio": {
