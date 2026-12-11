@@ -1,0 +1,11 @@
+1833 quakes M0.5+ within 15 km, 18 Mar - 31 Dec 2020 (ComCat, UUSS locations)
+depths: 10th-90th percentile 6.0-10.2 km
+plane fit (all, n=1833): strike 168, dip 26 toward 258; rms off the plane 1.4 km; spread along the three axes [2.9 2.1 1.4] km
+plane fit (depth 4-16 km, n=1785): strike 168, dip 22 toward 258; rms off the plane 1.3 km; spread along the three axes [2.6 2.  1.3] km
+E-W section (|north| <= 8 km): east-km bin -> (count, median depth): {-4: (26, 8.8), -2: (262, 9.6), 0: (831, 8.8), 2: (523, 8.3), 4: (45, 8.0), 6: (15, 4.8), 8: (75, 5.1), 10: (31, 5.2)}
+  uu  TDMT (regional waveforms)  np1: strike  318.7 dip  64.0 (dips toward  48.7) rake  -112.4  ->  83.2 deg from the aftershock plane
+  uu  TDMT (regional waveforms)  np2: strike  182.0 dip  33.8 (dips toward 272.0) rake   -52.0  ->  13.6 deg from the aftershock plane
+  us  W-phase                    np1: strike  325.1 dip  29.5 (dips toward  55.1) rake  -113.8  ->  50.1 deg from the aftershock plane
+  us  W-phase                    np2: strike  172.0 dip  63.2 (dips toward 262.0) rake   -77.1  ->  41.6 deg from the aftershock plane
+  us  regional waveforms         np1: strike  178.5 dip  38.4 (dips toward 268.5) rake   -63.4  ->  17.3 deg from the aftershock plane
+  us  regional waveforms         np2: strike  325.9 dip  56.3 (dips toward  55.9) rake  -109.5  ->  76.6 deg from the aftershock plane

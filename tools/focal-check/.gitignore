@@ -1,0 +1,6 @@
+# Raw downloads (ComCat JSON and QuakeML, EarthScope miniSEED and StationXML). Not committed.
+.cache/
+# Large intermediate outputs, rebuilt from the cache by the scripts (see README.md).
+out/polarities.json
+out/takeoff.json
+out/magna-aftershocks.json

@@ -1,0 +1,19 @@
+131 events with a mechanism in the Utah box since 1970 (1989-2026)
+preferred product by maker and method: {('us', 'Global CMT double couple'): 2, ('uu', 'TDMT (regional waveforms)'): 110, ('us', 'PDE catalog copy'): 3, ('us', 'regional waveforms'): 14, ('nn', 'regional waveforms'): 1, ('nn', 'focal mechanism, method not stated'): 1}
+all products: {('us', 'Global CMT double couple'): 3, ('uu', 'TDMT (regional waveforms)'): 114, ('us', 'PDE catalog copy'): 29, ('us', 'not stated'): 1, ('us', 'regional waveforms'): 60, ('nn', 'not stated'): 1, ('nn', 'regional waveforms'): 7, ('nn', 'focal mechanism, method not stated'): 2, ('us', 'W-phase'): 3}
+class of the preferred mechanism: {'strike-slip': 27, 'normal': 67, 'oblique': 35, 'reverse': 2}
+  outside the coal fields: {'strike-slip': 26, 'normal': 64, 'oblique': 35, 'reverse': 1}
+  in the coal fields: {'reverse': 1, 'normal': 3, 'strike-slip': 1} | % double couple: [0.7, 0.06, 0.79, 0.78, 0.88]
+T-axis trend of normal-faulting quakes (0-180, 30-degree bins): {'0-30': 1, '30-60': 1, '60-90': 31, '90-120': 30, '120-150': 4, '150-180': 0}
+  T axis within 45 degrees of east-west: 66 of 67
+  all classes outside the coal fields: T within 45 deg of E-W: 106 of 126
+
+largest and sample events:
+  uu50040800 1989-01-30 M5.15 25 km SE of Salina, Utah: us Global CMT double couple NP1 (295.0, 90.0, 180.0) NP2 (25.0, 90.0, 0.0) strike-slip T (250.0, 0.0) pDC None
+  uu50067050 1992-09-02 M5.93 3 km SSE of Washington, Utah: us Global CMT double couple NP1 (195.0, 37.0, -130.0) NP2 (61.0, 63.0, -64.0) normal T (132.9, 13.8) pDC None
+  uu50407595 2010-04-15 M4.89 9 km NE of Randolph, Utah: uu TDMT (regional waveforms) NP1 (337.7, 74.3, -106.3) NP2 (204.8, 22.5, -45.2) oblique T (80.6, 27.5) pDC 0.92
+  uu50419770 2011-01-03 M4.56 10 km NW of Circleville, Utah: uu TDMT (regional waveforms) NP1 (52.3, 76.7, -66.2) NP2 (169.9, 27.1, -149.6) oblique T (123.5, 27.8) pDC 0.92
+  uu60363602 2020-03-18 M5.7 5 km NNE of Magna, Utah: uu TDMT (regional waveforms) NP1 (318.7, 64.0, -112.4) NP2 (182.0, 33.8, -52.0) normal T (65.0, 16.1) pDC 0.95
+  uu60363822 2020-03-18 M4.59 6 km NNE of Magna, Utah: us regional waveforms NP1 (330.0, 59.0, -106.0) NP2 (180.0, 35.0, -65.0) normal T (71.5, 12.6) pDC 0.0
+  uu60364832 2020-03-18 M4.57 5 km NE of Magna, Utah: uu TDMT (regional waveforms) NP1 (322.2, 64.3, -102.6) NP2 (169.5, 28.4, -65.6) normal T (61.6, 18.4) pDC 0.94
+  uu80127891 2026-01-22 M4.65 40 km S of Evanston, Wyoming: uu TDMT (regional waveforms) NP1 (101.6, 50.9, 176.3) NP2 (194.0, 87.1, 39.2) oblique T (65.2, 28.8) pDC 0.84

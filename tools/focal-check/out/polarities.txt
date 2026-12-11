@@ -1,0 +1,56 @@
+event          M   P  up  dn   ?  gap  fit to mechanism
+uu80162166   3.3  33   7   4  22  119  no mechanism   Junction M3.3 (sample)
+uu60363602   5.7  54  38  11   5   51  31/40 agree (9 near a plane), normal, uu TDMT (regional waveforms)   Magna M5.7 (sample)
+uu80158051   2.7  30   0  17  13   76  no mechanism   Kenilworth M2.7 (sample)
+uu80120191   2.1  33   0   2  31  182  no mechanism   Leamington quake M2.1 (sample)
+uu80161881   2.1  23   2   0  21  211  no mechanism   Leamington blast (sample)
+uu80137106   3.6  28   5   2  21  144  no mechanism   Kanosh pair, first (sample)
+uu80137126   2.5  14   2   0  12  265  no mechanism   Kanosh pair, second (sample)
+uu60309847   3.8  21   7   8   6   82  12/13 agree (2 near a plane), strike-slip, uu TDMT (regional waveforms)   14 km SW of Enterprise, Utah
+uu60312667   3.7  51  32   3  16   55  28/28 agree (7 near a plane), normal, uu TDMT (regional waveforms)   3 km SSW of Bluffdale, Utah
+uu60313397   4.0  32  11   5  16   80  14/15 agree (1 near a plane), normal, uu TDMT (regional waveforms)   8 km SW of Kanosh, Utah
+uu60315157   4.5  11   2   9   0   96  9/9 agree (2 near a plane), strike-slip, uu TDMT (regional waveforms)   29 km E of La Sal, Utah
+uu60320932   4.1  29   9   6  14  121  8/15 agree (0 near a plane), oblique, uu TDMT (regional waveforms)   28 km W of Kanosh, Utah
+uu60342962   3.9  34  12  15   7   81  25/26 agree (1 near a plane), strike-slip, uu TDMT (regional waveforms)   5 km ENE of Howell, Utah
+uu60356907   3.9  24  13   4   7   64  12/16 agree (1 near a plane), normal, us regional waveforms   10 km NNE of Minersville, Utah
+uu60363682   3.9  36  15   2  19   76  11/13 agree (4 near a plane), normal, us regional waveforms   6 km NE of Magna, Utah
+uu60363822   4.6  20   7   5   8   58  8/9 agree (3 near a plane), normal, us regional waveforms   6 km NNE of Magna, Utah
+uu60364032   3.6  31  20   4   7   58  20/24 agree (0 near a plane), normal, us regional waveforms   6 km NE of Magna, Utah
+uu60364832   4.6  39  22  14   3   47  23/25 agree (11 near a plane), normal, uu TDMT (regional waveforms)   5 km NE of Magna, Utah
+uu60366502   3.2  39  23   9   7   56  17/18 agree (14 near a plane), oblique, uu TDMT (regional waveforms)   6 km NE of Magna, Utah
+uu60368447   3.4  44  24  14   6   46  31/31 agree (7 near a plane), normal, uu TDMT (regional waveforms)   4 km NE of Magna, Utah
+uu60369062   3.9  43  25  11   7   52  27/30 agree (6 near a plane), normal, uu TDMT (regional waveforms)   8 km NNE of Magna, Utah
+uu60378292   4.2  58  28  26   4   28  43/45 agree (9 near a plane), oblique, uu TDMT (regional waveforms)   4 km NE of Magna, Utah
+uu60378837   4.2  52  28  19   5   32  36/37 agree (10 near a plane), normal, uu TDMT (regional waveforms)   4 km NE of Magna, Utah
+uu60402817   3.8  22   6   4  12   67  9/10 agree (0 near a plane), strike-slip, uu TDMT (regional waveforms)   11 km N of Pine Valley, Utah
+uu60412957   4.4  37  27   7   3   41  23/28 agree (6 near a plane), normal, uu TDMT (regional waveforms)   15 km SW of Circleville, Utah
+uu60422367   4.3  22   8   8   6   83  12/15 agree (1 near a plane), strike-slip, uu TDMT (regional waveforms)   28 km E of La Sal, Utah
+uu60430657   3.2  21   6   1  14  118  6/7 agree (0 near a plane), normal, uu TDMT (regional waveforms)   10 km SW of Milford, Utah
+uu60431992   3.5  40  11   9  20  149  12/13 agree (7 near a plane), oblique, us regional waveforms   47 km SW of Howell, Utah
+uu60437827   3.6  27  16   3   8   70  15/15 agree (4 near a plane), normal, uu TDMT (regional waveforms)   15 km SW of Circleville, Utah
+uu60439137   3.6  48  16  10  22   93  11/15 agree (11 near a plane), normal, uu TDMT (regional waveforms)   17 km E of Independence, Utah
+uu60472847   3.6  16   7   4   5   93  11/11 agree (0 near a plane), oblique, us regional waveforms   9 km E of Springdale, Utah
+uu60482552   3.5  27   8   5  14   57  10/10 agree (3 near a plane), normal, uu TDMT (regional waveforms)   5 km S of Joseph, Utah
+uu60483892   3.4  24   4   5  15  105  4/8 agree (1 near a plane), oblique, uu TDMT (regional waveforms)   4 km S of Joseph, Utah
+uu60500212   3.8  19   5   2  12  117  7/7 agree (0 near a plane), normal, us regional waveforms   37 km ENE of Thompson Springs, Utah
+uu60524772   3.6  30  19   4   7   67  13/19 agree (4 near a plane), oblique, uu TDMT (regional waveforms)   7 km SW of Corinne, Utah
+uu60525357   3.6  26   4   6  16  100  9/9 agree (1 near a plane), strike-slip, uu TDMT (regional waveforms)   17 km NNW of Taylor, Wyoming
+uu60548782   3.7  39   9   5  25  100  7/8 agree (6 near a plane), normal, uu TDMT (regional waveforms)   15 km ENE of Wolf Creek, Utah
+uu60555092   3.3  35   3   3  29  121  4/6 agree (0 near a plane), oblique, us regional waveforms   23 km SW of Woodruff, Utah
+uu60555582   3.9  26   8  16   2   78  22/22 agree (2 near a plane), strike-slip, us regional waveforms   13 km SSE of Kanarraville, Utah
+uu80068266   3.9  42  15  11  16   92  21/23 agree (3 near a plane), normal, uu TDMT (regional waveforms)   16 km SW of Thatcher, Utah
+uu80068651   4.4  25  16   5   4   92  16/16 agree (5 near a plane), normal, uu TDMT (regional waveforms)   16 km SW of Thatcher, Utah
+uu80075496   3.4  37  19   9   9   47  23/27 agree (1 near a plane), strike-slip, uu TDMT (regional waveforms)   17 km ESE of Mayfield, Utah
+uu80076711   4.5  31  16   6   9   71  15/19 agree (3 near a plane), oblique, uu TDMT (regional waveforms)   24 km S of Brian Head, Utah
+uu80078591   3.3  28   9   5  14   95  12/12 agree (2 near a plane), oblique, us regional waveforms   13 km NE of Hildale, Utah
+uu80081806   3.4  41  13   2  26  136  14/14 agree (1 near a plane), normal, uu TDMT (regional waveforms)   15 km SW of Thatcher, Utah
+uu80106731   3.9  48  37   3   8  108  26/33 agree (7 near a plane), normal, uu TDMT (regional waveforms)   4 km WNW of Independence, Utah
+uu80117176   4.1  27   4  13  10  105  13/15 agree (2 near a plane), reverse, uu TDMT (regional waveforms)   10 km W of Maeser, Utah
+uu80127891   4.7  41  22  11   8  105  31/31 agree (2 near a plane), oblique, uu TDMT (regional waveforms)   40 km S of Evanston, Wyoming
+uu80128996   3.5  58  13  25  20   54  16/26 agree (12 near a plane), normal, uu TDMT (regional waveforms)   6 km WNW of Lehi, Utah
+uu80129556   3.5  64  31   7  26   42  28/30 agree (8 near a plane), normal, uu TDMT (regional waveforms)   4 km NNW of West Valley City, Utah
+uu80131546   4.0  39  22   0  17  129  18/18 agree (4 near a plane), normal, uu TDMT (regional waveforms)   29 km ENE of Torrey, Utah
+uu80140161   3.8  21   9   2  10  120  8/8 agree (3 near a plane), normal, uu TDMT (regional waveforms)   8 km W of Bennington, Idaho
+
+52 events, 1740 P picks, 1096 with a polarity (63%); impulsive onsets 1551
+46 events with a mechanism: 771 of 869 polarities agree (89%), 186 within 0.1 of a nodal plane left out

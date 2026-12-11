@@ -1,0 +1,161 @@
+<svg aria-label="Two Wadati diagrams from real Utah picks" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 672" width="760" height="672" role="img" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<svg x="0" y="0" width="760" height="330" viewBox="0 0 760 330">
+<rect x="0.5" y="0.5" width="759" height="329" rx="8" fill="#ffffff" stroke="#d9dde3"/>
+<text x="12" y="22" font-size="15" font-weight="600" fill="#111827">a. Enterprise M3.4 quake: 14 stations where University of Utah analysts picked P and S</text>
+<line x1="92.9" y1="40" x2="92.9" y2="278" stroke="#e8ebef"/>
+<text x="92.9" y="294" font-size="11" text-anchor="middle" fill="#5b6472">0</text>
+<line x1="154.7" y1="40" x2="154.7" y2="278" stroke="#e8ebef"/>
+<text x="154.7" y="294" font-size="11" text-anchor="middle" fill="#5b6472">2</text>
+<line x1="216.5" y1="40" x2="216.5" y2="278" stroke="#e8ebef"/>
+<text x="216.5" y="294" font-size="11" text-anchor="middle" fill="#5b6472">4</text>
+<line x1="278.4" y1="40" x2="278.4" y2="278" stroke="#e8ebef"/>
+<text x="278.4" y="294" font-size="11" text-anchor="middle" fill="#5b6472">6</text>
+<line x1="340.2" y1="40" x2="340.2" y2="278" stroke="#e8ebef"/>
+<text x="340.2" y="294" font-size="11" text-anchor="middle" fill="#5b6472">8</text>
+<line x1="402" y1="40" x2="402" y2="278" stroke="#e8ebef"/>
+<text x="402" y="294" font-size="11" text-anchor="middle" fill="#5b6472">10</text>
+<line x1="463.8" y1="40" x2="463.8" y2="278" stroke="#e8ebef"/>
+<text x="463.8" y="294" font-size="11" text-anchor="middle" fill="#5b6472">12</text>
+<line x1="525.6" y1="40" x2="525.6" y2="278" stroke="#e8ebef"/>
+<text x="525.6" y="294" font-size="11" text-anchor="middle" fill="#5b6472">14</text>
+<line x1="587.5" y1="40" x2="587.5" y2="278" stroke="#e8ebef"/>
+<text x="587.5" y="294" font-size="11" text-anchor="middle" fill="#5b6472">16</text>
+<line x1="649.3" y1="40" x2="649.3" y2="278" stroke="#e8ebef"/>
+<text x="649.3" y="294" font-size="11" text-anchor="middle" fill="#5b6472">18</text>
+<line x1="711.1" y1="40" x2="711.1" y2="278" stroke="#e8ebef"/>
+<text x="711.1" y="294" font-size="11" text-anchor="middle" fill="#5b6472">20</text>
+<line x1="62" y1="278" x2="742" y2="278" stroke="#e8ebef"/>
+<text x="56" y="282" font-size="11" text-anchor="end" fill="#5b6472">0</text>
+<line x1="62" y1="246.3" x2="742" y2="246.3" stroke="#e8ebef"/>
+<text x="56" y="250.3" font-size="11" text-anchor="end" fill="#5b6472">2</text>
+<line x1="62" y1="214.5" x2="742" y2="214.5" stroke="#e8ebef"/>
+<text x="56" y="218.5" font-size="11" text-anchor="end" fill="#5b6472">4</text>
+<line x1="62" y1="182.8" x2="742" y2="182.8" stroke="#e8ebef"/>
+<text x="56" y="186.8" font-size="11" text-anchor="end" fill="#5b6472">6</text>
+<line x1="62" y1="151.1" x2="742" y2="151.1" stroke="#e8ebef"/>
+<text x="56" y="155.1" font-size="11" text-anchor="end" fill="#5b6472">8</text>
+<line x1="62" y1="119.3" x2="742" y2="119.3" stroke="#e8ebef"/>
+<text x="56" y="123.3" font-size="11" text-anchor="end" fill="#5b6472">10</text>
+<line x1="62" y1="87.6" x2="742" y2="87.6" stroke="#e8ebef"/>
+<text x="56" y="91.6" font-size="11" text-anchor="end" fill="#5b6472">12</text>
+<line x1="62" y1="55.9" x2="742" y2="55.9" stroke="#e8ebef"/>
+<text x="56" y="59.9" font-size="11" text-anchor="end" fill="#5b6472">14</text>
+<line x1="62" y1="278" x2="742" y2="278" stroke="#5b6472"/>
+<text x="402" y="312" font-size="12" text-anchor="middle" fill="#111827">P arrival time: seconds after 01:40 UTC</text>
+<text transform="translate(16 159) rotate(-90)" font-size="12" text-anchor="middle" fill="#111827">S − P (s)</text>
+<line x1="184.8" y1="278" x2="627" y2="114.3" stroke="#1d4ed8" stroke-width="2"/>
+<line x1="627" y1="114.3" x2="742" y2="71.8" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="302.5" cy="236.9" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="324.7" cy="231.4" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="330.3" cy="221.7" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="341.1" cy="215.2" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="342.7" cy="218.5" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="344.8" cy="222.8" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="350.1" cy="217.2" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="382.5" cy="203.1" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="447.1" cy="181.8" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="474" cy="172.3" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="491.3" cy="160.4" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="551.3" cy="137.6" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="572.6" cy="131.9" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="627" cy="121.9" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="184.8" cy="278" r="6" fill="none" stroke="#c0262d" stroke-width="2.5"/>
+<text x="194.8" y="268" font-size="12" font-weight="600" fill="#c0262d" stroke="#ffffff" stroke-width="4" paint-order="stroke">line meets S − P = 0 at 01:40:03.0: the origin time</text>
+<line x1="185.6" y1="280" x2="185.6" y2="289" stroke="#15803d" stroke-width="3"/>
+<text x="423.9" y="222.2" font-size="12" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" paint-order="stroke">slope 0.72 s of S − P per s, so Vp/Vs = 1 + 0.72 = 1.72</text>
+<text x="70" y="54" font-size="11.5" fill="#15803d" stroke="#ffffff" stroke-width="4" paint-order="stroke">UUSS's origin time: 01:40:03.0 (green tick). The line's: −0.03 s from it.</text>
+<text x="70" y="70" font-size="11.5" fill="#5b6472" stroke="#ffffff" stroke-width="4" paint-order="stroke">No location, no distances, no wave speeds: only each station's P and S times.</text>
+</svg>
+<svg x="0" y="342" width="760" height="330" viewBox="0 0 760 330">
+<rect x="0.5" y="0.5" width="759" height="329" rx="8" fill="#ffffff" stroke="#d9dde3"/>
+<text x="12" y="22" font-size="15" font-weight="600" fill="#111827">b. Kanosh M3.3 quake out to 314 km: past about 240 km the points leave the line</text>
+<line x1="73.9" y1="40" x2="73.9" y2="278" stroke="#e8ebef"/>
+<text x="73.9" y="294" font-size="11" text-anchor="middle" fill="#5b6472">10</text>
+<line x1="133.6" y1="40" x2="133.6" y2="278" stroke="#e8ebef"/>
+<text x="133.6" y="294" font-size="11" text-anchor="middle" fill="#5b6472">15</text>
+<line x1="193.2" y1="40" x2="193.2" y2="278" stroke="#e8ebef"/>
+<text x="193.2" y="294" font-size="11" text-anchor="middle" fill="#5b6472">20</text>
+<line x1="252.9" y1="40" x2="252.9" y2="278" stroke="#e8ebef"/>
+<text x="252.9" y="294" font-size="11" text-anchor="middle" fill="#5b6472">25</text>
+<line x1="312.5" y1="40" x2="312.5" y2="278" stroke="#e8ebef"/>
+<text x="312.5" y="294" font-size="11" text-anchor="middle" fill="#5b6472">30</text>
+<line x1="372.2" y1="40" x2="372.2" y2="278" stroke="#e8ebef"/>
+<text x="372.2" y="294" font-size="11" text-anchor="middle" fill="#5b6472">35</text>
+<line x1="431.8" y1="40" x2="431.8" y2="278" stroke="#e8ebef"/>
+<text x="431.8" y="294" font-size="11" text-anchor="middle" fill="#5b6472">40</text>
+<line x1="491.5" y1="40" x2="491.5" y2="278" stroke="#e8ebef"/>
+<text x="491.5" y="294" font-size="11" text-anchor="middle" fill="#5b6472">45</text>
+<line x1="551.1" y1="40" x2="551.1" y2="278" stroke="#e8ebef"/>
+<text x="551.1" y="294" font-size="11" text-anchor="middle" fill="#5b6472">50</text>
+<line x1="610.8" y1="40" x2="610.8" y2="278" stroke="#e8ebef"/>
+<text x="610.8" y="294" font-size="11" text-anchor="middle" fill="#5b6472">55</text>
+<line x1="670.4" y1="40" x2="670.4" y2="278" stroke="#e8ebef"/>
+<text x="670.4" y="294" font-size="11" text-anchor="middle" fill="#5b6472">60</text>
+<line x1="730.1" y1="40" x2="730.1" y2="278" stroke="#e8ebef"/>
+<text x="730.1" y="294" font-size="11" text-anchor="middle" fill="#5b6472">65</text>
+<line x1="62" y1="278" x2="742" y2="278" stroke="#e8ebef"/>
+<text x="56" y="282" font-size="11" text-anchor="end" fill="#5b6472">0</text>
+<line x1="62" y1="230.4" x2="742" y2="230.4" stroke="#e8ebef"/>
+<text x="56" y="234.4" font-size="11" text-anchor="end" fill="#5b6472">10</text>
+<line x1="62" y1="182.8" x2="742" y2="182.8" stroke="#e8ebef"/>
+<text x="56" y="186.8" font-size="11" text-anchor="end" fill="#5b6472">20</text>
+<line x1="62" y1="135.2" x2="742" y2="135.2" stroke="#e8ebef"/>
+<text x="56" y="139.2" font-size="11" text-anchor="end" fill="#5b6472">30</text>
+<line x1="62" y1="87.6" x2="742" y2="87.6" stroke="#e8ebef"/>
+<text x="56" y="91.6" font-size="11" text-anchor="end" fill="#5b6472">40</text>
+<line x1="62" y1="40" x2="742" y2="40" stroke="#e8ebef"/>
+<text x="56" y="44" font-size="11" text-anchor="end" fill="#5b6472">50</text>
+<line x1="62" y1="278" x2="742" y2="278" stroke="#5b6472"/>
+<text x="402" y="312" font-size="12" text-anchor="middle" fill="#111827">P arrival time: seconds after 13:47 UTC</text>
+<text transform="translate(16 159) rotate(-90)" font-size="12" text-anchor="middle" fill="#111827">S − P (s)</text>
+<line x1="115.8" y1="278" x2="408.8" y2="196.5" stroke="#1d4ed8" stroke-width="2"/>
+<line x1="408.8" y1="196.5" x2="742" y2="103.7" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="156.4" cy="267.4" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="199.7" cy="254.1" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="203" cy="251.3" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="206.8" cy="253.1" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="215.1" cy="253" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="215.5" cy="247.9" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="214.1" cy="252.9" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="214.6" cy="250.9" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="217.2" cy="252.5" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="218" cy="251.1" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="220.8" cy="250.6" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="219.6" cy="248.3" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="234.4" cy="245.9" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="238.6" cy="243.4" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="235.6" cy="238.6" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="237" cy="243.3" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="258.8" cy="238" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="287.6" cy="230.4" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="300.6" cy="223.8" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="311.3" cy="226.7" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="325.3" cy="218.6" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="349.2" cy="213.7" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="355" cy="209.9" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="369.9" cy="207.5" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="372.1" cy="207.4" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="394.1" cy="202.3" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="405.7" cy="197.1" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="408.8" cy="196" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="438" cy="183.5" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="455.2" cy="182.2" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="461.5" cy="180.1" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="482.8" cy="170.9" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="490.5" cy="173" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="507.1" cy="171.6" r="4.2" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="517.7" cy="170.8" r="4.2" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/>
+<circle cx="523.3" cy="161.9" r="4.2" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/>
+<circle cx="546.1" cy="158.5" r="4.2" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/>
+<circle cx="587.5" cy="123.2" r="4.2" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/>
+<circle cx="560.4" cy="116.2" r="4.2" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/>
+<circle cx="626" cy="87.4" r="4.2" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/>
+<circle cx="678.1" cy="66.8" r="4.2" fill="#c2410c" stroke="#c2410c" stroke-width="1.5"/>
+<circle cx="115.8" cy="278" r="6" fill="none" stroke="#c0262d" stroke-width="2.5"/>
+<text x="125.8" y="268" font-size="12" font-weight="600" fill="#c0262d" stroke="#ffffff" stroke-width="4" paint-order="stroke">line meets S − P = 0 at 13:47:13.5: the origin time</text>
+<line x1="118.3" y1="280" x2="118.3" y2="289" stroke="#15803d" stroke-width="3"/>
+<text x="446.5" y="217" font-size="12" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" paint-order="stroke">slope 0.70 s of S − P per s, so Vp/Vs = 1 + 0.70 = 1.70</text>
+<text x="70" y="54" font-size="11.5" fill="#5b6472" stroke="#ffffff" stroke-width="4" paint-order="stroke">Filled: analysts' picks. Open: the computer's, where the analysts made none. Line: the stations within 150 km.</text>
+<text x="70" y="70" font-size="11.5" fill="#c2410c" stroke="#ffffff" stroke-width="4" paint-order="stroke">Orange: 200 km and more, where the first P can be one that raced along the top of the mantle (Pn); the big S has not.</text>
+</svg>
+</svg>

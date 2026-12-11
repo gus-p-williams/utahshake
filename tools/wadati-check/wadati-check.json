@@ -1,0 +1,3952 @@
+{
+ "made": "2026-12-10",
+ "about": "Wadati diagrams (S − P against P arrival time) from University of Utah analysts' picks, for planning/plan-wadati.md (session P8-wadati). Made by tools/wadati-check/wadati-check.mjs; see its header.",
+ "source": "USGS ComCat (https://earthquake.usgs.gov/fdsnws/event/1/): locations, origin times and the UUSS \"phase-data\" QuakeML (analyst picks and arrival distances). Offline samples in docs/app/data/samples/ (analyst picks and the computer's AIC picks). Quakes: tools/quake-explorer/data/magnitude-events.json plus uu80164656 (D9).",
+ "units": "times in s after UUSS's origin time; t0 = the Wadati origin time minus UUSS's (s); km epicentral",
+ "quakes": [
+  {
+   "id": "uu60363602",
+   "name": "Magna",
+   "set": "training",
+   "mag": 5.7,
+   "depthKm": 11.9,
+   "blast": false,
+   "pPicks": 54,
+   "pairs": 5,
+   "fit": {
+    "vpvs": 1.73,
+    "vpvsSE": 0.016,
+    "t0": 0.05,
+    "t0SE": 0.12,
+    "rms": 0.07
+   },
+   "robust": {
+    "vpvs": 1.73,
+    "t0": 0.05,
+    "leftOut": []
+   },
+   "points": [
+    [
+     "UU.LKC",
+     4.47,
+     2.31,
+     3.96
+    ],
+    [
+     "UU.FTT",
+     7.22,
+     2.6,
+     4.44
+    ],
+    [
+     "UU.NOQ",
+     11.5,
+     3.15,
+     5.51
+    ],
+    [
+     "UU.MID",
+     29.94,
+     5.82,
+     9.91
+    ],
+    [
+     "UU.PGC",
+     51.79,
+     9.42,
+     16.31
+    ]
+   ]
+  },
+  {
+   "id": "uu80131546",
+   "name": "29 km ENE of Torrey, Utah",
+   "set": "training",
+   "mag": 3.96,
+   "depthKm": 2.32,
+   "blast": false,
+   "pPicks": 39,
+   "pairs": 4,
+   "fit": {
+    "vpvs": 1.751,
+    "vpvsSE": 0.026,
+    "t0": -0.24,
+    "t0SE": 0.34,
+    "rms": 0.12
+   },
+   "robust": {
+    "vpvs": 1.751,
+    "t0": -0.24,
+    "leftOut": []
+   },
+   "points": [
+    [
+     "UU.MMU",
+     24.93,
+     4.12,
+     7.45
+    ],
+    [
+     "UU.HMU",
+     55.63,
+     9.4,
+     16.61
+    ],
+    [
+     "UU.CVRU",
+     62.73,
+     10.37,
+     18.17
+    ],
+    [
+     "UU.WPUT",
+     74.91,
+     12.59,
+     22.37
+    ]
+   ]
+  },
+  {
+   "id": "uu80137106",
+   "name": "8 km SSW of Kanosh, Utah",
+   "set": "training",
+   "mag": 3.63,
+   "depthKm": 4.07,
+   "blast": false,
+   "pPicks": 28,
+   "pairs": 3,
+   "fit": {
+    "vpvs": 1.819,
+    "vpvsSE": 0.024,
+    "t0": 0.3,
+    "t0SE": 0.17,
+    "rms": 0.05
+   },
+   "robust": {
+    "vpvs": 1.819,
+    "t0": 0.3,
+    "leftOut": []
+   },
+   "points": [
+    [
+     "UU.TCRU",
+     12.82,
+     2.94,
+     5.1
+    ],
+    [
+     "UU.NMU",
+     40.59,
+     7.11,
+     12.75
+    ],
+    [
+     "UU.WCU",
+     42.15,
+     7.39,
+     13.14
+    ]
+   ]
+  },
+  {
+   "id": "uu80129556",
+   "name": "4 km NNW of West Valley City, Utah",
+   "set": "training",
+   "mag": 3.52,
+   "depthKm": 9.29,
+   "blast": false,
+   "pPicks": 64,
+   "pairs": 8,
+   "fit": {
+    "vpvs": 1.692,
+    "vpvsSE": 0.069,
+    "t0": -0.05,
+    "t0SE": 0.42,
+    "rms": 0.27
+   },
+   "robust": {
+    "vpvs": 1.692,
+    "t0": -0.05,
+    "leftOut": []
+   },
+   "points": [
+    [
+     "UU.LKC",
+     0.83,
+     1.99,
+     3.65
+    ],
+    [
+     "UU.ICF",
+     5.96,
+     2.42,
+     4.37
+    ],
+    [
+     "UU.VEC",
+     7.9,
+     2.54,
+     4.3
+    ],
+    [
+     "UU.NOQ",
+     11.24,
+     2.9,
+     4.6
+    ],
+    [
+     "UU.MHD",
+     20.36,
+     4.11,
+     7.07
+    ],
+    [
+     "UU.CTU",
+     23.63,
+     4.56,
+     7.71
+    ],
+    [
+     "UU.HER",
+     23.17,
+     5.09,
+     8.17
+    ],
+    [
+     "UU.FPU",
+     37.17,
+     7,
+     12.21
+    ]
+   ]
+  },
+  {
+   "id": "uu80162166",
+   "name": "Junction",
+   "set": "training",
+   "mag": 3.3,
+   "depthKm": 3.96,
+   "blast": false,
+   "pPicks": 33,
+   "pairs": 4,
+   "fit": {
+    "vpvs": 1.805,
+    "vpvsSE": 0.054,
+    "t0": 0.12,
+    "t0SE": 0.54,
+    "rms": 0.24
+   },
+   "robust": {
+    "vpvs": 1.477,
+    "t0": -3.78,
+    "leftOut": [
+     "UU.WCU"
+    ]
+   },
+   "points": [
+    [
+     "UU.MTPU",
+     29.06,
+     5.07,
+     9.21
+    ],
+    [
+     "UU.BHUT",
+     30.72,
+     5.63,
+     10.24
+    ],
+    [
+     "UU.TCRU",
+     38.08,
+     6.92,
+     11.99
+    ],
+    [
+     "UU.WCU",
+     76.92,
+     12.93,
+     23.33
+    ]
+   ]
+  },
+  {
+   "id": "uu80156586",
+   "name": "16 km NE of Milford, Utah",
+   "set": "training",
+   "mag": 3.13,
+   "depthKm": 3.65,
+   "blast": false,
+   "pPicks": 36,
+   "pairs": 13,
+   "fit": {
+    "vpvs": 1.733,
+    "vpvsSE": 0.008,
+    "t0": 0.31,
+    "t0SE": 0.05,
+    "rms": 0.1
+   },
+   "robust": {
+    "vpvs": 1.733,
+    "t0": 0.31,
+    "leftOut": []
+   },
+   "points": [
+    [
+     "UU.FORK2",
+     0.46,
+     1.06,
+     1.6
+    ],
+    [
+     "UU.FORK3",
+     1.54,
+     1.12,
+     1.73
+    ],
+    [
+     "UU.FORK",
+     1.79,
+     1.13,
+     1.73
+    ],
+    [
+     "UU.FSB3",
+     1.64,
+     1.22,
+     1.87
+    ],
+    [
+     "UU.FOR2",
+     3.19,
+     1.35,
+     2.06
+    ],
+    [
+     "UU.NMU",
+     4.26,
+     1.45,
+     2.16
+    ],
+    [
+     "UU.FORU",
+     6.99,
+     1.8,
+     2.77
+    ],
+    [
+     "UU.FOR5",
+     7.31,
+     1.83,
+     2.94
+    ],
+    [
+     "UU.FOR6",
+     10.14,
+     2.47,
+     4.08
+    ],
+    [
+     "UU.FOR8",
+     15.65,
+     3.19,
+     5.59
+    ],
+    [
+     "UU.FOR1",
+     23.45,
+     4.56,
+     7.72
+    ],
+    [
+     "UU.TCRU",
+     40.82,
+     7.7,
+     13.21
+    ],
+    [
+     "UU.MTPU",
+     81.67,
+     14.59,
+     24.98
+    ]
+   ]
+  },
+  {
+   "id": "uu80138736",
+   "name": "20 km ENE of Panguitch, Utah",
+   "set": "training",
+   "mag": 3.05,
+   "depthKm": 8.31,
+   "blast": false,
+   "pPicks": 26,
+   "pairs": 2,
+   "fit": {
+    "vpvs": 1.732,
+    "vpvsSE": null,
+    "t0": -0.22,
+    "t0SE": null,
+    "rms": 0
+   },
+   "robust": {
+    "vpvs": 1.732,
+    "t0": -0.22,
+    "leftOut": []
+   },
+   "points": [
+    [
+     "UU.MTPU",
+     14.92,
+     3.64,
+     6.47
+    ],
+    [
+     "UU.BTU",
+     35.36,
+     6.74,
+     11.84
+    ]
+   ]
+  },
+  {
+   "id": "uu80158051",
+   "name": "15 km E of Kenilworth, Utah",
+   "set": "training",
+   "mag": 2.69,
+   "depthKm": 3.21,
+   "blast": false,
+   "pPicks": 30,
+   "pairs": 2,
+   "fit": {
+    "vpvs": 1.607,
+    "vpvsSE": null,
+    "t0": -2.18,
+    "t0SE": null,
+    "rms": 0
+   },
+   "robust": {
+    "vpvs": 1.607,
+    "t0": -2.18,
+    "leftOut": []
+   },
+   "points": [
+    [
+     "UU.BCW",
+     10.57,
+     2.12,
+     4.73
+    ],
+    [
+     "UU.SRU",
+     67.17,
+     11.36,
+     19.58
+    ]
+   ]
+  },
+  {
+   "id": "uu80114836",
+   "name": "7 km ENE of Mount Pleasant, Utah",
+   "set": "training",
+   "mag": 2.46,
+   "depthKm": 1.39,
+   "blast": false,
+   "pPicks": 36,
+   "pairs": 6,
+   "fit": {
+    "vpvs": 1.646,
+    "vpvsSE": 0.027,
+    "t0": -2.14,
+    "t0SE": 0.57,
+    "rms": 0.2
+   },
+   "robust": {
+    "vpvs": 1.646,
+    "t0": -2.14,
+    "leftOut": []
+   },
+   "points": [
+    [
+     "UU.TMU",
+     32.77,
+     5.9,
+     11.22
+    ],
+    [
+     "UU.BRPU",
+     55.4,
+     9.25,
+     16.35
+    ],
+    [
+     "UU.EMU",
+     55.35,
+     9.44,
+     16.73
+    ],
+    [
+     "UU.WPUT",
+     62.71,
+     10.81,
+     19.51
+    ],
+    [
+     "UU.LIUT",
+     91.51,
+     15.36,
+     26.68
+    ],
+    [
+     "UU.PNSU",
+     97.18,
+     16.5,
+     28.52
+    ]
+   ]
+  },
+  {
+   "id": "uu80130416",
+   "name": "15 km NW of Fayette, Utah",
+   "set": "training",
+   "mag": 2.43,
+   "depthKm": 7.23,
+   "blast": false,
+   "pPicks": 25,
+   "pairs": 4,
+   "fit": {
+    "vpvs": 1.589,
+    "vpvsSE": 0.049,
+    "t0": -2.04,
+    "t0SE": 0.74,
+    "rms": 0.23
+   },
+   "robust": {
+    "vpvs": 1.759,
+    "t0": -0.63,
+    "leftOut": [
+     "UU.TMU"
+    ]
+   },
+   "points": [
+    [
+     "UU.FLU",
+     18.36,
+     3.86,
+     7.19
+    ],
+    [
+     "UU.ECUT",
+     23.02,
+     4.43,
+     8.62
+    ],
+    [
+     "UU.LEVU",
+     23.24,
+     4.58,
+     8.25
+    ],
+    [
+     "UU.TMU",
+     65.54,
+     12.05,
+     20.34
+    ]
+   ]
+  },
+  {
+   "id": "uu80120191",
+   "name": "17 km E of Leamington, Utah",
+   "set": "training",
+   "mag": 2.11,
+   "depthKm": 2.59,
+   "blast": false,
+   "pPicks": 33,
+   "pairs": 3,
+   "fit": {
+    "vpvs": 1.676,
+    "vpvsSE": 0.023,
+    "t0": -0.73,
+    "t0SE": 0.3,
+    "rms": 0.05
+   },
+   "robust": {
+    "vpvs": 1.676,
+    "t0": -0.73,
+    "leftOut": []
+   },
+   "points": [
+    [
+     "UU.LEVU",
+     23.14,
+     4.45,
+     7.98
+    ],
+    [
+     "UU.NLU",
+     46.42,
+     8.21,
+     14.18
+    ],
+    [
+     "UU.SGU",
+     54.44,
+     10.14,
+     17.54
+    ]
+   ]
+  },
+  {
+   "id": "uu80161881",
+   "name": "Leamington blast",
+   "set": "training",
+   "mag": 2.11,
+   "depthKm": -2,
+   "blast": true,
+   "pPicks": 23,
+   "pairs": 1,
+   "fit": null,
+   "robust": null,
+   "points": [
+    [
+     "UU.NLU",
+     47.19,
+     8.79,
+     15.47
+    ]
+   ]
+  },
+  {
+   "id": "uu80137056",
+   "name": "Kanosh M3.3",
+   "set": "training",
+   "mag": 3.26,
+   "depthKm": 6.78,
+   "blast": false,
+   "pPicks": 37,
+   "pairs": 4,
+   "fit": {
+    "vpvs": 1.908,
+    "vpvsSE": 0.063,
+    "t0": 0.92,
+    "t0SE": 0.43,
+    "rms": 0.21
+   },
+   "robust": {
+    "vpvs": 1.908,
+    "t0": 0.92,
+    "leftOut": []
+   },
+   "points": [
+    [
+     "UU.TCRU",
+     13.54,
+     3.19,
+     5.41
+    ],
+    [
+     "UU.FOR5",
+     38.35,
+     6.82,
+     11.84
+    ],
+    [
+     "UU.FOR6",
+     38.8,
+     7.1,
+     12.71
+    ],
+    [
+     "UU.ECUT",
+     56.79,
+     9.83,
+     18.11
+    ]
+   ]
+  },
+  {
+   "id": "uu80137836",
+   "name": "8 km SSW of Kanosh, Utah",
+   "set": "training",
+   "mag": 3.22,
+   "depthKm": 7.64,
+   "blast": false,
+   "pPicks": 29,
+   "pairs": 3,
+   "fit": {
+    "vpvs": 1.839,
+    "vpvsSE": 0.02,
+    "t0": 0.95,
+    "t0SE": 0.13,
+    "rms": 0.04
+   },
+   "robust": {
+    "vpvs": 1.839,
+    "t0": 0.95,
+    "leftOut": []
+   },
+   "points": [
+    [
+     "UU.TCRU",
+     12.95,
+     3.23,
+     5.14
+    ],
+    [
+     "UU.FOR6",
+     38.17,
+     7.13,
+     12.36
+    ],
+    [
+     "UU.NMU",
+     40.53,
+     7.3,
+     12.58
+    ]
+   ]
+  },
+  {
+   "id": "uu80136966",
+   "name": "7 km SSW of Kanosh, Utah",
+   "set": "training",
+   "mag": 3.2,
+   "depthKm": 4.13,
+   "blast": false,
+   "pPicks": 37,
+   "pairs": 3,
+   "fit": {
+    "vpvs": 1.717,
+    "vpvsSE": 0.041,
+    "t0": -0.02,
+    "t0SE": 0.47,
+    "rms": 0.15
+   },
+   "robust": {
+    "vpvs": 1.717,
+    "t0": -0.02,
+    "leftOut": []
+   },
+   "points": [
+    [
+     "UU.TCRU",
+     13.92,
+     3.22,
+     5.43
+    ],
+    [
+     "UU.FOR6",
+     38.85,
+     7.13,
+     12.46
+    ],
+    [
+     "UU.FOR1",
+     68.01,
+     11.87,
+     20.3
+    ]
+   ]
+  },
+  {
+   "id": "uu80136971",
+   "name": "9 km SSW of Kanosh, Utah",
+   "set": "training",
+   "mag": 2.59,
+   "depthKm": 7.42,
+   "blast": false,
+   "pPicks": 33,
+   "pairs": 2,
+   "fit": {
+    "vpvs": 1.739,
+    "vpvsSE": null,
+    "t0": 0.02,
+    "t0SE": null,
+    "rms": 0
+   },
+   "robust": {
+    "vpvs": 1.739,
+    "t0": 0.02,
+    "leftOut": []
+   },
+   "points": [
+    [
+     "UU.TCRU",
+     12.46,
+     3.05,
+     5.29
+    ],
+    [
+     "UU.FOR1",
+     66.34,
+     11.61,
+     20.18
+    ]
+   ]
+  },
+  {
+   "id": "uu80137331",
+   "name": "10 km SSW of Kanosh, Utah",
+   "set": "training",
+   "mag": 2.58,
+   "depthKm": 9.21,
+   "blast": false,
+   "pPicks": 26,
+   "pairs": 4,
+   "fit": {
+    "vpvs": 1.676,
+    "vpvsSE": 0.075,
+    "t0": -0.66,
+    "t0SE": 1.02,
+    "rms": 0.43
+   },
+   "robust": {
+    "vpvs": 1.801,
+    "t0": 0.22,
+    "leftOut": [
+     "UU.MTPU"
+    ]
+   },
+   "points": [
+    [
+     "UU.TCRU",
+     11.84,
+     3.03,
+     5.08
+    ],
+    [
+     "UU.PEUT",
+     34.24,
+     5.86,
+     10.99
+    ],
+    [
+     "UU.NMU",
+     39.39,
+     7.19,
+     12.35
+    ],
+    [
+     "UU.MTPU",
+     78.85,
+     14.11,
+     23.97
+    ]
+   ]
+  },
+  {
+   "id": "uu80137126",
+   "name": "10 km SSW of Kanosh, Utah",
+   "set": "training",
+   "mag": 2.52,
+   "depthKm": 8.12,
+   "blast": false,
+   "pPicks": 14,
+   "pairs": 2,
+   "fit": {
+    "vpvs": 1.67,
+    "vpvsSE": null,
+    "t0": -0.24,
+    "t0SE": null,
+    "rms": 0
+   },
+   "robust": {
+    "vpvs": 1.67,
+    "t0": -0.24,
+    "leftOut": []
+   },
+   "points": [
+    [
+     "UU.TCRU",
+     11.62,
+     2.86,
+     4.94
+    ],
+    [
+     "UU.ECUT",
+     59.38,
+     10.78,
+     18.17
+    ]
+   ]
+  },
+  {
+   "id": "uu80137201",
+   "name": "9 km SSW of Kanosh, Utah",
+   "set": "training",
+   "mag": 2.5,
+   "depthKm": 7.42,
+   "blast": false,
+   "pPicks": 22,
+   "pairs": 3,
+   "fit": {
+    "vpvs": 1.858,
+    "vpvsSE": 0.121,
+    "t0": 0.56,
+    "t0SE": 0.95,
+    "rms": 0.35
+   },
+   "robust": {
+    "vpvs": 1.858,
+    "t0": 0.56,
+    "leftOut": []
+   },
+   "points": [
+    [
+     "UU.TCRU",
+     12.42,
+     2.91,
+     5.12
+    ],
+    [
+     "UU.NMU",
+     40.31,
+     7.2,
+     12.41
+    ],
+    [
+     "UU.ECUT",
+     57.88,
+     9.94,
+     18.29
+    ]
+   ]
+  },
+  {
+   "id": "uu80163521",
+   "name": "13 km NE of Milford, Utah",
+   "set": "training",
+   "mag": 3.12,
+   "depthKm": 3.5,
+   "blast": false,
+   "pPicks": 34,
+   "pairs": 8,
+   "fit": {
+    "vpvs": 1.722,
+    "vpvsSE": 0.006,
+    "t0": 0.07,
+    "t0SE": 0.03,
+    "rms": 0.03
+   },
+   "robust": {
+    "vpvs": 1.722,
+    "t0": 0.07,
+    "leftOut": []
+   },
+   "points": [
+    [
+     "UU.FSB1",
+     0.81,
+     1.2,
+     2.08
+    ],
+    [
+     "UU.FORK",
+     2.69,
+     1.2,
+     2.02
+    ],
+    [
+     "UU.FOR2",
+     2.72,
+     1.27,
+     2.12
+    ],
+    [
+     "UU.FORK2",
+     3.55,
+     1.29,
+     2.17
+    ],
+    [
+     "UU.FOR7",
+     7.4,
+     1.84,
+     3.08
+    ],
+    [
+     "UU.FOR5",
+     10.75,
+     2.21,
+     3.73
+    ],
+    [
+     "UU.FOR1",
+     21.22,
+     4,
+     6.87
+    ],
+    [
+     "UU.TCRU",
+     41.69,
+     7.59,
+     13.02
+    ]
+   ]
+  },
+  {
+   "id": "uu80165416",
+   "name": "15 km NNE of Milford, Utah",
+   "set": "training",
+   "mag": 2.78,
+   "depthKm": 3.46,
+   "blast": false,
+   "pPicks": 30,
+   "pairs": 10,
+   "fit": {
+    "vpvs": 1.75,
+    "vpvsSE": 0.009,
+    "t0": 0.23,
+    "t0SE": 0.04,
+    "rms": 0.05
+   },
+   "robust": {
+    "vpvs": 1.75,
+    "t0": 0.23,
+    "leftOut": []
+   },
+   "points": [
+    [
+     "UU.FORK2",
+     2.62,
+     1.2,
+     1.93
+    ],
+    [
+     "UU.FORK",
+     3.9,
+     1.31,
+     2.12
+    ],
+    [
+     "UU.FSB1",
+     4.72,
+     1.5,
+     2.49
+    ],
+    [
+     "UU.FOR2",
+     5.34,
+     1.55,
+     2.47
+    ],
+    [
+     "UU.NMU",
+     6.61,
+     1.73,
+     2.8
+    ],
+    [
+     "UU.FOR5",
+     8.58,
+     2.01,
+     3.31
+    ],
+    [
+     "UU.FOR6",
+     12.52,
+     2.77,
+     4.71
+    ],
+    [
+     "UU.FOR8",
+     13.25,
+     2.81,
+     4.86
+    ],
+    [
+     "UU.FOR1",
+     22.05,
+     4.2,
+     7.15
+    ],
+    [
+     "UU.TCRU",
+     43.03,
+     7.98,
+     13.78
+    ]
+   ]
+  },
+  {
+   "id": "uu80163431",
+   "name": "14 km NE of Milford, Utah",
+   "set": "training",
+   "mag": 2.71,
+   "depthKm": 5.23,
+   "blast": false,
+   "pPicks": 37,
+   "pairs": 10,
+   "fit": {
+    "vpvs": 1.739,
+    "vpvsSE": 0.013,
+    "t0": 0.2,
+    "t0SE": 0.05,
+    "rms": 0.07
+   },
+   "robust": {
+    "vpvs": 1.739,
+    "t0": 0.2,
+    "leftOut": []
+   },
+   "points": [
+    [
+     "UU.FORK",
+     1.51,
+     1.34,
+     2.15
+    ],
+    [
+     "UU.FSB1",
+     0.4,
+     1.35,
+     2.21
+    ],
+    [
+     "UU.FORK2",
+     2.48,
+     1.41,
+     2.3
+    ],
+    [
+     "UU.FOR2",
+     1.81,
+     1.42,
+     2.26
+    ],
+    [
+     "UU.FSB4",
+     7.89,
+     2.03,
+     3.53
+    ],
+    [
+     "UU.FOR5",
+     9.57,
+     2.34,
+     3.86
+    ],
+    [
+     "UU.FOR6",
+     9.06,
+     2.38,
+     3.94
+    ],
+    [
+     "UU.FOR8",
+     16.88,
+     3.41,
+     5.74
+    ],
+    [
+     "UU.FOR1",
+     22.15,
+     4.12,
+     7.11
+    ],
+    [
+     "UU.TCRU",
+     40.99,
+     7.74,
+     13.28
+    ]
+   ]
+  },
+  {
+   "id": "uu80162171",
+   "name": "8 km NW of Junction, Utah",
+   "set": "training",
+   "mag": 2.97,
+   "depthKm": 8.74,
+   "blast": false,
+   "pPicks": 33,
+   "pairs": 4,
+   "fit": {
+    "vpvs": 1.533,
+    "vpvsSE": 0.087,
+    "t0": -3.02,
+    "t0SE": 1.64,
+    "rms": 0.23
+   },
+   "robust": {
+    "vpvs": 1.533,
+    "t0": -3.02,
+    "leftOut": []
+   },
+   "points": [
+    [
+     "UU.MTPU",
+     29.34,
+     5.13,
+     9.3
+    ],
+    [
+     "UU.BHUT",
+     30.27,
+     5.49,
+     10.36
+    ],
+    [
+     "UU.TCRU",
+     37.77,
+     7.05,
+     12.18
+    ],
+    [
+     "UU.NMU",
+     54.7,
+     9.78,
+     16.67
+    ]
+   ]
+  },
+  {
+   "id": "uu80068651",
+   "name": "16 km SW of Thatcher, Utah",
+   "set": "holdout",
+   "mag": 4.37,
+   "depthKm": 6.97,
+   "blast": false,
+   "pPicks": 25,
+   "pairs": 3,
+   "fit": {
+    "vpvs": 1.614,
+    "vpvsSE": 0.059,
+    "t0": -0.79,
+    "t0SE": 0.74,
+    "rms": 0.17
+   },
+   "robust": {
+    "vpvs": 1.614,
+    "t0": -0.79,
+    "leftOut": []
+   },
+   "points": [
+    [
+     "UU.LTU",
+     14.34,
+     3.22,
+     5.54
+    ],
+    [
+     "UU.SPU",
+     30.14,
+     5.79,
+     10.07
+    ],
+    [
+     "UU.MLI",
+     55.4,
+     10.09,
+     16.69
+    ]
+   ]
+  },
+  {
+   "id": "uu80127041",
+   "name": "17 km WSW of Garden, Utah",
+   "set": "holdout",
+   "mag": 2.94,
+   "depthKm": 6.82,
+   "blast": false,
+   "pPicks": 29,
+   "pairs": 3,
+   "fit": {
+    "vpvs": 1.889,
+    "vpvsSE": 0.136,
+    "t0": 0.97,
+    "t0SE": 0.7,
+    "rms": 0.16
+   },
+   "robust": {
+    "vpvs": 1.889,
+    "t0": 0.97,
+    "leftOut": []
+   },
+   "points": [
+    [
+     "UU.HDUT",
+     15.5,
+     3.72,
+     6.2
+    ],
+    [
+     "UU.CWR",
+     32.22,
+     5.98,
+     10.22
+    ],
+    [
+     "UU.BEID",
+     35.83,
+     6.43,
+     11.46
+    ]
+   ]
+  },
+  {
+   "id": "uu80117176",
+   "name": "10 km W of Maeser, Utah",
+   "set": "holdout",
+   "mag": 4.13,
+   "depthKm": 68.34,
+   "blast": false,
+   "pPicks": 27,
+   "pairs": 1,
+   "fit": null,
+   "robust": null,
+   "points": [
+    [
+     "UU.VNL2",
+     13.49,
+     10.34,
+     17.63
+    ]
+   ]
+  },
+  {
+   "id": "uu60555582",
+   "name": "13 km SSE of Kanarraville, Utah",
+   "set": "holdout",
+   "mag": 3.86,
+   "depthKm": 11.43,
+   "blast": false,
+   "pPicks": 26,
+   "pairs": 7,
+   "fit": {
+    "vpvs": 1.727,
+    "vpvsSE": 0.012,
+    "t0": 0.27,
+    "t0SE": 0.13,
+    "rms": 0.09
+   },
+   "robust": {
+    "vpvs": 1.727,
+    "t0": 0.27,
+    "leftOut": []
+   },
+   "points": [
+    [
+     "UU.ZNPU",
+     8.54,
+     2.7,
+     4.54
+    ],
+    [
+     "UU.SZCU",
+     18.26,
+     3.99,
+     6.6
+    ],
+    [
+     "UU.CCUT",
+     25.2,
+     5.29,
+     8.99
+    ],
+    [
+     "UU.LCMT",
+     48.03,
+     8.35,
+     14.08
+    ],
+    [
+     "UU.KNB",
+     53.2,
+     9.21,
+     15.83
+    ],
+    [
+     "UU.VRUT",
+     65.37,
+     11.57,
+     19.77
+    ],
+    [
+     "UU.KCBD",
+     68.61,
+     11.68,
+     20.01
+    ]
+   ]
+  },
+  {
+   "id": "uu80136961",
+   "name": "1 km W of Kanarraville, Utah",
+   "set": "holdout",
+   "mag": 2.99,
+   "depthKm": 2.2,
+   "blast": false,
+   "pPicks": 28,
+   "pairs": 6,
+   "fit": {
+    "vpvs": 1.651,
+    "vpvsSE": 0.017,
+    "t0": -0.62,
+    "t0SE": 0.19,
+    "rms": 0.12
+   },
+   "robust": {
+    "vpvs": 1.651,
+    "t0": -0.62,
+    "leftOut": []
+   },
+   "points": [
+    [
+     "UU.SZCU",
+     12.12,
+     2.34,
+     4.18
+    ],
+    [
+     "UU.CCUT",
+     14.13,
+     3.11,
+     5.37
+    ],
+    [
+     "UU.IAE",
+     18.64,
+     3.46,
+     6.27
+    ],
+    [
+     "UU.ZNPU",
+     21.27,
+     3.82,
+     6.83
+    ],
+    [
+     "UU.LCMT",
+     58.51,
+     9.85,
+     16.72
+    ],
+    [
+     "UU.VRUT",
+     58.38,
+     10.57,
+     17.78
+    ]
+   ]
+  },
+  {
+   "id": "uu80059666",
+   "name": "23 km SE of Elmo, Utah",
+   "set": "holdout",
+   "mag": 2.7,
+   "depthKm": 9.58,
+   "blast": false,
+   "pPicks": 27,
+   "pairs": 8,
+   "fit": {
+    "vpvs": 1.7,
+    "vpvsSE": 0.014,
+    "t0": -0.16,
+    "t0SE": 0.18,
+    "rms": 0.1
+   },
+   "robust": {
+    "vpvs": 1.7,
+    "t0": -0.16,
+    "leftOut": []
+   },
+   "points": [
+    [
+     "UU.SRU",
+     17.91,
+     3.64,
+     6.3
+    ],
+    [
+     "UU.BRPU",
+     26.5,
+     4.79,
+     8.29
+    ],
+    [
+     "UU.LIUT",
+     29.51,
+     5.45,
+     9.38
+    ],
+    [
+     "UU.PNSU",
+     50.62,
+     8.96,
+     15.25
+    ],
+    [
+     "UU.TMU",
+     52.94,
+     9.27,
+     15.87
+    ],
+    [
+     "UU.CVRU",
+     62.77,
+     10.71,
+     18.55
+    ],
+    [
+     "UU.EMU",
+     64.18,
+     11.03,
+     18.71
+    ],
+    [
+     "UU.WPUT",
+     72.2,
+     12.47,
+     21.33
+    ]
+   ]
+  },
+  {
+   "id": "uu60490147",
+   "name": "15 km SSE of Sunnyside, Utah",
+   "set": "holdout",
+   "mag": 2.69,
+   "depthKm": -3.31,
+   "blast": false,
+   "pPicks": 21,
+   "pairs": 0,
+   "fit": null,
+   "robust": null,
+   "points": []
+  },
+  {
+   "id": "uu60500212",
+   "name": "37 km ENE of Thompson Springs, Utah",
+   "set": "holdout",
+   "mag": 3.76,
+   "depthKm": 6.81,
+   "blast": false,
+   "pPicks": 19,
+   "pairs": 1,
+   "fit": null,
+   "robust": null,
+   "points": [
+    [
+     "RE.PV21",
+     62.09,
+     10.74,
+     18.7
+    ]
+   ]
+  },
+  {
+   "id": "uu80140161",
+   "name": "8 km W of Bennington, Idaho",
+   "set": "holdout",
+   "mag": 3.81,
+   "depthKm": 1.39,
+   "blast": false,
+   "pPicks": 21,
+   "pairs": 2,
+   "fit": {
+    "vpvs": 1.937,
+    "vpvsSE": null,
+    "t0": 1.44,
+    "t0SE": null,
+    "rms": 0
+   },
+   "robust": {
+    "vpvs": 1.937,
+    "t0": 1.44,
+    "leftOut": []
+   },
+   "points": [
+    [
+     "UU.BEID",
+     42.62,
+     7.92,
+     13.99
+    ],
+    [
+     "UU.PCCW",
+     56.02,
+     9.82,
+     17.67
+    ]
+   ]
+  },
+  {
+   "id": "uu60525337",
+   "name": "17 km NNW of Taylor, Wyoming",
+   "set": "holdout",
+   "mag": 2.97,
+   "depthKm": 10.25,
+   "blast": false,
+   "pPicks": 26,
+   "pairs": 2,
+   "fit": {
+    "vpvs": 1.784,
+    "vpvsSE": null,
+    "t0": -0.26,
+    "t0SE": null,
+    "rms": 0
+   },
+   "robust": {
+    "vpvs": 1.784,
+    "t0": -0.26,
+    "leftOut": []
+   },
+   "points": [
+    [
+     "UU.PCCW",
+     21.59,
+     4.27,
+     7.82
+    ],
+    [
+     "US.AHID",
+     61.98,
+     10.16,
+     18.33
+    ]
+   ]
+  },
+  {
+   "id": "uu80164656",
+   "name": "Enterprise",
+   "set": "D9",
+   "mag": 3.41,
+   "depthKm": 12.07,
+   "blast": false,
+   "pPicks": 49,
+   "pairs": 14,
+   "fit": {
+    "vpvs": 1.721,
+    "vpvsSE": 0.02,
+    "t0": -0.03,
+    "t0SE": 0.23,
+    "rms": 0.23
+   },
+   "robust": {
+    "vpvs": 1.721,
+    "t0": -0.03,
+    "leftOut": []
+   },
+   "points": [
+    [
+     "UU.MOR",
+     15.93,
+     3.78,
+     6.37
+    ],
+    [
+     "UU.MOUT",
+     19.47,
+     4.5,
+     7.44
+    ],
+    [
+     "UU.WBC",
+     21.93,
+     4.68,
+     8.23
+    ],
+    [
+     "UU.TCU",
+     21.67,
+     5.03,
+     8.99
+    ],
+    [
+     "UU.UTH",
+     23.82,
+     5.08,
+     8.83
+    ],
+    [
+     "UU.FPU",
+     24.06,
+     5.15,
+     8.63
+    ],
+    [
+     "UU.ELE",
+     25.7,
+     5.32,
+     9.15
+    ],
+    [
+     "UU.MCU",
+     32.48,
+     6.37,
+     11.09
+    ],
+    [
+     "UU.BCU",
+     45.55,
+     8.46,
+     14.52
+    ],
+    [
+     "UU.NAI",
+     52.4,
+     9.33,
+     15.99
+    ],
+    [
+     "UU.CTU",
+     55.83,
+     9.89,
+     17.3
+    ],
+    [
+     "UU.HDUT",
+     68.95,
+     11.83,
+     20.68
+    ],
+    [
+     "UU.NOQ",
+     71.68,
+     12.52,
+     21.73
+    ],
+    [
+     "UU.SNUT",
+     79.89,
+     14.28,
+     24.12
+    ]
+   ]
+  }
+ ],
+ "summary": [
+  {
+   "set": "quakes with 2+ pairs",
+   "quakes": 30,
+   "median Vp/Vs": "1.729",
+   "middle half": "1.68-1.78",
+   "median |t0 - UUSS|": "0.28",
+   "90% |t0 - UUSS|": "2.04",
+   "median t0 - UUSS": "-0.02",
+   "median rms": "0.13"
+  },
+  {
+   "set": "quakes with 3+ pairs",
+   "quakes": 24,
+   "median Vp/Vs": "1.725",
+   "middle half": "1.68-1.75",
+   "median |t0 - UUSS|": "0.30",
+   "90% |t0 - UUSS|": "2.04",
+   "median t0 - UUSS": "0.01",
+   "median rms": "0.13"
+  },
+  {
+   "set": "3+ pairs, robust",
+   "quakes": 24,
+   "median Vp/Vs": "1.729",
+   "middle half": "1.69-1.76",
+   "median |t0 - UUSS|": "0.30",
+   "90% |t0 - UUSS|": "2.14",
+   "median t0 - UUSS": "0.01",
+   "median rms": "0.12"
+  },
+  {
+   "set": "quakes with 5+ pairs",
+   "quakes": 11,
+   "median Vp/Vs": "1.722",
+   "middle half": "1.70-1.73",
+   "median |t0 - UUSS|": "0.20",
+   "90% |t0 - UUSS|": "0.62",
+   "median t0 - UUSS": "0.05",
+   "median rms": "0.10"
+  }
+ ],
+ "pooledVpVs": 1.712,
+ "ratioByDistance": [
+  {
+   "km": "0-20",
+   "pairs": 61,
+   "median tS/tP": "1.682",
+   "middle half": "1.62-1.73",
+   "median km/s P (hypocentral ÷ tP)": "4.66"
+  },
+  {
+   "km": "20-50",
+   "pairs": 53,
+   "median tS/tP": "1.734",
+   "middle half": "1.72-1.79",
+   "median km/s P (hypocentral ÷ tP)": "5.51"
+  },
+  {
+   "km": "50-100",
+   "pairs": 40,
+   "median tS/tP": "1.729",
+   "middle half": "1.71-1.75",
+   "median km/s P (hypocentral ÷ tP)": "5.81"
+  },
+  {
+   "km": "100-220",
+   "pairs": 0,
+   "median tS/tP": "",
+   "middle half": "",
+   "median km/s P (hypocentral ÷ tP)": ""
+  }
+ ],
+ "offlineSamples": [
+  {
+   "sample": "Quake Locator offline sample (analysts)",
+   "pairs": 3,
+   "near (<150 km)": 3,
+   "Vp/Vs all": "1.819",
+   "t0 all": "0.32",
+   "rms all": "0.24",
+   "Vp/Vs near": "1.819",
+   "t0 near": "0.32",
+   "robust Vp/Vs": "",
+   "robust t0": "",
+   "left out": "",
+   "far: median S-P above near line (s)": "",
+   "points": [
+    [
+     "UU.MTPU",
+     29.09,
+     5.07,
+     9.21,
+     "aa"
+    ],
+    [
+     "UU.TCRU",
+     38.12,
+     6.92,
+     11.99,
+     "aa"
+    ],
+    [
+     "UU.WCU",
+     77.02,
+     12.93,
+     23.33,
+     "aa"
+    ]
+   ]
+  },
+  {
+   "sample": "QE Junction, analysts + computer",
+   "pairs": 17,
+   "near (<150 km)": 9,
+   "Vp/Vs all": "1.692",
+   "t0 all": "-1.15",
+   "rms all": "0.55",
+   "Vp/Vs near": "1.713",
+   "t0 near": "-0.64",
+   "robust Vp/Vs": "1.690",
+   "robust t0": "-1.00",
+   "left out": "SGU ELU",
+   "far: median S-P above near line (s)": "-0.46",
+   "points": [
+    [
+     "UU.MTPU",
+     29.09,
+     5.07,
+     9.21,
+     "aa"
+    ],
+    [
+     "UU.TCRU",
+     38.12,
+     6.92,
+     11.99,
+     "aa"
+    ],
+    [
+     "UU.WCU",
+     77.02,
+     12.93,
+     23.33,
+     "aa"
+    ],
+    [
+     "UU.PKCU",
+     94.06,
+     15.92,
+     27.08,
+     "ac"
+    ],
+    [
+     "UU.SZCU",
+     104.18,
+     17.46,
+     30.09,
+     "ac"
+    ],
+    [
+     "UU.SGU",
+     113.94,
+     19.23,
+     34.44,
+     "ac"
+    ],
+    [
+     "UU.CVRU",
+     119.64,
+     19.88,
+     33.98,
+     "ac"
+    ],
+    [
+     "UU.ZNPU",
+     127.14,
+     21.42,
+     37.37,
+     "ac"
+    ],
+    [
+     "UU.TMU",
+     146.01,
+     24.02,
+     41.35,
+     "ac"
+    ],
+    [
+     "UU.DBD",
+     154.03,
+     25.19,
+     43.02,
+     "ac"
+    ],
+    [
+     "UU.VRUT",
+     165.51,
+     27.68,
+     47.56,
+     "ac"
+    ],
+    [
+     "UU.SRU",
+     178.37,
+     29.27,
+     50.3,
+     "ac"
+    ],
+    [
+     "UU.ELU",
+     177.1,
+     29.3,
+     51.42,
+     "ac"
+    ],
+    [
+     "UU.SUU",
+     182.88,
+     30.39,
+     52.86,
+     "cc"
+    ],
+    [
+     "UU.LIUT",
+     211.77,
+     34.77,
+     59.14,
+     "cc"
+    ],
+    [
+     "UU.BCE",
+     219.35,
+     35.68,
+     60.89,
+     "cc"
+    ],
+    [
+     "UU.PNSU",
+     231.02,
+     37.74,
+     64.08,
+     "cc"
+    ]
+   ]
+  },
+  {
+   "sample": "QE Magna, analysts only",
+   "pairs": 1,
+   "near (<150 km)": 1,
+   "Vp/Vs all": "",
+   "t0 all": "",
+   "rms all": "",
+   "Vp/Vs near": "",
+   "t0 near": "",
+   "robust Vp/Vs": "",
+   "robust t0": "",
+   "left out": "",
+   "far: median S-P above near line (s)": "",
+   "points": [
+    [
+     "UU.NOQ",
+     11.51,
+     3.15,
+     5.51,
+     "aa"
+    ]
+   ]
+  },
+  {
+   "sample": "QE Magna, analysts + computer",
+   "pairs": 9,
+   "near (<150 km)": 6,
+   "Vp/Vs all": "1.776",
+   "t0 all": "1.09",
+   "rms all": "3.02",
+   "Vp/Vs near": "1.524",
+   "t0 near": "-3.77",
+   "robust Vp/Vs": "1.851",
+   "robust t0": "1.24",
+   "left out": "ELU PNSU",
+   "far: median S-P above near line (s)": "6.92",
+   "points": [
+    [
+     "UU.NOQ",
+     11.51,
+     3.15,
+     5.51,
+     "aa"
+    ],
+    [
+     "UU.TCMU",
+     46.6,
+     8.56,
+     14.55,
+     "ac"
+    ],
+    [
+     "UU.SPU",
+     69.37,
+     12.34,
+     20.51,
+     "ac"
+    ],
+    [
+     "UU.MPU",
+     90.05,
+     15.92,
+     29.12,
+     "ac"
+    ],
+    [
+     "UU.HVU",
+     128.35,
+     21.59,
+     38.67,
+     "ac"
+    ],
+    [
+     "UU.ELU",
+     144.13,
+     24.93,
+     35.29,
+     "ac"
+    ],
+    [
+     "UU.BRPU",
+     182.06,
+     29.52,
+     53.88,
+     "ac"
+    ],
+    [
+     "UU.FMC",
+     206.19,
+     32.86,
+     59.78,
+     "cc"
+    ],
+    [
+     "UU.PNSU",
+     199.56,
+     32.97,
+     58.12,
+     "cc"
+    ]
+   ]
+  }
+ ],
+ "subsets": [
+  {
+   "stations": 2,
+   "median |t0 change| (s)": "0.24",
+   "90% (s)": "2.83",
+   "median |Vp/Vs change|": "0.051",
+   "90%": "0.510"
+  },
+  {
+   "stations": 3,
+   "median |t0 change| (s)": "0.11",
+   "90% (s)": "0.81",
+   "median |Vp/Vs change|": "0.024",
+   "90%": "0.163"
+  },
+  {
+   "stations": 4,
+   "median |t0 change| (s)": "0.07",
+   "90% (s)": "0.54",
+   "median |Vp/Vs change|": "0.017",
+   "90%": "0.097"
+  },
+  {
+   "stations": 5,
+   "median |t0 change| (s)": "0.06",
+   "90% (s)": "0.41",
+   "median |Vp/Vs change|": "0.010",
+   "90%": "0.068"
+  },
+  {
+   "stations": 6,
+   "median |t0 change| (s)": "0.05",
+   "90% (s)": "0.31",
+   "median |Vp/Vs change|": "0.007",
+   "90%": "0.051"
+  },
+  {
+   "stations": 8,
+   "median |t0 change| (s)": "0.01",
+   "90% (s)": "0.14",
+   "median |Vp/Vs change|": "0.001",
+   "90%": "0.025"
+  }
+ ],
+ "studentNoise": [
+  {
+   "case": "Quake Locator offline sample, 3 stations",
+   "n": 3,
+   "S off by up to": "±0.0 s",
+   "median |t0 - UUSS| (s)": "0.32",
+   "90% (s)": "0.32",
+   "median |Vp/Vs change|": "0.000",
+   "90%": "0.000"
+  },
+  {
+   "case": "Quake Locator offline sample, 3 stations",
+   "n": 3,
+   "S off by up to": "±0.1 s",
+   "median |t0 - UUSS| (s)": "0.33",
+   "90% (s)": "0.51",
+   "median |Vp/Vs change|": "0.009",
+   "90%": "0.022"
+  },
+  {
+   "case": "Quake Locator offline sample, 3 stations",
+   "n": 3,
+   "S off by up to": "±0.2 s",
+   "median |t0 - UUSS| (s)": "0.33",
+   "90% (s)": "0.62",
+   "median |Vp/Vs change|": "0.015",
+   "90%": "0.037"
+  },
+  {
+   "case": "Quake Locator offline sample, 3 stations",
+   "n": 3,
+   "S off by up to": "±0.3 s",
+   "median |t0 - UUSS| (s)": "0.34",
+   "90% (s)": "0.72",
+   "median |Vp/Vs change|": "0.023",
+   "90%": "0.050"
+  },
+  {
+   "case": "Quake Locator offline sample, 3 stations",
+   "n": 3,
+   "S off by up to": "±0.5 s",
+   "median |t0 - UUSS| (s)": "0.46",
+   "90% (s)": "1.01",
+   "median |Vp/Vs change|": "0.036",
+   "90%": "0.084"
+  },
+  {
+   "case": "Kanosh M3.3 (4 pairs, analysts)",
+   "n": 4,
+   "S off by up to": "±0.0 s",
+   "median |t0 - UUSS| (s)": "0.92",
+   "90% (s)": "0.92",
+   "median |Vp/Vs change|": "0.000",
+   "90%": "0.000"
+  },
+  {
+   "case": "Kanosh M3.3 (4 pairs, analysts)",
+   "n": 4,
+   "S off by up to": "±0.1 s",
+   "median |t0 - UUSS| (s)": "0.91",
+   "90% (s)": "1.07",
+   "median |Vp/Vs change|": "0.012",
+   "90%": "0.029"
+  },
+  {
+   "case": "Kanosh M3.3 (4 pairs, analysts)",
+   "n": 4,
+   "S off by up to": "±0.2 s",
+   "median |t0 - UUSS| (s)": "0.91",
+   "90% (s)": "1.15",
+   "median |Vp/Vs change|": "0.019",
+   "90%": "0.045"
+  },
+  {
+   "case": "Kanosh M3.3 (4 pairs, analysts)",
+   "n": 4,
+   "S off by up to": "±0.3 s",
+   "median |t0 - UUSS| (s)": "0.90",
+   "90% (s)": "1.26",
+   "median |Vp/Vs change|": "0.027",
+   "90%": "0.065"
+  },
+  {
+   "case": "Kanosh M3.3 (4 pairs, analysts)",
+   "n": 4,
+   "S off by up to": "±0.5 s",
+   "median |t0 - UUSS| (s)": "0.90",
+   "90% (s)": "1.45",
+   "median |Vp/Vs change|": "0.043",
+   "90%": "0.104"
+  },
+  {
+   "case": "Enterprise (14 pairs, analysts)",
+   "n": 14,
+   "S off by up to": "±0.0 s",
+   "median |t0 - UUSS| (s)": "0.03",
+   "90% (s)": "0.03",
+   "median |Vp/Vs change|": "0.000",
+   "90%": "0.000"
+  },
+  {
+   "case": "Enterprise (14 pairs, analysts)",
+   "n": 14,
+   "S off by up to": "±0.1 s",
+   "median |t0 - UUSS| (s)": "0.05",
+   "90% (s)": "0.13",
+   "median |Vp/Vs change|": "0.004",
+   "90%": "0.010"
+  },
+  {
+   "case": "Enterprise (14 pairs, analysts)",
+   "n": 14,
+   "S off by up to": "±0.2 s",
+   "median |t0 - UUSS| (s)": "0.08",
+   "90% (s)": "0.20",
+   "median |Vp/Vs change|": "0.007",
+   "90%": "0.017"
+  },
+  {
+   "case": "Enterprise (14 pairs, analysts)",
+   "n": 14,
+   "S off by up to": "±0.3 s",
+   "median |t0 - UUSS| (s)": "0.11",
+   "90% (s)": "0.28",
+   "median |Vp/Vs change|": "0.010",
+   "90%": "0.024"
+  },
+  {
+   "case": "Enterprise (14 pairs, analysts)",
+   "n": 14,
+   "S off by up to": "±0.5 s",
+   "median |t0 - UUSS| (s)": "0.19",
+   "90% (s)": "0.44",
+   "median |Vp/Vs change|": "0.016",
+   "90%": "0.038"
+  },
+  {
+   "case": "16 km NE of Milford, Utah (13 pairs, analysts)",
+   "n": 13,
+   "S off by up to": "±0.0 s",
+   "median |t0 - UUSS| (s)": "0.31",
+   "90% (s)": "0.31",
+   "median |Vp/Vs change|": "0.000",
+   "90%": "0.000"
+  },
+  {
+   "case": "16 km NE of Milford, Utah (13 pairs, analysts)",
+   "n": 13,
+   "S off by up to": "±0.1 s",
+   "median |t0 - UUSS| (s)": "0.31",
+   "90% (s)": "0.35",
+   "median |Vp/Vs change|": "0.004",
+   "90%": "0.009"
+  },
+  {
+   "case": "16 km NE of Milford, Utah (13 pairs, analysts)",
+   "n": 13,
+   "S off by up to": "±0.2 s",
+   "median |t0 - UUSS| (s)": "0.31",
+   "90% (s)": "0.38",
+   "median |Vp/Vs change|": "0.007",
+   "90%": "0.015"
+  },
+  {
+   "case": "16 km NE of Milford, Utah (13 pairs, analysts)",
+   "n": 13,
+   "S off by up to": "±0.3 s",
+   "median |t0 - UUSS| (s)": "0.30",
+   "90% (s)": "0.42",
+   "median |Vp/Vs change|": "0.010",
+   "90%": "0.022"
+  },
+  {
+   "case": "16 km NE of Milford, Utah (13 pairs, analysts)",
+   "n": 13,
+   "S off by up to": "±0.5 s",
+   "median |t0 - UUSS| (s)": "0.31",
+   "90% (s)": "0.49",
+   "median |Vp/Vs change|": "0.016",
+   "90%": "0.036"
+  },
+  {
+   "case": "QE Junction within 150 km (analysts + computer)",
+   "n": 9,
+   "S off by up to": "±0.0 s",
+   "median |t0 - UUSS| (s)": "0.64",
+   "90% (s)": "0.64",
+   "median |Vp/Vs change|": "0.000",
+   "90%": "0.000"
+  },
+  {
+   "case": "QE Junction within 150 km (analysts + computer)",
+   "n": 9,
+   "S off by up to": "±0.1 s",
+   "median |t0 - UUSS| (s)": "0.65",
+   "90% (s)": "0.79",
+   "median |Vp/Vs change|": "0.003",
+   "90%": "0.007"
+  },
+  {
+   "case": "QE Junction within 150 km (analysts + computer)",
+   "n": 9,
+   "S off by up to": "±0.2 s",
+   "median |t0 - UUSS| (s)": "0.63",
+   "90% (s)": "0.86",
+   "median |Vp/Vs change|": "0.005",
+   "90%": "0.011"
+  },
+  {
+   "case": "QE Junction within 150 km (analysts + computer)",
+   "n": 9,
+   "S off by up to": "±0.3 s",
+   "median |t0 - UUSS| (s)": "0.65",
+   "90% (s)": "0.97",
+   "median |Vp/Vs change|": "0.007",
+   "90%": "0.017"
+  },
+  {
+   "case": "QE Junction within 150 km (analysts + computer)",
+   "n": 9,
+   "S off by up to": "±0.5 s",
+   "median |t0 - UUSS| (s)": "0.63",
+   "90% (s)": "1.19",
+   "median |Vp/Vs change|": "0.012",
+   "90%": "0.027"
+  }
+ ],
+ "farStations": {
+  "rows": [
+   {
+    "quake": "Junction",
+    "depth": 3.96,
+    "pairs <150 km": 19,
+    "computer S <150": 16,
+    "Vp/Vs <150 km": "1.700",
+    "t0 <150 km": "-0.88",
+    "0-150 km: n, median res (s)": "19, -0.10",
+    "150-200 km: n, median res (s)": "5, +1.07",
+    "200-250 km: n, median res (s)": "3, -0.43",
+    "250-320 km: n, median res (s)": "2, +8.47"
+   },
+   {
+    "quake": "Kanosh M3.3",
+    "depth": 6.78,
+    "pairs <150 km": 28,
+    "computer S <150": 24,
+    "Vp/Vs <150 km": "1.698",
+    "t0 <150 km": "-0.20",
+    "0-150 km: n, median res (s)": "28, -0.03",
+    "150-200 km: n, median res (s)": "6, +0.32",
+    "200-250 km: n, median res (s)": "5, +0.56",
+    "250-320 km: n, median res (s)": "2, +10.85"
+   },
+   {
+    "quake": "Enterprise",
+    "depth": 12.07,
+    "pairs <150 km": 20,
+    "computer S <150": 11,
+    "Vp/Vs <150 km": "1.768",
+    "t0 <150 km": "0.51",
+    "0-150 km: n, median res (s)": "20, -0.04",
+    "150-200 km: n, median res (s)": "4, -1.34",
+    "200-250 km: n, median res (s)": "4, +0.35",
+    "250-320 km: n, median res (s)": "2, +8.26"
+   },
+   {
+    "quake": "29 km ENE of Torrey, Uta",
+    "depth": 2.32,
+    "pairs <150 km": 12,
+    "computer S <150": 8,
+    "Vp/Vs <150 km": "1.705",
+    "t0 <150 km": "-0.87",
+    "0-150 km: n, median res (s)": "12, -0.03",
+    "150-200 km: n, median res (s)": "20, -0.14",
+    "200-250 km: n, median res (s)": "5, +0.70",
+    "250-320 km: n, median res (s)": "7, +3.14"
+   },
+   {
+    "quake": "16 km SW of Thatcher, Ut",
+    "depth": 6.97,
+    "pairs <150 km": 10,
+    "computer S <150": 7,
+    "Vp/Vs <150 km": "1.694",
+    "t0 <150 km": "-0.36",
+    "0-150 km: n, median res (s)": "10, +0.08",
+    "150-200 km: n, median res (s)": "1, +1.41",
+    "200-250 km: n, median res (s)": "3, +3.30",
+    "250-320 km: n, median res (s)": "1, +3.93"
+   },
+   {
+    "quake": "13 km SSE of Kanarravill",
+    "depth": 11.43,
+    "pairs <150 km": 23,
+    "computer S <150": 17,
+    "Vp/Vs <150 km": "1.707",
+    "t0 <150 km": "0.16",
+    "0-150 km: n, median res (s)": "23, -0.02",
+    "150-200 km: n, median res (s)": "",
+    "200-250 km: n, median res (s)": "5, +4.14",
+    "250-320 km: n, median res (s)": "2, +5.72"
+   }
+  ],
+  "points": {
+   "uu80162166": [
+    [
+     "UU.MTPU",
+     29.09,
+     5.07,
+     9.21,
+     "aa"
+    ],
+    [
+     "UU.TCRU",
+     38.12,
+     6.92,
+     11.99,
+     "aa"
+    ],
+    [
+     "UU.NMU",
+     54.96,
+     9.64,
+     16.83,
+     "ac"
+    ],
+    [
+     "UU.FOR5",
+     58.23,
+     10.13,
+     17.65,
+     "cc"
+    ],
+    [
+     "UU.FORK2",
+     58.4,
+     10.23,
+     17.81,
+     "cc"
+    ],
+    [
+     "UU.FSB6",
+     66.52,
+     11.87,
+     21.09,
+     "cc"
+    ],
+    [
+     "UU.FOR8",
+     73.64,
+     12.71,
+     22.15,
+     "cc"
+    ],
+    [
+     "UU.WCU",
+     77.02,
+     12.93,
+     23.33,
+     "aa"
+    ],
+    [
+     "UU.MMU",
+     87.51,
+     14.36,
+     24.71,
+     "ac"
+    ],
+    [
+     "UU.PKCU",
+     94.06,
+     15.92,
+     28.16,
+     "ac"
+    ],
+    [
+     "UU.ECUT",
+     99.01,
+     16.54,
+     29.51,
+     "cc"
+    ],
+    [
+     "UU.SZCU",
+     104.18,
+     17.46,
+     30.05,
+     "ac"
+    ],
+    [
+     "UU.WPUT",
+     112.82,
+     18.97,
+     32.85,
+     "ac"
+    ],
+    [
+     "UU.SGU",
+     113.94,
+     19.23,
+     34,
+     "ac"
+    ],
+    [
+     "UU.CVRU",
+     119.64,
+     19.88,
+     33.98,
+     "ac"
+    ],
+    [
+     "UU.CCUT",
+     124.95,
+     21.22,
+     36.09,
+     "ac"
+    ],
+    [
+     "UU.ZNPU",
+     127.14,
+     21.42,
+     36.9,
+     "ac"
+    ],
+    [
+     "UU.SWUT",
+     139.66,
+     23.63,
+     40.77,
+     "ac"
+    ],
+    [
+     "UU.TMU",
+     146.01,
+     24.02,
+     41.36,
+     "ac"
+    ],
+    [
+     "UU.LCMT",
+     165.07,
+     26.95,
+     47.51,
+     "ac"
+    ],
+    [
+     "UU.VRUT",
+     165.51,
+     27.68,
+     47.64,
+     "ac"
+    ],
+    [
+     "UU.SRU",
+     178.37,
+     29.27,
+     50.42,
+     "ac"
+    ],
+    [
+     "UU.FSU",
+     185.59,
+     29.26,
+     55.06,
+     "cc"
+    ],
+    [
+     "UU.NLU",
+     186.08,
+     30.09,
+     52.96,
+     "cc"
+    ],
+    [
+     "UU.LIUT",
+     211.77,
+     34.77,
+     59.31,
+     "cc"
+    ],
+    [
+     "UU.EMU",
+     211.98,
+     34.46,
+     59.19,
+     "cc"
+    ],
+    [
+     "UU.PNSU",
+     231.02,
+     37.74,
+     63.99,
+     "cc"
+    ],
+    [
+     "UU.BSUT",
+     282.23,
+     43.83,
+     80.6,
+     "cc"
+    ],
+    [
+     "UU.BGU",
+     299.36,
+     43.32,
+     85.77,
+     "cc"
+    ]
+   ],
+   "uu80137056": [
+    [
+     "UU.TCRU",
+     13.56,
+     3.19,
+     5.41,
+     "aa"
+    ],
+    [
+     "UU.FOR5",
+     38.28,
+     6.82,
+     11.84,
+     "aa"
+    ],
+    [
+     "UU.FOR6",
+     38.77,
+     7.1,
+     12.71,
+     "aa"
+    ],
+    [
+     "UU.NMU",
+     41.07,
+     7.42,
+     12.65,
+     "ac"
+    ],
+    [
+     "UU.FSB3",
+     43.46,
+     8.11,
+     13.36,
+     "cc"
+    ],
+    [
+     "UU.FSB6",
+     43.76,
+     8.15,
+     14.47,
+     "cc"
+    ],
+    [
+     "UU.FOR2",
+     44.05,
+     8.03,
+     13.31,
+     "cc"
+    ],
+    [
+     "UU.FORK",
+     44.64,
+     8.07,
+     13.76,
+     "cc"
+    ],
+    [
+     "UU.FORK2",
+     44.91,
+     8.29,
+     13.64,
+     "cc"
+    ],
+    [
+     "UU.FORK3",
+     45.51,
+     8.36,
+     14.01,
+     "cc"
+    ],
+    [
+     "UU.FSB1",
+     46.04,
+     8.59,
+     14.35,
+     "cc"
+    ],
+    [
+     "UU.FOR7",
+     48.21,
+     8.49,
+     14.73,
+     "cc"
+    ],
+    [
+     "UU.FSB4",
+     53.01,
+     9.73,
+     16.47,
+     "cc"
+    ],
+    [
+     "UU.FSB5",
+     53.99,
+     10.08,
+     17.34,
+     "cc"
+    ],
+    [
+     "UU.ECUT",
+     56.81,
+     9.83,
+     18.11,
+     "aa"
+    ],
+    [
+     "UU.FOR8",
+     57.8,
+     9.95,
+     17.23,
+     "cc"
+    ],
+    [
+     "UU.FOR1",
+     67.9,
+     11.78,
+     20.18,
+     "ac"
+    ],
+    [
+     "UU.MTPU",
+     80.44,
+     14.19,
+     24.2,
+     "ac"
+    ],
+    [
+     "UU.SGU",
+     86.9,
+     15.28,
+     26.67,
+     "ac"
+    ],
+    [
+     "UU.SWUT",
+     91.67,
+     16.18,
+     26.95,
+     "ac"
+    ],
+    [
+     "UU.WPUT",
+     100.24,
+     17.35,
+     29.83,
+     "ac"
+    ],
+    [
+     "UU.CVRU",
+     113.94,
+     19.35,
+     32.85,
+     "ac"
+    ],
+    [
+     "UU.MMU",
+     117.84,
+     19.84,
+     34.15,
+     "ac"
+    ],
+    [
+     "UU.PSUT",
+     122.7,
+     21.09,
+     35.91,
+     "ac"
+    ],
+    [
+     "UU.TMU",
+     125.48,
+     21.27,
+     36.1,
+     "ac"
+    ],
+    [
+     "UU.FSU",
+     136.13,
+     23.12,
+     39.03,
+     "ac"
+    ],
+    [
+     "UU.NLU",
+     140.19,
+     24.09,
+     41.08,
+     "ac"
+    ],
+    [
+     "UU.SUU",
+     141.17,
+     24.35,
+     41.58,
+     "ac"
+    ],
+    [
+     "UU.MPU",
+     159.75,
+     26.8,
+     46.65,
+     "ac"
+    ],
+    [
+     "UU.BRPU",
+     170.19,
+     28.24,
+     48.37,
+     "ac"
+    ],
+    [
+     "UU.SRU",
+     173.15,
+     28.77,
+     49.33,
+     "ac"
+    ],
+    [
+     "UU.EKU",
+     184.16,
+     30.55,
+     53.06,
+     "ac"
+    ],
+    [
+     "UU.EMU",
+     186.2,
+     31.2,
+     53.25,
+     "ac"
+    ],
+    [
+     "UU.KNB",
+     193.16,
+     32.59,
+     54.94,
+     "cc"
+    ],
+    [
+     "UU.LIUT",
+     200.14,
+     33.48,
+     56.01,
+     "cc"
+    ],
+    [
+     "UU.LCMT",
+     202.99,
+     33.95,
+     58.34,
+     "cc"
+    ],
+    [
+     "UU.PNSU",
+     215.72,
+     35.86,
+     60.97,
+     "cc"
+    ],
+    [
+     "UU.BSUT",
+     248.19,
+     39.33,
+     71.86,
+     "cc"
+    ],
+    [
+     "UU.BGU",
+     248.27,
+     37.06,
+     71.06,
+     "cc"
+    ],
+    [
+     "UU.SPU",
+     286.66,
+     42.56,
+     82.6,
+     "cc"
+    ],
+    [
+     "UU.MCU",
+     314.39,
+     46.92,
+     91.28,
+     "cc"
+    ]
+   ],
+   "uu80164656": [
+    [
+     "UU.MOUT",
+     19.42,
+     4.5,
+     7.44,
+     "aa"
+    ],
+    [
+     "UU.TCU",
+     21.62,
+     5.03,
+     8.99,
+     "aa"
+    ],
+    [
+     "UU.FPU",
+     24.04,
+     5.15,
+     8.63,
+     "aa"
+    ],
+    [
+     "UU.MCU",
+     32.49,
+     6.37,
+     11.09,
+     "aa"
+    ],
+    [
+     "UU.GZU",
+     37.9,
+     7.25,
+     12.46,
+     "ac"
+    ],
+    [
+     "UU.NAI",
+     52.27,
+     9.33,
+     15.99,
+     "aa"
+    ],
+    [
+     "UU.CTU",
+     55.88,
+     9.89,
+     17.3,
+     "aa"
+    ],
+    [
+     "UU.HLJ",
+     67.58,
+     12.07,
+     21.26,
+     "ac"
+    ],
+    [
+     "UU.SPU",
+     68.3,
+     12.15,
+     20.51,
+     "ac"
+    ],
+    [
+     "UU.HDUT",
+     69,
+     11.83,
+     20.68,
+     "aa"
+    ],
+    [
+     "UU.NOQ",
+     71.66,
+     12.52,
+     21.73,
+     "aa"
+    ],
+    [
+     "UU.SNUT",
+     79.71,
+     14.28,
+     24.12,
+     "aa"
+    ],
+    [
+     "UU.BMUT",
+     92.13,
+     15.54,
+     27.93,
+     "cc"
+    ],
+    [
+     "UU.BEID",
+     103.76,
+     18.14,
+     31.25,
+     "ac"
+    ],
+    [
+     "UU.BSUT",
+     104.03,
+     18.09,
+     30.33,
+     "ac"
+    ],
+    [
+     "UU.HVU",
+     114.58,
+     19.46,
+     33.96,
+     "ac"
+    ],
+    [
+     "UU.BGU",
+     119.65,
+     20.05,
+     34.97,
+     "ac"
+    ],
+    [
+     "UU.PCCW",
+     119.99,
+     20.19,
+     35.81,
+     "ac"
+    ],
+    [
+     "UU.MPU",
+     130.49,
+     22.61,
+     38.79,
+     "cc"
+    ],
+    [
+     "UU.NLU",
+     141.9,
+     23.67,
+     43.02,
+     "ac"
+    ],
+    [
+     "UU.SVWY",
+     151.72,
+     25.84,
+     44.05,
+     "cc"
+    ],
+    [
+     "UU.GAWY",
+     161.7,
+     27.58,
+     46.94,
+     "cc"
+    ],
+    [
+     "UU.EMU",
+     168.32,
+     28.35,
+     48.91,
+     "ac"
+    ],
+    [
+     "UU.RDMU",
+     187.76,
+     31.12,
+     52.65,
+     "cc"
+    ],
+    [
+     "UU.BRPU",
+     205.74,
+     33.79,
+     57.44,
+     "cc"
+    ],
+    [
+     "UU.TMU",
+     213.72,
+     34.3,
+     62.63,
+     "cc"
+    ],
+    [
+     "UU.FSU",
+     219.88,
+     33.8,
+     63.16,
+     "cc"
+    ],
+    [
+     "UU.LIUT",
+     226.03,
+     36.98,
+     63.33,
+     "cc"
+    ],
+    [
+     "UU.FOR5",
+     308.91,
+     45.64,
+     88.71,
+     "cc"
+    ],
+    [
+     "UU.FOR6",
+     315.51,
+     46.93,
+     90.73,
+     "cc"
+    ]
+   ],
+   "uu80131546": [
+    [
+     "UU.MMU",
+     24.92,
+     4.12,
+     7.45,
+     "aa"
+    ],
+    [
+     "UU.HMU",
+     55.65,
+     9.4,
+     16.61,
+     "aa"
+    ],
+    [
+     "UU.CVRU",
+     62.81,
+     10.37,
+     18.17,
+     "aa"
+    ],
+    [
+     "UU.WPUT",
+     75,
+     12.59,
+     22.37,
+     "aa"
+    ],
+    [
+     "UU.BTU",
+     95.69,
+     16.42,
+     28.58,
+     "ac"
+    ],
+    [
+     "UU.SRU",
+     97.29,
+     15.94,
+     28.14,
+     "ac"
+    ],
+    [
+     "UU.MTPU",
+     101.7,
+     17.02,
+     29.75,
+     "ac"
+    ],
+    [
+     "UU.TMU",
+     105.05,
+     17.53,
+     30.17,
+     "ac"
+    ],
+    [
+     "UU.TCRU",
+     121.32,
+     20.12,
+     35.06,
+     "ac"
+    ],
+    [
+     "UU.BRPU",
+     127.86,
+     20.8,
+     36.12,
+     "ac"
+    ],
+    [
+     "UU.PKCU",
+     147.44,
+     24.59,
+     42.32,
+     "ac"
+    ],
+    [
+     "UU.FOR6",
+     148.49,
+     24.77,
+     42.77,
+     "ac"
+    ],
+    [
+     "UU.FOR7",
+     153.66,
+     25.54,
+     43.56,
+     "ac"
+    ],
+    [
+     "UU.NMU",
+     154.2,
+     25.52,
+     43.99,
+     "ac"
+    ],
+    [
+     "UU.FORU",
+     154.64,
+     25.56,
+     44.13,
+     "ac"
+    ],
+    [
+     "UU.FOR5",
+     155.32,
+     25.6,
+     44.07,
+     "cc"
+    ],
+    [
+     "UU.FOR2",
+     155.89,
+     25.84,
+     44.34,
+     "cc"
+    ],
+    [
+     "UU.FSB3",
+     156.81,
+     26.06,
+     45.08,
+     "cc"
+    ],
+    [
+     "UU.FORK",
+     157.19,
+     26.03,
+     44.71,
+     "cc"
+    ],
+    [
+     "UU.FSB1",
+     157.45,
+     26.2,
+     45.43,
+     "cc"
+    ],
+    [
+     "UU.FORK3",
+     158.16,
+     26.3,
+     44.99,
+     "cc"
+    ],
+    [
+     "UU.FORK2",
+     158.27,
+     26.36,
+     45.28,
+     "cc"
+    ],
+    [
+     "UU.PNSU",
+     159.19,
+     26.34,
+     44.73,
+     "ac"
+    ],
+    [
+     "UU.FSB6",
+     163.31,
+     27.42,
+     47.49,
+     "cc"
+    ],
+    [
+     "UU.EMU",
+     163.85,
+     26.77,
+     46.28,
+     "ac"
+    ],
+    [
+     "UU.FOR8",
+     174.06,
+     28.66,
+     49.32,
+     "ac"
+    ],
+    [
+     "UU.FOR1",
+     174.58,
+     28.64,
+     49.37,
+     "cc"
+    ],
+    [
+     "UU.SUU",
+     180.72,
+     29.71,
+     50.76,
+     "ac"
+    ],
+    [
+     "UU.EKU",
+     188.64,
+     30.78,
+     52.39,
+     "ac"
+    ],
+    [
+     "UU.MPU",
+     190.33,
+     30.9,
+     53.75,
+     "ac"
+    ],
+    [
+     "UU.SZCU",
+     194.32,
+     31.87,
+     55.57,
+     "ac"
+    ],
+    [
+     "UU.NLU",
+     196.95,
+     32.22,
+     56.28,
+     "cc"
+    ],
+    [
+     "UU.ZNPU",
+     210.35,
+     34.39,
+     59.48,
+     "cc"
+    ],
+    [
+     "UU.SWUT",
+     211.87,
+     33.16,
+     59.46,
+     "cc"
+    ],
+    [
+     "UU.KNB",
+     213.01,
+     34.55,
+     58.59,
+     "ac"
+    ],
+    [
+     "UU.LCMT",
+     241.28,
+     38.3,
+     66.61,
+     "cc"
+    ],
+    [
+     "UU.WTU",
+     244.83,
+     38.91,
+     69.91,
+     "cc"
+    ],
+    [
+     "UU.FSU",
+     250.06,
+     37.73,
+     71.72,
+     "cc"
+    ],
+    [
+     "UU.GMU",
+     253.42,
+     39.52,
+     70.67,
+     "cc"
+    ],
+    [
+     "UU.VRUT",
+     262.19,
+     40.29,
+     73.13,
+     "cc"
+    ],
+    [
+     "UU.CTU",
+     265.86,
+     41.14,
+     74.45,
+     "cc"
+    ],
+    [
+     "UU.RDMU",
+     278.76,
+     43.37,
+     75.44,
+     "cc"
+    ],
+    [
+     "UU.AS13",
+     288.2,
+     45.39,
+     81.14,
+     "cc"
+    ],
+    [
+     "UU.FPU",
+     303.68,
+     45.98,
+     81.51,
+     "cc"
+    ]
+   ],
+   "uu80068651": [
+    [
+     "UU.LTU",
+     14.31,
+     3.22,
+     5.54,
+     "aa"
+    ],
+    [
+     "UU.SPU",
+     30.17,
+     5.79,
+     10.07,
+     "aa"
+    ],
+    [
+     "UU.HVU",
+     37.08,
+     6.85,
+     12.07,
+     "ac"
+    ],
+    [
+     "UU.MLI",
+     55.4,
+     10.09,
+     16.69,
+     "aa"
+    ],
+    [
+     "UU.HDUT",
+     59.63,
+     10.5,
+     18.61,
+     "cc"
+    ],
+    [
+     "UU.FPU",
+     78.33,
+     13.82,
+     23.69,
+     "cc"
+    ],
+    [
+     "UU.BEID",
+     79.65,
+     13.72,
+     23.63,
+     "cc"
+    ],
+    [
+     "UU.NOQ",
+     106,
+     18.41,
+     31.64,
+     "cc"
+    ],
+    [
+     "UU.CTU",
+     113.34,
+     19.52,
+     32.82,
+     "cc"
+    ],
+    [
+     "UU.HLJ",
+     137.35,
+     23.51,
+     40.2,
+     "cc"
+    ],
+    [
+     "UU.BSUT",
+     180.94,
+     30.05,
+     52.56,
+     "cc"
+    ],
+    [
+     "UU.SVWY",
+     213.09,
+     34.87,
+     62.25,
+     "cc"
+    ],
+    [
+     "UU.GAWY",
+     213.93,
+     34.21,
+     61.5,
+     "cc"
+    ],
+    [
+     "UU.FSU",
+     222.15,
+     34.15,
+     63.09,
+     "cc"
+    ],
+    [
+     "UU.RDMU",
+     263.79,
+     41.34,
+     74.2,
+     "cc"
+    ]
+   ],
+   "uu60555582": [
+    [
+     "UU.ZNPU",
+     8.55,
+     2.7,
+     4.54,
+     "aa"
+    ],
+    [
+     "UU.SZCU",
+     18.29,
+     3.99,
+     6.6,
+     "aa"
+    ],
+    [
+     "UU.CCUT",
+     25.16,
+     5.29,
+     8.99,
+     "aa"
+    ],
+    [
+     "UU.LCMT",
+     48.1,
+     8.35,
+     14.08,
+     "aa"
+    ],
+    [
+     "UU.KNB",
+     53.24,
+     9.21,
+     15.83,
+     "aa"
+    ],
+    [
+     "UU.VRUT",
+     65.21,
+     11.57,
+     19.77,
+     "aa"
+    ],
+    [
+     "UU.MTPU",
+     106.48,
+     18.41,
+     31.35,
+     "ac"
+    ],
+    [
+     "UU.FSB4",
+     111.6,
+     19.32,
+     32.93,
+     "cc"
+    ],
+    [
+     "UU.FOR7",
+     112.31,
+     19.19,
+     32.5,
+     "ac"
+    ],
+    [
+     "UU.FORU",
+     116.3,
+     19.81,
+     33.63,
+     "ac"
+    ],
+    [
+     "UU.FSB1",
+     118.68,
+     20.42,
+     34.48,
+     "cc"
+    ],
+    [
+     "UU.FSB5",
+     119.37,
+     20.66,
+     35.46,
+     "ac"
+    ],
+    [
+     "UU.FOR2",
+     120.07,
+     20.5,
+     34.7,
+     "ac"
+    ],
+    [
+     "UU.FORK",
+     120.54,
+     20.61,
+     34.7,
+     "ac"
+    ],
+    [
+     "UU.FSB2",
+     120.8,
+     20.76,
+     35.53,
+     "ac"
+    ],
+    [
+     "UU.FOR6",
+     121.07,
+     20.84,
+     35.47,
+     "ac"
+    ],
+    [
+     "UU.FOR8",
+     121.89,
+     20.84,
+     35.44,
+     "ac"
+    ],
+    [
+     "UU.FSB3",
+     121.96,
+     20.91,
+     35.07,
+     "cc"
+    ],
+    [
+     "UU.NMU",
+     122.79,
+     20.95,
+     35.54,
+     "ac"
+    ],
+    [
+     "UU.FOR5",
+     128.53,
+     21.82,
+     36.89,
+     "cc"
+    ],
+    [
+     "UU.FSB6",
+     130.94,
+     22.67,
+     38.83,
+     "cc"
+    ],
+    [
+     "UU.PSUT",
+     138.35,
+     23.68,
+     40.26,
+     "ac"
+    ],
+    [
+     "UU.TCRU",
+     143.47,
+     24.46,
+     42.44,
+     "cc"
+    ],
+    [
+     "UU.SWUT",
+     210.9,
+     32.58,
+     60.37,
+     "cc"
+    ],
+    [
+     "UU.ECUT",
+     211.63,
+     33.65,
+     61.92,
+     "cc"
+    ],
+    [
+     "UU.HMU",
+     216.6,
+     35.43,
+     60.64,
+     "cc"
+    ],
+    [
+     "UU.WPUT",
+     232.2,
+     36.61,
+     66.52,
+     "cc"
+    ],
+    [
+     "UU.CVRU",
+     237.14,
+     37.47,
+     66.75,
+     "cc"
+    ],
+    [
+     "UU.TMU",
+     265.89,
+     40.98,
+     75.37,
+     "cc"
+    ],
+    [
+     "UU.SRU",
+     293.48,
+     45.1,
+     82.78,
+     "cc"
+    ]
+   ]
+  },
+  "model": [
+   {
+    "depth km": 4,
+    "km": 100,
+    "Pg s": "16.4",
+    "Pn s": "20.0",
+    "first P": "Pg",
+    "Pn + Sg point above the line (s)": "0"
+   },
+   {
+    "depth km": 4,
+    "km": 150,
+    "Pg s": "24.6",
+    "Pn s": "26.4",
+    "first P": "Pg",
+    "Pn + Sg point above the line (s)": "0"
+   },
+   {
+    "depth km": 4,
+    "km": 200,
+    "Pg s": "32.8",
+    "Pn s": "32.8",
+    "first P": "Pn",
+    "Pn + Sg point above the line (s)": "0.0"
+   },
+   {
+    "depth km": 4,
+    "km": 250,
+    "Pg s": "41.0",
+    "Pn s": "39.2",
+    "first P": "Pn",
+    "Pn + Sg point above the line (s)": "3.1"
+   },
+   {
+    "depth km": 4,
+    "km": 300,
+    "Pg s": "49.2",
+    "Pn s": "45.6",
+    "first P": "Pn",
+    "Pn + Sg point above the line (s)": "6.2"
+   },
+   {
+    "depth km": 12,
+    "km": 100,
+    "Pg s": "16.5",
+    "Pn s": "19.2",
+    "first P": "Pg",
+    "Pn + Sg point above the line (s)": "0"
+   },
+   {
+    "depth km": 12,
+    "km": 150,
+    "Pg s": "24.7",
+    "Pn s": "25.6",
+    "first P": "Pg",
+    "Pn + Sg point above the line (s)": "0"
+   },
+   {
+    "depth km": 12,
+    "km": 200,
+    "Pg s": "32.8",
+    "Pn s": "32.0",
+    "first P": "Pn",
+    "Pn + Sg point above the line (s)": "1.5"
+   },
+   {
+    "depth km": 12,
+    "km": 250,
+    "Pg s": "41.0",
+    "Pn s": "38.4",
+    "first P": "Pn",
+    "Pn + Sg point above the line (s)": "4.6"
+   },
+   {
+    "depth km": 12,
+    "km": 300,
+    "Pg s": "49.2",
+    "Pn s": "44.8",
+    "first P": "Pn",
+    "Pn + Sg point above the line (s)": "7.7"
+   }
+  ]
+ },
+ "quakeLocatorStations": [
+  {
+   "quake": "Junction",
+   "QL stations": 10,
+   "with P and S": 5,
+   "km": "29-146",
+   "Vp/Vs": "1.720",
+   "t0 - UUSS (s)": "-0.73",
+   "rms (s)": "0.42",
+   "analysts only: n": 3,
+   "Vp/Vs ": "1.819",
+   "t0 ": "0.32",
+   "stations": "MTPU(aa) TCRU(aa) WCU(aa) SGU(ac) TMU(ac)"
+  },
+  {
+   "quake": "Kanosh M3.3",
+   "QL stations": 10,
+   "with P and S": 8,
+   "km": "14-141",
+   "Vp/Vs": "1.679",
+   "t0 - UUSS (s)": "-0.87",
+   "rms (s)": "0.53",
+   "analysts only: n": 4,
+   "Vp/Vs ": "1.908",
+   "t0 ": "0.92",
+   "stations": "TCRU(aa) FOR5(aa) FOR6(aa) ECUT(aa) SGU(ac) SWUT(ac) TMU(ac) SUU(ac)"
+  },
+  {
+   "quake": "Enterprise",
+   "QL stations": 10,
+   "with P and S": 8,
+   "km": "19-214",
+   "Vp/Vs": "1.847",
+   "t0 - UUSS (s)": "1.00",
+   "rms (s)": "0.28",
+   "analysts only: n": 7,
+   "Vp/Vs ": "1.770",
+   "t0 ": "0.39",
+   "stations": "MOUT(aa) TCU(aa) FPU(aa) MCU(aa) NAI(aa) CTU(aa) HDUT(aa) TMU(cc)"
+  }
+ ],
+ "fixedRatio": {
+  "rows": [
+   {
+    "Vp/Vs held at": "1.700",
+    "quakes": 32,
+    "median |t0 - UUSS| (s)": "0.25",
+    "90%": "0.93",
+    "median t0 - UUSS": "-0.24",
+    "5+ pairs: median |..|": "0.13",
+    "90% ": "0.25",
+    "QL Junction": "-0.84",
+    "QL Kanosh M3.3": "-0.31",
+    "QL Enterprise": "-0.50",
+    "QL offline (3)": "-0.84"
+   },
+   {
+    "Vp/Vs held at": "1.730",
+    "quakes": 32,
+    "median |t0 - UUSS| (s)": "0.20",
+    "90%": "0.64",
+    "median t0 - UUSS": "0.01",
+    "5+ pairs: median |..|": "0.15",
+    "90% ": "0.31",
+    "QL Junction": "-0.60",
+    "QL Kanosh M3.3": "0.05",
+    "QL Enterprise": "-0.18",
+    "QL offline (3)": "-0.60"
+   },
+   {
+    "Vp/Vs held at": "1.758",
+    "quakes": 32,
+    "median |t0 - UUSS| (s)": "0.30",
+    "90%": "0.52",
+    "median t0 - UUSS": "0.19",
+    "5+ pairs: median |..|": "0.27",
+    "90% ": "0.46",
+    "QL Junction": "-0.27",
+    "QL Kanosh M3.3": "0.25",
+    "QL Enterprise": "0.14",
+    "QL offline (3)": "-0.39"
+   }
+  ],
+  "noise": [
+   {
+    "case": "offline sample, 3 stations",
+    "S off by up to": "±0.3 s",
+    "held 1.73: median |t0 - UUSS|": "0.61",
+    "90%": "0.92",
+    "free line: median": "0.34",
+    "90% ": "0.75"
+   },
+   {
+    "case": "offline sample, 3 stations",
+    "S off by up to": "±0.5 s",
+    "held 1.73: median |t0 - UUSS|": "0.63",
+    "90%": "1.08",
+    "free line: median": "0.45",
+    "90% ": "1.00"
+   },
+   {
+    "case": "QL Kanosh M3.3, 8 stations",
+    "S off by up to": "±0.3 s",
+    "held 1.73: median |t0 - UUSS|": "0.13",
+    "90%": "0.29",
+    "free line: median": "0.87",
+    "90% ": "1.14"
+   },
+   {
+    "case": "QL Kanosh M3.3, 8 stations",
+    "S off by up to": "±0.5 s",
+    "held 1.73: median |t0 - UUSS|": "0.19",
+    "90%": "0.41",
+    "free line: median": "0.86",
+    "90% ": "1.34"
+   }
+  ]
+ }
+}
