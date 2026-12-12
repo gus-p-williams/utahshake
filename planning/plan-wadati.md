@@ -1,11 +1,12 @@
 # Plan: "When did it happen?", a Wadati diagram for students
 
 *Session P8-wadati, for Gus and M1-master; Cleat (DRI) suggested the module. Version 2,
-2026-12-11, after M1's review (`planning/review-m1-wadati.md`; the response table is at the end).
-Version 1: 2026-12-10. A planning study: nothing here is on the site, and nothing is a decision
-until Gus makes it. Companions: the source log `planning/wadati-sources.md`, the check scripts and
-their table in `tools/wadati-check/` (kept in the repo, not on the site; section 2.1 says why),
-and the figure `planning/img/wadati-mockup.svg`. US spelling.*
+2026-12-11, after M1's review (`planning/review-m1-wadati.md`; the response table is at the end),
+with Gus's answers to G1–G6 the same day (section 6). Version 1: 2026-12-10. A planning study:
+nothing here is on the site yet; Cleat's five questions are open. Companions: the source log
+`planning/wadati-sources.md`, the check scripts and their table in `tools/wadati-check/` (kept in
+the repo, not on the site; section 2.1 says why), and the figure `planning/img/wadati-mockup.svg`.
+US spelling.*
 
 At each station, plot S − P against the time P arrived. If the ratio of the P and S speeds
 (Vp/Vs) is the same along every path, the points fall on a straight line:
@@ -52,17 +53,19 @@ analysts' P and S picks for 34 events: the 33 of `tools/quake-explorer/data/magn
   origin time by a few tenths. A consistent error does not average out: every S 0.3 s late moves
   it about 0.4 s early, however many stations there are.
 
-**Recommendation:**
+**The plan** (Gus decided G1–G6 on 2026-12-11; section 6):
 
-- **(a) A new step in Quake Locator, "When did it happen?",** after Locate and before Reveal. It
-  uses the P and S students already picked there. As with "Place my own epicenter", they drag a
-  line, then press **Find the best line**, and read the origin time and the P ÷ S speed ratio.
-  **Reveal** adds UUSS's origin time.
-- **A prototype first** (D36, D43): a Prototype badge, a row under "In development", and no
+- **(a) A new step in Quake Locator, "When did it happen?",** after Locate and before Reveal
+  (G3). It uses the P and S students already picked there. As with "Place my own epicenter",
+  they drag a line, then press **Find the best line**, and read the origin time and the P ÷ S
+  speed ratio. **Reveal** adds UUSS's origin time.
+- **A prototype first** (G6; D36, D43): a Prototype badge, a row under "In development", and no
   activity card until Gus graduates it.
-- **Two phases.** Phase 1: Quake Locator stops giving the answer away; its axis, readouts,
+- **Two phases.** Phase 1 (G1): Quake Locator stops giving the answer away; its axis, readouts,
   summary and CSV show clock time (section 4.1), and the CSV's new seconds column lets a class
   draw the diagram in a spreadsheet. Phase 2: the step itself.
+- **The speeds stay 5.8 and 3.3 km/s** (G2). The step and the science section explain why the
+  measured 1.72 differs from the apps' 1.76.
 - **Later, a club notebook** (section 3).
 
 **Effort:** medium-large for one follow-up D session, in two phases. Phase 1's largest part is
@@ -70,12 +73,10 @@ retaking the guide's figures and screenshots.
 
 **Questions:**
 
-- **For Cleat** (section 6): class or club, how he has taught it, and which quakes.
-- **For Gus** (G1–G6, pending):
-  - the clock-time axis;
-  - keeping 5.8/3.3 and explaining 1.72 against 1.76 (recommended);
-  - prototype first (recommended);
-  - critics or not.
+- **For Cleat** (section 6, open): class or club, how he has taught it, and which quakes.
+- **Gus's G1–G6:** answered on 2026-12-11 (section 6). Besides the plan above: no outside
+  critiques, since Cleat is the expert reader (G4), and the check scripts stay in the repo (G5).
+  The plan keeps its length.
 
 ## 1. What students learn
 
@@ -132,9 +133,9 @@ retaking the guide's figures and screenshots.
 ### 2.1 What we checked, and how
 
 - **Script.** `tools/wadati-check/wadati-check.mjs` → `wadati-check.json`, using the apps' own
-  modules (`fitLine`, `EarthScopeUSGSSource`, `aicPick`). It is kept in the repo because L6's
-  lesson was that a calibration with no script behind it cannot be checked; the D session's
-  reference tests read its table.
+  modules (`fitLine`, `EarthScopeUSGSSource`, `aicPick`). It stays in the repo (Gus, G5)
+  because L6's lesson was that a calibration with no script behind it cannot be checked; the D
+  session's reference tests read its table.
 - **Events.** 34: the 33 of `magnitude-events.json` (23 training, 10 holdout) plus Enterprise.
   The one quarry blast had a single usable station. Every station where UUSS analysts picked both
   P and S counts, whatever its network or sensor (the diagram needs no position). That gives 154
@@ -321,14 +322,14 @@ Each station's own ratio tS ÷ tP, timed from UUSS's origin, by distance (154 an
 - **Utah's number.** One ratio fitted to all 30 quakes at once (a line per quake, one shared
   slope) gives **1.71**, consistent with UUSS's 1.74.
 - **For the apps.** Our apps' 1.76 is fine for distance, which is what Gus decided in L6
-  (option A). The step and the science section should explain the difference rather than
-  change the speeds (section 6, question G2).
+  (option A). So the apps keep their speeds, and the step and the science section explain the
+  difference (Gus, G2).
 
 ## 3. Where it lives
 
 | Option | For | Against | Verdict |
 | --- | --- | --- | --- |
-| **(a) A step in Quake Locator** after picking: "When did it happen?" | Students already have their own P and S at up to 10 stations; no new data or loading; the natural partner of locating (where and when); same "your try, then the computer's" pattern; the Vp/Vs result talks to the speed boxes on the same page | Quake Locator shows the origin time in five places today (section 4.1); one more step in the most-used app; student picks give "within about a second", not tenths | **Recommended**, as a prototype step first |
+| **(a) A step in Quake Locator** after picking: "When did it happen?" | Students already have their own P and S at up to 10 stations; no new data or loading; the natural partner of locating (where and when); same "your try, then the computer's" pattern; the Vp/Vs result talks to the speed boxes on the same page | Quake Locator shows the origin time in five places today (section 4.1); one more step in the most-used app; student picks give "within about a second", not tenths | **Chosen** (Gus, G3), as a prototype step first (G6) |
 | (b) Part of Quake Explorer A | 24+ stations with picks to 300 km; could show the bend | A is built on known distances and the professionals' picks, with time zero at the origin by design; a Wadati view there only re-plots picks students did not make | Not now; perhaps a "Wadati view" of the reveal later, for the bend |
 | (c) A new Quake Explorer investigation | Fits Predict · Explore · Why? · Check; its own card | Quake Explorer has no per-station picking panel; it would need one, or reuse the professionals' picks as in (b) | Not now |
 | (d) Its own small app | Clean; could hide distances entirely | Duplicates Quake Locator's picking; another app to keep up | No |
@@ -337,7 +338,7 @@ Each station's own ratio tS ÷ tP, timed from UUSS's origin, by distance (154 an
 
 **Activity cards (D19, many-to-many):**
 
-- **While it is a prototype:** no new card. The Quake Locator hub's step 4 section carries the
+- **While it is a prototype (G6):** no new card. The Quake Locator hub's step 4 section carries the
   Prototype badge, and its "At a glance" box says no card yet.
 - **Now (phase 1 or sooner):** one extension line in the Quake Locator card, the spreadsheet
   version (f).
@@ -362,7 +363,7 @@ Each station's own ratio tS ÷ tP, timed from UUSS's origin, by distance (154 an
   - the quake list, to the second;
   - the CSV's `# quake,<id>,<origin time>` line (`app.js:554`), written whether or not the
     answer is revealed.
-- **Recommendation (G1):**
+- **Decided (Gus, G1), as phase 1:**
   - The axis reads **clock time**: "seconds after 10:44 PM MDT" (Utah time, like the list). Real
     seismograms, and the school Shakes in the School Shake Viewer, run on clock time. The viewer
     already labels its zoom this way (`shake-viewer/app.js:562`). `axisUnit` is set per view, so
@@ -379,8 +380,9 @@ Each station's own ratio tS ÷ tP, timed from UUSS's origin, by distance (154 an
   - the card's answer key, which gains clock times next to the seconds after the quake.
   - The worked example and the science pages keep "seconds after the quake", since they explain
     travel time.
-- **The cheaper alternative.** Keep the axis and say in the Wadati step that its zero came from
-  UUSS. It is honest, but it turns a discovery into a check, and sharp students will notice.
+- **The cheaper alternative, not chosen.** Keep the axis and say in the Wadati step that its zero
+  came from UUSS. It is honest, but it turns a discovery into a check, and sharp students will
+  notice.
 
 ### 4.2 What students do (Quake Locator, step 4; phase 2)
 
@@ -511,7 +513,7 @@ version) and can be its own short session.
 
 **Follow-up session D-wadati** (its own worktree and branch, e.g. `-wadati` on `wadati`), in order:
 
-*Phase 1*
+*Phase 1 (G1)*
 
 1. **Quake Locator on clock time:** `wave-race/app.js` and its `TraceView` instances
    (`axisUnit`, `refMs`; reuse the viewer's "s after <clock>" pattern), the picker's readouts,
@@ -521,7 +523,7 @@ version) and can be its own short session.
 4. **The card:** answer key with clock times; the spreadsheet line (section 4.4). Integration
    checklist.
 
-*Phase 2*
+*Phase 2 (G3, G6)*
 
 5. **`docs/app/js/lib/wadati.js`** with `tests/wadati.test.js`: synthetic lines, and reference
    tests on `tools/wadati-check/wadati-check.json`:
@@ -530,7 +532,7 @@ version) and can be its own short session.
    - the offline sample plus SGU 1.772 and −0.10 s.
 6. **The step 4 panel** (`wave-race/wadati-view.js` or similar): reuse Quake Explorer A's ruler
    handling for the line; keyboard and touch; hints; distance classes; the CSV lines.
-7. **Prototype status** (`developers/adding-an-app.md#prototype-tabs`, as Quake Explorer E):
+7. **Prototype status** (G6; `developers/adding-an-app.md#prototype-tabs`, as Quake Explorer E):
    - the Prototype badge on the step;
    - a row in All apps' In development section;
    - the hub's step 4 section and "At a glance" ("none yet: a prototype, being tested").
@@ -539,7 +541,7 @@ version) and can be its own short session.
    - a section "When did it happen? The Wadati diagram" on `theory/locating.md`, with a figure
      drawn by a script from real picks (panel a);
    - one paragraph in "Which speeds?" (`theory/s-minus-p.md:47`) on the measured ratio (1.71
-     pooled; why the apps keep 1.76).
+     pooled; why the apps keep 1.76, G2).
 9. **Records:** `developers/wave-race.md` (including `tools/wadati-check/`), `architecture.md`, a
    decision, the source log. Then the integration checklist, including the site check at
    390 px: the chart must fit a phone and its handles must work by touch.
@@ -569,20 +571,20 @@ from the analysts': the spread, and whether they run consistently late (section 
 5. **Anything he would add,** for example the fixed-ratio origin time, or the station-difference
    ("modified") diagram for clubs?
 
-**For Gus** (answers pending, 2026-12-11):
+**For Gus: answered** (Gus, 2026-12-11; all as recommended, and the plan keeps its length, no
+cuts):
 
-- **G1.** Quake Locator stops showing the origin time: clock time on the axis and in the
-  picker, the summary and list to the minute, the CSV's `# quake` line after Reveal (section
-  4.1)? Recommended: yes, as phase 1.
-- **G2.** Keep 5.8/3.3 and explain the 1.72-against-1.76 difference in the step and the science
-  section? Recommended: yes, consistent with L6, option A.
-- **G3.** Where: a step in Quake Locator (recommended), or a Quake Explorer investigation?
-- **G4.** Two independent critics (Claude and Codex) for this plan, or M1's read only? M1
-  recommends none: Cleat, a seismologist, is the expert reader.
-- **G5.** Keep `tools/wadati-check/` in the repo (recommended; it is the source of the reference
-  tests), or move it to `planning/`?
-- **G6.** *(new in v2)* Step 4 enters as a prototype (Prototype badge, In development row, no
-  card until it graduates; D36, D43), recommended? Or a card at once?
+- **G1. Quake Locator stops showing the origin time.** Yes, as phase 1: clock time on the axis
+  and in the picker; the summary and the list to the minute; the CSV's `# quake` line only after
+  Reveal (section 4.1).
+- **G2. The speeds.** Keep 5.8/3.3, and explain the 1.72-against-1.76 difference in the step and
+  in the science section (as in L6, option A).
+- **G3. Where.** A step in Quake Locator (section 3, option a).
+- **G4. Outside critiques.** None. Cleat, a seismologist, is the expert reader.
+- **G5. The check scripts.** `tools/wadati-check/` stays in the repo; it is the source of the
+  reference tests.
+- **G6. Prototype first.** Yes: a Prototype badge, an In development row, and no card until it
+  graduates (D36, D43).
 
 ## Appendix: files
 
@@ -625,7 +627,7 @@ data.
 | M7. The 15 s example | Accepted | The median mean P travel time is 6.5 s, so a slope off by 0.05 moves the crossing by about half a second (median 0.47 s; new in the script) (§2.2) |
 | M8. "On the quake"; depth | Accepted | "At the point underground where the quake started", plus why depth doesn't change the line (Enterprise: about 1.6 s straight above) (§1, §4.2) |
 | M9. Today's UUSS ratio | Accepted | Hedged: the 1.74 is from the 1981–2012 documentation, and today's value is not confirmed (§2.1, §2.5, Summary) |
-| G-a. Prototype status | Accepted | Recommended as a prototype step (badge, In development row, no card until it graduates), and new question G6 (Summary, §3, §5) |
+| G-a. Prototype status | Accepted | Recommended as a prototype step (badge, In development row, no card until it graduates), and new question G6 (Summary, §3, §5); Gus chose it on 2026-12-11 |
 | G-b. Three more places show the origin time | Accepted | The picker readouts, the summary and the CSV `# quake` line, with the axis and the list, in §4.1. Added to phase 1 and the effort table |
 | G-c. Spreadsheet times | Accepted | Phase 1 adds `P_s`/`S_s` columns. Until then: a formula, and a warning that the `# quake` line is the answer (§4.4) |
 | G-d. Pooled ratio; Kisslinger and Engdahl | Accepted | Pooled 1.71 in the Summary and §2.6; the layered-crust caveat in §2.1 |

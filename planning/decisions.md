@@ -2,6 +2,34 @@
 
 Newest first. Each entry: date, decision, why, consequences.
 
+## 2026-12-11
+
+**D48. Cleat's two modules: a Wadati step in Quake Locator and a Beach Ball Builder, each a
+prototype first.** Gus, 2026-12-11 (plans by sessions P8-wadati, `planning/plan-wadati.md`
+section 6, and P9-focal, `planning/plan-focal.md` section 7, v2 by P10-focal-v2; M1's reviews
+`planning/review-m1-wadati.md` and `review-m1-focal.md`). All as the plans and M1 recommended.
+- **Wadati, phase 1:** Quake Locator stops showing the origin time: clock time on the axis and
+  in the picker, the summary and the list to the minute, and the CSV's `# quake` line only
+  after Reveal. Students can't find a time the app has already given them.
+- **Wadati, phase 2:** a step "When did it happen?" in Quake Locator, after Locate and before
+  Reveal, from the students' own P and S picks; not a Quake Explorer investigation. It enters
+  as a prototype (Prototype badge, In development row, no card until a trial; D36, D43).
+- **The speeds stay 5.8/3.3 km/s** (D9; D45, option A). The step and the science section
+  explain why the measured P ÷ S ratio, 1.72, differs from the apps' 1.76.
+- **`tools/wadati-check/` stays in the repo:** it is the source of the step's reference tests.
+- **Focal mechanisms, in phases:** a made-up Beach Ball Builder first (a full app, like Build
+  a Wiggle), then Quake Explorer F, "Which way did the fault move?", as a prototype tab;
+  activity cards after testers (D19). The names stay. PHYS.4.1 is not claimed for this
+  module. Magna's fault shape is presented as debated among professionals.
+- **Kenilworth:** UUSS is asked first whether it was a mine collapse, and which velocity model
+  it uses now. Until UUSS answers, no site page changes: Quake Explorer C and "Which way the
+  ground moves" still call it a quake.
+- **No shared panel:** the Wadati step uses Quake Locator's own per-station picks, so neither
+  module waits for the other.
+- **Review:** no outside critiques for either plan (Gus); Cleat, a seismologist, is the expert
+  reader, and M1's reviews stand. Both plans go to Cleat with his questions open; his answers
+  may change details. Nothing is on the site until a D session builds it.
+
 ## 2026-12-10
 
 **D47. Python notebooks on the site: two prototypes under In development.** Gus, 2026-12-10

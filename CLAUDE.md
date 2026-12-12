@@ -182,7 +182,7 @@ sequences the work and integrates it.
   Letters: **M** master (plans, reviews, integrates), **P** planning documents (`planning/`
   only), **D** development on its own branch and worktree (site, apps, figures), **R** a
   read-only review. Numbers are never reused (next free on 2026-12-11: D20, P11, R5; the next
-  decision is D48). Register (master keeps it current):
+  decision is D49). Register (master keeps it current):
 
   | ID | Job | Where | Status |
   | --- | --- | --- | --- |
@@ -215,9 +215,9 @@ sequences the work and integrates it.
   | D18-apps-layout | Phase 0: four prototype layouts for the All apps page (shorter, see every app at once); Gus chose D. Phase 1: D became the All apps page (one row per app with More; In development last) | `-appslayout`, branch `apps-layout` | merged 2026-12-10 (D46); worktree and branch removed |
   | P7-notebooks | Plan for a working notebook activity (a page showing a notebook that opens to run: Colab, JupyterLite, Binder), with two prototype notebooks, one without ObsPy and one with (`planning/plan-notebooks.md`) | main folder, `planning/` | done, committed 2026-12-10; Gus approved, no critiques (a science check at D19's merge) |
   | D19-notebooks | Build P7's plan: both notebooks in `docs/notebooks/`, JupyterLite at `/lab/`, two hub pages under Apps › In development, notebook checks (`pages.yml`, new `notebooks.yml`), Binder files | `-notebooks`, branch `notebooks` | merged 2026-12-10 (D47), tag `notebooks-v1`; worktree and branch removed |
-  | P8-wadati | Plan (Cleat's suggestion): a Wadati diagram for origin time and Vp/Vs from P and S picks; where it lives, a real-data check (`planning/plan-wadati.md`) | main folder, `planning/` | v1 2026-12-10; M1's review 2026-12-11 (`planning/review-m1-wadati.md`); v2 committed 2026-12-11 (response table); Gus's G1–G6 open |
+  | P8-wadati | Plan (Cleat's suggestion): a Wadati diagram for origin time and Vp/Vs from P and S picks; where it lives, a real-data check (`planning/plan-wadati.md`) | main folder, `planning/` | v1 2026-12-10; M1's review 2026-12-11 (`planning/review-m1-wadati.md`); v2 committed 2026-12-11 (response table), then Gus's answers to G1–G6 (D48); waits for Cleat's answers |
   | P9-focal | Plan (Cleat's suggestion): beach balls and fault planes: first motions, focal mechanisms, visualizing faults; a real-data check (`planning/plan-focal.md`) | main folder, `planning/` | v1 committed 2026-12-10; M1's review 2026-12-11 (`planning/review-m1-focal.md`); the session has ended, so P10 writes v2 |
-  | P10-focal-v2 | Version 2 of P9's focal-mechanism plan from M1's review (`planning/review-m1-focal.md`), with a response table | main folder, `planning/`, `tools/focal-check/` | prompt ready |
+  | P10-focal-v2 | Version 2 of P9's focal-mechanism plan from M1's review (`planning/review-m1-focal.md`), with a response table | main folder, `planning/`, `tools/focal-check/` | at work (started 2026-12-11); has Gus's section 7 answers (D48) |
 
   Review process for planning studies (Gus, 2026-11-25): authors (P) write; two independent
   critics (R, one in Claude and one in Codex) review without seeing each other's critique;
@@ -633,7 +633,12 @@ out of the menus:
     unchanged on rerun; the fit within 150 km with 150–200 km as "check"; phase 1 (clock time,
     nothing shows the answer before Reveal) can stand alone. P9 has ended, so P10-focal-v2 writes
     the focal v2 (prompt from M1).
-  - Gus: Aftershock Lab loads and runs with no errors.
+  - Gus answered both plans' questions, all as recommended (D48): Wadati phase 1 (clock time),
+    then a prototype step in Quake Locator, speeds stay 5.8/3.3; focal: Builder first, then F;
+    no outside critiques; Kenilworth goes to UUSS before any page changes. P8 wrote the answers
+    into its plan; P10 writes them into the focal v2.
+  - Gus ran both notebooks from the live hub pages with no errors: Aftershock Lab with Open in
+    the browser (JupyterLite), Find the school day in the noise in Colab.
 
 ## Next steps
 
@@ -678,17 +683,19 @@ out of the menus:
       particle-motion directions use counts (at most 1.4°); B doesn't show each preset's own
       notes. E keeps the geophone correction (Gus). The review's
       17 ideas are in P6's ideas document for Dale and Cleat.
-   m. Notebooks (D47): Gus runs both from the live hub pages (Open in the browser, Colab,
-      Binder; plan Appendix A); when Colab passes, delete `planning/prototypes/notebooks/`.
+   m. Notebooks (D47): Gus ran both from the live hub pages on 2026-12-11 (Aftershock Lab in
+      the browser, notebook 2 in Colab): both fine. Deleting `planning/prototypes/notebooks/`
+      (and pointing `plan-notebooks.md` and `notebooks-sources.md` at `docs/notebooks/`) waits
+      for Gus's OK. Not yet tried (optional): Aftershock Lab in Colab, notebook 2 in Binder.
       Then a Chromebook on a school network (jsDelivr reachable?) and a teacher trial before
       an activity card. Each change to a notebook, its data or `binder/` needs a new tag
       (`notebooks-v2`, …) and the links moved to it (`developers/notebooks.md#links`).
    n. Cleat's two modules: M1 reviewed both v1 plans on 2026-12-11 (`planning/review-m1-*.md`).
-      The Wadati v2 is committed (P8, 2026-12-11; every point accepted, G6 new: prototype first
-      or a card at once); P10-focal-v2 (a new session, prompt from M1) writes the focal v2.
-      Each v2 adds a "Response to the review" table; M1 checks and commits. Open for Gus: his
-      questions in each plan (Wadati G1–G5; focal section 7), outside critiques or not (M1
-      recommends none: Cleat, a seismologist, is the expert reader), then Cleat sees them.
+      The Wadati v2 is committed (P8, 2026-12-11; every point accepted), with Gus's answers to
+      G1–G6 (D48). P10-focal-v2 is writing the focal v2 with Gus's section 7 answers (D48);
+      M1 checks and commits it, then drafts the Kenilworth question for UUSS (mine collapse?
+      current velocity model?) for Gus or Cleat to send. No outside critiques (Gus). Then both
+      plans go to Cleat with his questions open; a D session builds after that, when Gus says.
    j. Data spec 1.2, when next revised: say whether a filling day's sidecar is rewritten
       when no new data arrive (its coverage depends on publicUntil, which moves every run),
       and that the publish step switches a day to "closed" once publicUntil passes its end
