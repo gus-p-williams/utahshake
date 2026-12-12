@@ -96,8 +96,89 @@ def main():
             print(f"  {row['source']:3s} {row['method']:26s} {k}: strike {pl[0]:6.1f} dip {pl[1]:5.1f} "
                   f"(dips toward {row['dipdir']:5.1f}) rake {pl[2]:7.1f}  -> {row['angleToAftershockPlane']:5.1f} deg "
                   f"from the aftershock plane")
-    fc.save_json("magna-aftershocks.json", dict(fits=fits, section=sect, comparison=comp,
+    subsets = subset_fits(pts, comp)
+    check_notebook_copy(feats)
+    fc.save_json("magna-aftershocks.json", dict(fits=fits, section=sect, comparison=comp, subsets=subsets,
                                                 hypocenters=[h[:4] for h in hyp]))
+
+
+# ---------- v2 (session P10-focal-v2, 2026-12-11, after M1's review) ----------
+# How much the plane depends on which aftershocks are used. The fit above (1,785 at 4-16 km)
+# leans on a separate shallow cluster 5-14 km east of the mainshock; without it the main cloud
+# is nearly a ball and its best plane dips much more steeply. What holds in every subset is the
+# dip direction: west, not north-east.
+
+EAST_CLUSTER_KM = 5.0  # aftershocks more than this far east of the mainshock: the eastern cluster
+NEAR_KM = 4.0          # "near the mainshock": within this distance of the epicenter
+
+
+def _dip(pts):
+    """The dip of plane_fit's plane, without the full SVD (same normal: least spread)."""
+    _, _, vt = np.linalg.svd(pts - pts.mean(axis=0), full_matrices=False)
+    return math.degrees(math.acos(abs(vt[2][2])))
+
+
+def bootstrap_dip(sel, n=1000, seed=2026):
+    """5th-95th percentile of the fitted dip over n resamples (with replacement), fixed seed."""
+    rng = np.random.default_rng(seed)
+    dips = [_dip(sel[rng.integers(0, len(sel), len(sel))]) for _ in range(n)]
+    return [round(float(np.percentile(dips, 5)), 1), round(float(np.percentile(dips, 95)), 1)]
+
+
+def subset_fits(pts, comp):
+    deep = (pts[:, 2] >= 4) & (pts[:, 2] <= 16)
+    main_cloud = pts[:, 0] <= EAST_CLUSTER_KM
+    near = np.hypot(pts[:, 0], pts[:, 1]) <= NEAR_KM
+    cases = [("all within 15 km", np.ones(len(pts), bool)),
+             ("depth 4-16 km (the v1 fit)", deep),
+             ("depth 4-16 km, without the eastern cluster", deep & main_cloud),
+             ("all depths, without the eastern cluster", main_cloud),
+             (f"depth 4-16 km, within {NEAR_KM:.0f} km of the epicenter", deep & near)]
+    print("\nv2: the plane by subset (bootstrap: 1,000 resamples, 5th-95th percentile of the dip)")
+    out = []
+    for label, m in cases:
+        sel = pts[m]
+        s, d, dd, th, spread = plane_fit(sel)
+        lo, hi = bootstrap_dip(sel)
+        angles = {f"{c['source']} {c['method']} {c['plane']}": round(angle_between_planes(
+            c["strike"], c["dip"], s, d), 1) for c in comp}
+        out.append(dict(label=label, n=int(m.sum()), strike=round(s, 1), dip=round(d, 1), dipdir=round(dd, 1),
+                        dipRange90=[lo, hi], spreadKm=[round(x, 2) for x in spread], anglesToPlanes=angles))
+        print(f"  {label:48s} n={int(m.sum()):5d}: dip {d:4.1f} toward {dd:3.0f} (90%: {lo:.0f}-{hi:.0f}); "
+              f"spread {np.round(spread, 1)} km")
+        print("      angle to UUSS 34W {:.0f}, USGS regional 38W {:.0f}, W-phase 63W {:.0f}; to the NE-dipping planes: "
+              "UUSS 64NE {:.0f}, regional 56NE {:.0f}, W-phase 29NE {:.0f}".format(
+                  *(angle_between_planes(c["strike"], c["dip"], s, d) for c in
+                    (comp[1], comp[4], comp[3], comp[0], comp[5], comp[2]))))
+    e = pts[~main_cloud]
+    print(f"  the eastern cluster (more than {EAST_CLUSTER_KM:.0f} km east): {len(e)} aftershocks, "
+          f"{e[:, 0].min():.0f}-{e[:, 0].max():.0f} km east, depth 10th-90th percentile "
+          f"{np.percentile(e[:, 2], 10):.1f}-{np.percentile(e[:, 2], 90):.1f} km (median {np.median(e[:, 2]):.1f})")
+    return out
+
+
+def check_notebook_copy(feats):
+    """The Aftershock Lab notebook's saved copy (docs/notebooks/data/magna-2020-usgs.csv: within
+    20 km, from 11 March 2020, every magnitude) filtered to this script's selection: does it
+    give the same aftershocks?"""
+    import csv
+    path = fc.HERE.parents[1] / "docs" / "notebooks" / "data" / "magna-2020-usgs.csv"
+    if not path.exists():
+        print("  notebook copy: not found")
+        return
+    rows = list(csv.DictReader(path.open(encoding="utf-8")))
+
+    def km(lat, lon):  # great-circle distance from the mainshock
+        p1, p2, dl = math.radians(LAT0), math.radians(lat), math.radians(lon - LON0)
+        c = math.sin(p1) * math.sin(p2) + math.cos(p1) * math.cos(p2) * math.cos(dl)
+        return 6371.0 * math.acos(min(1.0, c))
+
+    sel = {r["id"] for r in rows if r["time"] >= "2020-03-18T13:09:00" and r["mag"] and float(r["mag"]) >= 0.5
+           and r["type"] == "earthquake" and r["depth"] and km(float(r["latitude"]), float(r["longitude"])) <= 15}
+    ours = {f["id"] for f in feats if f["properties"].get("type") == "earthquake"
+            and f["geometry"]["coordinates"][2] is not None}
+    print(f"  the Aftershock Lab notebook's saved copy: {len(rows)} rows; after the mainshock, M0.5+, within "
+          f"15 km: {len(sel)}; the same ids as here: {sel == ours} ({len(sel & ours)} shared)")
 
 
 if __name__ == "__main__":

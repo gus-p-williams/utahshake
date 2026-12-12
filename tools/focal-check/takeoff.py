@@ -162,6 +162,21 @@ def main():
             _, toa, kind = layered_first_arrival(UTAH_LAYERS, h, dkm)
             line.append(f"{dkm}km:{toa:.0f}{'(' + kind + ')' if kind != 'direct' else ''}")
         print(f"  depth {h:4.1f} km: " + "  ".join(line))
+    # v2 (P10-focal-v2, after M1's review): where the first arrival first jumps to a wave along a
+    # deeper layer, which layer that is, and where the mantle wave (head4, Pn) first comes first.
+    # head2 and head3 run along the tops of the 6.4 and 7.5 km/s layers (15.5 and 25.4 km): crust.
+    print("v2: the first jump, 0.5 km steps (depth: distance, takeoff before -> after, layer; mantle wave first from)")
+    for h in (4.0, 6.0, 8.0, 10.0, 12.0):
+        prev, jump, mantle = None, None, None
+        for x in np.arange(20.0, 400.0, 0.5):
+            _, toa, kind = layered_first_arrival(UTAH_LAYERS, h, x)
+            if jump is None and kind != "direct":
+                jump = f"{x:.1f} km, {prev:.0f} -> {toa:.0f} deg, {kind}"
+            if kind == "head4":
+                mantle = x
+                break
+            prev = toa
+        print(f"  depth {h:4.1f} km: {jump}; mantle wave first from {mantle:.1f} km")
     fc.save_json("takeoff.json", dict(layers=UTAH_LAYERS, fit=fit, events=per_event,
                                       diffSummary={k: dict(n=len(v), medianAbs=float(np.median(np.abs(v))))
                                                    for k, v in diffs.items()}))

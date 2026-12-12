@@ -36,7 +36,8 @@ see, analyze and do research with seismic data from their own school and the reg
   by D19 (D47): the live notebooks are in `docs/notebooks/`; the prototypes go once Gus's
   Colab test passes.
 - Plans for Cleat's two suggested modules (version 1, 2026-12-10; M1's reviews of 2026-12-11 in
-  `planning/review-m1-wadati.md` and `planning/review-m1-focal.md`, v2 of each under way):
+  `planning/review-m1-wadati.md` and `planning/review-m1-focal.md`; v2 of each committed 2026-12-11
+  with Gus's answers, D48):
   `planning/plan-wadati.md` (a Wadati diagram: origin time and Vp/Vs from P and S picks; source
   log `planning/wadati-sources.md`, checks in `tools/wadati-check/`, mockup
   `planning/img/wadati-mockup.svg`) and `planning/plan-focal.md` (beach balls and fault planes;
@@ -216,8 +217,8 @@ sequences the work and integrates it.
   | P7-notebooks | Plan for a working notebook activity (a page showing a notebook that opens to run: Colab, JupyterLite, Binder), with two prototype notebooks, one without ObsPy and one with (`planning/plan-notebooks.md`) | main folder, `planning/` | done, committed 2026-12-10; Gus approved, no critiques (a science check at D19's merge) |
   | D19-notebooks | Build P7's plan: both notebooks in `docs/notebooks/`, JupyterLite at `/lab/`, two hub pages under Apps › In development, notebook checks (`pages.yml`, new `notebooks.yml`), Binder files | `-notebooks`, branch `notebooks` | merged 2026-12-10 (D47), tag `notebooks-v1`; worktree and branch removed |
   | P8-wadati | Plan (Cleat's suggestion): a Wadati diagram for origin time and Vp/Vs from P and S picks; where it lives, a real-data check (`planning/plan-wadati.md`) | main folder, `planning/` | v1 2026-12-10; M1's review 2026-12-11 (`planning/review-m1-wadati.md`); v2 committed 2026-12-11 (response table), then Gus's answers to G1–G6 (D48); waits for Cleat's answers |
-  | P9-focal | Plan (Cleat's suggestion): beach balls and fault planes: first motions, focal mechanisms, visualizing faults; a real-data check (`planning/plan-focal.md`) | main folder, `planning/` | v1 committed 2026-12-10; M1's review 2026-12-11 (`planning/review-m1-focal.md`); the session has ended, so P10 writes v2 |
-  | P10-focal-v2 | Version 2 of P9's focal-mechanism plan from M1's review (`planning/review-m1-focal.md`), with a response table | main folder, `planning/`, `tools/focal-check/` | at work (started 2026-12-11); has Gus's section 7 answers (D48) |
+  | P9-focal | Plan (Cleat's suggestion): beach balls and fault planes: first motions, focal mechanisms, visualizing faults; a real-data check (`planning/plan-focal.md`) | main folder, `planning/` | v1 committed 2026-12-10; M1's review 2026-12-11 (`planning/review-m1-focal.md`); the session has ended; P10 wrote v2 |
+  | P10-focal-v2 | Version 2 of P9's focal-mechanism plan from M1's review (`planning/review-m1-focal.md`), with a response table | main folder, `planning/`, `tools/focal-check/` | done, committed 2026-12-11 (response table, Gus's answers, D48); waits for Cleat's answers |
 
   Review process for planning studies (Gus, 2026-11-25): authors (P) write; two independent
   critics (R, one in Claude and one in Codex) review without seeing each other's critique;
@@ -636,7 +637,13 @@ out of the menus:
   - Gus answered both plans' questions, all as recommended (D48): Wadati phase 1 (clock time),
     then a prototype step in Quake Locator, speeds stay 5.8/3.3; focal: Builder first, then F;
     no outside critiques; Kenilworth goes to UUSS before any page changes. P8 wrote the answers
-    into its plan; P10 writes them into the focal v2.
+    into its plan; P10 into the focal v2.
+  - P10's focal v2 committed the same day: every review point accepted (the "no fault fits"
+    rule now runs on the analysts' polarities: all one sign, at least 8); M1 reran the four
+    changed scripts, every output and figure byte-identical, and v1's lines unchanged. New: a
+    bootstrap over five Magna subsets (dip 22–50°, always west), Figure 4 redrawn, Torrey M4.0
+    (2026; 22 up, a normal mechanism) as Kenilworth's mirror case, the shading checked against
+    the tensor at every pixel (100%), F split into F1 and F2, and a list for the note to UUSS.
   - Gus ran both notebooks from the live hub pages with no errors: Aftershock Lab with Open in
     the browser (JupyterLite), Find the school day in the noise in Colab.
 
@@ -692,9 +699,9 @@ out of the menus:
       (`notebooks-v2`, …) and the links moved to it (`developers/notebooks.md#links`).
    n. Cleat's two modules: M1 reviewed both v1 plans on 2026-12-11 (`planning/review-m1-*.md`).
       The Wadati v2 is committed (P8, 2026-12-11; every point accepted), with Gus's answers to
-      G1–G6 (D48). P10-focal-v2 is writing the focal v2 with Gus's section 7 answers (D48);
-      M1 checks and commits it, then drafts the Kenilworth question for UUSS (mine collapse?
-      current velocity model?) for Gus or Cleat to send. No outside critiques (Gus). Then both
+      G1–G6 (D48). The focal v2 is committed (P10, 2026-12-11), with Gus's
+      section 7 answers. M1 drafts the note to UUSS from `plan-focal.md` section 7 (Kenilworth a
+      mine collapse? the current velocity model? optional: Junction at TMU) for Gus or Cleat. No outside critiques (Gus). Then both
       plans go to Cleat with his questions open; a D session builds after that, when Gus says.
    j. Data spec 1.2, when next revised: say whether a filling day's sidecar is rewritten
       when no new data arrive (its coverage depends on publicUntil, which moves every run),

@@ -9,3 +9,17 @@ E-W section (|north| <= 8 km): east-km bin -> (count, median depth): {-4: (26, 8
   us  W-phase                    np2: strike  172.0 dip  63.2 (dips toward 262.0) rake   -77.1  ->  41.6 deg from the aftershock plane
   us  regional waveforms         np1: strike  178.5 dip  38.4 (dips toward 268.5) rake   -63.4  ->  17.3 deg from the aftershock plane
   us  regional waveforms         np2: strike  325.9 dip  56.3 (dips toward  55.9) rake  -109.5  ->  76.6 deg from the aftershock plane
+
+v2: the plane by subset (bootstrap: 1,000 resamples, 5th-95th percentile of the dip)
+  all within 15 km                                 n= 1833: dip 26.2 toward 258 (90%: 24-28); spread [2.9 2.1 1.4] km
+      angle to UUSS 34W 10, USGS regional 38W 13, W-phase 63W 37; to the NE-dipping planes: UUSS 64NE 87, regional 56NE 81, W-phase 29NE 55
+  depth 4-16 km (the v1 fit)                       n= 1785: dip 21.7 toward 258 (90%: 20-24); spread [2.6 2.  1.3] km
+      angle to UUSS 34W 14, USGS regional 38W 17, W-phase 63W 42; to the NE-dipping planes: UUSS 64NE 83, regional 56NE 77, W-phase 29NE 50
+  depth 4-16 km, without the eastern cluster       n= 1675: dip 41.5 toward 258 (90%: 38-46); spread [1.8 1.6 1.2] km
+      angle to UUSS 34W 11, USGS regional 38W 7, W-phase 63W 22; to the NE-dipping planes: UUSS 64NE 79, regional 56NE 85, W-phase 29NE 69
+  all depths, without the eastern cluster          n= 1686: dip 47.0 toward 257 (90%: 42-53); spread [1.8 1.6 1.3] km
+      angle to UUSS 34W 16, USGS regional 38W 12, W-phase 63W 17; to the NE-dipping planes: UUSS 64NE 74, regional 56NE 79, W-phase 29NE 75
+  depth 4-16 km, within 4 km of the epicenter      n= 1543: dip 49.8 toward 260 (90%: 45-55); spread [1.6 1.5 1.1] km
+      angle to UUSS 34W 18, USGS regional 38W 13, W-phase 63W 14; to the NE-dipping planes: UUSS 64NE 72, regional 56NE 77, W-phase 29NE 77
+  the eastern cluster (more than 5 km east): 147 aftershocks, 5-14 km east, depth 10th-90th percentile 2.6-8.2 km (median 5.2)
+  the Aftershock Lab notebook's saved copy: 2533 rows; after the mainshock, M0.5+, within 15 km: 1833; the same ids as here: True (1833 shared)

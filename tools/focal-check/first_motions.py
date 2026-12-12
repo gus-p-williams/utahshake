@@ -1,11 +1,12 @@
 """Can students read first motions themselves, and do they fit the published mechanism?
 
 For a few quakes, downloads the vertical record at every station with a UUSS P pick
-(EarthScope FDSN), and reads the first motion the way a careful student would: zoom on the
-analysts' P pick, see whether the first swing goes up or down, and judge whether it stands
-clear of the noise. The reader works on the record with only its mean removed, and again
-after the app's own kind of filter (a causal Butterworth band-pass, 1-10 Hz), which keeps the
-sign of the first swing.
+(EarthScope FDSN), and reads the first motion with an automatic threshold reader, a stand-in
+for a student (not a careful one: its extra readings are right less often, see the v2 checks):
+zoom on the analysts' P pick, see whether the first swing goes up or down, and judge whether it
+stands clear of the noise. The reader works on the record with only its mean removed, and again
+after the app's kind of filter (a causal Butterworth band-pass, 1-10 Hz; 2nd-order here, the
+app's is 4th-order, checked in v2), which keeps the sign of the first swing.
 
 Clarity of the first swing (its peak over the noise's standard deviation before P):
   clear >= 10, weak 4-10, unreadable < 4 (or no data, or the onset more than 0.3 s from the pick).
@@ -73,7 +74,7 @@ def get_z(row, t):
     return tr, sign
 
 
-def read_first_motion(tr, sign, tpick, band=None):
+def read_first_motion(tr, sign, tpick, band=None, order=2):
     sr = tr.stats.sampling_rate
     x = np.ma.filled(tr.data.astype(float), np.nan) * sign
     if np.isnan(x).any():
@@ -84,7 +85,8 @@ def read_first_motion(tr, sign, tpick, band=None):
         return dict(cls="unreadable", why="short record")
     x = x - np.mean(x[: i_pick - int(0.3 * sr)])
     if band:
-        b, a = butter(2, [band[0], min(band[1], 0.45 * sr)], btype="bandpass", fs=sr)
+        # order 2 is the v1 reading; the app's filter is createButterworth(4, ...) (v2 check below)
+        b, a = butter(order, [band[0], min(band[1], 0.45 * sr)], btype="bandpass", fs=sr)
         x = lfilter(b, a, x)  # causal, forward only
     noise = x[i_pick - int(5 * sr): i_pick - int(0.3 * sr)]
     sd = float(np.std(noise)) or 1e-30
@@ -153,18 +155,22 @@ def main():
     mechs = {r["id"]: r for r in json.loads((fc.OUT / "utah-mechanisms.json").read_text())}
     grid = grid_mechanisms()
     results = []
+    app_filter = {}  # v2: the same reading with the app's 4th-order filter (printed, not saved)
     for eid, label in EVENTS.items():
         ev = pol[eid]
         mech = mechs.get(eid)
         rows = []
+        app_filter[eid] = []
         for r in ev["rows"]:
             t = UTCDateTime(r["time"])
             tr, sign = get_z(r, t)
             if tr is None:
                 rows.append(dict(r, raw=dict(cls="unreadable", why="no data"), band=dict(cls="unreadable", why="no data")))
+                app_filter[eid].append(dict(cls="unreadable", why="no data"))
                 continue
             rows.append(dict(r, raw=read_first_motion(tr, sign, t),
                              band=read_first_motion(tr, sign, t, band=(1.0, 10.0))))
+            app_filter[eid].append(read_first_motion(tr, sign, t, band=(1.0, 10.0), order=4))
         # summaries
         summ = {}
         for key in ("raw", "band"):
@@ -225,6 +231,88 @@ def main():
                   + (f"; published mechanism misfit {best['publishedMisfit']}; Kagan angle best fits to it "
                      f"{best['kaganToPublished']}" if mech else ""))
     fc.save_json("first-motions.json", results)
+    v2_checks(results, app_filter, pol)
+
+
+# ---------- v2 (session P10-focal-v2, 2026-12-11, after M1's review) ----------
+
+def fit_count(rows, sdr, motion):
+    """agree, disagree, near a plane (|A| < 0.1) for rows with a reading, on mechanism sdr."""
+    ag = dis = near = 0
+    for x in rows:
+        amp = fc.p_amplitude(*sdr, x["az"], x["takeoff"])
+        if abs(amp) < 0.1:
+            near += 1
+        elif (amp > 0) == (motion(x) == "up"):
+            ag += 1
+        else:
+            dis += 1
+    return ag, dis, near
+
+
+def v2_checks(results, app_filter, pol):
+    """M1's review, points 3 and 6 (misleading 2): the extra readings, the app's filter and the
+    one-sign puzzle (Kenilworth)."""
+    print("\nv2 checks")
+    # 1. Are the reader's extra readings (where the analysts marked no polarity) as good?
+    tot = {"marked": [0, 0, 0], "undecidable": [0, 0, 0]}
+    for res in results:
+        if not res["published"]:
+            continue
+        sdr = tuple(res["published"]["np1"])
+        use = [x for x in res["rows"] if x["band"]["cls"] == "clear" and x["takeoff"] is not None]
+        for key, sel in (("marked", [x for x in use if x["polarity"] in ("positive", "negative")]),
+                         ("undecidable", [x for x in use if x["polarity"] not in ("positive", "negative")])):
+            f = fit_count(sel, sdr, lambda x: x["band"]["motion"])
+            tot[key] = [a + b for a, b in zip(tot[key], f)]
+    for key, (ag, dis, near) in tot.items():
+        print(f"  clear readings vs the published mechanism (Magna, West Valley City, S of Evanston), where the "
+              f"analysts {'marked a polarity' if key == 'marked' else 'marked none'}: {ag} of {ag + dis} fit "
+              f"({100 * ag / max(1, ag + dis):.0f}%), {near} near a plane")
+    # 2. The same reading with the app's filter (4th-order causal Butterworth, 1-10 Hz).
+    print("  with the app's 4th-order filter instead of 2nd-order (clear / weak; agreement with the analysts; "
+          "fit to the published mechanism):")
+    for res in results:
+        r4 = app_filter[res["id"]]
+        cl = [(x, y) for x, y in zip(res["rows"], r4) if y["cls"] == "clear"]
+        wk = sum(1 for y in r4 if y["cls"] == "weak")
+        ana = [(x, y) for x, y in cl if x["polarity"] in ("positive", "negative")]
+        agree = sum(1 for x, y in ana if (y["motion"] == "up") == (x["polarity"] == "positive"))
+        same = sum(1 for x, y in zip(res["rows"], r4) if x["band"]["cls"] == "clear" and y["cls"] == "clear"
+                   and x["band"]["motion"] == y["motion"])
+        both = sum(1 for x, y in zip(res["rows"], r4) if x["band"]["cls"] == "clear" and y["cls"] == "clear")
+        line = (f"    {res['id']} {res['label'][:24]:24s}: clear {len(cl)}, weak {wk} of {len(r4)}; agree with "
+                f"analysts {agree}/{len(ana)}; same motion as the 2nd-order reading at {same} of {both} clear in both")
+        if res["published"]:
+            rows = [dict(x, m4=y["motion"]) for x, y in cl if x["takeoff"] is not None]
+            ag, dis, near = fit_count(rows, tuple(res["published"]["np1"]), lambda x: x["m4"])
+            line += f"; vs published: {ag} agree, {dis} disagree, {near} near"
+        print(line)
+    # 3. One sign: every reading a pull (or a push). A stated rule for F's flag.
+    print("  one-sign rule: every analyst polarity has the same sign, with at least 8 of them "
+          f"(all {len(pol)} quakes of polarities.py):")
+    for eid, ev in pol.items():
+        p = [r["polarity"] for r in ev["rows"] if r["polarity"] in ("positive", "negative")]
+        if len(p) >= 8 and len(set(p)) == 1:
+            m = ev.get("fit")
+            print(f"    {eid} {ev['label'][:40]:40s} {len(p)} {'up' if p[0] == 'positive' else 'down'}; "
+                  f"mechanism: {m['cls'] + ' (' + m['mech'] + ')' if m else 'none'}")
+    for res in results:
+        cl = [x for x in res["rows"] if x["band"]["cls"] == "clear" and x["takeoff"] is not None]
+        up = [x for x in cl if x["band"]["motion"] == "up"]
+        dn = [x for x in cl if x["band"]["motion"] == "down"]
+        if len(cl) >= 8 and min(len(up), len(dn)) <= 0.1 * len(cl):
+            minority = up if len(up) < len(dn) else dn
+            print(f"    {res['id']} read from the records: {len(dn)} down, {len(up)} up of {len(cl)} clear; "
+                  f"an all-{'pulls' if len(dn) > len(up) else 'pushes'} source gets {len(minority)} wrong:")
+            for x in minority:
+                print(f"      {x['sta']} {x['band']['motion']} (signal/noise {x['band']['snr']}, "
+                      f"{x['band']['lagSec']:+.2f} s from the pick, {x['distDeg'] * 111.19:.0f} km, "
+                      f"takeoff {x['takeoff']:.0f}; analysts: {x['polarity']})")
+            if res["gridFit"]:
+                print(f"      best double couple: {res['gridFit']['misfit']} wrong "
+                      f"({res['gridFit']['classesOfBestFits']}); every ray's takeoff "
+                      f"{min(x['takeoff'] for x in cl):.0f}-{max(x['takeoff'] for x in cl):.0f} deg")
 
 
 def az_gap(azs):

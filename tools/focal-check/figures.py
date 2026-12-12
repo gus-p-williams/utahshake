@@ -6,7 +6,9 @@ browser version would), checks them pixel by pixel against ObsPy's beachball, an
   planning/img/focal-fault-types.png   the three kinds of faulting and their beach balls,
                                        with how many Utah mechanisms of each kind
   planning/img/focal-magna.png         Magna 2020: first motions on UUSS's mechanism, and
-                                       the aftershocks against the two nodal planes
+                                       the aftershocks against the two nodal planes, with
+                                       the best-fit plane with and without the eastern
+                                       cluster (v2, P10-focal-v2)
   planning/img/focal-real-data.png     first motions read from records (four quakes)
   planning/img/focal-takeoff.png       takeoff angle against distance, and the
                                        "azimuth only" first-motion maps
@@ -171,12 +173,30 @@ def check_against_obspy():
         a_mt = 100 * float(np.mean((ob_mt == push)[inner]))
         a_dc = 100 * float(np.mean((ob_dc == push)[inner]))
         center_ok = abs(fc.p_amplitude(*sdr, 0, 0) - mt[0]) < 1e-9
+        shade = shading_vs_tensor(sdr, mt)
         out.append(dict(sdr=sdr, boundaryVsPlotMtPct=round(max(a_mt, 100 - a_mt), 2),
-                        vsPlotDcPct=round(a_dc, 2), downRayEqualsMrr=center_ok))
+                        vsPlotDcPct=round(a_dc, 2), downRayEqualsMrr=center_ok, **shade))
     return out
 
 
-# ---------------- figure 1: three kinds of faulting ----------------
+def shading_vs_tensor(sdr, mt, n=301):
+    """v2 (P10-focal-v2, after M1's review): the shading itself, pixel by pixel, against the moment
+    tensor. Our shading is the sign of 2 (n.r)(d.r); the tensor's is the sign of r.M.r, with M
+    from Aki and Richards' strike/dip/rake formulas (mt_use, converted to north-east-down). A
+    mirror or a swapped sign would fail here, which the boundary match above cannot catch."""
+    mrr, mtt, mpp, mrt, mrp, mtp = mt
+    M = np.array([[mtt, -mtp, mrt], [-mtp, mpp, -mrp], [mrt, -mrp, mrr]])  # x north, y east, z down
+    X, Y, inside, push = raster(sdr, n=n)
+    toa = np.radians(np.degrees(2 * np.arcsin(np.clip(np.hypot(X, Y) / math.sqrt(2), 0, 1))))
+    az = np.arctan2(X, Y)
+    r = np.stack([np.sin(toa) * np.cos(az), np.sin(toa) * np.sin(az), np.cos(toa)], axis=-1)
+    rmr = np.einsum("...i,ij,...j->...", r, M, r)
+    clear = inside & (np.abs(rmr) > 1e-9)  # pixels exactly on a nodal line have no sign
+    return dict(shadingVsTensorPct=round(100 * float(np.mean((rmr > 0)[clear] == push[clear])), 2),
+                shadingPixels=int(clear.sum()))
+
+
+# ---------------- plan Figure 1: three kinds of faulting ----------------
 
 def fig_fault_types(mechs):
     counts = {}
@@ -243,17 +263,18 @@ def fig_fault_types(mechs):
     plt.close(fig)
 
 
-# ---------------- figure 2: Magna ----------------
+# ---------------- plan Figure 4: Magna ----------------
 
 def fig_magna(fm, after):
+    from matplotlib.lines import Line2D
     ev = next(e for e in fm if e["id"] == "uu60363602")
     sdr = tuple(ev["published"]["np1"])  # UUSS TDMT, plane 1 = (318.7, 64, -112.4)
     aux = fc.aux_plane(*sdr)            # (182, 33.8, -52): the gently west-dipping plane
     rows = [r for r in ev["rows"] if r["band"]["cls"] == "clear" and r["takeoff"] is not None]
     for r in rows:
         r["motion"] = r["band"]["motion"]
-    fig = plt.figure(figsize=(7.4, 3.6))
-    ax = fig.add_axes([0.04, 0.15, 0.38, 0.73])
+    fig = plt.figure(figsize=(7.4, 4.1))
+    ax = fig.add_axes([0.04, 0.24, 0.38, 0.66])
     draw_ball(ax, aux, fault_plane=0)
     draw_stations(ax, rows)
     ball_axes(ax)
@@ -264,42 +285,61 @@ def fig_magna(fm, after):
     ax.text(-1.28, 1.02, "gently dipping\nplane (34° W)", color=FAULT, fontsize=7.5, ha="left", va="bottom")
     ax.text(0.62, 1.02, "steep plane\n(64° NE)", color=INK, fontsize=7.5, ha="left", va="bottom")
     # cross-section
-    bx = fig.add_axes([0.52, 0.19, 0.45, 0.68])
+    bx = fig.add_axes([0.52, 0.29, 0.45, 0.61])
     H = np.array(after["hypocenters"])
     sel = np.abs(H[:, 1]) <= 8
-    bx.scatter(H[sel, 0], H[sel, 2], s=4, c="#8c8c8c", alpha=0.45, lw=0, zorder=2)
+    east = H[:, 0] > 5  # v2: the eastern cluster (magna_aftershocks.EAST_CLUSTER_KM)
+    bx.scatter(H[sel & ~east, 0], H[sel & ~east, 2], s=4, c="#8c8c8c", alpha=0.45, lw=0, zorder=2)
+    bx.scatter(H[sel & east, 0], H[sel & east, 2], s=7, marker="s", facecolors="none", edgecolors=INK2,
+               lw=0.5, alpha=0.8, zorder=2)
     z0 = 11.9
     bx.plot(0, z0, marker="*", ms=13, mfc="#f2a600", mec=INK, zorder=5)
     xs = np.array([-14, 14])
     # apparent dip of each plane in an east-west section
-    for pl, col, ls, lab, ypos in ((aux, FAULT, "-", "34° W plane", -9.5), (sdr, AUX, (0, (4, 2)), "64° NE plane", 9.0)):
+    for pl, col, ls in ((aux, FAULT, "-"), (sdr, AUX, (0, (4, 2)))):
         s, d = pl[0], pl[1]
         dipdir = (s + 90) % 360
         app = math.degrees(math.atan(math.tan(math.radians(d)) * abs(math.sin(math.radians(dipdir)))))
         sign = 1 if math.sin(math.radians(dipdir)) < 0 else -1  # dips west: deeper to the west
         z = z0 + sign * xs * math.tan(math.radians(app)) * -1
         bx.plot(xs, z, color=col, ls=ls, lw=1.6, zorder=4)
-    bx.text(-12.5, 16.2, "34° W plane", color=FAULT, fontsize=7.5)
-    bx.text(-4.3, 3.0, "64° NE plane", color=INK, fontsize=7.5)
-    # the aftershocks' own best-fit plane, drawn through their middle (apparent dip E-W)
-    f = after["fits"]["depth 4-16 km"]
-    app = math.degrees(math.atan(math.tan(math.radians(f["dip"])) * abs(math.sin(math.radians(f["dipdir"])))))
-    cx, cz = float(np.mean(H[sel, 0])), float(np.mean(H[sel, 2]))
-    bx.plot(xs, cz - (xs - cx) * math.tan(math.radians(app)), color=INK, ls=(0, (1, 1.5)), lw=1.4, zorder=4)
-    bx.text(13.5, 11.6, f"best fit to the\naftershocks ({f['dip']:.0f}° W)", color=INK, fontsize=7, ha="right")
+    # the aftershocks' own best-fit planes, each drawn through the middle of the aftershocks it
+    # used (apparent dip E-W): all 1,785 at 4-16 km, and the same without the eastern cluster
+    deep = (H[:, 2] >= 4) & (H[:, 2] <= 16)
+    sub = {s["label"]: s for s in after["subsets"]}
+    fit_all = sub["depth 4-16 km (the v1 fit)"]
+    fit_main = sub["depth 4-16 km, without the eastern cluster"]
+    for f, m, ls in ((fit_all, deep, (0, (1, 1.5))), (fit_main, deep & ~east, (0, (5, 1.5, 1, 1.5)))):
+        app = math.degrees(math.atan(math.tan(math.radians(f["dip"])) * abs(math.sin(math.radians(f["dipdir"])))))
+        cx, cz = float(np.mean(H[m, 0])), float(np.mean(H[m, 2]))
+        bx.plot(xs, cz - (xs - cx) * math.tan(math.radians(app)), color=INK, ls=ls, lw=1.4, zorder=4)
     bx.set_xlim(-14, 14); bx.set_ylim(18, 0)
     bx.set_xlabel("km east of the mainshock"); bx.set_ylabel("depth (km)")
     bx.set_title("Aftershocks seen from the south (within 8 km)", fontsize=9, color=INK)
-    bx.text(13.5, 17.4, f"{int(sel.sum())} aftershocks", fontsize=7, color=INK2, ha="right")
     bx.grid(color=GRID, lw=0.5); bx.set_axisbelow(True)
-    fig.text(0.5, 0.005, "Magna, Utah, M5.7, 18 March 2020. Mechanism: University of Utah moment tensor (USGS ComCat).\n"
-             "Aftershocks M0.5+ to 31 Dec 2020 (ComCat; routine UUSS locations, not relocated). Star: the mainshock.",
-             ha="center", va="bottom", fontsize=6.8, color=INK2)
+    n_main, n_east = int((sel & ~east).sum()), int((sel & east).sum())
+    handles = [
+        Line2D([], [], color=FAULT, lw=1.6, label="UUSS's gently dipping plane (34° W)"),
+        Line2D([], [], color=AUX, lw=1.6, ls=(0, (4, 2)), label="UUSS's steep plane (64° NE)"),
+        Line2D([], [], color="#8c8c8c", marker="o", ms=3, lw=0, label=f"aftershocks ({n_main:,})"),
+        Line2D([], [], color=INK2, marker="s", ms=3.5, mfc="none", mew=0.6, lw=0,
+               label=f"more than 5 km east: a shallower cluster ({n_east})"),
+        Line2D([], [], color=INK, lw=1.4, ls=(0, (1, 1.5)),
+               label=f"best-fit plane, all {fit_all['n']:,} at 4–16 km ({fit_all['dip']:.0f}° W)"),
+        Line2D([], [], color=INK, lw=1.4, ls=(0, (5, 1.5, 1, 1.5)),
+               label=f"best-fit plane without the eastern cluster ({fit_main['dip']:.0f}° W)"),
+    ]
+    fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 0.085), ncol=3, fontsize=6.4,
+               frameon=False, handlelength=2.6, columnspacing=1.2)
+    fig.text(0.5, 0.005, "Magna, Utah, M5.7, 18 March 2020. Mechanism: University of Utah moment tensor (USGS ComCat). "
+             "Star: the mainshock.\nAftershocks M0.5+ within 15 km, to 31 Dec 2020 (ComCat; routine UUSS locations, "
+             "not relocated); those within 8 km north or south are drawn.",
+             ha="center", va="bottom", fontsize=6.5, color=INK2)
     fig.savefig(IMG / "focal-magna.png", dpi=170)
     plt.close(fig)
 
 
-# ---------------- figure 3: first motions from records ----------------
+# ---------------- plan Figure 3: first motions from records ----------------
 
 def fig_real(fm):
     picks = [("uu80129556", "West Valley City M3.5, 2026", "UUSS mechanism: normal"),
@@ -331,7 +371,7 @@ def fig_real(fm):
     plt.close(fig)
 
 
-# ---------------- figure 4: takeoff angles and the azimuth-only map ----------------
+# ---------------- plan Figure 5: takeoff angles and the azimuth-only map ----------------
 
 def fig_takeoff(pol, fm):
     fig = plt.figure(figsize=(7.4, 3.4))
@@ -382,7 +422,7 @@ def fig_takeoff(pol, fm):
     plt.close(fig)
 
 
-# ---------------- figure 5: Utah's beach balls on a map ----------------
+# ---------------- plan Figure 2: Utah's beach balls on a map ----------------
 
 UTAH = [(-114.05, 42.0), (-111.05, 42.0), (-111.05, 41.0), (-109.05, 41.0), (-109.05, 37.0),
         (-114.05, 37.0), (-114.05, 42.0)]  # the state line, simplified to its corners
@@ -455,6 +495,9 @@ def main():
     for c in chk:
         print(f"  {c['sdr']}: nodal lines vs plot_mt {c['boundaryVsPlotMtPct']}%; vs plot_dc (ellipses) "
               f"{c['vsPlotDcPct']}%; straight-down ray = Mrr: {c['downRayEqualsMrr']}")
+    print("v2: our shading (push or pull) against the sign of the tensor's r.M.r, every pixel of the ball:")
+    for c in chk:
+        print(f"  {c['sdr']}: {c['shadingVsTensorPct']}% of {c['shadingPixels']:,} pixels")
     fc.save_json("beachball-check.json", chk)
     fig_fault_types(mechs)
     fig_magna(fm, after)

@@ -15,3 +15,9 @@ Flat layers, first arrival: takeoff by distance
   depth  4.0 km: 5km:122  10km:106  20km:98  40km:94  60km:93  80km:92  100km:92  120km:52(head3)  150km:52(head3)  200km:52(head3)  300km:48(head4)
   depth  9.0 km: 5km:149  10km:129  20km:112  40km:101  60km:97  80km:95  100km:67(head2)  120km:52(head3)  150km:52(head3)  200km:52(head3)  300km:48(head4)
   depth 12.0 km: 5km:156  10km:138  20km:119  40km:105  60km:100  80km:67(head2)  100km:67(head2)  120km:52(head3)  150km:52(head3)  200km:52(head3)  300km:48(head4)
+v2: the first jump, 0.5 km steps (depth: distance, takeoff before -> after, layer; mantle wave first from)
+  depth  4.0 km: 119.5 km, 91 -> 52 deg, head3; mantle wave first from 267.5 km
+  depth  6.0 km: 113.5 km, 92 -> 52 deg, head3; mantle wave first from 265.0 km
+  depth  8.0 km: 105.5 km, 94 -> 67 deg, head2; mantle wave first from 262.5 km
+  depth 10.0 km: 93.5 km, 95 -> 67 deg, head2; mantle wave first from 260.0 km
+  depth 12.0 km: 79.5 km, 98 -> 67 deg, head2; mantle wave first from 257.5 km

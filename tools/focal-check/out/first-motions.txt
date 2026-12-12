@@ -26,3 +26,20 @@ uu80127891 40 km S of Evanston M4.7, 2026-01-22 (oblique)
   band: clear 39, weak 2 of 41 picked stations; agree with analysts 33/33; azimuth gap of the clear ones 105 deg
   clear (1-10 Hz) vs published uu mechanism: 35 agree, 1 disagree, 3 near a nodal plane
   grid search on 39 clear first motions: best misfit 1 (188 mechanisms tie); classes {'strike-slip': 141, 'oblique': 47}; published mechanism misfit 2; Kagan angle best fits to it {'min': 1.6, 'median': 31.7, 'max': 54.3}
+
+v2 checks
+  clear readings vs the published mechanism (Magna, West Valley City, S of Evanston), where the analysts marked a polarity: 91 of 100 fit (91%), 19 near a plane
+  clear readings vs the published mechanism (Magna, West Valley City, S of Evanston), where the analysts marked none: 15 of 20 fit (75%), 7 near a plane
+  with the app's 4th-order filter instead of 2nd-order (clear / weak; agreement with the analysts; fit to the published mechanism):
+    uu80162166 Junction M3.3 (Quake Exp: clear 19, weak 12 of 33; agree with analysts 9/10; same motion as the 2nd-order reading at 16 of 16 clear in both
+    uu60363602 Magna M5.7 (Quake Explor: clear 52, weak 2 of 54; agree with analysts 44/47; same motion as the 2nd-order reading at 51 of 51 clear in both; vs published: 34 agree, 8 disagree, 10 near
+    uu80158051 Kenilworth M2.7 (Quake E: clear 19, weak 8 of 30; agree with analysts 15/15; same motion as the 2nd-order reading at 16 of 16 clear in both
+    uu80129556 West Valley City M3.5, 2: clear 53, weak 11 of 64; agree with analysts 36/36; same motion as the 2nd-order reading at 48 of 48 clear in both; vs published: 34 agree, 6 disagree, 13 near
+    uu80127891 40 km S of Evanston M4.7: clear 35, weak 6 of 41; agree with analysts 32/32; same motion as the 2nd-order reading at 35 of 35 clear in both; vs published: 32 agree, 1 disagree, 2 near
+  one-sign rule: every analyst polarity has the same sign, with at least 8 of them (all 52 quakes of polarities.py):
+    uu80158051 Kenilworth M2.7 (sample)                 17 down; mechanism: none
+    uu80131546 29 km ENE of Torrey, Utah                22 up; mechanism: normal (uu TDMT (regional waveforms))
+    uu80158051 read from the records: 19 down, 2 up of 21 clear; an all-pulls source gets 2 wrong:
+      DCU up (signal/noise 19.1, +0.17 s from the pick, 110 km, takeoff 90; analysts: undecidable)
+      OWUT up (signal/noise 12.1, +0.22 s from the pick, 124 km, takeoff 90; analysts: undecidable)
+      best double couple: 1 wrong ({'reverse': 39}); every ray's takeoff 90-105 deg
