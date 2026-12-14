@@ -38,9 +38,13 @@ export const SCHOOLS = [
 export const WAVE_RACE = {
   recentDays: 90,
   minMagnitude: 2.0,
-  // Waveform window around the origin time (seconds).
+  // Waveform window around the origin time (seconds). Quake Locator doesn't show the origin time
+  // (decision D49): its record starts on a whole 5 seconds, 10-15 s before the quake
+  // (lib/clock-window.js), so it downloads fetchPadSec more before preOriginSec. Without the
+  // pad, the record's first sample would mark the origin time exactly.
   preOriginSec: 10,
   postOriginSec: 80,
+  fetchPadSec: 10,
   // Stations: school stand-ins within maxStandInKm, plus helper stations
   // around the quake so that 4+ stations surround it.
   maxStandInKm: 220,

@@ -44,7 +44,7 @@ No accounts or logins. Student names are never entered or stored.
    and place that point with **Place my own epicenter**, then press **Find the best epicenter**.
    With the offline sample, use MTPU, TCRU and WCU: analysts picked both P and S at these
    three, so the reveal can show the class how close it came. WCU has only an up–down (Z)
-   trace: choose the 2–8 Hz filter and look for S near 23 s.
+   trace: choose the 2–8 Hz filter and look for S near 39 s on the app's time axis.
 4. **Reveal (3 min).** Reveal the official answer. How far off were we? Which station's circle
    missed the most? Why?
 
@@ -60,7 +60,26 @@ circles miss it by … km"; the smallest number wins (round 1 of the
 | Explore | 15 min | Pairs load the assigned quake, pick P and S on at least 3 stations (the fewest the app can locate from), and record S − P and distance in a table. With the offline sample, they start with MTPU, TCRU and WCU, the three stations where analysts picked both P and S. Pairs with time left add a fourth station of their own choosing (SGU or DWU work well). No analyst picked S there, so that pick is the pair's own judgment: the [answer key](#answer-key-offline-sample-quake) says where S shows. |
 | Explain | 10 min | Class discussion with the [S-minus-P page](../theory/s-minus-p.md): derive \(d = \Delta t \cdot V_P V_S/(V_P - V_S)\) from \(t = d/v\). |
 | Elaborate | 10 min | Pairs first place their own epicenter by eye (**Place my own epicenter**; the app shows how well it fits as they drag the pin), then press **Find the best epicenter** and compare. Then experiment: textbook speeds (6.0 and 3.5) and depth 2 km versus 15 km. Pairs with four or more stations also drop one and see how far the best epicenter moves. Record what changes. |
-| Evaluate | 5–10 min | Reveal the answer. Exit ticket (below). Optional: download the CSV and plot S − P against true distance. |
+| Evaluate | 5–10 min | Reveal the answer. Exit ticket (below). Optional: download the CSV and plot S − P against true distance, or find when the quake started ([spreadsheet extension](#when-did-it-start)). |
+
+### Extension: when did the quake start? { #when-did-it-start }
+
+The app hides the exact time the quake started, just as it hides where. A spreadsheet can find
+it from the picks alone, with no location and no speeds:
+
+1. Download the CSV (before revealing). Plot `S_minus_P_s` (up) against `P_s` (across), one
+   point per station with both picks, and add a straight-line trendline.
+2. Where the line reaches S − P = 0 is when the quake started: a station right at the quake
+   would see P and S arrive together. In the spreadsheet: −intercept ÷ slope, in seconds after
+   the minute named in the CSV's line `# P_s and S_s are seconds after`.
+3. 1 + slope is the ratio of the P speed to the S speed: about 1.7 for Utah's rock.
+4. Reveal: the app gives the official time and where it falls on the time axis.
+
+With the offline sample's three analyst-picked stations (MTPU, TCRU, WCU) the line crosses at
+15.90 s, against the official 15.58 s, with a ratio of 1.82. Adding SGU (S about 49.6 s on the
+axis) gives 15.48 s and 1.77. With only three or four stations one pick can move the crossing by
+seconds, so add stations, best a far one. Students' own picks usually land within about a
+second.
 
 ### Group competition { #group-competition }
 
@@ -97,21 +116,24 @@ the depth guess. (4) The circles cross at steep angles, so only one small area f
 
 Magnitude 3.3 quake, 8 km NW of Junction, Utah, Oct 31, 2026 04:44:15.58 UTC
 (Oct 30, 10:44 PM MDT). Official: 38.290° N, 112.290° W, depth 4.0 km (USGS event
-`uu80162166`). Times are seconds after the origin time, picked by University of Utah analysts.
-They picked P at 9 of the 10 stations and S at 3; the table lists every station, nearest first.
+`uu80162166`). Picks by University of Utah analysts. They picked P at 9 of the 10 stations and
+S at 3; the table lists every station, nearest first. Times are given two ways: **on the app's
+time axis** (seconds after 10:44 PM MDT, what students see and read in the picker), and in
+seconds after the quake started (origin time), which the app hides until Reveal. The origin is
+15.58 s on the axis, so the second number is the first minus 15.58.
 
-| Station | Traces in the app | P (s) | S (s) | S − P (s) | Distance at 7.66 km/s | True distance from epicenter |
-| --- | --- | --- | --- | --- | --- | --- |
-| MSU | Z | 4.80 | – | – | – | 26.6 km |
-| MTPU | Z N E | 5.07 | 9.21 | 4.14 | 31.7 km | 29.1 km |
-| TCRU | Z N E | 6.92 | 11.99 | 5.07 | 38.8 km | 38.1 km |
-| FOR6 | Z N E | 8.77 | – | – | – | 48.8 km |
-| DWU | Z | 11.19 | – | – | – | 65.3 km |
-| WCU (Millard stand-in) | Z | 12.93 | 23.33 | 10.40 | 79.6 km | 77.0 km |
-| SGU (Gunnison Valley stand-in) | Z N E | 19.23 | – | – | – | 113.9 km |
-| TMU (Wasatch Academy stand-in) | Z N E | 24.02 | – | – | – | 146.0 km |
-| ELU (North Sanpete stand-in) | Z | 29.30 | – | – | – | 177.1 km |
-| SUU (Juab stand-in) | Z N E | – | – | – | – | 182.9 km |
+| Station | Traces in the app | P on the axis (s) | S on the axis (s) | P after the quake (s) | S after the quake (s) | S − P (s) | Distance at 7.66 km/s | True distance from epicenter |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| MSU | Z | 20.38 | – | 4.80 | – | – | – | 26.6 km |
+| MTPU | Z N E | 20.65 | 24.79 | 5.07 | 9.21 | 4.14 | 31.7 km | 29.1 km |
+| TCRU | Z N E | 22.50 | 27.57 | 6.92 | 11.99 | 5.07 | 38.8 km | 38.1 km |
+| FOR6 | Z N E | 24.35 | – | 8.77 | – | – | – | 48.8 km |
+| DWU | Z | 26.77 | – | 11.19 | – | – | – | 65.3 km |
+| WCU (Millard stand-in) | Z | 28.51 | 38.91 | 12.93 | 23.33 | 10.40 | 79.6 km | 77.0 km |
+| SGU (Gunnison Valley stand-in) | Z N E | 34.81 | – | 19.23 | – | – | – | 113.9 km |
+| TMU (Wasatch Academy stand-in) | Z N E | 39.60 | – | 24.02 | – | – | – | 146.0 km |
+| ELU (North Sanpete stand-in) | Z | 44.88 | – | 29.30 | – | – | – | 177.1 km |
+| SUU (Juab stand-in) | Z N E | – | – | – | – | – | – | 182.9 km |
 
 With the three stations that have both picks (MTPU, TCRU, WCU) and the app's default
 settings, the best epicenter is about **5.5 km** from the official one. Why not closer? These
@@ -128,12 +150,12 @@ there is no analyst pick to check it against, and no dashed line after the revea
 those picks, here is where S starts by a computer check made for this key (rounded; not an
 analyst's pick):
 
-| Station | Where S shows | S (s) | S − P (s) | Distance at 7.66 km/s | What it does to the location |
-| --- | --- | --- | --- | --- | --- |
-| DWU | Z, 2–8 Hz filter | about 20.1 | about 8.9 | 68 km (true 65 km) | Added to the three: about 1 km with this pick; half a second either way gives 2 to 5 km |
-| SGU | E (N about 0.5 s later) | about 34.0 | about 14.8 | 113 km (true 114 km) | Added to the three: about 1 km with this pick; half a second either way gives 2 to 5 km |
-| TMU | N and E | about 41.4 | about 17.4 | 133 km (true 146 km) | Its circle is about 13 km too small. Added with SGU: about 9 km off, worse than without it |
-| FOR6, MSU | no clear S | – | – | – | Skipping them is the right call |
+| Station | Where S shows | S on the axis (s) | S after the quake (s) | S − P (s) | Distance at 7.66 km/s | What it does to the location |
+| --- | --- | --- | --- | --- | --- | --- |
+| DWU | Z, 2–8 Hz filter | about 35.7 | about 20.1 | about 8.9 | 68 km (true 65 km) | Added to the three: about 1 km with this pick; half a second either way gives 2 to 5 km |
+| SGU | E (N about 0.5 s later) | about 49.6 | about 34.0 | about 14.8 | 113 km (true 114 km) | Added to the three: about 1 km with this pick; half a second either way gives 2 to 5 km |
+| TMU | N and E | about 57.0 | about 41.4 | about 17.4 | 133 km (true 146 km) | Its circle is about 13 km too small. Added with SGU: about 9 km off, worse than without it |
+| FOR6, MSU | no clear S | – | – | – | – | Skipping them is the right call |
 
 TMU shows why far stations mislead: waves that reach a far station dive into deeper, faster
 rock, so on average they travel faster than 5.8 and 3.3 km/s (at TMU, P about 6.1 and S about

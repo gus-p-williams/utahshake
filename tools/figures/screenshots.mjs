@@ -36,6 +36,12 @@ for (const p of JSON.parse(fs.readFileSync(new URL('picks.json', sample)))) {
   (picks[`${p.net}.${p.sta}`] ??= {})[p.phase] = p.timeMs;
 }
 for (const k of Object.keys(picks)) if (picks[k].P == null || picks[k].S == null) delete picks[k];
+// The picker shows the app's clock-time window (D49): where a moment after the origin falls on it
+const { recordWindow } = await import('../../docs/app/js/lib/clock-window.js');
+const { WAVE_RACE: W } = await import('../../docs/app/js/config.js');
+const originMs = JSON.parse(fs.readFileSync(new URL('event.json', sample))).timeMs;
+const win = recordWindow(originMs, W.preOriginSec, W.postOriginSec);
+const fracOf = (secAfterOrigin) => (originMs + secAfterOrigin * 1000 - win.startMs) / (win.endMs - win.startMs);
 
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'uhsn-shots-'));
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, userDataDir: profile });
@@ -82,7 +88,7 @@ try {
     await page.click('.station-row[data-key="UU.TCRU"]');
     await wait(400);
     const box = await (await page.$('#picker')).boundingBox();
-    await page.mouse.move(box.x + ((9.5 + 10) / 90) * box.width, box.y + box.height / 2);
+    await page.mouse.move(box.x + fracOf(9.5) * box.width, box.y + box.height / 2);
     await page.mouse.wheel({ deltaY: -500 });
     await wait(150);
     await page.mouse.wheel({ deltaY: -350 });

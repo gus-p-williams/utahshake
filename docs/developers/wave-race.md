@@ -15,13 +15,14 @@ services and their licenses are in [Data sources and licensing](data-sources.md)
 | `docs/app/wave-race/index.html` | The Quake Locator page |
 | `docs/app/js/wave-race/app.js` | The Quake Locator page controller |
 | `docs/app/js/lib/locate.js` | S-P distance, grid-search epicenter, misfit, uncertainty |
+| `docs/app/js/lib/clock-window.js` | The record's window on clock time (`recordWindow`), so the time axis doesn't give the origin away (D49; `tests/clock-window.test.js`) |
 | `docs/app/js/lib/stations.js` | Which stations to show for a quake |
 | `docs/app/js/ui/trace-view.js` | Canvas seismogram with zoom, pan, picks |
 | `docs/app/js/ui/map-view.js` | Leaflet map: stations, circles, epicenters, the student's pin |
 | `docs/app/js/ui/page.js` | Shared with the other apps: credits footer (`showCredits`), Live/Offline badge (`showSourceBadge`), CSV download (`csvRow`, `downloadCsv`), HTML escaping (`esc`) |
 | `docs/app/js/config.js` | Schools, stand-in stations, defaults, presets (classic quakes, each with a `note`) and the "For a clear S − P, try …" line under them (`CLEAR_S_HINT`), credit texts (`ATTRIBUTION`) |
 | `docs/app/js/lib/clear-s.js` | How clearly S stands out over the P coda; behind the "clear S at N of M stations" notes (run offline by `tools/quake-explorer/clear-s-check.mjs`, checked by `tests/clear-s.test.js`; the app doesn't run it) |
-| `docs/app/data/samples/uu80162166/` | The offline sample quake (M3.3 near Junction) |
+| `docs/app/data/samples/uu80162166/` | The offline sample quake (M3.3 near Junction); waveforms from 20 s before the origin (downloaded again on 2026-12-14 with `tools/samples/fetch-sample.mjs uu80162166 --waveforms-only`, every overlapping sample identical to the old 10 s file) |
 
 ## Data flow in Quake Locator { #data-flow-in-wave-race }
 
@@ -54,6 +55,22 @@ the address, so teachers can share the address to send a class to the same quake
 - **The location is hidden until "reveal".** The event list shows time and magnitude only,
   because the USGS place name gives the answer away. The UUSS analysts' picks are the answer
   key and can be shown after the reveal.
+- **So is the origin time, to the second** (D49; `planning/plan-wadati.md` section 4.1 and
+  B1–B3). Finding it is what the Wadati step does, so nothing may show it before Reveal:
+  - The time axis is Utah clock time, "s after 10:44 PM MDT" (shorter, without the zone, on
+    screens of 480 px or less: `TraceView`'s `axisUnitShort`). It counts from the whole minute
+    at or before the record's start. Quake Explorer keeps "s after origin".
+  - The record starts on a whole 5 seconds, 10–15 s before the origin
+    (`recordWindow` in `lib/clock-window.js`), so its start pins the origin only to within 5 s.
+    For that, the data must start earlier than the window: the app downloads
+    `WAVE_RACE.fetchPadSec` (10 s) more than `preOriginSec`, and the offline sample holds 20 s
+    before the origin. Otherwise the trace's first sample would mark the origin exactly;
+    `tests/clock-window.test.js` checks every offline sample.
+  - The picker's readouts give clock times ("P 10:44:22.50 PM"); the quake list and the summary
+    give the quake's time to the minute ("about 10:44 PM MDT"); the summary gives the second only
+    after Reveal, and the Reveal box gives the official origin time and its place on the axis.
+  - The CSV has `P_s` and `S_s`, seconds on the axis, and a line naming their minute; the
+    `# quake` line (ID and origin time) is written only after Reveal.
 - **Ten stations per quake: the school stand-ins plus helpers around the quake.** The five
   schools sit in a north–south line in central Utah, so for most quakes they do not surround
   the epicenter. `selectStations()` adds helpers that fill empty compass quadrants first, then
@@ -73,7 +90,7 @@ the address, so teachers can share the address to send a class to the same quake
   convenience only, and are included in the CSV download, `quake-locator-<quake id>.csv`
   (built with `csvRow` and saved with `downloadCsv` from `ui/page.js`).
 
-The reasons are logged as decisions D9, D10, D11 and D14 in
+The reasons are logged as decisions D9, D10, D11, D14 and D49 in
 [planning/decisions.md](https://github.com/gus-p-williams/utahshake/blob/main/planning/decisions.md)
 on GitHub.
 

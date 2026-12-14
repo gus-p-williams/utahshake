@@ -2,7 +2,8 @@
 //
 // One TraceView draws one or more traces (e.g. the Z, N, E components of a
 // station) stacked on a shared time axis, in seconds after a reference time
-// (the quake's origin time). Interactive views let students zoom (wheel or
+// (the quake's origin time in Quake Explorer; a whole minute of clock time in
+// Quake Locator, which keeps the origin hidden, D49). Interactive views let students zoom (wheel or
 // buttons), pan (drag) and set picks (click when a phase is armed, or hover
 // and press P or S).
 import { minMaxColumns, peakAbs, niceStep } from '../lib/signal.js';
@@ -22,7 +23,8 @@ export class TraceView {
    * @param {boolean} [opt.axis=true]
    * @param {(phase:'P'|'S', ms:number)=>void} [opt.onPick]
    * @param {(armed:'P'|'S'|null)=>void} [opt.onArm]
-   * @param {string} [opt.axisUnit='s after origin'] time-axis unit on wide screens ('s' on narrow)
+   * @param {string} [opt.axisUnit='s after origin'] time-axis unit on wide screens
+   * @param {string} [opt.axisUnitShort='s'] time-axis unit on narrow screens (480 px or less)
    */
   constructor(canvas, opt = {}) {
     this.canvas = canvas;
@@ -30,6 +32,7 @@ export class TraceView {
     this.interactive = !!opt.interactive;
     this.axis = opt.axis ?? true;
     this.axisUnit = opt.axisUnit ?? 's after origin';
+    this.axisUnitShort = opt.axisUnitShort ?? 's';
     this.onPick = opt.onPick || (() => {});
     this.onArm = opt.onArm || (() => {});
     this.traces = [];
@@ -141,7 +144,7 @@ export class TraceView {
     const step = niceStep(span, Math.max(3, Math.floor(w / 90)));
     ctx.font = '11px system-ui, sans-serif';
     ctx.textBaseline = 'top';
-    const unit = w > 480 ? this.axisUnit : 's';
+    const unit = w > 480 ? this.axisUnit : this.axisUnitShort;
     const unitLeft = w - 4 - ctx.measureText(unit).width;
     for (let t = Math.ceil(this.view.from / step) * step; t <= this.view.to; t += step) {
       const x = Math.round(this._xOf(t)) + 0.5;

@@ -36,7 +36,8 @@ compare your answer with the official one.
 ### 1. Choose a quake
 
 The list shows Utah quakes of magnitude 2 and up from the last 90 days. A ★ marks quakes
-near the UHSN schools. **The location is hidden**: finding it is your job. Magnitude 3 and up
+near the UHSN schools. **The location is hidden**: finding it is your job. So is the exact
+time the quake started: the list gives it only to the minute. Magnitude 3 and up
 is easiest; small quakes are harder to see above the background noise.
 
 <figure markdown="span">
@@ -61,11 +62,13 @@ you can see where it starts.
 ### 2. Pick the P and S waves
 
 The big panel shows the selected station. A three-part station has three traces:
-**Z** (up–down), **N** (north–south) and **E** (east–west). The time axis is in seconds
-after the quake started.
+**Z** (up–down), **N** (north–south) and **E** (east–west). The time axis is Utah clock time:
+seconds after the whole minute named at its right end, for example "s after 10:44 PM MDT", as on
+real seismograms. Your picks show as clock times, such as P 10:44:22.50 PM. The axis doesn't
+start at the quake: when the quake started is hidden, like where.
 
 <figure markdown="span">
-  ![The Quake Locator picking panel for station TCRU, zoomed in to about 4 to 20 seconds after the quake. A blue line marks the P pick at 6.92 seconds and a red line the S pick at 11.99 seconds. The title line reads S minus P = 5.07 s, distance 38.8 km.](img/wave-race-picker.png){ loading=lazy }
+  ![The Quake Locator picking panel for station TCRU, zoomed in to about 19 to 32 seconds after 10:44 PM MDT. A blue line marks the P pick at 22.50 seconds and a red line the S pick at 27.57 seconds. The title line reads P 10:44:22.50 PM, S 10:44:27.57 PM, S minus P = 5.07 s, distance 38.8 km.](img/wave-race-picker.png){ loading=lazy }
   <figcaption>Figure 2. The picking panel, zoomed in, with P and S picked at station TCRU.
   The line above the seismogram turns S − P into a distance.</figcaption>
 </figure>
@@ -88,7 +91,7 @@ is P. A few seconds later the waves usually get clearly bigger: that is S. These
 rough places at this zoom, because one pixel covers about a tenth of a second.
 
 <figure markdown="span">
-  ![Three seismogram traces (HHZ, HHN, HHE) from minus 10 to 80 seconds after the quake. The traces are flat until about 7 seconds, when small waves begin (P likely here). At about 12 seconds the waves get much bigger (S likely here). After about 20 seconds the shaking slowly dies away (the coda).](img/picking-1-whole.svg){ loading=lazy }
+  ![Three seismogram traces (HHZ, HHN, HHE) from 5 to 95 seconds after 10:44 PM MDT. The traces are flat until about 22 seconds, when small waves begin (P likely here). At about 27 seconds the waves get much bigger (S likely here). After about 35 seconds the shaking slowly dies away (the coda).](img/picking-1-whole.svg){ loading=lazy }
   <figcaption>Figure 3. The whole 90-second record. The shaded boxes are where to zoom in
   next: blue for P, red for S.</figcaption>
 </figure>
@@ -98,7 +101,7 @@ and the very first wiggle stands out. Click exactly where the trace first leaves
 background, not at the first big peak.
 
 <figure markdown="span">
-  ![A 4-second close-up around the P arrival. The three traces are flat until 6.92 seconds, where a blue line marks the P pick at the first small wiggle. Bigger waves follow.](img/picking-2-p.svg){ loading=lazy }
+  ![A 4-second close-up around the P arrival. The three traces are flat until 22.50 seconds after 10:44 PM MDT, where a blue line marks the P pick at the first small wiggle. Bigger waves follow.](img/picking-2-p.svg){ loading=lazy }
   <figcaption>Figure 4. Zoomed in on P: 4 seconds instead of 90. Pick the first clear
   change.</figcaption>
 </figure>
@@ -108,12 +111,12 @@ the waves suddenly get **bigger and slower** (wider wiggles), usually clearest o
 **E**. Pick the start of that change.
 
 <figure markdown="span">
-  ![A 5-second close-up around the S arrival. Before 12 seconds the traces show small, steady P-wave shaking. At 11.99 seconds, marked by a red line, the waves on all three traces, especially HHN and HHE, become much bigger.](img/picking-3-s.svg){ loading=lazy }
+  ![A 5-second close-up around the S arrival. Before 27.5 seconds after 10:44 PM MDT the traces show small, steady P-wave shaking. At 27.57 seconds, marked by a red line, the waves on all three traces, especially HHN and HHE, become much bigger.](img/picking-3-s.svg){ loading=lazy }
   <figcaption>Figure 5. Zoomed in on S: the shaking from P is still there, then the S waves
   start, bigger and slower.</figcaption>
 </figure>
 
-Here S − P = 11.99 − 6.92 = **5.07 s**, which the app turns into **38.8 km**
+Here S − P = 27.57 − 22.50 = **5.07 s**, which the app turns into **38.8 km**
 (see [Distance from S minus P](../theory/s-minus-p.md)).
 
 | To do this | Do this |
@@ -183,12 +186,16 @@ The theory page [Distance from S minus P](../theory/s-minus-p.md) explains these
 
 ### 4. Reveal the answer
 
-**Reveal the official answer** shows the University of Utah / USGS location (orange star) and
-how many km your guess and the best fit were from it. For many quakes you can also show the
+**Reveal the official answer** shows the University of Utah / USGS location (orange star), how
+many km your guess and the best fit were from it, and the official origin time: the moment the
+quake started, to a hundredth of a second, and where that falls on the seismograms' time axis. For many quakes you can also show the
 **picks made by University of Utah analysts** as dashed lines, to compare with yours.
 
 **Download my picks (CSV)** saves your picks, distances, guess and best fit as a spreadsheet
-file on your device. Nothing is sent anywhere.
+file on your device. Nothing is sent anywhere. Each pick is there twice: as a UTC time
+(`P_time_utc`, `S_time_utc`) and as seconds on the time axis (`P_s`, `S_s`; a line under the
+table names the minute they count from). The quake's ID and official time are added only after
+you press **Reveal**.
 
 ## If the school network blocks the data
 

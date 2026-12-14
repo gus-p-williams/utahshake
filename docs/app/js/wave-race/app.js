@@ -9,6 +9,7 @@ import { selectStations } from '../lib/stations.js';
 import { picksByStation, pickRanks } from '../lib/fdsn.js';
 import { distanceKm } from '../lib/geo.js';
 import { kmPerSecond, spToDistanceKm, hypoToEpiKm, locateGrid, misfitAt } from '../lib/locate.js';
+import { recordWindow, secondsAfter } from '../lib/clock-window.js';
 import { TraceView } from '../ui/trace-view.js';
 import { MapView } from '../ui/map-view.js';
 import { esc, showCredits, showSourceBadge, csvRow, downloadCsv } from '../ui/page.js';
@@ -18,9 +19,17 @@ const PALETTE = ['#e6194b', '#3cb44b', '#4363d8', '#f58231', '#911eb4',
   '#0ea5b7', '#f032e6', '#9a6324', '#469990', '#808000'];
 const DAY_MS = 86400000;
 
-const fmtDate = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver',
+// Times are Utah clock time. The quake's own time is shown only to the minute: finding it to
+// the second is the students' job, like the location (D49, planning/plan-wadati.md 4.1).
+const TZ = 'America/Denver';
+const fmtDate = new Intl.DateTimeFormat('en-US', { timeZone: TZ,
   weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
-const fmtTime = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Denver',
+const fmtMinute = new Intl.DateTimeFormat('en-US', { timeZone: TZ,
+  hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+const fmtMinuteShort = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit', hour12: true });
+const fmtPickTime = new Intl.DateTimeFormat('en-US', { timeZone: TZ,
+  hour: 'numeric', minute: '2-digit', second: '2-digit', fractionalSecondDigits: 2 });
+const fmtSecond = new Intl.DateTimeFormat('en-US', { timeZone: TZ,
   hour: 'numeric', minute: '2-digit', second: '2-digit', timeZoneName: 'short' });
 
 const source = sourceFromUrl();
@@ -28,7 +37,8 @@ const params = new URLSearchParams(location.search);
 
 const state = {
   event: null,
-  stations: [],      // chosen stations that have data (see loadEvent)
+  win: null,         // the record's window on clock time (lib/clock-window.js)
+  stations: [],     // chosen stations that have data (see loadEvent)
   selected: null,    // station key
   picks: {},         // key -> {P: ms, S: ms}
   analyst: {},       // key -> {P, S} from UUSS analysts
@@ -95,7 +105,25 @@ function measure(key) {
   return { sp, distKm, epiKm: hypoToEpiKm(distKm, state.depthKm) };
 }
 
-function secAfterOrigin(ms) { return ((ms - state.event.timeMs) / 1000).toFixed(2); }
+/** A pick's clock time, e.g. "10:44:20.65 PM". */
+function pickClock(ms) { return fmtPickTime.format(ms); }
+
+/** "MDT" or "MST" for that moment in Utah. */
+function tzName(ms) {
+  return fmtSecond.formatToParts(ms).find((p) => p.type === 'timeZoneName')?.value ?? '';
+}
+
+/** Show traces in a view on the record's clock-time window. */
+function showTraces(view, traces, keepView = false) {
+  const w = state.win;
+  view.setData(traces, w.refMs, w.fromSec, w.toSec, keepView);
+}
+
+/** The axis says what its zero is: a whole minute of Utah time, never the origin. */
+function setAxisClock(view) {
+  view.axisUnit = `s after ${fmtMinute.format(state.win.refMs)}`;
+  view.axisUnitShort = `s after ${fmtMinuteShort.format(state.win.refMs)}`;
+}
 
 function filtered(st, tr) {
   const k = `${tr.cha}|${state.filterId}`;
@@ -153,7 +181,7 @@ async function loadEventList() {
   for (const e of events) {
     const tr = document.createElement('tr');
     const near = nearSchools(e);
-    tr.innerHTML = `<td>${fmtDate.format(e.timeMs)}</td><td>${fmtTime.format(e.timeMs)}</td>
+    tr.innerHTML = `<td>${fmtDate.format(e.timeMs)}</td><td>${fmtMinute.format(e.timeMs)}</td>
       <td>M${e.mag == null ? '?' : e.mag.toFixed(1)}</td>
       <td class="near" title="${near ? 'Near the UHSN schools' : ''}">${near ? '★' : ''}</td>
       <td><button type="button">Load</button></td>`;
@@ -176,8 +204,9 @@ function switchUrl(toSample) {
 function renderSummary() {
   const e = state.event;
   const where = state.revealed ? esc(e.place) : '<i>hidden until you reveal the answer</i>';
+  const when = state.revealed ? fmtSecond.format(e.timeMs) : `about ${fmtMinute.format(e.timeMs)}`;
   $('quake-summary').innerHTML = `
-    <span><b>${fmtDate.format(e.timeMs)}, ${fmtTime.format(e.timeMs)}</b></span>
+    <span><b>${fmtDate.format(e.timeMs)}, ${when}</b></span>
     <span>Magnitude <b>${e.mag == null ? '?' : e.mag.toFixed(1)}</b></span>
     <span>${state.stations.length} stations</span>
     <span>Where: ${where}</span>`;
@@ -211,7 +240,8 @@ async function loadEvent(id) {
     if (!chosen.length) throw new Error('No University of Utah stations are close enough to this quake');
 
     status(`Downloading seismograms from ${chosen.length} stations…`);
-    const t0 = ev.timeMs - W.preOriginSec * 1000;
+    // fetchPadSec more than the window needs, so the record's edge doesn't mark the origin (D49)
+    const t0 = ev.timeMs - (W.preOriginSec + W.fetchPadSec) * 1000;
     const t1 = ev.timeMs + W.postOriginSec * 1000;
     const reqs = chosen.flatMap((s) => s.channels.map((cha) => ({ net: s.net, sta: s.sta, loc: s.loc, cha })));
     const traces = await source.getWaveforms(reqs, t0, t1);
@@ -227,7 +257,8 @@ async function loadEvent(id) {
     if (withData.length < 3) throw new Error('Fewer than 3 stations have data for this quake; try another one');
     withData.forEach((s, i) => { s.color = PALETTE[i % PALETTE.length]; });
 
-    Object.assign(state, { event: ev, stations: withData, analyst, picks: loadPicks(id),
+    Object.assign(state, { event: ev, win: recordWindow(ev.timeMs, W.preOriginSec, W.postOriginSec),
+      stations: withData, analyst, picks: loadPicks(id),
       solution: null, fitObs: [], fitNote: '', guess: loadGuess(id), revealed: false, showAnalyst: false });
     const p = new URLSearchParams(location.search);
     p.set('event', id);
@@ -293,7 +324,7 @@ function renderStationList() {
     list.append(row);
     const view = new TraceView(row.querySelector('canvas'), { axis: false });
     minis.set(st.key, view);
-    view.setData(displayTraces(st, true), state.event.timeMs, -W.preOriginSec, W.postOriginSec);
+    showTraces(view, displayTraces(st, true));
     view.setPicks(state.picks[st.key]);
     updateRowNumbers(st.key);
   }
@@ -338,7 +369,8 @@ function select(key) {
     r.classList.toggle('selected', r.dataset.key === key);
     if (r.dataset.key === key) revealRow(r);
   });
-  picker.setData(displayTraces(st), state.event.timeMs, -W.preOriginSec, W.postOriginSec);
+  setAxisClock(picker);
+  showTraces(picker, displayTraces(st));
   picker.setPicks(state.picks[key]);
   picker.setAnalyst(state.showAnalyst ? state.analyst[key] || null : null);
   const p = state.picks[key] || {};
@@ -353,8 +385,8 @@ function updateTitle() {
   const m = measure(st.key);
   const role = st.schools.length ? `stand-in for ${st.schools.join(' & ')}` : 'helper station';
   const parts = [`<b>${esc(st.net)}.${esc(st.sta)}</b> <span class="muted">${esc(role)} · ${st.traces.map((t) => t.cha).join(', ')}</span>`];
-  if (p.P != null) parts.push(`<span class="pick-p">P ${secAfterOrigin(p.P)} s</span>`);
-  if (p.S != null) parts.push(`<span class="pick-s">S ${secAfterOrigin(p.S)} s</span>`);
+  if (p.P != null) parts.push(`<span class="pick-p">P ${pickClock(p.P)}</span>`);
+  if (p.S != null) parts.push(`<span class="pick-s">S ${pickClock(p.S)}</span>`);
   if (m && !m.bad) parts.push(`S−P = <b>${m.sp.toFixed(2)} s</b> → distance <b>${m.distKm.toFixed(1)} km</b>`);
   if (m && m.bad) parts.push(`<span class="warn">${m.bad}</span>`);
   $('picker-title').innerHTML = parts.join(' ');
@@ -526,6 +558,8 @@ function showAnswer() {
   box.innerHTML = `
     ${state.guess ? `<div class="big">Your guess (green pin) was ${off(state.guess)} km from the official epicenter.</div>` : ''}
     ${state.solution ? `<div class="big">The best fit from your picks (purple star) was ${off(state.solution)} km from the official epicenter.</div>` : ''}
+    <div>Official origin time: <b>${fmtDate.format(e.timeMs)}, ${pickClock(e.timeMs)} ${esc(tzName(e.timeMs))}</b>
+      (${secondsAfter(e.timeMs, state.win.refMs).toFixed(2)} s on the seismograms' time axis).</div>
     <div>Official location (University of Utah / USGS): <b>${esc(e.place)}</b>,
       ${e.lat.toFixed(3)}° N, ${Math.abs(e.lon).toFixed(3)}° W, depth ${e.depthKm.toFixed(1)} km,
       magnitude ${e.mag == null ? '?' : e.mag.toFixed(1)} (orange star).
@@ -542,16 +576,21 @@ function showAnswer() {
 function downloadPicks() {
   const e = state.event;
   const iso = (ms) => (ms == null ? '' : new Date(ms).toISOString());
-  const lines = ['station,role,latitude,longitude,P_time_utc,S_time_utc,S_minus_P_s,distance_km'];
+  const sec = (ms) => (ms == null ? '' : secondsAfter(ms, state.win.refMs).toFixed(2));
+  // P_s and S_s: seconds after the whole minute the axis counts from, for a spreadsheet's
+  // Wadati diagram (S_minus_P_s against P_s; plan-wadati.md 4.4)
+  const lines = ['station,role,latitude,longitude,P_time_utc,S_time_utc,P_s,S_s,S_minus_P_s,distance_km'];
   for (const st of state.stations) {
     const p = state.picks[st.key] || {};
     const m = measure(st.key);
     lines.push(csvRow([st.key, st.schools.length ? `stand-in for ${st.schools.join(' & ')}` : 'helper',
-      st.lat.toFixed(4), st.lon.toFixed(4), iso(p.P), iso(p.S),
+      st.lat.toFixed(4), st.lon.toFixed(4), iso(p.P), iso(p.S), sec(p.P), sec(p.S),
       m ? m.sp.toFixed(2) : '', m && !m.bad ? m.distKm.toFixed(1) : '']));
   }
   lines.push('');
-  lines.push(`# quake,${e.id},${iso(e.timeMs)},M${e.mag}`);
+  lines.push(`# P_s and S_s are seconds after,${iso(state.win.refMs)},${fmtSecond.format(state.win.refMs)}`);
+  // The quake's own time and id are the answer: only after Reveal (D49)
+  if (state.revealed) lines.push(`# quake,${e.id},${iso(e.timeMs)},M${e.mag}`);
   lines.push(`# P speed km/s,${state.vp},S speed km/s,${state.vs},depth km,${state.depthKm}`);
   const obs = observations();
   if (state.guess) {
@@ -580,9 +619,10 @@ function init() {
     state.filterId = sel.value;
     if (!state.event) return;
     const st = station(state.selected);
-    picker.setData(displayTraces(st), state.event.timeMs, -W.preOriginSec, W.postOriginSec, true);
+    showTraces(picker, displayTraces(st), true);
     for (const s of state.stations) {
-      minis.get(s.key)?.setData(displayTraces(s, true), state.event.timeMs, -W.preOriginSec, W.postOriginSec);
+      const v = minis.get(s.key);
+      if (v) showTraces(v, displayTraces(s, true));
     }
   });
 

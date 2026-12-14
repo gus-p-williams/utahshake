@@ -2,6 +2,29 @@
 
 Newest first. Each entry: date, decision, why, consequences.
 
+## 2026-12-14
+
+**D49. Quake Locator keeps the origin time hidden until Reveal (Wadati phase 1).** Cleat, with
+Gus's approval, 2026-12-14 (`planning/plan-wadati.md` section 6, B1–B8; session D20-wadati).
+D48's phase 1, with Cleat's answers to the build questions.
+- **Clock time everywhere before Reveal.** The axis counts seconds after a whole minute of Utah
+  time ("s after 10:44 PM MDT"; "s after 10:44 PM" on phones, B3), the picker's readouts give
+  clock times, the list and summary give the quake's time to the minute, and the CSV's
+  `# quake` line is written only after Reveal. The CSV gains `P_s` and `S_s` (B2: the axis's
+  seconds) for a spreadsheet Wadati diagram.
+- **The record's start must not mark the origin (B1).** The window starts on a whole 5 s, 10–15 s
+  before the origin (`lib/clock-window.js`), and the data reach further back: live downloads
+  take `fetchPadSec` (10 s) more, and the offline sample was downloaded again from 20 s before
+  the origin. Every overlapping sample is identical to the old file, so the answer key, the
+  guide's figures and the home banner don't move. A test checks every offline sample.
+- **Reveal** now also gives the official origin time and where it falls on the axis.
+- Why: the Wadati step (phase 2) asks students to find the origin time; they can't find a time
+  the app already shows, and the old "s after origin" axis put it at zero.
+- Consequences: the guide's picker figures and screenshots were redrawn; the Quake Locator card's
+  answer key gives both clock-axis times and times after the quake, and gains the spreadsheet
+  extension "When did the quake start?". Quake Explorer keeps "s after origin" (its axis is
+  built on known distances).
+
 ## 2026-12-11
 
 **D48. Cleat's two modules: a Wadati step in Quake Locator and a Beach Ball Builder, each a

@@ -26,6 +26,7 @@ docs/app/
     lib/                   pure logic, no browser APIs; tested with node --test
       geo.js               distances, azimuths, local projection
       locate.js            S-P distance, grid-search epicenter, misfit, uncertainty
+      clock-window.js      Quake Locator's record window on clock time (hides the origin time)
       fdsn.js              parsers for USGS GeoJSON, FDSN station text, QuakeML picks
       stations.js          which stations to show for a quake
       signal.js            gaps, tapers, min/max per pixel, dead-channel and clipping checks, decimation

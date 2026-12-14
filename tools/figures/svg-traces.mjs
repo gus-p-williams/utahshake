@@ -31,13 +31,15 @@ const HALO = `stroke="${C.bg}" stroke-width="4" paint-order="stroke"`;
 /**
  * Load an offline sample: event, analyst picks (by "NET.STA") and every trace in the
  * Quake Locator window (WAVE_RACE.preOriginSec before to postOriginSec after the origin).
+ * leadSec keeps more before the origin: preOriginSec + fetchPadSec is everything Quake Locator
+ * downloads, so filtering matches the app's clock-time window (D49; trace-figures.mjs).
  */
-export function loadSample(id = 'uu80162166') {
+export function loadSample(id = 'uu80162166', { leadSec = WAVE_RACE.preOriginSec } = {}) {
   const dir = new URL(`../../docs/app/data/samples/${id}/`, import.meta.url);
   const event = JSON.parse(fs.readFileSync(new URL('event.json', dir)));
   const picks = picksByStation(JSON.parse(fs.readFileSync(new URL('picks.json', dir))));
   const buf = fs.readFileSync(new URL('waveforms.mseed', dir));
-  const fromMs = event.timeMs - WAVE_RACE.preOriginSec * 1000;
+  const fromMs = event.timeMs - leadSec * 1000;
   const toMs = event.timeMs + WAVE_RACE.postOriginSec * 1000;
   const records = parseMiniseed(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.length), { fromMs, toMs });
   return { id, event, picks, records };
