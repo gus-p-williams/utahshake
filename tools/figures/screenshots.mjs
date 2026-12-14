@@ -9,6 +9,8 @@
 //   choose  wave-race-choose.png  step 1: the quake list (live USGS data; it changes daily)
 //   picker  wave-race-picker.png  step 2: the picking panel, station TCRU, zoomed in
 //   locate  wave-race-locate.png  step 3: circles, a placed guess, the best fit, speeds outlined
+//   wadati  wave-race-wadati.png  step 4 (a prototype, ?wadati=1): the analysts' three stations
+//                                 plus SGU (S 34.0 s after the quake, the card's key), best line
 // picker and locate use the offline sample with the University of Utah analysts' picks
 // pre-loaded (stations with both P and S), so they come out the same every time. Chrome runs
 // headless with its own temporary profile; nothing is sent anywhere except the data and map
@@ -22,7 +24,7 @@ import { fileURLToPath } from 'node:url';
 const ID = 'uu80162166';
 const BASE = process.env.BASE || 'http://127.0.0.1:8001';
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
-const SHOTS = ['choose', 'picker', 'locate'];
+const SHOTS = ['choose', 'picker', 'locate', 'wadati'];
 const wanted = process.argv.length > 2 ? process.argv.slice(2) : SHOTS;
 for (const w of wanted) if (!SHOTS.includes(w)) throw new Error(`Unknown shot "${w}"; choose from ${SHOTS.join(', ')}`);
 const out = new URL('../../docs/apps/img/', import.meta.url);
@@ -35,6 +37,7 @@ const picks = {};
 for (const p of JSON.parse(fs.readFileSync(new URL('picks.json', sample)))) {
   (picks[`${p.net}.${p.sta}`] ??= {})[p.phase] = p.timeMs;
 }
+const picksAll = structuredClone(picks); // P-only stations too (the wadati shot adds SGU's S)
 for (const k of Object.keys(picks)) if (picks[k].P == null || picks[k].S == null) delete picks[k];
 // The picker shows the app's clock-time window (D49): where a moment after the origin falls on it
 const { recordWindow } = await import('../../docs/app/js/lib/clock-window.js');
@@ -117,6 +120,25 @@ try {
     await wait(1500);
     await (await page.$('.map-card')).screenshot({ path: outPath('wave-race-locate.png') });
     console.log('wrote docs/apps/img/wave-race-locate.png');
+  }
+
+  if (wanted.includes('wadati')) {
+    // Step 4 (a prototype): one column (under 980 px), so the chart is about the docs' width
+    const withSgu = { ...picks, 'UU.SGU': { P: picksAll['UU.SGU'].P, S: originMs + 34.0 * 1000 } };
+    await page.setViewport({ width: 900, height: 900, deviceScaleFactor: 1 });
+    await page.goto(`${BASE}/app/wave-race/?source=sample`, { waitUntil: 'networkidle2' });
+    await page.evaluate((id, p) => {
+      localStorage.clear();
+      localStorage.setItem(`uhsn.waveRace.picks.${id}`, JSON.stringify(p));
+    }, ID, withSgu);
+    await page.goto(`${BASE}/app/wave-race/?source=sample&event=${ID}&wadati=1`, { waitUntil: 'networkidle2' });
+    await page.waitForFunction(() => !document.getElementById('workspace').hidden, { timeout: 60000 });
+    await wait(800);
+    await page.click('#wadati-best');
+    await page.mouse.move(5, 5);
+    await wait(500);
+    await (await page.$('#step-wadati')).screenshot({ path: outPath('wave-race-wadati.png') });
+    console.log('wrote docs/apps/img/wave-race-wadati.png');
   }
 } finally {
   await browser.close();

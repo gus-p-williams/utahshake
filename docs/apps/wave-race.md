@@ -10,7 +10,8 @@ Find where a real Utah earthquake happened from the waves it sent to stations ar
     - **Time:** about 15 minutes as a class demo, or a full class period (45–55 minutes) in pairs.
     - **Works on:** any browser, including Chromebooks. No install, no accounts.
     - **The science:** [Seismic waves](../theory/waves.md) · [Reading a seismogram](../theory/seismograms.md) · [Distance from S minus P](../theory/s-minus-p.md) · [Locating a quake](../theory/locating.md)
-    - **For teachers:** [Quake Locator activity card](../teachers/wave-race-card.md) · [Standards](../teachers/standards.md#wave-race)
+    - **For teachers:** [Quake Locator activity card](../teachers/wave-race-card.md) · [Standards](../teachers/standards.md#wave-race) · Step 4: none yet, a prototype; [its teacher notes](#wadati-teachers)
+    - **In development:** step 4, [When did it happen?](#wadati), finds when the quake started from your picks (a prototype, shown from its own link)
     - **Data:** [Our stations and data](../theory/stations.md)
     - **For developers:** [Quake Locator notes](../developers/wave-race.md)
 
@@ -188,14 +189,96 @@ The theory page [Distance from S minus P](../theory/s-minus-p.md) explains these
 
 **Reveal the official answer** shows the University of Utah / USGS location (orange star), how
 many km your guess and the best fit were from it, and the official origin time: the moment the
-quake started, to a hundredth of a second, and where that falls on the seismograms' time axis. For many quakes you can also show the
-**picks made by University of Utah analysts** as dashed lines, to compare with yours.
+quake started, to a hundredth of a second, and where that falls on the seismograms' time axis.
+For many quakes you can also show the **picks made by University of Utah analysts** as dashed
+lines, to compare with yours.
 
 **Download my picks (CSV)** saves your picks, distances, guess and best fit as a spreadsheet
 file on your device. Nothing is sent anywhere. Each pick is there twice: as a UTC time
 (`P_time_utc`, `S_time_utc`) and as seconds on the time axis (`P_s`, `S_s`; a line under the
 table names the minute they count from). The quake's ID and official time are added only after
 you press **Reveal**.
+
+## When did it happen? (prototype) { #wadati }
+
+!!! warning "A prototype, being tested"
+    This step is in development and shows only from its own link:
+    [Quake Locator with step 4](../app/wave-race/index.html?source=sample&event=uu80162166&wadati=1)
+    (the offline Junction quake; **Use live data** keeps the step on). It has no activity card
+    yet; its [teacher notes](#wadati-teachers) are below. Tell Gus what you find.
+
+You found **where** the quake was. Step 4 finds **when** it started, from your P and S picks
+alone: no location, no distances and no wave speeds. Do it before you press **Reveal**.
+
+<figure markdown="span">
+  ![Quake Locator step 4 for the offline Junction quake: a chart of S minus P (up, 0 to 18 seconds) against P arrival time (across, seconds after 10:44 PM MDT). Four dots, MTPU, TCRU, WCU and SGU, lie close to a dashed purple best line that slopes up to the right and reaches S minus P = 0 at about 15.5 seconds, marked with an open circle labeled best line. Below the chart: the buttons Draw my own line and Find the best line, and the result: the quake started at 10:44:15.48 PM, P speed divided by S speed 1.77, with a note that with this few stations one of them can move the answer by seconds.](img/wave-race-wadati.png){ loading=lazy }
+  <figcaption>Figure 7. Step 4: S − P against the time P arrived, one dot per station. The
+  line through the dots reaches S − P = 0 when the quake started.</figcaption>
+</figure>
+
+1. **Predict.** Where on this graph would a station be if it sat at the point underground where
+   the quake started? (Hint: when would P and S reach it?)
+2. **Pick P and S at 3 or more stations.** The step opens by itself. Each dot is one station:
+   S − P up the side, the time P arrived across, on the same clock as the seismograms. With the
+   offline sample, pick MTPU, TCRU, WCU and SGU (S at SGU is clearest on E, near 49.6 s).
+3. **Draw my own line.** Drag the two square ends until the line runs through the dots (by
+   touch, or with the arrow keys; Space switches ends). The app reads where your line reaches
+   S − P = 0, as a clock time, and its slope.
+4. **Find the best line.** The app fits the best straight line through the dots. With 5 or more
+   stations it also says how far the answer moves when any one station is left out; with 3 or 4
+   it warns that one station can move it by seconds.
+5. **Check the dots.** A dot more than 1 s off the best line is ringed: check that S pick.
+   Tap a dot to leave its station out or put it back. Stations 150–200 km away (from their
+   S − P) are ringed and left out, and those beyond 200 km are hollow and left out: far away, the
+   first P may have taken a faster path deep down, so their dots rise above the line.
+6. **Reveal.** The official start time appears as an orange tick, and the step says how many
+   seconds early or late your line and the best line were.
+
+**What the slope tells you.** P speed ÷ S speed = 1 + slope. It is a fingerprint of the rock:
+near **1.73** is ordinary crust, and Utah's quakes give about **1.72**. Water in cracks raises it:
+at Utah FORGE near Milford, where water was pumped into hot rock in 2024, small quakes deep in
+the wells gave **1.86** (some of that may come from the water). With fewer than about 8 stations,
+read the ratio only roughly: one pick can move it by 0.15. This app's speeds, 5.8 and 3.3 km/s,
+make 1.76: they were chosen to get distances right, not the ratio
+([Which speeds?](../theory/s-minus-p.md#which-speeds)). More in
+[Locating a quake](../theory/locating.md#when-did-it-happen).
+
+**Going further**
+
+- Use your start time to get each station's P travel time (its P arrival minus the start).
+  With its distance from your best epicenter, work out that station's own P speed.
+- Try Utah's ratio, 1.72, in the speed boxes, two ways. Keep P at 5.8 and set S to
+  5.8 ÷ 1.72 = 3.37: the km per second of S − P rises from 7.66 to 8.06, the circles grow about
+  5%, and the fit usually gets worse. Then set P to 5.5 and S to 5.5 ÷ 1.72 = 3.20: that gives
+  7.64, and the circles barely change. Why? km per second of S − P = P speed ÷ (ratio − 1).
+
+### Teacher notes (prototype) { #wadati-teachers }
+
+- **Level:** physics and Earth science, as a continuation of a Quake Locator lesson
+  (15 minutes), or a class period with the going-further items.
+- **A warm-up on paper first (about 10 minutes, no computers).** Give pairs Table 1. They plot
+  S − P (up) against P arrival (across), rule a line through the points, and read where it
+  reaches S − P = 0. Drawing it by hand shows what **Find the best line** does. Then cover one
+  point, redraw, and see how far the crossing moves: that is the app's "leave one out" check.
+  The tables use the University of Utah analysts' picks, so the answer doesn't depend on how
+  well students pick. Then students use the app with their own picks and compare.
+- **For physics classes, Table 2 (Kanosh)** gives a ratio of 1.91 from 4 stations; with 28
+  stations the same quake gives 1.70. Few stations, uncertain answer: and a way into the
+  FORGE comparison.
+
+--8<-- "apps/wadati-warmup-tables.txt"
+
+- **Answer key.** Table 1: the line reaches S − P = 0 at 15.48 s after 10:44 PM MDT; the
+  official start is 15.58 s, so the line is 0.10 s early; ratio 1.77. Without SGU (the three
+  analyst stations only) it is 15.90 s, 0.32 s late, ratio 1.82, and leaving out WCU alone moves
+  it by about 3.5 s: why the step asks for more stations. Table 2: 14.64 s after 7:47 AM MDT
+  against the official 13.72 s (0.92 s late), ratio 1.91.
+- **What to expect from students' picks:** within about a second, better with more stations and
+  one close to the quake. If every S pick is a little late, the start comes out early (every S
+  0.3 s late moves it about 0.4 s), however many stations there are.
+- **Standards:** PHYS.4.1 (P and S speeds in the same rock), ESS.2.2 (the ratio as evidence of
+  rock and fluids), CS 9/10.DA.3 and CS 11/12.DA.1 (a straight-line model fitted to data, and
+  why extending it is fragile). These join the crosswalk when the step graduates.
 
 ## If the school network blocks the data
 

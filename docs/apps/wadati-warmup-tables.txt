@@ -1,0 +1,19 @@
+**Table 1: the 2026 Junction quake (M3.3), the offline sample** (Oct 30, 2026). P arrival in seconds after 10:44 PM MDT; S − P in seconds.
+
+| Station | P arrival (s) | S − P (s) |
+| --- | --- | --- |
+| MTPU | 20.65 | 4.14 |
+| TCRU | 22.50 | 5.07 |
+| WCU | 28.51 | 10.40 |
+| SGU\* | 34.81 | 14.77 |
+
+\* SGU's S comes from a computer check made for the activity card, not from an analyst.
+
+**Table 2: the 2026 Kanosh quake (M3.3)** (Apr 19, 2026). P arrival in seconds after 7:47 AM MDT; S − P in seconds.
+
+| Station | P arrival (s) | S − P (s) |
+| --- | --- | --- |
+| TCRU | 16.91 | 2.22 |
+| FOR5 | 20.54 | 5.02 |
+| FOR6 | 20.82 | 5.61 |
+| ECUT | 23.55 | 8.28 |

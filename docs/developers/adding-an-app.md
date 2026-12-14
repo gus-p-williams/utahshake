@@ -265,6 +265,15 @@ steps panel, so it is built as a **prototype tab** of Quake Explorer, not as a s
 prototype app. Use a tab when the new part only makes sense inside the app; anything with a
 page of its own is a prototype app (above).
 
+A **prototype step** is the same idea in an app without tabs: Quake Locator's step 4, **When did
+it happen?** (D49). It is hidden unless the address has its own switch, `?<step>=1`
+(`?wadati=1`), so the finished app's lessons don't change during testing. It follows the rules
+below with the step's name in place of the tab's letter: the badge
+`data-prototype-tab="wadati"` sits in the step's heading, `<h2 id="tab-wadati">` (not a tab
+button); the row's Open link carries `wadati=1` instead of `inv=<tab>`
+(`../app/wave-race/index.html?source=sample&event=uu80162166&wadati=1`); its guide is the hub
+section `wave-race.md#wadati`. Graduating drops the switch (the step always shows).
+
 A prototype tab needs:
 
 - **The badge on its tab button.** The button has the id `tab-<tab>` (the tab's letter), and

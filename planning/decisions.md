@@ -4,10 +4,20 @@ Newest first. Each entry: date, decision, why, consequences.
 
 ## 2026-12-14
 
-**D49. Quake Locator keeps the origin time hidden until Reveal (Wadati phase 1).** Cleat, with
-Gus's approval, 2026-12-14 (`planning/plan-wadati.md` section 6, B1–B8; session D20-wadati).
-D48's phase 1, with Cleat's answers to the build questions.
-- **Clock time everywhere before Reveal.** The axis counts seconds after a whole minute of Utah
+**D49. Quake Locator keeps the origin time hidden until Reveal, and gains step 4, "When did it
+happen?", as a prototype behind `?wadati=1` (Wadati phases 1 and 2).** Cleat, with Gus's
+approval, 2026-12-14 (`planning/plan-wadati.md` section 6, B1–B8; session D20-wadati). D48's two
+phases, with Cleat's answers to his questions and to the build questions.
+- **Phase 2, the step** (B4–B6): hidden unless the address has `?wadati=1`, so lessons don't
+  change until a class trial; listed under In development like a prototype tab (a new
+  "prototype step": badge in the step's heading, `id="tab-wadati"`; the tests accept `<step>=1`
+  links). Stations are sorted into fit / check / far by their own S − P distance, never the
+  official location. The guide's teacher notes carry the printable warm-up tables (Junction
+  with SGU; Kanosh for physics classes; FORGE as the hook: Cleat's answers 2–4), written by
+  `tools/wadati-check/warmup-tables.mjs` and tied to the page by a test. A science section on
+  `theory/locating.md` and a paragraph in "Which speeds?". The fixed-ratio origin and the
+  station-difference diagram wait (Cleat's answer 5).
+- **Phase 1, clock time everywhere before Reveal.** The axis counts seconds after a whole minute of Utah
   time ("s after 10:44 PM MDT"; "s after 10:44 PM" on phones, B3), the picker's readouts give
   clock times, the list and summary give the quake's time to the minute, and the CSV's
   `# quake` line is written only after Reveal. The CSV gains `P_s` and `S_s` (B2: the axis's

@@ -14,7 +14,9 @@
 // A prototype TAB (one investigation inside a finished app, adding-an-app.md#prototype-tabs) is
 // listed in that section by a link with an inv=<tab> query. Its tab button carries the badge,
 // marked data-prototype-tab="<tab>", and its hub has a section { #<tab in lower case> } that the
-// card links. A finished app shows the badge only for its listed prototype tabs.
+// card links. A finished app shows the badge only for its listed prototype tabs. A prototype STEP
+// (Quake Locator's step 4, ?wadati=1) is listed like a tab, by a <step>=1 query; its badge sits
+// in the step's heading, <h2 id="tab-<step>">.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -103,10 +105,10 @@ function prototypeBadges(html) {
     .map((m) => ({ tab: /\bdata-prototype-tab\s*=\s*["']([^"']*)["']/.exec(m[1])?.[1] ?? null }));
 }
 
-/** The inside of the tab button with id "tab-<tab>" in `html`, or null. */
+/** The inside of the tab button (or a prototype step's heading, h2/h3) with id "tab-<tab>" in `html`, or null. */
 function tabButton(html, tab) {
-  const re = new RegExp(`<button\\b[^>]*\\bid\\s*=\\s*["']tab-${tab}["'][^>]*>([\\s\\S]*?)</button>`, 'i');
-  return re.exec(html.replace(/<!--[\s\S]*?-->/g, ''))?.[1] ?? null;
+  const re = new RegExp(`<(button|h2|h3)\\b[^>]*\\bid\\s*=\\s*["']tab-${tab}["'][^>]*>([\\s\\S]*?)</\\1>`, 'i');
+  return re.exec(html.replace(/<!--[\s\S]*?-->/g, ''))?.[2] ?? null;
 }
 
 /** Hub slugs in mkdocs.yml's nav under Apps › In development (null if there is no such group). */
@@ -293,6 +295,24 @@ test('prototype tab check: an app link with inv=<tab> names a tab, and <hub>.md#
   assert.match(tabButton(html, 'E'), /data-prototype-tab="E"/);
   assert.equal(tabButton(html, 'D'), 'D');
   assert.equal(tabButton(html, 'F'), null);
+});
+
+test('prototype step check: an app link with <step>=1 names a step, found by its heading', () => {
+  const md = [
+    '## In development: please test { #in-development }', '',
+    '- **Big App step 4**', '',
+    '    [Open](../app/big-app/index.html?source=sample&event=x1&step4=1){ .md-button }', '',
+    '    [Guide](big-app.md#step4)', '',
+    '- **Not a step**', '',
+    '    [Open](../app/other-app/index.html?n=10)', '',
+    '## Animations',
+  ].join('\n');
+  assert.deepEqual(prototypes(md), {
+    apps: ['other-app'], hubs: [], tabs: [{ app: 'big-app', tab: 'step4' }], guides: ['big-app#step4'],
+  });
+  const html = '<section><h2 id="tab-step4"><span class="step">4</span> Step four ' +
+    '<span class="badge prototype" data-prototype-tab="step4">Prototype</span></h2></section>';
+  assert.match(tabButton(html, 'step4'), /data-prototype-tab="step4"/);
 });
 
 test('badge check: the Prototype badge counts in the top bar, not in comments or elsewhere when topbarOnly', () => {

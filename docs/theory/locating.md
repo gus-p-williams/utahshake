@@ -1,6 +1,6 @@
 # Locating a quake
 
-**Used in:** [Quake Locator](../apps/wave-race.md) · [Quake Waves](../apps/quake-waves.md)
+**Used in:** [Quake Locator](../apps/wave-race.md) (and its step 4, [a prototype](../apps/wave-race.md#wadati)) · [Quake Waves](../apps/quake-waves.md)
 
 One station tells you **how far** away a quake was (from its
 [S-minus-P time](s-minus-p.md)), but not **in which direction**. The quake
@@ -128,6 +128,51 @@ For a well-recorded Utah quake, the official epicenter is usually good to a few 
 better. In our tests with careful picks and stations around the quake, Quake Locator landed
 3–6 km from the official location. That is close enough to tell
 which valley, mine or fault zone the quake came from.
+
+## When did it happen? The Wadati diagram { #when-did-it-happen }
+
+Locating finds **where**. The other half of the answer is **when**: the quake's origin time.
+A simple graph finds it from the P and S times alone, with no location, no distances and no
+wave speeds. It is called a **Wadati diagram**, after the Japanese seismologist Kiyoo Wadati.
+
+Each station is a stopwatch that started at a moment nobody wrote down. The farther the
+station, the later P arrives, and the longer S trails behind it. So if you plot each station's
+S − P (up) against the time its P arrived (across), the points climb in a straight line:
+
+\[
+t_S - t_P = \left(\frac{V_P}{V_S} - 1\right)(t_P - t_0)
+\]
+
+- **Where the line reaches S − P = 0 is the origin time, \(t_0\).** A station right at the
+  point underground where the quake started would see P and S arrive together, at the moment it
+  started. Depth doesn't matter: a deep quake only leaves a longer stretch of line to run back.
+- **The slope is \(V_P/V_S - 1\).** So the line also gives the ratio of the P and S speeds,
+  even though neither speed is known.
+
+<figure markdown="span">
+  ![A Wadati diagram for the Enterprise M3.4 quake: S minus P, 0 to 14 seconds, against P arrival time in seconds after 6:40 PM MST, 0 to 20. Fourteen blue dots, one per station, lie close to a straight blue line from about 3 seconds at S minus P = 0 up to about 10 seconds at 17 seconds. A red circle where the line meets S minus P = 0 is labeled: line meets S minus P = 0 at 6:40:03.0 PM, the origin time. A green tick marks the official origin time at the same place; a note says the line's is 0.03 s from it. A label on the line reads: slope 0.72 s of S minus P per s, so Vp/Vs = 1 + 0.72 = 1.72.](img/locating-wadati.svg){ loading=lazy }
+  <figcaption>Figure 5. The Enterprise M3.4 quake, from the University of Utah analysts' picks at
+  14 stations. The line reaches S − P = 0 within 0.03 s of the official origin time.</figcaption>
+</figure>
+
+**The ratio is a fingerprint of the rock.** In ordinary crust \(V_P/V_S\) is close to
+\(\sqrt{3} \approx 1.73\). Granite is a little lower (about 1.71) and gabbro higher (about 1.84).
+Water in cracks raises it. Fitted to 30 Utah quakes at once, the analysts' picks give **1.71**;
+quake by quake the middle value is 1.72–1.73. At Utah FORGE near Milford, where water was
+pumped into hot rock in 2024, small quakes deep in the wells gave **1.86**; its report says some
+high values may come from the injected water. Quake Locator's speeds, 5.8 and 3.3 km/s, make
+1.76: they were chosen to get distances right, not the ratio
+([Which speeds?](s-minus-p.md#which-speeds)).
+
+**How sure is it?** With five or more stations, one of them within about 25 km of the quake, the
+line's origin time is usually within a few tenths of a second of the official one. With three or
+four stations, one pick can move it by seconds, and the ratio by 0.15, so read a ratio from a few
+stations only roughly. Far stations bend the line: beyond about 200 km the first P may have taken
+a faster path under the crust while the big S did not, so their points rise above it
+([Travel times and Earth's layers](travel-times.md)).
+
+Quake Locator's step 4, **When did it happen?**, draws this diagram from your own picks
+([a prototype](../apps/wave-race.md#wadati), shown from its own link).
 
 ## Things to try
 

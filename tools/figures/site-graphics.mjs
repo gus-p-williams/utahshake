@@ -37,6 +37,7 @@ const { arrivals } = await import(new URL('docs/app/js/lib/wave-sim.js', root));
 const { sampleWiggle } = await import(new URL('docs/app/js/lib/wiggle.js', root));
 const { displacement, VP, VS } = await import(new URL('docs/app/js/lib/wave-motion.js', root));
 const { makeTake } = await import(new URL('docs/app/js/lib/bench.js', root));
+const WADATI_LIB = await import(new URL('docs/app/js/lib/wadati.js', root));
 
 const outDir = new URL('docs/img/graphics/', root);
 fs.mkdirSync(outDir, { recursive: true });
@@ -257,6 +258,31 @@ function quakeExplorerE(w, h) {
   for (let km = 22; km <= 330; km *= 1.03) curve.push([X(km), Y(10 ** (MAG.median - richterLogA0(km)))]);
   b.push(line(curve, 's', 1.6, 'stroke-linejoin="round"'));
   for (const s of MAG.used) b.push(dot(X(s.distKm), Y(s.swingMm), 2.7, s.role === 'school' ? 'sc' : 'pf'));
+  return b.join('');
+}
+
+// ---------------------------------------------------------------------------------------
+// Quake Locator step 4 (a prototype): a Wadati diagram, S − P against P arrival time, from the
+// University of Utah analysts' picks for the Enterprise M3.4 (14 stations; the same points as
+// planning/img/wadati-mockup.svg panel a), with the best line run back to S − P = 0, where the
+// quake started (an open circle).
+const WADATI = JSON.parse(fs.readFileSync(new URL('tools/wadati-check/wadati-check.json', root)))
+  .quakes.find((q) => q.id === 'uu80164656').points.map(([, , tP, tS]) => ({ pSec: tP, spSec: tS - tP }));
+function quakeLocatorWadati(w, h) {
+  const { wadatiFit } = WADATI_LIB;
+  const pad = 9;
+  const fit = wadatiFit(WADATI);
+  const x0 = fit.t0 - 2;
+  const x1 = Math.max(...WADATI.map((p) => p.pSec)) + 1.5;
+  const y1 = Math.max(...WADATI.map((p) => p.spSec)) * 1.12;
+  const X = (t) => pad + ((t - x0) / (x1 - x0)) * (w - 2 * pad);
+  const Y = (s) => h - pad - (s / y1) * (h - 2 * pad);
+  const b = [rect(0, 0, w, h, 'pa')];
+  for (const s of [2, 4, 6, 8]) if (s < y1) b.push(line([[pad, Y(s)], [w - pad, Y(s)]], 'gr', 0.5));
+  b.push(line([[pad, Y(0)], [w - pad, Y(0)]], 'mu', 0.8));
+  b.push(line([[X(fit.t0), Y(0)], [X(x1), Y(fit.intercept + fit.slope * x1)]], 'al', 1.6, 'stroke-dasharray="5 3"'));
+  for (const p of WADATI) b.push(dot(X(p.pSec), Y(p.spSec), w < 100 ? 1.6 : 2.6, 'tf'));
+  b.push(circle(X(fit.t0), Y(0), w < 100 ? 2.5 : 3.6, 's', 1.6));
   return b.join('');
 }
 
@@ -568,6 +594,7 @@ const apps = [
   ['quake-locator', quakeLocator, true],
   ['quake-explorer', (w, h) => quakeExplorer(w, h, w < 100 ? { traces: 7, toSec: 50 } : {}), true],
   ['quake-explorer-e', quakeExplorerE, false],
+  ['quake-locator-wadati', quakeLocatorWadati, false],
   ['quake-waves', quakeWaves, true],
   ['build-a-wiggle', (w, h) => buildAWiggle(w, h, { spectrum: w > 100 }), true],
   ['school-pulse', schoolPulse, false],

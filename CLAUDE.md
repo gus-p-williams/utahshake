@@ -182,8 +182,8 @@ sequences the work and integrates it.
   prompt's first line is "You are session <ID>." Sessions start their reports with their ID.
   Letters: **M** master (plans, reviews, integrates), **P** planning documents (`planning/`
   only), **D** development on its own branch and worktree (site, apps, figures), **R** a
-  read-only review. Numbers are never reused (next free on 2026-12-11: D20, P11, R5; the next
-  decision is D49). Register (master keeps it current):
+  read-only review. Numbers are never reused (next free on 2026-12-14: D21, P11, R5; the next
+  decision is D50). Register (master keeps it current):
 
   | ID | Job | Where | Status |
   | --- | --- | --- | --- |
@@ -219,6 +219,7 @@ sequences the work and integrates it.
   | P8-wadati | Plan (Cleat's suggestion): a Wadati diagram for origin time and Vp/Vs from P and S picks; where it lives, a real-data check (`planning/plan-wadati.md`) | main folder, `planning/` | v1 2026-12-10; M1's review 2026-12-11 (`planning/review-m1-wadati.md`); v2 committed 2026-12-11 (response table), then Gus's answers to G1–G6 (D48); waits for Cleat's answers |
   | P9-focal | Plan (Cleat's suggestion): beach balls and fault planes: first motions, focal mechanisms, visualizing faults; a real-data check (`planning/plan-focal.md`) | main folder, `planning/` | v1 committed 2026-12-10; M1's review 2026-12-11 (`planning/review-m1-focal.md`); the session has ended; P10 wrote v2 |
   | P10-focal-v2 | Version 2 of P9's focal-mechanism plan from M1's review (`planning/review-m1-focal.md`), with a response table | main folder, `planning/`, `tools/focal-check/` | done, committed 2026-12-11 (response table, Gus's answers, D48); waits for Cleat's answers |
+  | D20-wadati | Build the Wadati plan (`planning/plan-wadati.md`): phase 1, clock time in Quake Locator (the record starts on a whole 5 s; the sample re-downloaded with a lead); phase 2, a prototype step 4 "When did it happen?" behind `?wadati=1` | `-wadati`, branch `wadati` | phases 1 and 2 committed on the branch 2026-12-14 (D49); not yet merged |
 
   Review process for planning studies (Gus, 2026-11-25): authors (P) write; two independent
   critics (R, one in Claude and one in Codex) review without seeing each other's critique;
@@ -646,6 +647,23 @@ out of the menus:
     the tensor at every pixel (100%), F split into F1 and F2, and a list for the note to UUSS.
   - Gus ran both notebooks from the live hub pages with no errors: Aftershock Lab with Open in
     the browser (JupyterLite), Find the school day in the noise in Colab.
+- 2026-12-14: **Wadati build, phases 1 and 2** (D49, session D20-wadati, branch `wadati`; Gus approved).
+  - Phase 1: Quake Locator shows clock time. The record starts on a whole 5 s, 10–15 s before
+    the origin (`lib/clock-window.js`); the axis counts seconds after the whole minute; downloads
+    start `fetchPadSec` (10 s) earlier. The quake list shows the time to the minute; the exact
+    origin time appears only at Reveal. CSV columns `P_s`, `S_s`. The Junction sample was
+    re-downloaded from 20 s before the origin (overlap identical). Guide figures, screenshots and
+    the card's answer key moved to the new axis; the card gains "When did the quake start?".
+  - Phase 2: a prototype step 4, "When did it happen?", behind `?wadati=1` (`lib/wadati.js`,
+    `wave-race/wadati-step.js`, `wadati-view.js`): drag your own line, then the best line;
+    tap a dot to leave a station out; warnings under 5 stations (name SGU), 150–200 km "check",
+    beyond 200 km "far", dots over 1 s off the line; leave-one-out range from 5 stations; CSV
+    lines. Guide section `#wadati` with teacher notes and two warm-up tables
+    (`tools/wadati-check/warmup-tables.mjs`); Locating a quake gains "When did it happen?"
+    (Figure 5); S − P explains the speed ratio; All apps lists the step under In development.
+  - Screenshots were retaken on Cleat's machine (B7 had planned Gus's).
+  - `npm test` = 505; strict build; site check 46 pages at 3 widths; browser checks at 1366
+    and 390 px.
 
 ## Next steps
 
@@ -703,7 +721,8 @@ out of the menus:
       section 7 answers. **Cleat answered the Wadati plan's questions on 2026-12-14** (`plan-wadati.md`
       section 6: his five, plus build questions B1–B8; the step starts behind `?wadati=1`, the
       offline sample is re-downloaded with more lead time so the record's start doesn't give the
-      origin away). Phase 1 can start when Gus says. M1 drafts the note to UUSS from `plan-focal.md` section 7 (Kenilworth a
+      origin away). **Phases 1 and 2 are built on branch `wadati` (D20-wadati, D49), not yet merged**;
+      next, testers try the step (`?wadati=1`), then an activity card when it graduates. M1 drafts the note to UUSS from `plan-focal.md` section 7 (Kenilworth a
       mine collapse? the current velocity model? optional: Junction at TMU) for Gus or Cleat. No outside critiques (Gus). Then both
       plans go to Cleat with his questions open; a D session builds after that, when Gus says.
    j. Data spec 1.2, when next revised: say whether a filling day's sidecar is rewritten

@@ -23,7 +23,8 @@ waves that show one idea clearly; **More** under it tells the rest. After the ap
         Pick the P and S waves of a real Utah earthquake at several stations, turn the time
         between them into distances, and find where the quake happened. Then compare with the
         University of Utah's answer. New to P and S waves? Watch
-        [Quake Waves](quake-waves.md) first.
+        [Quake Waves](quake-waves.md) first. One more step, "When did it happen?", is in
+        development ([below](#in-development)).
 
 - **Quake Explorer**
 
@@ -103,7 +104,8 @@ waves that show one idea clearly; **More** under it tells the rest. After the ap
 
 ## In development: please test { #in-development }
 
-These apps, two Python notebooks and one investigation inside Quake Explorer are prototypes.
+These apps, two Python notebooks, one investigation inside Quake Explorer and one step inside
+Quake Locator are prototypes.
 They are here for Gus, Dale and Cleat to try before they are ready for classrooms. Each one's **More** says what to
 test. Send what you find to Gus by email. The site collects nothing: your results stay on your
 device until you send them.
@@ -193,6 +195,36 @@ device until you send them.
 
         **Send:** an email to Gus: what was clear, what was confusing, how long it took, and
         your curve's magnitude against the University of Utah's.
+
+- **Quake Locator step 4: When did it happen?**
+
+    --8<-- "img/graphics/thumb-quake-locator-wadati.svg"
+
+    *Prototype. Real data.* One more step in Quake Locator: find when a quake started from
+    your own P and S picks.
+
+    [Open](../app/wave-race/index.html?source=sample&event=uu80162166&wadati=1){ .md-button .md-button--primary aria-label="Open Quake Locator with step 4" } [Guide](wave-race.md#wadati){ .md-button aria-label="Step 4 in the Quake Locator guide" }
+
+    ??? app-more "More, and what to test<span class='app-sr'> on Quake Locator step 4</span>"
+
+        *Prototype, being tested: one step inside Quake Locator, shown only from this link.
+        Real data: seismograms from Utah stations.*
+
+        A Wadati diagram: S − P against the time P arrived, one dot per station you picked.
+        Students draw a line through the dots, then let the app find the best one. Where the
+        line reaches S − P = 0 is when the quake started, with no location and no wave speeds;
+        its slope gives the ratio of the P and S speeds, a fingerprint of the rock. Reveal
+        gives the University of Utah's time to compare. It has no activity card yet; its teacher
+        notes are in the guide.
+
+        **Test:** on a laptop or Chromebook (and a phone or tablet, if you like). The link
+        opens the offline Junction quake. Pick P and S at MTPU, TCRU, WCU and SGU, then open
+        step 4: draw your own line, press Find the best line, tap a dot to leave its station
+        out, then Reveal. Try a recent Utah quake too (press Use live data: step 4 stays on).
+        Are the line's ends easy to drag, by touch and with the arrow keys?
+
+        **Send:** an email to Gus: what was clear, what was confusing, how long it took, and
+        your line's start time against the University of Utah's.
 
 - **Aftershock Lab**
 

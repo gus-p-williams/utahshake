@@ -17,7 +17,9 @@ rural Utah high schools.
   seismometer as a 24-hour helicorder, with zoom, spectrogram, hourly noise, the class's notes and
   CSV, from a Shake's day file, a University of Utah station or files in the UHSN data layout.
   Quake Explorer's fifth investigation, **E. How big was it?** (a quake's magnitude from many
-  stations by Richter's recipe, checked against the University of Utah's), is a prototype too.
+  stations by Richter's recipe, checked against the University of Utah's), is a prototype too,
+  and so is Quake Locator's step 4, **When did it happen?** (a Wadati diagram: when the quake
+  started, from the students' own P and S picks; shown from its own link, `?wadati=1`).
   Two **Python notebooks** are prototypes as well: **Aftershock Lab** (the 2020 Magna
   aftershocks; runs in the browser with JupyterLite, no account) and **Find the school day in
   the noise** (a week of seismic noise near Heber City, with ObsPy, in Colab or Binder).

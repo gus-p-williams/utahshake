@@ -15,6 +15,9 @@ services and their licenses are in [Data sources and licensing](data-sources.md)
 | `docs/app/wave-race/index.html` | The Quake Locator page |
 | `docs/app/js/wave-race/app.js` | The Quake Locator page controller |
 | `docs/app/js/lib/locate.js` | S-P distance, grid-search epicenter, misfit, uncertainty |
+| `docs/app/js/lib/wadati.js` | Step 4's numbers: the Wadati fit, the leave-one-out range, a line through two points, distance classes (`tests/wadati.test.js`, with reference numbers from `tools/wadati-check/wadati-check.json`) |
+| `docs/app/js/wave-race/wadati-step.js` | Step 4's panel: which stations are in the line, the student's line, the best line, readouts, Reveal, CSV lines |
+| `docs/app/js/wave-race/wadati-view.js` | Step 4's chart on a canvas: dots, the draggable line (pointer, touch, arrow keys), the best line, the official tick |
 | `docs/app/js/lib/clock-window.js` | The record's window on clock time (`recordWindow`), so the time axis doesn't give the origin away (D49; `tests/clock-window.test.js`) |
 | `docs/app/js/lib/stations.js` | Which stations to show for a quake |
 | `docs/app/js/ui/trace-view.js` | Canvas seismogram with zoom, pan, picks |
@@ -71,6 +74,26 @@ the address, so teachers can share the address to send a class to the same quake
     after Reveal, and the Reveal box gives the official origin time and its place on the axis.
   - The CSV has `P_s` and `S_s`, seconds on the axis, and a line naming their minute; the
     `# quake` line (ID and origin time) is written only after Reveal.
+- **Step 4, "When did it happen?", is a prototype step** (D48, D49; `planning/plan-wadati.md`
+  section 4 and B4–B6). It shows only with `?wadati=1` in the address (`WADATI_ON` in
+  `app.js`), so ordinary lessons don't change until a class trial; the address keeps the switch
+  when a quake loads or the data source changes. It is listed on All apps under In development
+  like a prototype tab ([Adding an app](adding-an-app.md#prototype-tabs)): its heading
+  `<h2 id="tab-wadati">` carries the badge, and its guide is `wave-race.md#wadati`.
+  - It opens once 3 stations have both picks. Points: S − P against P on the axis's clock.
+  - Which stations are in the line: those within 150 km by their own S − P distance (B4: never
+    the official location, so nothing gives it away); 150–200 km is "check", beyond 200 km
+    "far", both left out; a tap toggles any station. A dot more than 1 s off the best line is
+    ringed ("check this S pick"). No automatic outlier removal (plan 4.3).
+  - "Find the best line": least squares (`fitLine`), origin = −intercept ÷ slope, ratio = 1 +
+    slope; the leave-one-out range only with 5+ stations; with 3–4 a warning naming SGU when
+    it isn't in the line (B5). The line is kept in memory only; picks stay in `localStorage`.
+  - After Reveal: the official start as an orange tick, how early or late each line was, and
+    the analysts' picks as gray squares when they are shown.
+  - The CSV gains `# wadati your line`, `# wadati best line` and `# wadati leave one out`.
+  - The guide's warm-up tables (`docs/apps/wadati-warmup-tables.txt`, included with snippets)
+    are written by `node tools/wadati-check/warmup-tables.mjs`; `tests/wadati.test.js` checks
+    the tables and the answer key in the guide against `warmup-tables.json`.
 - **Ten stations per quake: the school stand-ins plus helpers around the quake.** The five
   schools sit in a north–south line in central Utah, so for most quakes they do not surround
   the epicenter. `selectStations()` adds helpers that fill empty compass quadrants first, then

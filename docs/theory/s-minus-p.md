@@ -64,6 +64,14 @@ It is smaller close to the quake (about 6.8 within 20 km) and larger farther out
 and longer paths dive into faster rock. The textbook value of 8.4 made most distances roughly
 10% too long.
 
+**The two speeds' ratio.** Quake Locator's speeds make \(V_P/V_S = 5.8 \div 3.3 = 1.76\).
+Measured directly with a [Wadati diagram](locating.md#when-did-it-happen), the same analysts'
+picks give about **1.71** (one ratio fitted to 30 quakes at once). The two agree better than they
+look: \(k = V_P \div (V_P/V_S - 1)\), so the same \(k = 7.66\) with the rock's ratio of 1.72 needs
+an average P speed of about 5.5 km/s, which short paths through slow surface rock give. Quake
+Locator keeps 5.8 and 3.3 because they get distances right. A pair of numbers can be right for
+one job and slightly off for another.
+
 !!! example "Worked example (the offline sample quake)"
     At station TCRU, P arrived 6.92 s after the quake started and S arrived 11.99 s after it.
 

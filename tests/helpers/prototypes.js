@@ -11,7 +11,9 @@
 // docs/developers/adding-an-app.md#prototype-tabs). Its card links the app page with an inv=<tab>
 // query (../app/quake-explorer/index.html?event=…&inv=E): that names the tab, not a prototype
 // app. Its guide is a section of the app's hub (quake-explorer.md#e), not a prototype hub, so
-// it needs no menu entry of its own.
+// it needs no menu entry of its own. A prototype STEP (Quake Locator's step 4, D49) works the
+// same way, switched on by its own <step>=1 query (…/wave-race/index.html?…&wadati=1): its "tab"
+// is the step's name (wadati), and its guide the hub section wave-race.md#wadati.
 import fs from 'node:fs';
 
 export const APP_LIST = new URL('../../docs/apps/index.md', import.meta.url);
@@ -69,9 +71,10 @@ export function prototypes(md) {
   };
 }
 
-/** The inv=<tab> in an app link's query (a prototype tab), or null. */
+/** The inv=<tab> in an app link's query (a prototype tab), or the <step> of a <step>=1 (a
+ * prototype step), or null. */
 function tabOf(link) {
-  return /[?&]inv=([A-Za-z0-9]+)/.exec(link)?.[1] ?? null;
+  return /[?&]inv=([A-Za-z0-9]+)/.exec(link)?.[1] ?? /[?&]([a-z][a-z0-9-]*)=1(?=[&#]|$)/.exec(link)?.[1] ?? null;
 }
 
 /** The prototypes on the real All apps page. */

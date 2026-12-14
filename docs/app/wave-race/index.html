@@ -99,6 +99,40 @@
         </div>
         <div id="answer" class="answer" hidden></div>
       </section>
+
+      <!-- Step 4, a prototype: shown only with ?wadati=1 until a class trial (D48, D49; plan-wadati.md B6) -->
+      <section class="card wadati-card" id="step-wadati" hidden>
+        <div class="card-head">
+          <h2 id="tab-wadati"><span class="step">4</span> When did it happen?
+            <span class="badge prototype" data-prototype-tab="wadati" title="In development: please test.">Prototype</span></h2>
+        </div>
+        <p class="hint"><b>Predict:</b> where on this graph would a station be if it sat at the
+          point underground where the quake started?</p>
+        <p id="wadati-gate" class="hint"></p>
+        <div id="wadati-body" hidden>
+          <canvas id="wadati-chart" class="wadati-chart" tabindex="0" aria-describedby="wadati-hint"
+            aria-label="Wadati chart: S minus P against P arrival time, one dot per station. Drag the green line's ends to fit the dots; tap a dot to leave its station out or put it back."></canvas>
+          <p id="wadati-hint" class="hint">Tap a dot to leave its station out or put it back.
+            Keyboard: arrow keys move an end of your line, Space switches ends, Shift takes bigger steps.</p>
+          <div class="actions">
+            <button id="wadati-own" type="button" class="guess-btn">Draw my own line</button>
+            <button id="wadati-best" type="button" class="primary">Find the best line</button>
+          </div>
+          <div id="wadati-result" class="result" role="status"></div>
+          <details class="wadati-why">
+            <summary>Why? How the line finds the start</summary>
+            <p>Each station is a stopwatch that started at a moment nobody wrote down. The farther
+              the station, the later P arrives and the longer S trails behind it, so S − P grows in
+              step with P's arrival time. Run the line back to S − P = 0: a station right where the
+              quake started would see P and S arrive together, at the moment it started.</p>
+            <p>The slope tells how much slower S is than P: P speed ÷ S speed = 1 + slope. Near 1.73
+              is ordinary crust; Utah's quakes give about 1.72. With fewer than about 8 stations,
+              read it only roughly: one pick can move it a lot. This app's speeds, 5.8 and 3.3 km/s,
+              make 1.76: they were chosen to get distances right, not the ratio.
+              <a href="../../theory/locating/#when-did-it-happen" target="_blank" rel="noopener">More: the Wadati diagram ↗<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+          </details>
+        </div>
+      </section>
     </div>
   </main>
 

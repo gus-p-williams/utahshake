@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<rect x="0.5" y="0.5" width="759" height="329" rx="8" fill="#ffffff" stroke="#d9dde3"/>
+<text x="12" y="22" font-size="15" font-weight="600" fill="#111827">The Enterprise M3.4 quake: 14 stations where University of Utah analysts picked P and S</text>
+<line x1="92.9" y1="40" x2="92.9" y2="278" stroke="#e8ebef"/>
+<text x="92.9" y="294" font-size="11" text-anchor="middle" fill="#5b6472">0</text>
+<line x1="154.7" y1="40" x2="154.7" y2="278" stroke="#e8ebef"/>
+<text x="154.7" y="294" font-size="11" text-anchor="middle" fill="#5b6472">2</text>
+<line x1="216.5" y1="40" x2="216.5" y2="278" stroke="#e8ebef"/>
+<text x="216.5" y="294" font-size="11" text-anchor="middle" fill="#5b6472">4</text>
+<line x1="278.4" y1="40" x2="278.4" y2="278" stroke="#e8ebef"/>
+<text x="278.4" y="294" font-size="11" text-anchor="middle" fill="#5b6472">6</text>
+<line x1="340.2" y1="40" x2="340.2" y2="278" stroke="#e8ebef"/>
+<text x="340.2" y="294" font-size="11" text-anchor="middle" fill="#5b6472">8</text>
+<line x1="402" y1="40" x2="402" y2="278" stroke="#e8ebef"/>
+<text x="402" y="294" font-size="11" text-anchor="middle" fill="#5b6472">10</text>
+<line x1="463.8" y1="40" x2="463.8" y2="278" stroke="#e8ebef"/>
+<text x="463.8" y="294" font-size="11" text-anchor="middle" fill="#5b6472">12</text>
+<line x1="525.6" y1="40" x2="525.6" y2="278" stroke="#e8ebef"/>
+<text x="525.6" y="294" font-size="11" text-anchor="middle" fill="#5b6472">14</text>
+<line x1="587.5" y1="40" x2="587.5" y2="278" stroke="#e8ebef"/>
+<text x="587.5" y="294" font-size="11" text-anchor="middle" fill="#5b6472">16</text>
+<line x1="649.3" y1="40" x2="649.3" y2="278" stroke="#e8ebef"/>
+<text x="649.3" y="294" font-size="11" text-anchor="middle" fill="#5b6472">18</text>
+<line x1="711.1" y1="40" x2="711.1" y2="278" stroke="#e8ebef"/>
+<text x="711.1" y="294" font-size="11" text-anchor="middle" fill="#5b6472">20</text>
+<line x1="62" y1="278" x2="742" y2="278" stroke="#e8ebef"/>
+<text x="56" y="282" font-size="11" text-anchor="end" fill="#5b6472">0</text>
+<line x1="62" y1="246.3" x2="742" y2="246.3" stroke="#e8ebef"/>
+<text x="56" y="250.3" font-size="11" text-anchor="end" fill="#5b6472">2</text>
+<line x1="62" y1="214.5" x2="742" y2="214.5" stroke="#e8ebef"/>
+<text x="56" y="218.5" font-size="11" text-anchor="end" fill="#5b6472">4</text>
+<line x1="62" y1="182.8" x2="742" y2="182.8" stroke="#e8ebef"/>
+<text x="56" y="186.8" font-size="11" text-anchor="end" fill="#5b6472">6</text>
+<line x1="62" y1="151.1" x2="742" y2="151.1" stroke="#e8ebef"/>
+<text x="56" y="155.1" font-size="11" text-anchor="end" fill="#5b6472">8</text>
+<line x1="62" y1="119.3" x2="742" y2="119.3" stroke="#e8ebef"/>
+<text x="56" y="123.3" font-size="11" text-anchor="end" fill="#5b6472">10</text>
+<line x1="62" y1="87.6" x2="742" y2="87.6" stroke="#e8ebef"/>
+<text x="56" y="91.6" font-size="11" text-anchor="end" fill="#5b6472">12</text>
+<line x1="62" y1="55.9" x2="742" y2="55.9" stroke="#e8ebef"/>
+<text x="56" y="59.9" font-size="11" text-anchor="end" fill="#5b6472">14</text>
+<line x1="62" y1="278" x2="742" y2="278" stroke="#5b6472"/>
+<text x="402" y="312" font-size="12" text-anchor="middle" fill="#111827">P arrival time: seconds after 6:40 PM MST (Utah time)</text>
+<text transform="translate(16 159) rotate(-90)" font-size="12" text-anchor="middle" fill="#111827">S − P (s)</text>
+<line x1="184.8" y1="278" x2="627" y2="114.3" stroke="#1d4ed8" stroke-width="2"/>
+<line x1="627" y1="114.3" x2="742" y2="71.8" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="302.5" cy="236.9" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="324.7" cy="231.4" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="330.3" cy="221.7" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="341.1" cy="215.2" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="342.7" cy="218.5" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="344.8" cy="222.8" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="350.1" cy="217.2" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="382.5" cy="203.1" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="447.1" cy="181.8" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="474" cy="172.3" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="491.3" cy="160.4" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="551.3" cy="137.6" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="572.6" cy="131.9" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="627" cy="121.9" r="4.2" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5"/>
+<circle cx="184.8" cy="278" r="6" fill="none" stroke="#c0262d" stroke-width="2.5"/>
+<text x="194.8" y="268" font-size="12" font-weight="600" fill="#c0262d" stroke="#ffffff" stroke-width="4" paint-order="stroke">line meets S − P = 0 at 6:40:03.0 PM: the origin time</text>
+<line x1="185.6" y1="280" x2="185.6" y2="289" stroke="#15803d" stroke-width="3"/>
+<text x="423.9" y="222.2" font-size="12" fill="#1d4ed8" stroke="#ffffff" stroke-width="4" paint-order="stroke">slope 0.72 s of S − P per s, so Vp/Vs = 1 + 0.72 = 1.72</text>
+<text x="70" y="54" font-size="11.5" fill="#15803d" stroke="#ffffff" stroke-width="4" paint-order="stroke">The official origin time: 6:40:03.0 PM (green tick). The line's: −0.03 s from it.</text>
+<text x="70" y="70" font-size="11.5" fill="#5b6472" stroke="#ffffff" stroke-width="4" paint-order="stroke">No location, no distances, no wave speeds: only each station's P and S times.</text>
+</svg>

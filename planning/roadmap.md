@@ -126,6 +126,19 @@ motion, audification, amplitude against distance, spectra.
       5% and 10% tie, both better than every reversal, 20% reads high.
 - [ ] A trial; then D22, D23 and E11 change when E graduates.
 
+## When did it happen? The Wadati diagram (D48, D49; Cleat's suggestion)
+
+- [x] Phase 1: Quake Locator keeps the origin time hidden until Reveal (clock-time axis and
+      readouts, a record window whose edge doesn't mark the origin, the CSV's `P_s`/`S_s`
+      and `# quake` only after Reveal); the card's spreadsheet extension (D49, 2026-12-14).
+- [x] Phase 2: step 4, "When did it happen?", in Quake Locator as a prototype behind
+      `?wadati=1` (`lib/wadati.js` with reference tests; the guide's section with teacher notes
+      and printable warm-up tables; a section on `theory/locating.md`) (D49, 2026-12-14).
+- [ ] Testers (Gus, Dale, Cleat), then a class trial; the trial records how far students' S
+      picks fall from the analysts' (plan §2.5). Then graduation: the card "When did the quake
+      start?", one line in "How fast is the rock?", crosswalk and Teachers rows (plan §3).
+- [ ] Later: a club notebook (plan §3, option e).
+
 ## Stage 4 — Switch to UHSN data
 
 - [ ] DRI's server and the school bridges, built by DRI IT to the data spec

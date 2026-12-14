@@ -36,6 +36,7 @@ docs/app/
       spectral.js          FFT, amplitude spectrum, spectrogram
       traveltime.js        direct and head-wave times, crossover, crust from the intercept
       linefit.js           speeds from arrivals, two-line (Pg/Pn) fit
+      wadati.js            the Wadati diagram: origin time and Vp/Vs from P and S picks (Quake Locator step 4)
       motion.js            sensor rotations, direction to the quake from P motion
       units.js             counts -> m/s from the station's sensitivity
       picker.js            AIC computer picks
@@ -67,6 +68,7 @@ docs/app/
       trace-view.js        canvas seismogram with zoom, pan, picks
       map-view.js          Leaflet map: stations, circles, epicenters, the student's pin
     wave-race/app.js       the Quake Locator page controller
+    wave-race/wadati-step.js, wadati-view.js   step 4, "When did it happen?" (a prototype, ?wadati=1)
     quake-explorer/        Quake Explorer: controller, one module per investigation (inv-a.js … inv-e.js), its views;
                            E's data and canvases in magnitude-data.js and magnitude-views.js
     quake-waves/           Quake Waves: app.js (the animation, canvas), map-hint.js (its "Click the map" label),
@@ -227,7 +229,7 @@ the same bytes every time it runs.
 | `plots-hv.mjs` | `theory/img/plots-hv.svg` | Node only; curves kept in `tools/figures/data/hv-curves.json` |
 | `site-graphics.mjs` | `docs/img/graphics/` (`thumb-*.svg` for each card on All apps, `icon-*.svg` for the home page's Apps card, `home-banner.svg`) | Node only; drawn with the apps' own `lib/` code and the records stored with the site |
 | `plots-repeats.mjs` | `theory/img/plots-stack.svg`, `plots-xcorr.svg` | Node only; the event list (with its provenance) is `tools/figures/data/uttr-explosions.json` |
-| `screenshots.mjs` | `apps/img/wave-race-*.png` | `npm install` in `tools/figures`, Chrome, `node tools/serve.mjs` running |
+| `screenshots.mjs` | `apps/img/wave-race-*.png` (including step 4, `wave-race-wadati.png`) | `npm install` in `tools/figures`, Chrome, `node tools/serve.mjs` running |
 | `quake-explorer-screens.mjs` | `apps/img/qe-*.png` (Quake Explorer guide) | as `screenshots.mjs` |
 | `build-a-wiggle-screens.mjs` | `apps/img/bw-*.png` (Build a Wiggle guide) | as `screenshots.mjs` |
 | `phone-bench-screens.mjs` | `apps/img/pb-*.png` (Phone Bench guide; the made-up phone) | as `screenshots.mjs` |

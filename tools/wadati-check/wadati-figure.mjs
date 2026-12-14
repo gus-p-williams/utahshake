@@ -1,7 +1,9 @@
 // The figure in planning/plan-wadati.md: two Wadati diagrams drawn from real picks (D16), from
 // the table wadati-check.mjs writes. Run that first.
 //
-//   node tools/wadati-check/wadati-figure.mjs      writes planning/img/wadati-mockup.svg
+//   node tools/wadati-check/wadati-figure.mjs      writes planning/img/wadati-mockup.svg, and
+//                                                  docs/theory/img/locating-wadati.svg (panel a
+//                                                  alone, for theory/locating.md; D49)
 //
 // a. Enterprise M3.4 (uu80164656): the 14 stations where UUSS analysts picked P and S, the
 //    least-squares line, where it reaches S − P = 0 (the origin time) and UUSS's origin time.
@@ -120,5 +122,18 @@ const b = panel({
 const svg = stack([a.svg, b.svg]);
 const outFile = path.join(root, 'planning/img/wadati-mockup.svg');
 fs.writeFileSync(outFile, svg.replace('<svg ', '<svg aria-label="Two Wadati diagrams from real Utah picks" ') + '\n');
+
+// The site's figure (theory/locating.md, "When did it happen?"; D49): panel a on its own
+const site = panel({
+  title: 'The Enterprise M3.4 quake: 14 stations where University of Utah analysts picked P and S',
+  pts: entPts, fitPts: entPts, clockMs: entEv.timeMs,
+  notes: [
+    { text: (clock, t0, off) => `The official origin time: ${clock(off)} (green tick). The line's: ${(t0 - off >= 0 ? '+' : '−')}${Math.abs(t0 - off).toFixed(2)} s from it.`, fill: GREEN },
+    { text: () => 'No location, no distances, no wave speeds: only each station\'s P and S times.' },
+  ],
+});
+const siteFile = path.join(root, 'docs/theory/img/locating-wadati.svg');
+fs.writeFileSync(siteFile, site.svg + '\n');
+console.log(`wrote ${path.relative(root, siteFile)}`);
 console.log(`wrote ${path.relative(root, outFile)}: Enterprise t0 ${a.t0.toFixed(2)} s, Vp/Vs ${a.vpvs.toFixed(3)}; ` +
   `Kanosh (<150 km) t0 ${b.t0.toFixed(2)} s, Vp/Vs ${b.vpvs.toFixed(3)}`);

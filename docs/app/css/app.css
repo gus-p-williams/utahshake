@@ -209,6 +209,17 @@ button.guess-btn[aria-pressed=true] { background: var(--guess); color: var(--car
 .answer .big { font-size: 1.15rem; font-weight: 600; }
 .warn { color: var(--warn); }
 
+/* Quake Locator step 4, "When did it happen?" (a prototype behind ?wadati=1; wadati-view.js) */
+.wadati-card { grid-column: 1 / -1; }
+.wadati-chart { display: block; width: 100%; height: 340px; border: 1px solid var(--border); border-radius: 8px; touch-action: none; }
+.wadati-chart:focus-visible { outline: 3px solid var(--accent, #2563eb); outline-offset: 2px; }
+@media (max-width: 560px) { .wadati-chart { height: 280px; } }
+.wadati-card .actions { margin-top: .5rem; }
+.wadati-why { margin-top: .6rem; font-size: .92rem; }
+.wadati-why p { margin: .4rem 0; }
+.wadati-own { color: var(--guess); }
+.wadati-best { color: var(--proto); }
+
 .credits { max-width: 1500px; margin: 0 auto; padding: 0 16px 24px; color: var(--muted); font-size: .82rem; }
 
 /* Redirect stubs (old addresses that forward to a new one). */

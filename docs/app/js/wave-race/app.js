@@ -10,6 +10,7 @@ import { picksByStation, pickRanks } from '../lib/fdsn.js';
 import { distanceKm } from '../lib/geo.js';
 import { kmPerSecond, spToDistanceKm, hypoToEpiKm, locateGrid, misfitAt } from '../lib/locate.js';
 import { recordWindow, secondsAfter } from '../lib/clock-window.js';
+import { createWadatiStep } from './wadati-step.js';
 import { TraceView } from '../ui/trace-view.js';
 import { MapView } from '../ui/map-view.js';
 import { esc, showCredits, showSourceBadge, csvRow, downloadCsv } from '../ui/page.js';
@@ -57,6 +58,9 @@ const state = {
 let picker;
 let map;
 const minis = new Map();
+// Step 4, "When did it happen?" (wadati-step.js): a prototype, on only with ?wadati=1 (D49, B6)
+const WADATI_ON = params.get('wadati') === '1';
+let wadati = null;
 
 // ---------------------------------------------------------------------------
 // Small helpers
@@ -105,8 +109,9 @@ function measure(key) {
   return { sp, distKm, epiKm: hypoToEpiKm(distKm, state.depthKm) };
 }
 
-/** A pick's clock time, e.g. "10:44:20.65 PM". */
-function pickClock(ms) { return fmtPickTime.format(ms); }
+/** A moment's clock time, e.g. "10:44:20.65 PM", rounded to the hundredth like the seconds shown
+ * beside it (Intl truncates fractional seconds). */
+function pickClock(ms) { return fmtPickTime.format(Math.round(ms / 10) * 10); }
 
 /** "MDT" or "MST" for that moment in Utah. */
 function tzName(ms) {
@@ -293,6 +298,7 @@ function showWorkspace() {
   setPlacing(false);
   map.fitTo([...state.stations, ...SCHOOLS]);
   $('answer').hidden = true;
+  wadati?.reset();
   renderFit();
   renderStationList();
   select(state.stations[0].key);
@@ -442,6 +448,7 @@ function updateDistances() {
   state.stations.forEach((s) => updateRowNumbers(s.key));
   updateTitle();
   renderGuess();
+  wadati?.update();
 }
 
 /** Stations with both picks, as distances for locating. */
@@ -570,7 +577,9 @@ function showAnswer() {
     state.showAnalyst = ev.target.checked;
     picker.setAnalyst(state.showAnalyst ? state.analyst[state.selected] || null : null);
     for (const [key, view] of minis) view.setAnalyst(state.showAnalyst ? state.analyst[key] || null : null);
+    wadati?.update();
   });
+  wadati?.update();
 }
 
 function downloadPicks() {
@@ -599,6 +608,7 @@ function downloadPicks() {
     lines.push(`# your guess,${g.lat.toFixed(4)},${g.lon.toFixed(4)},rms km,${rms}`);
   }
   if (state.solution) lines.push(`# best fit from your picks,${state.solution.lat.toFixed(4)},${state.solution.lon.toFixed(4)},rms km,${state.solution.rmsKm.toFixed(2)}`);
+  if (wadati) lines.push(...wadati.csvLines());
   lines.push(`# ${ATTRIBUTION.waveforms}`);
   downloadCsv(`quake-locator-${e.id}.csv`, lines);
 }
@@ -637,6 +647,10 @@ function init() {
   }
 
   picker = new TraceView($('picker'), { interactive: true, onPick, onArm });
+  if (WADATI_ON) {
+    $('step-wadati').hidden = false;
+    wadati = createWadatiStep({ $, state, measure, clock: pickClock, axisLabel: () => picker.axisUnit });
+  }
   $('arm-p').addEventListener('click', () => picker.arm(picker.armed === 'P' ? null : 'P'));
   $('arm-s').addEventListener('click', () => picker.arm(picker.armed === 'S' ? null : 'S'));
   $('clear-picks').addEventListener('click', () => {

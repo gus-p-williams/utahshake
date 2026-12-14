@@ -1,0 +1,91 @@
+{
+ "made": "2026-12-14",
+ "about": "Printable warm-up tables for Quake Locator step 4 (tools/wadati-check/warmup-tables.mjs).",
+ "junction": {
+  "id": "uu80162166",
+  "originMs": 1793421855580,
+  "minute": "10:44 PM MDT",
+  "day": "Oct 30, 2026",
+  "refMs": 1793421840000,
+  "originAxis": 15.58,
+  "rows": [
+   {
+    "sta": "MTPU",
+    "distKm": 29.09,
+    "pAxis": 20.65,
+    "sp": 4.14,
+    "note": ""
+   },
+   {
+    "sta": "TCRU",
+    "distKm": 38.12,
+    "pAxis": 22.5,
+    "sp": 5.07,
+    "note": ""
+   },
+   {
+    "sta": "WCU",
+    "distKm": 77.02,
+    "pAxis": 28.51,
+    "sp": 10.4,
+    "note": ""
+   },
+   {
+    "sta": "SGU",
+    "distKm": 113.9,
+    "pAxis": 34.81,
+    "sp": 14.77,
+    "note": "S from a computer check (the card's key), not an analyst"
+   }
+  ],
+  "answer": {
+   "originAxis": 15.48,
+   "ratio": 1.77,
+   "offBy": -0.1
+  }
+ },
+ "kanosh": {
+  "id": "uu80137056",
+  "originMs": 1776606433720,
+  "originSource": "USGS ComCat event uu80137056",
+  "minute": "7:47 AM MDT",
+  "day": "Apr 19, 2026",
+  "refMs": 1776606420000,
+  "originAxis": 13.72,
+  "rows": [
+   {
+    "sta": "TCRU",
+    "distKm": 13.54,
+    "pAxis": 16.91,
+    "sp": 2.22,
+    "note": ""
+   },
+   {
+    "sta": "FOR5",
+    "distKm": 38.35,
+    "pAxis": 20.54,
+    "sp": 5.02,
+    "note": ""
+   },
+   {
+    "sta": "FOR6",
+    "distKm": 38.8,
+    "pAxis": 20.82,
+    "sp": 5.61,
+    "note": ""
+   },
+   {
+    "sta": "ECUT",
+    "distKm": 56.79,
+    "pAxis": 23.55,
+    "sp": 8.28,
+    "note": ""
+   }
+  ],
+  "answer": {
+   "originAxis": 14.64,
+   "ratio": 1.91,
+   "offBy": 0.92
+  }
+ }
+}
