@@ -700,7 +700,10 @@ out of the menus:
    n. Cleat's two modules: M1 reviewed both v1 plans on 2026-12-11 (`planning/review-m1-*.md`).
       The Wadati v2 is committed (P8, 2026-12-11; every point accepted), with Gus's answers to
       G1–G6 (D48). The focal v2 is committed (P10, 2026-12-11), with Gus's
-      section 7 answers. M1 drafts the note to UUSS from `plan-focal.md` section 7 (Kenilworth a
+      section 7 answers. **Cleat answered the Wadati plan's questions on 2026-12-14** (`plan-wadati.md`
+      section 6: his five, plus build questions B1–B8; the step starts behind `?wadati=1`, the
+      offline sample is re-downloaded with more lead time so the record's start doesn't give the
+      origin away). Phase 1 can start when Gus says. M1 drafts the note to UUSS from `plan-focal.md` section 7 (Kenilworth a
       mine collapse? the current velocity model? optional: Junction at TMU) for Gus or Cleat. No outside critiques (Gus). Then both
       plans go to Cleat with his questions open; a D session builds after that, when Gus says.
    j. Data spec 1.2, when next revised: say whether a filling day's sidecar is rewritten

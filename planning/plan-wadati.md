@@ -2,8 +2,10 @@
 
 *Session P8-wadati, for Gus and M1-master; Cleat (DRI) suggested the module. Version 2,
 2026-12-11, after M1's review (`planning/review-m1-wadati.md`; the response table is at the end),
-with Gus's answers to G1–G6 the same day (section 6). Version 1: 2026-12-10. A planning study:
-nothing here is on the site yet; Cleat's five questions are open. Companions: the source log
+with Gus's answers to G1–G6 the same day (section 6). Version 1: 2026-12-10. **2026-12-14:
+Cleat's answers to his five questions and to seven build questions (B1–B8) are in section 6;
+where they differ from the sections above, section 6 wins.** A planning study: nothing here is on
+the site yet. Companions: the source log
 `planning/wadati-sources.md`, the check scripts and their table in `tools/wadati-check/` (kept in
 the repo, not on the site; section 2.1 says why), and the figure `planning/img/wadati-mockup.svg`.
 US spelling.*
@@ -73,7 +75,9 @@ retaking the guide's figures and screenshots.
 
 **Questions:**
 
-- **For Cleat** (section 6, open): class or club, how he has taught it, and which quakes.
+- **For Cleat** (section 6): answered on 2026-12-14, with eight build questions (B1–B8). Both
+  physics and Earth science; a printable warm-up table; Kanosh and Junction plus SGU; FORGE as
+  the hook; extras later. The step starts behind `?wadati=1`.
 - **Gus's G1–G6:** answered on 2026-12-11 (section 6). Besides the plan above: no outside
   critiques, since Cleat is the expert reader (G4), and the check scripts stay in the repo (G5).
   The plan keeps its length.
@@ -554,7 +558,47 @@ from the analysts': the spread, and whether they run consistently late (section 
 
 ## 6. Questions
 
-**For Cleat** (he suggested it):
+**For Cleat: answered** (Cleat, 2026-12-14). The answers come first; the questions as asked
+follow, unchanged.
+
+| Q | Answer |
+| --- | --- |
+| 1. Level | **Both** physics and Earth science. A class step after locating, as recommended; clubs go further. |
+| 2. How taught; a printable table? | **As recommended:** a printable warm-up first (below), then the app with the students' own picks. |
+| 3. Which quakes | **Kanosh M3.3 and the offline Junction sample plus SGU,** as suggested. |
+| 4. Rock talk | **Use the FORGE numbers** as the hook: 1.86 at FORGE (a data-repository report, which says only that some high values *may* be linked to the injected fluids) against 1.71–1.73 for our quakes. The rule of thumb "near 1.73: ordinary crust" stays, with its 8-station caution. |
+| 5. Anything to add | **Later.** The fixed-ratio origin time and the station-difference ("modified") diagram are not in the first build. |
+
+**The printable warm-up (answer 2):**
+
+1. About 10 minutes, no computers. A table of the offline Junction sample's analyst picks plus
+   SGU: station, P time in clock time (seconds after 10:44 PM MDT) and S − P. Students plot it on
+   graph paper, rule a line and read where it crosses S − P = 0.
+   - Drawing the line by hand shows what "Find the best line" does.
+   - Covering one point and redrawing shows how far the crossing moves: the leave-one-out range
+     without the math.
+   - Analysts' picks, so the warm-up's answer doesn't depend on picking skill.
+2. Then the app with the students' own picks; compare with the table's crossing, then Reveal.
+3. For physics classes, a second table for Kanosh (4 analyst stations: 1.91; 28 stations: 1.70)
+   leads to "fewer stations, less certain" and to FORGE.
+4. The table's numbers are written by a script from `tools/wadati-check/wadati-check.json`, never
+   typed. It lives in the hub's step 4 section while the step is a prototype, and on the card
+   after graduation.
+
+**Build questions B1–B8** (from reading the code on 2026-12-14; Cleat took every recommendation):
+
+| | Question | Decision |
+| --- | --- | --- |
+| B1 | **The record's start gives the origin away.** The offline sample's traces begin exactly 10 s before the origin, so a window starting 10–15 s before it (section 4.1) leaves a blank strip whose edge marks the answer. | **Re-download the offline sample with more lead time** (about 20 s), and pad live downloads by a new setting in `config.js`, separate from `preOriginSec`, so the tools that cut windows keep their behavior. The window then starts on a whole 5 s, 10–15 s before the origin. Check that the new download matches the old one sample for sample where they overlap (the answer key, Figures 3–5 and the home banner must not move). **Fallback** if it doesn't: start the window 5–10 s before the origin, inside the data we have. Either way the start pins the origin only to within 5 s. |
+| B2 | Axis ticks: seconds after the whole minute (55, 60 … 140) or after the window's start (0–85, like the School Shake Viewer)? | **The whole minute,** so the axis, the picker's readouts and the CSV's `P_s`/`S_s` share one clock. |
+| B3 | On narrow screens the axis unit shrinks to "s" and loses the clock. | **A short clock label on phones,** e.g. "s after 10:44". |
+| B4 | Which distance sorts stations into fit (< 150 km), check (150–200 km) and far (> 200 km)? The official epicenter's would give the location away before Reveal. | **Each station's distance from its own S − P** (what Quake Locator already shows). No location is needed. |
+| B5 | The Junction sample's three analyst stations are fragile (leaving WCU out moves the answer 3.5 s). Require SGU? | **Recommend, don't require:** the guide says to pick SGU before step 4, and the 3–4 station note names it. |
+| B6 | The prototype step sits in the most-used app. | **Behind a URL switch, `?wadati=1`, until the first class trial;** testers get the link, regular lessons are unchanged. The Prototype badge and the In development row (G6) link to the switched-on page. |
+| B7 | Retaking the guide's screenshots and Figures 3–5 needs `npm install` in `tools/figures` and Chrome. | **On Gus's machine,** where it is already set up. |
+| B8 | Where these answers go. | **Here, section 6,** committed by path on `main`. |
+
+**The questions as asked:**
 
 1. **Level:** a class step after locating (our recommendation), or mainly for clubs? Physics,
    Earth science, or both?
